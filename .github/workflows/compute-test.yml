@@ -1,0 +1,24 @@
+name: compute-test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show machine specs
+        run: |
+          echo "CPU cores: $(nproc)"
+          free -h
+          df -h /
+          python3 --version
+      - name: CPU benchmark (60 seconds of hashing)
+        run: |
+          python3 - <<'PY'
+          import hashlib, time
+          data = b'x' * 1000000
+          start = time.time(); n = 0
+          while time.time() - start < 60:
+              hashlib.sha256(data).digest(); n += 1
+          elapsed = time.time() - start
+          print(f"sha256 1MB blocks: {n} in {elapsed:.1f}s = {n/elapsed:.1f} blocks/s = {n/elapsed:.0f} MB/s")
+          PY
