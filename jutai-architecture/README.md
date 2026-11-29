@@ -3,6 +3,8 @@
 九識論・三諦論に、第十識＝無限識論（宇宙識）を重ねた、AIのための「考え方の設計」です。
 岡崎幸雄の所立に基づき、2026年11月30日に第1版を公開しました。
 
+**English version: [README.en.md](README.en.md)** — English translations of the design document and the module are also included (docs/design.en.md, docs/systematization.en.md, module/module.en.md).
+
 ## 考え方
 - 頭脳そのものではなく、手順と層の設計です。どのAIモデルでも使えます。
 - 10の層：入力（第1〜5識）／蔵（第8識）／三諦で考える（第6識）／偏りを外す（第7識）／
