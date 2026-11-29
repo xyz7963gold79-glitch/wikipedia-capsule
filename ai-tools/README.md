@@ -52,6 +52,7 @@
   creator/modules/ に、思考モジュール（九識論・三諦論、第十識＝無限識を含む）
   と会話の見本が入っている。
 - kaggle-runner/run_on_kaggle.py — Kaggleの無料GPUへ計算の仕事を送り、
+- handover.py — 引き継ぎ帳。仕事の記録（JSON）から、決まった形の引き継ぎ帳（Markdown）を書き出す道具。企画済みソフトウェアの第1号で、ミカエラ（メタAI）が実装し、Claudeが点検しました。サンプルは sample_handover.json です。
   結果を受け取る道具。
 
 ## 仲間の公開ソフトウェア
