@@ -20,6 +20,8 @@
 - プログラミング: 27記事
 - アニメ: 20記事
 - 文章: 19記事
+- 録音技術: 題名一覧を kura/knowledge_rec_titles.md に収録（2026-11-30追加）
+- 歌声: 題名一覧を kura/knowledge_vocal_titles.md に収録（2026-11-30追加）
 
 題名リストは domains/ フォルダ。蔵の作り直しは kura_extract.py で行う
 （Zカプセルの本文データが必要）。
@@ -32,6 +34,8 @@
 - anime_studio.py — アニメ制作助手（下請け Gemini が実装）。
 - writing_studio.py — 執筆助手（下請けが実装）。
 - kura.py — 蔵の検索エンジン（共通）。
+- music/singing_job.py — 歌声合成（ACE-Step）を無料GPU（Kaggle）で回す仕事。
+- music/diffsinger/ — DiffSingerで歌声を作る道具一式。ds_render.py が本体で、ピアノ伴奏は make_piano.py、簡易伴奏は synth_backing.py、ハモリは ds_harmony.py。声ライブラリ「Chiaki（涼風ちあき）」は再配布できないため、この集には含まれていません。使う時は配布元から別に入手し、公開時はクレジット「Vocal: Chiaki」を付けてください。
 
 各道具とも、Claude が点検し、動く事を確かめてから収録している。
 
