@@ -1213,7 +1213,7 @@ const bwCorners=[
  {id:7,nameJa:"機関",nameEn:"Institutions",descJa:"創価大学をはじめ、公的機関・大学・世界の大学・学会・世界の機関と賞の公式発信を集めました。公式の動画と、公式サイトへの案内です。",descEn:"Official videos and site links from Soka University, public institutions, universities in Japan and around the world, societies, and world institutions and prizes.",articles:[]},
  {id:8,nameJa:"朗読",nameEn:"Audiobooks",descJa:"日本の名作を、声で聞けるコーナーです。LibriVoxのボランティアによる朗読で、全て無料のパブリックドメイン録音です。絵をタップすると再生が始まります。",descEn:"Listen to Japanese literary classics read aloud. All recordings are free public-domain readings by LibriVox volunteers. Tap a picture to play.",articles:[]},
  {id:9,nameJa:"AIと話す",nameEn:"Chat with AI",descJa:"AIのエリカと、その場でお話しできます。登録はいりません。",descEn:"Chat with Erika, the AI, right here. No sign-up needed.",articles:[]},
- {id:10,nameJa:"マスコミ・テレビ",nameEn:"Media & TV",descJa:"テレビ朝日（ANN）・日本テレビ・TBS・朝日新聞の公式動画と、TVerなどのテレビの見逃し配信への案内です。",descEn:"Official videos from ANN, NTV, TBS and the Asahi Shimbun, plus links to catch-up TV services such as TVer.",articles:[]},
+ {id:10,nameJa:"マスコミ・テレビ",nameEn:"Media & TV",descJa:"テレビ朝日（ANN）・日本テレビ・TBS・朝日新聞の公式動画です。",descEn:"Official videos from ANN, NTV, TBS and the Asahi Shimbun.",articles:[]},
  {id:11,nameJa:"掲載のお申し込み",nameEn:"Request a Listing",descJa:"大学・研究機関・マスコミ・企業・個人の皆さまの配信の、掲載のお申し込みの欄です。皆さまからの配信も、こちらに並びます。",descEn:"Request a listing for official streams from institutions, media, companies and individuals. Approved listings appear here.",articles:[]},
  {id:12,nameJa:"運営",nameEn:"Admin",descJa:"管理者だけが見られる運営ポータルです。窓口のお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。",descEn:"Admin-only portal. Review inquiries and listing applications.",articles:[]}
 ];
@@ -1838,7 +1838,7 @@ function renderMovies(){
   h+=sec(L?'古典映画':'Classic Films',
     L?'著作権の保護期間を終えたパブリックドメイン作品を、archive.org（インターネットアーカイブ）の公式プレイヤーで上映します。':'Public-domain classics, shown with the official Internet Archive player.',
     movieItems.classics.map(bwClassicCard).join(''));
-  h+=`<article class="card article-card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${L?'ドラマの案内':'Drama Guide'}：TVer</h3><p class="desc">${L?'日本のテレビドラマの見逃し配信は、公式サービス「TVer（ティーバー）」で無料で見られます。このアプリの中では再生できないため、TVerのサイトへ案内します。':'Japanese TV dramas are available free on the official service TVer. Playback is not possible inside this app, so we link to the TVer site.'}</p><div class="actions"><a class="btn btn-blue" href="https://tver.jp/" target="_blank" rel="noopener">${L?'TVerを開く':'Open TVer'}</a></div></article>`;
+  
   return h;
 }
 /* 朗読コーナー（LibriVoxのパブリックドメイン録音、archive.org経由） */
@@ -2011,14 +2011,6 @@ const mediaSections=[
    {url:'https://news.ntv.co.jp/',labelJa:'日テレNEWS 公式サイト',labelEn:'NTV News Official Site'},
    {url:'https://newsdig.tbs.co.jp/',labelJa:'TBS NEWS DIG 公式サイト',labelEn:'TBS NEWS DIG Official Site'},
    {url:'https://www.asahi.com/',labelJa:'朝日新聞 公式サイト',labelEn:'Asahi Shimbun Official Site'}
-  ]},,
- {titleJa:'テレビ・見逃し配信',titleEn:'TV & Catch-up (Links)',
-  noteJa:'このアプリの中では再生できないため、公式サイトへ案内します。海外からも、多くの方が利用しています。',
-  noteEn:'These services cannot play inside this app, so we link to the official sites.',
-  videos:[],
-  links:[
-   {url:'https://tver.jp/',labelJa:'TVer（見逃し配信）',labelEn:'TVer (catch-up TV)'},
-   {url:'https://www3.nhk.or.jp/news/',labelJa:'NHKニュース',labelEn:'NHK News'}
   ]}
 ];
 function bwOfficialCard(m){
