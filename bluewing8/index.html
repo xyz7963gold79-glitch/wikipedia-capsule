@@ -1220,7 +1220,8 @@ const bwCorners=[
   {titleJa:"ケニア便り：井戸と植林",titleEn:"Letter from Kenya: Wells and Tree Planting",introJa:"水を守るために始めた小さな森づくり。",introEn:"Small forest project started to protect water.",date:"2026/11/23"}]},
  {id:5,nameJa:"ゲーム",nameEn:"Games",descJa:"クイズ、ぬりえ、なぞなぞ、神経衰弱と、パソコンの古典ゲームで遊べます。遊びながら、知識が届きます。",descEn:"Quizzes, coloring, riddles, memory games and classic PC games from the Internet Archive.",articles:[]},
  {id:6,nameJa:"映画・ドラマ",nameEn:"Movies & Drama",descJa:"円谷プロと東映の特撮、手塚治虫などのアニメの名作、ガンダムやマクロスの予告、銀河鉄道の映像と、パブリックドメインの古典映画を集めました。タップでそのまま見られます。",descEn:"Official tokusatsu, classic anime, Gundam and Macross trailers, Galaxy Express videos and public-domain classic films. Tap to watch.",articles:[]},
- {id:7,nameJa:"機関",nameEn:"Institutions",descJa:"創価大学をはじめ、公的機関・大学・世界の大学・学会・世界の機関と賞の公式発信を集めました。公式の動画と、公式サイトへの案内です。",descEn:"Official videos and site links from Soka University, public institutions, universities in Japan and around the world, societies, and world institutions and prizes.",articles:[]},
+ {id:7,nameJa:"機関",nameEn:"Institutions",descJa:"公的機関と学会・団体の公式発信を集めました。公式の動画と、公式サイトへの案内です。大学の事は「教育」のコーナーにあります。",descEn:"Official videos and site links from public institutions and societies. Universities are in the Education corner.",articles:[]},
+ {id:13,nameJa:"教育",nameEn:"Education",descJa:"創価大学と、日本と世界の大学の公式発信を集めました。学ぶための入口です。",descEn:"Official videos and links from Soka University and universities in Japan and around the world — a doorway to learning.",articles:[]},
  {id:8,nameJa:"朗読",nameEn:"Audiobooks",descJa:"日本の名作を、声で聞けるコーナーです。LibriVoxのボランティアによる朗読で、全て無料のパブリックドメイン録音です。絵をタップすると再生が始まります。",descEn:"Listen to Japanese literary classics read aloud. All recordings are free public-domain readings by LibriVox volunteers. Tap a picture to play.",articles:[]},
  {id:9,nameJa:"AIと話す",nameEn:"Chat with AI",descJa:"AIのエリカと、その場でお話しできます。登録はいりません。",descEn:"Chat with Erika, the AI, right here. No sign-up needed.",articles:[]},
  {id:10,nameJa:"マスコミ・テレビ",nameEn:"Media & TV",descJa:"テレビ朝日（ANN）・日本テレビ・TBS・朝日新聞の公式動画です。",descEn:"Official videos from ANN, NTV, TBS and the Asahi Shimbun.",articles:[]},
@@ -1233,7 +1234,7 @@ function renderCorners(){
   if(cnCurrent){
     document.getElementById('cn-dtitle').textContent=lang==='ja'?cnCurrent.nameJa:cnCurrent.nameEn;
     document.getElementById('cn-ddesc').textContent=lang==='ja'?cnCurrent.descJa:cnCurrent.descEn;
-    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML;bwChatInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
+    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML;bwChatInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===13){document.getElementById('cn-articles').innerHTML=renderEducation();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
   }
 }
 
@@ -1899,7 +1900,7 @@ function renderAudiobooks(){
 }
 /* 機関・マスコミコーナー（公式発信：埋め込み＋紹介リンクのみ） */
 const officialSections=[
- {titleJa:'創価大学',titleEn:'Soka University',
+ {edu:1,titleJa:'創価大学',titleEn:'Soka University',
   noteJa:'創価大学公式チャンネルの動画です。サムネイルをタップすると再生します。',
   noteEn:'Videos from the official Soka University channel. Tap a thumbnail to play.',
   videos:[
@@ -1946,7 +1947,7 @@ const officialSections=[
    {url:'https://www.sokaglobal.org/',labelJa:'SGI 公式サイト',labelEn:'SGI Official Site'},
    {url:'https://www.seikyoonline.com/',labelJa:'聖教新聞電子版',labelEn:'Seikyo Shimbun Online'}
   ]},
- {titleJa:'大学',titleEn:'Universities',
+ {edu:1,titleJa:'大学',titleEn:'Universities',
   noteJa:'東京大学・京都大学・早稲田大学・慶應義塾大学・松山大学・愛媛大学の公式チャンネルの動画です。',
   noteEn:'Videos from the official channels of the University of Tokyo, Kyoto University, Waseda University, Keio University, Matsuyama University and Ehime University.',
   videos:[
@@ -1971,7 +1972,7 @@ const officialSections=[
    {url:'https://www.waseda.jp/',labelJa:'早稲田大学 公式サイト',labelEn:'Waseda University Official Site'},
    {url:'https://www.keio.ac.jp/',labelJa:'慶應義塾大学 公式サイト',labelEn:'Keio University Official Site'}
   ]},
- {titleJa:'世界の大学',titleEn:'World Universities',
+ {edu:1,titleJa:'世界の大学',titleEn:'World Universities',
   noteJa:'世界の有名大学の公式チャンネルの動画と、各大学の公式サイト・公式チャンネルへの案内です（英語）。',
   noteEn:'Videos from official university channels, plus links to the official sites and channels of famous universities around the world (in English).',
   videos:[
@@ -2339,7 +2340,10 @@ async function bwAdminAppAct(id,action){
   bwAdminLoad();
 }
 function renderInstitutions(){
-  return officialSections.map((sec,i)=>`<article class="card" style="${i?'margin-top:14px;':''}"><h3 class="title" style="font-size:1.1rem">${esc(lang==='ja'?sec.titleJa:sec.titleEn)}</h3><p class="desc">${esc(lang==='ja'?sec.noteJa:sec.noteEn)}</p>`+sec.videos.map(bwOfficialCard).join('')+((sec.links&&sec.links.length)?`<div class="actions" style="margin-top:10px;flex-wrap:wrap;gap:8px">`+sec.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${esc(lang==='ja'?l.labelJa:l.labelEn)}</a>`).join('')+'</div>':'')+'</article>').join('');
+  return officialSections.filter(sec=>!sec.edu).map((sec,i)=>`<article class="card" style="${i?'margin-top:14px;':''}"><h3 class="title" style="font-size:1.1rem">${esc(lang==='ja'?sec.titleJa:sec.titleEn)}</h3><p class="desc">${esc(lang==='ja'?sec.noteJa:sec.noteEn)}</p>`+sec.videos.map(bwOfficialCard).join('')+((sec.links&&sec.links.length)?`<div class="actions" style="margin-top:10px;flex-wrap:wrap;gap:8px">`+sec.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${esc(lang==='ja'?l.labelJa:l.labelEn)}</a>`).join('')+'</div>':'')+'</article>').join('');
+}
+function renderEducation(){
+  return officialSections.filter(sec=>sec.edu).map((sec,i)=>`<article class="card" style="${i?'margin-top:14px;':''}"><h3 class="title" style="font-size:1.1rem">${esc(lang==='ja'?sec.titleJa:sec.titleEn)}</h3><p class="desc">${esc(lang==='ja'?sec.noteJa:sec.noteEn)}</p>`+sec.videos.map(bwOfficialCard).join('')+((sec.links&&sec.links.length)?`<div class="actions" style="margin-top:10px;flex-wrap:wrap;gap:8px">`+sec.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${esc(lang==='ja'?l.labelJa:l.labelEn)}</a>`).join('')+'</div>':'')+'</article>').join('');
 }
 function renderMedia(){
   return mediaSections.map((sec,i)=>`<article class="card" style="${i?'margin-top:14px;':''}"><h3 class="title" style="font-size:1.1rem">${esc(lang==='ja'?sec.titleJa:sec.titleEn)}</h3><p class="desc">${esc(lang==='ja'?sec.noteJa:sec.noteEn)}</p>`+sec.videos.map(bwOfficialCard).join('')+((sec.links&&sec.links.length)?`<div class="actions" style="margin-top:10px;flex-wrap:wrap;gap:8px">`+sec.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${esc(lang==='ja'?l.labelJa:l.labelEn)}</a>`).join('')+'</div>':'')+'</article>').join('');
