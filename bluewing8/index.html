@@ -259,6 +259,7 @@
       <p class="bio" id="prof-bio">ログインすると、あなたの名前と投稿がここに表示されます。</p>
       <div class="stats">
         <div class="stat"><b id="prof-count">0</b><span data-ja="あなたの投稿" data-en="Your posts">あなたの投稿</span></div>
+        <div class="stat"><b id="prof-followers">0</b><span data-ja="フォロワー" data-en="Followers">フォロワー</span></div>
       </div>
       <div class="actions">
         <button id="prof-login-btn" class="btn btn-blue" data-ja="ログインする" data-en="Log in">ログインする</button>
@@ -282,6 +283,7 @@
       <p class="bio" id="acct-bio"></p>
       <div class="stats">
         <div class="stat"><b id="acct-count">0</b><span data-ja="この人の投稿" data-en="Posts by this person">この人の投稿</span></div>
+        <div class="stat"><b id="acct-followers">0</b><span data-ja="フォロワー" data-en="Followers">フォロワー</span></div>
       </div>
       <div class="actions">
         <button class="btn btn-ghost" id="acct-back" data-ja="← メンバーへ戻る" data-en="← Back to members">← メンバーへ戻る</button>
@@ -1496,22 +1498,37 @@ const bwPeople=[
 ];
 const bwFollowing=new Set();
 function renderPeople(){
+  const myName=bwMyName();
   const q=document.getElementById('people-q').value.trim().toLowerCase();
   const list=bwPeople.filter(m=>!q||(m.name+m.country+m.bio).toLowerCase().includes(q));
   document.getElementById('people-list').innerHTML=list.length?list.map(m=>`
    <div class="post" style="border-top:1px solid #eef2ff;padding-top:14px">
      <div class="who"><div class="avatar">${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:m.initial}</div><div><div class="pname">${esc(m.name)}</div><div class="pdate">${esc(m.country)}</div></div></div>
      <p style="margin:8px 0 10px">${esc(m.bio)}</p>
+     <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem">${lang==='ja'?'フォロワー':'Followers'} ${m.followers||0}${lang==='ja'?'人':''}</p>
      ${m.admin?`<span class="tag" style="background:#ffedd5;color:#9a3412">${lang==='ja'?'運営':'Operator'}</span>`:``}
-     <div style="margin-top:10px"><button class="btn btn-blue" data-acct="${esc(m.name)}">${lang==='ja'?'アカウント画面':'Account page'}</button></div>
+     <div style="margin-top:10px"><button class="btn btn-blue" data-acct="${esc(m.name)}">${lang==='ja'?'アカウント画面':'Account page'}</button>${(myName&&m.name!==myName&&m.uid)?`<button class="btn ${m.followedByMe?'btn-ghost':'btn-blue'}" data-follow-uid="${esc(m.uid)}" style="margin-left:8px">${m.followedByMe?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow')}</button>`:''}</div>
    </div>`).join(''):'<p class="empty-note">見つかりませんでした。</p>';
   document.querySelectorAll('[data-follow-person]').forEach(b=>b.addEventListener('click',()=>{
     const id=Number(b.getAttribute('data-follow-person'));
     if(bwFollowing.has(id)) bwFollowing.delete(id); else bwFollowing.add(id);
     renderPeople();
   }));
+  document.querySelectorAll('[data-follow-uid]').forEach(b=>b.addEventListener('click',()=>bwToggleFollow(b.getAttribute('data-follow-uid'))));
   document.querySelectorAll('[data-acct]').forEach(b=>b.addEventListener('click',()=>bwOpenAccount(b.getAttribute('data-acct'))));
 }
+async function bwToggleFollow(uid){
+  if(!uid) return;
+  if(!bwToken()){ alert(lang==='ja'?'フォローするには、ログインしてください。':'Please log in to follow.'); return; }
+  const m=bwPeople.find(x=>x.uid===uid); if(!m) return;
+  try{
+    const r=await bwApi(m.followedByMe?'/api/unfollow':'/api/follow',{method:'POST',body:{followee_id:uid}});
+    m.followedByMe=!m.followedByMe;
+    if(r&&typeof r.followers==='number') m.followers=r.followers;
+    renderPeople();
+  }catch(e){ alert(e.message); }
+}
+window.bwToggleFollow=bwToggleFollow;
 function bwOpenAccount(name){
   window._bwAcctName=name;
   const person=bwPeople.find(m=>m.name===name);
@@ -1524,6 +1541,7 @@ function bwOpenAccount(name){
   document.getElementById('acct-self-btn').style.display=me?'':'none';
   const mine=(typeof posts!=='undefined'?posts:[]).filter(p=>p.name===name);
   document.getElementById('acct-count').textContent=mine.length;
+  const af=document.getElementById('acct-followers'); if(af) af.textContent=person?(person.followers||0):0;
   document.getElementById('acct-posts').innerHTML=mine.length?mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join(''):'<p class="empty-note">'+(lang==='ja'?'この人の投稿は、まだありません。':'No posts by this person yet.')+'</p>';
   show('account');
 }
@@ -1537,10 +1555,11 @@ document.getElementById('acct-self-btn').addEventListener('click',()=>show('prof
 document.getElementById('people-q').addEventListener('input',renderPeople);
 async function bwLoadMembers(){
   try{
-    const r=await fetch(BW_API+'/api/members'); if(!r.ok) return;
+    const tk=bwToken(); const r=await fetch(BW_API+'/api/members',{headers:tk?{'Authorization':'Bearer '+tk}:{}}); if(!r.ok) return;
     const list=await r.json(); if(!Array.isArray(list)||!list.length) return;
     bwPeople.length=0;
-    list.forEach(u=>{ const nm=u.display_name||''; if(!nm) return; bwPeople.push({id:bwPeople.length+1,name:nm,country:'',bio:u.bio||'',avatar_url:u.avatar_url||'',initial:nm.charAt(0),admin:!!u.is_admin}); });
+    list.forEach(u=>{ const nm=u.display_name||''; if(!nm) return; bwPeople.push({id:bwPeople.length+1,uid:u.id||'',name:nm,country:'',bio:u.bio||'',avatar_url:u.avatar_url||'',initial:nm.charAt(0),admin:!!u.is_admin,followers:u.followers||0,following:u.following_count||0,followedByMe:!!u.followed_by_me}); });
+    const meP=bwPeople.find(m=>m.name===bwMyName()); const pf=document.getElementById('prof-followers'); if(pf) pf.textContent=meP?meP.followers:0;
     renderPeople();
     if(typeof renderProfilePosts==='function') renderProfilePosts();
   }catch(e){}
