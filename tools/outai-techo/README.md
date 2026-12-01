@@ -73,3 +73,10 @@ BW8には既に bot_profiles / bot_notes（F-Bot用）があるので、移行�
 ## 正直な限界
 - これは試作です。ブルーウィング8への組み込みはまだ行っていません。
 - 実在の個人情報は入れない運用が前提です（テストは架空の人物のみ）。
+
+---
+
+## 販売先と登録
+
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9271747
+- 学術登録：Zenodo DOI 10.5281/zenodo.24732072（https://doi.org/10.5281/zenodo.24732072）

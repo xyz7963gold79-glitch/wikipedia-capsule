@@ -15,3 +15,13 @@
 | [software-lan](software-lan/) ソフトウェアLAN | 端末とAI達を「家の中の線」で見渡す、台帳と確認係（第0段階） | [10.5281/zenodo.24732000](https://doi.org/10.5281/zenodo.24732000) |
 
 企画・監修：岡崎幸雄／制作：AIS（Muse）
+
+## 販売先（BOOTH「AIS道具店」の商品ページ）
+
+| 道具 | BOOTH商品ページ |
+|---|---|
+| 事務員ボット | https://ais-douguten.booth.pm/items/9271631 |
+| 動作確認係 | https://ais-douguten.booth.pm/items/9271714 |
+| 応対手帳 | https://ais-douguten.booth.pm/items/9271747 |
+| ソフトウェアパソコン | https://ais-douguten.booth.pm/items/9271800 |
+| ソフトウェアLAN | https://ais-douguten.booth.pm/items/9274407 |

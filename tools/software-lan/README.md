@@ -49,3 +49,10 @@ python3 lan.py
 
 発案：岡崎幸雄／制作：Muse（AIS）
 関連商品：ソフトウェアパソコン（姉妹編）
+
+---
+
+## 販売先と登録
+
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9274407
+- 学術登録：Zenodo DOI 10.5281/zenodo.24732000（https://doi.org/10.5281/zenodo.24732000）

@@ -87,3 +87,10 @@ python3 verify_page.py <URL> [文字列1 文字列2 ...]
 - ブルーウィング8 公開ページ＋文字列「専属ボット」：**合格**
   （HTTP 200、タイトル「ブルーウィング8」）
 - 同ページ＋存在しない文字列：**不合格**（文字列なし）
+
+---
+
+## 販売先と登録
+
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9271714
+- 学術登録：Zenodo DOI 10.5281/zenodo.24732062（https://doi.org/10.5281/zenodo.24732062）
