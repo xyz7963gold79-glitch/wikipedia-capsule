@@ -40,6 +40,8 @@
   .yt-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .yt-facade .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--blue);font-size:1.7rem}
   .yt-facade iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .post{content-visibility:auto;contain-intrinsic-size:auto 260px}
+  .article-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
   .meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
   .tag{display:inline-block;font-size:.72rem;background:#e8efff;color:var(--blue);padding:3px 10px;border-radius:999px;font-weight:700}
@@ -630,14 +632,14 @@ function bwLikeArticle(id,btn){
 }
 window.bwLikeArticle=bwLikeArticle;
 function cardHTML(a){
-  return `<article class="card article-card">${a.thumb?`<img class="card-img" src="${a.thumb}" alt="" loading="lazy">`:``}<div class="meta"><span class="dot"></span><span class="tag" style="${bwTagStyle(a.cat)}">${a.cat}</span><span>${a.date}</span></div><h3 class="title"><a href="#" onclick="openArticle(${a.id});return false;">${a.title}</a></h3><p class="desc">${a.intro}</p>${a.yt?`<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${a.yt}" title="YouTube" loading="lazy" allowfullscreen></iframe></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p>`:``}${a.audio?`<audio controls preload="none" src="${a.audio}" style="width:100%"></audio>`:``}<div class="actions"><button class="btn btn-ghost" onclick="bwLikeArticle(${a.id},this)">${lang==='ja'?'いいね':'Like'} <span>${(a.likes||0)+(bwLikedArticles.has(a.id)?1:0)}</span></button><button class="btn btn-fb" onclick="shareArticle(${a.id})">${lang==='ja'?'共有':'Share'}</button></div></article>`;
+  return `<article class="card article-card">${a.thumb?`<img class="card-img" src="${a.thumb}" alt="" loading="lazy" decoding="async">`:``}<div class="meta"><span class="dot"></span><span class="tag" style="${bwTagStyle(a.cat)}">${a.cat}</span><span>${a.date}</span></div><h3 class="title"><a href="#" onclick="openArticle(${a.id});return false;">${a.title}</a></h3><p class="desc">${a.intro}</p>${a.yt?`<div class="yt-facade" onclick="bwPlayPostVideo(this,'${a.yt}')"><img src="https://i.ytimg.com/vi/${a.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p>`:``}${a.audio?`<audio controls preload="none" src="${a.audio}" style="width:100%"></audio>`:``}<div class="actions"><button class="btn btn-ghost" onclick="bwLikeArticle(${a.id},this)">${lang==='ja'?'いいね':'Like'} <span>${(a.likes||0)+(bwLikedArticles.has(a.id)?1:0)}</span></button><button class="btn btn-fb" onclick="shareArticle(${a.id})">${lang==='ja'?'共有':'Share'}</button></div></article>`;
 }
 function renderList(){document.getElementById('list-grid').innerHTML=allArticles().map(cardHTML).join('');}
 function openArticle(id){
   const a=allArticles().find(x=>x.id===id); if(!a) return;
   document.getElementById('art-meta').textContent=a.date+' • '+a.cat;
   document.getElementById('art-title').textContent=a.title;
-  document.getElementById('art-body').innerHTML=a.body?a.body:(a.yt?`<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${a.yt}" title="YouTube" allowfullscreen></iframe></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p><p>${a.intro}</p>`:`<p>${a.intro}</p>`);
+  document.getElementById('art-body').innerHTML=a.body?a.body:(a.yt?`<div class="yt-facade" onclick="bwPlayPostVideo(this,'${a.yt}')"><img src="https://i.ytimg.com/vi/${a.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p><p>${a.intro}</p>`:`<p>${a.intro}</p>`);
   document.getElementById('art-share').onclick=()=>shareArticle(id);
   show('article');
 }
@@ -721,7 +723,7 @@ document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('
 const $name=document.getElementById('nameInput'),$body=document.getElementById('bodyInput');
 function postHTML(p){
   const initial=esc(p.name.trim().charAt(0)||'？').toUpperCase();
-  return `<article class="card post"><div class="who"><div class="avatar">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:initial}</div><div><div class="pname" style="cursor:pointer;text-decoration:underline" onclick="bwOpenAccountByPost(${p.id})">${esc(p.name)}</div><div class="pdate">${esc(p.date)}</div></div><div class="bw-dots-wrap"><button class="bw-dots" onclick="bwPostMenu(event,${p.id})" aria-label="その他の操作">⋯</button><div class="bw-pop"></div></div></div><div class="pbody" data-bwbody="${p.id}">${esc(p.body)}</div>${bwPostVideoHTML(p)}${p.image_url?`<img src="${esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">`:``}<div class="post-actions"><button class="like ${p.liked?'active':''}" onclick="toggleLike(${p.id})">${lang==='ja'?'いいね':'Like'} <span>${p.likes}</span></button><button class="like" onclick="openComments(${p.id})">${lang==='ja'?'コメント':'Comments'}</button><button class="like" onclick="bwSharePost(${p.id})">${lang==='ja'?'共有':'Share'}</button><button class="like" onclick="reportPost(${p.id})">${lang==='ja'?'非表示':'Hide'}</button></div></article>`;
+  return `<article class="card post"><div class="who"><div class="avatar">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:initial}</div><div><div class="pname" style="cursor:pointer;text-decoration:underline" onclick="bwOpenAccountByPost(${p.id})">${esc(p.name)}</div><div class="pdate">${esc(p.date)}</div></div><div class="bw-dots-wrap"><button class="bw-dots" onclick="bwPostMenu(event,${p.id})" aria-label="その他の操作">⋯</button><div class="bw-pop"></div></div></div><div class="pbody" data-bwbody="${p.id}">${esc(p.body)}</div>${bwPostVideoHTML(p)}${p.image_url?`<img src="${esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)}" alt="" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-top:8px">`:``}<div class="post-actions"><button class="like ${p.liked?'active':''}" onclick="toggleLike(${p.id})">${lang==='ja'?'いいね':'Like'} <span>${p.likes}</span></button><button class="like" onclick="openComments(${p.id})">${lang==='ja'?'コメント':'Comments'}</button><button class="like" onclick="bwSharePost(${p.id})">${lang==='ja'?'共有':'Share'}</button><button class="like" onclick="reportPost(${p.id})">${lang==='ja'?'非表示':'Hide'}</button></div></article>`;
 }
 /* 投稿内YouTubeリンクの動画化：本文から動画IDを厳密に検証して取り出し、ファサードを出す */
 function bwYtId(text){
@@ -737,7 +739,7 @@ function bwYtId(text){
 function bwPostVideoHTML(p){
   const id=bwYtId(p&&p.body);
   if(!id) return '';
-  return `<div class="yt-facade" style="margin-top:10px" onclick="bwPlayPostVideo(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで見る</a></p>`;
+  return `<div class="yt-facade" style="margin-top:10px" onclick="bwPlayPostVideo(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><p style="margin:6px 0 0"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで見る</a></p>`;
 }
 function bwPlayPostVideo(el,yt){
   if(!/^[A-Za-z0-9_-]{11}$/.test(yt||'')) return;
@@ -867,7 +869,7 @@ function renderProfilePosts(){
   const el=document.getElementById('profile-posts'); if(!el) return;
   if(!logged){ el.innerHTML='<article class="card post"><p style="line-height:1.8">'+(lang==='ja'?'ログインすると、あなたの投稿がここに表示されます。':'Log in to see your posts here.')+'</p></article>'; return; }
   if(!mine.length){ el.innerHTML='<article class="card post"><p style="line-height:1.8">'+(lang==='ja'?'まだ投稿がありません。':'No posts yet.')+'</p></article>'; return; }
-  el.innerHTML=mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date)+'</div><div class="pbody" data-bwbody="'+p.id+'">'+esc(p.body)+'</div>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like '+(p.liked?'active':'')+'" onclick="toggleLike('+p.id+')">'+(lang==='ja'?'いいね':'Like')+' <span>'+p.likes+'</span></button><button class="like" onclick="openComments('+p.id+')">'+(lang==='ja'?'コメント':'Comments')+'</button><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><button class="like" onclick="reportPost('+p.id+')">'+(lang==='ja'?'非表示':'Hide')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join('');
+  el.innerHTML=mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date)+'</div><div class="pbody" data-bwbody="'+p.id+'">'+esc(p.body)+'</div>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like '+(p.liked?'active':'')+'" onclick="toggleLike('+p.id+')">'+(lang==='ja'?'いいね':'Like')+' <span>'+p.likes+'</span></button><button class="like" onclick="openComments('+p.id+')">'+(lang==='ja'?'コメント':'Comments')+'</button><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><button class="like" onclick="reportPost('+p.id+')">'+(lang==='ja'?'非表示':'Hide')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join('');
 }
 
 const $profLogin=document.getElementById('prof-login-btn'); if($profLogin) $profLogin.addEventListener('click',()=>show('login'));
@@ -1603,7 +1605,7 @@ function bwOpenAccount(name){
   const mine=(typeof posts!=='undefined'?posts:[]).filter(p=>p.name===name);
   document.getElementById('acct-count').textContent=mine.length;
   const af=document.getElementById('acct-followers'); if(af) af.textContent=person?(person.followers||0):0;
-  document.getElementById('acct-posts').innerHTML=mine.length?mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join(''):'<p class="empty-note">'+(lang==='ja'?'この人の投稿は、まだありません。':'No posts by this person yet.')+'</p>';
+  document.getElementById('acct-posts').innerHTML=mine.length?mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join(''):'<p class="empty-note">'+(lang==='ja'?'この人の投稿は、まだありません。':'No posts by this person yet.')+'</p>';
   show('account');
 }
 function bwOpenAccountByPost(id){
@@ -1641,7 +1643,7 @@ const bwPhotos=[
 const bwPhotoLiked=new Set();
 let bwPhotoCurrent=null;
 function renderPhotoGrid(){
-  document.getElementById('photo-grid').innerHTML=bwPhotos.map(ph=>`<div class="photo-cell" data-photo="${ph.id}"><img src="${ph.img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
+  document.getElementById('photo-grid').innerHTML=bwPhotos.map(ph=>`<div class="photo-cell" data-photo="${ph.id}"><img src="${ph.img}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
   document.querySelectorAll('[data-photo]').forEach(c=>c.addEventListener('click',()=>openPhoto(Number(c.getAttribute('data-photo')))));
 }
 function openPhoto(id){
@@ -1696,7 +1698,7 @@ const bwVideoLiked=new Set();
 let bwPlaying=null;
 function renderVideos(){
   const el=document.getElementById('video-list'); if(!el) return;
-  el.innerHTML='<h3 style="margin:18px 0 4px;font-size:1.05rem;color:#102fbf">'+(lang==='ja'?'作品を見る':'Watch the works')+'</h3><p style="color:var(--muted);font-size:.9rem;margin:0 0 12px">'+(lang==='ja'?'岡崎幸雄の作品です。絵を押すと再生します。':'Works by Yukio Okazaki. Tap a picture to play.')+'</p>'+bwVideos.map(v=>'<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,\''+v.yt+'\')"><img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">'+esc(v.title)+'</div><p style="margin:4px 0 8px">'+esc(v.desc)+'</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener">YouTubeで見る</a></p></div>').join('');
+  el.innerHTML='<h3 style="margin:18px 0 4px;font-size:1.05rem;color:#102fbf">'+(lang==='ja'?'作品を見る':'Watch the works')+'</h3><p style="color:var(--muted);font-size:.9rem;margin:0 0 12px">'+(lang==='ja'?'岡崎幸雄の作品です。絵を押すと再生します。':'Works by Yukio Okazaki. Tap a picture to play.')+'</p>'+bwVideos.map(v=>'<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,\''+v.yt+'\')"><img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">'+esc(v.title)+'</div><p style="margin:4px 0 8px">'+esc(v.desc)+'</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener">YouTubeで見る</a></p></div>').join('');
 }
 
 const bwCms=[
@@ -1708,7 +1710,7 @@ const bwCms=[
 ];
 function renderCms(){
   const el=document.getElementById('cm-list'); if(!el) return;
-  el.innerHTML=bwCms.map(v=>`<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="YouTube" allowfullscreen loading="lazy"></iframe></div><div class="ptitle" style="font-size:1.05rem">${esc(lang==='ja'?v.titleJa:v.titleEn)}</div><p style="margin:4px 0 8px">${esc(lang==='ja'?v.descJa:v.descEn)}</p></div>`).join('');
+  el.innerHTML=bwCms.map(v=>`<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,'${v.yt}')"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(lang==='ja'?v.titleJa:v.titleEn)}</div><p style="margin:4px 0 8px">${esc(lang==='ja'?v.descJa:v.descEn)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p></div>`).join('');
 }
 renderCms();
 /* 音楽コーナー（歌手・作品別の公式配信） */
@@ -1719,8 +1721,8 @@ const bwMusicGroups=[
  {nameJa:'名作アニメの曲',nameEn:'Classic Anime Songs',ids:[],extra:[{yt:'7taxv3NsKb4',title:'宇宙戦艦ヤマト ／ ささきいさお',intro:'公式の音源動画です。'},{yt:'0nwWym1y1Pk',title:'Walking Tour ／ 黒石ひとみ',intro:'黒石ひとみさんの公式動画です。感動アニメ「WALKING TOUR」の曲です。'}]}
 ];
 function bwMusicCard(m){
-  if(m.link){ return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><a class="yt-facade" href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener" style="display:block;text-decoration:none"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></a><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで聴く</a></p></div>`; }
-  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで聴く</a></p></div>`;
+  if(m.link){ return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><a class="yt-facade" href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener" style="display:block;text-decoration:none"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></a><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで聴く</a></p></div>`; }
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで聴く</a></p></div>`;
 }
 function bwMusicHTML(){
   return bwMusicGroups.map(g=>{
@@ -1874,10 +1876,10 @@ const movieItems={
 };
 function bwMovieCard(m){
   const badge=m.limited?'<span style="display:inline-block;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle">期間限定</span>':'';
-  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMovie(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}${badge}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p></div>`;
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMovie(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}${badge}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p></div>`;
 }
 function bwClassicCard(m){
-  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayClassic(this,'${m.aid}')"><img src="https://archive.org/services/img/${m.aid}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p></div>`;
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayClassic(this,'${m.aid}')"><img src="https://archive.org/services/img/${m.aid}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p></div>`;
 }
 function bwPlayMovie(el,yt){
   el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" title="YouTube" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
@@ -1938,7 +1940,7 @@ const audiobookItems=[
 ];
 function bwAudiobookCard(m){
   const play=m.mp3?`bwPlayAudio(this,'${m.mp3}')`:`bwPlayClassic(this,'${m.aid}')`;
-  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="${play}"><img src="https://archive.org/services/img/${m.aid}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 2px">${esc(m.author)}／${esc(m.len)}</p><p style="margin:2px 0 8px">${esc(m.intro)}</p></div>`;
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="${play}"><img src="https://archive.org/services/img/${m.aid}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}</div><p style="margin:4px 0 2px">${esc(m.author)}／${esc(m.len)}</p><p style="margin:2px 0 8px">${esc(m.intro)}</p></div>`;
 }
 function bwPlayAudio(el,mp3){
   el.innerHTML=`<audio controls autoplay src="${mp3}" style="width:100%"></audio>`;
@@ -2254,7 +2256,7 @@ const mediaSections=[
 ];
 function bwOfficialCard(m){
   const badge=m.live?`<span style="display:inline-block;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle">${lang==='ja'?'ライブ':'LIVE'}</span>`:'';
-  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayOfficial(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}${badge}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p></div>`;
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayOfficial(this,'${m.yt}')"><img src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(m.title)}${badge}</div><p style="margin:4px 0 8px">${esc(m.intro)}</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTubeで見る</a></p></div>`;
 }
 function bwPlayOfficial(el,yt){
   el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" title="YouTube" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
@@ -2332,9 +2334,9 @@ function bwListingCard(r){
   const title=r.meta_title||r.org_name||'';
   const yt=(r.meta_kind==='youtube')?bwYtIdFromUrl(r.url):null;
   if(yt){
-    return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayOfficial(this,'${yt}')"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(title)}</div><p style="margin:4px 0 8px">${esc(r.org_name||'')}（${kindLabel}）</p></div>`;
+    return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayOfficial(this,'${yt}')"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">${esc(title)}</div><p style="margin:4px 0 8px">${esc(r.org_name||'')}（${kindLabel}）</p></div>`;
   }
-  const img=r.meta_image?`<img src="${esc(r.meta_image)}" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:8px">`:'';
+  const img=r.meta_image?`<img src="${esc(r.meta_image)}" alt="" loading="lazy" decoding="async" style="width:100%;border-radius:10px;margin-bottom:8px">`:'';
   const desc=r.meta_desc?`<p style="margin:4px 0 8px">${esc(String(r.meta_desc).slice(0,140))}</p>`:'';
   return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px">${img}<div class="ptitle" style="font-size:1.05rem">${esc(title)}</div><p style="margin:4px 0 8px">${esc(r.org_name||'')}（${kindLabel}）</p>${desc}<div class="actions"><a class="btn" href="${esc(r.url||'')}" target="_blank" rel="noopener">${ja?'開く':'Open'}</a></div></div>`;
 }
@@ -2369,7 +2371,7 @@ function bwAdminAppCard(r){
   const kindLabel={youtube:ja?'動画':'Video',reel:ja?'リール動画':'Reel',sns:'SNS',article:ja?'記事':'Article'}[r.meta_kind]||(ja?'記事':'Article');
   const stMap={new:ja?'受付（未確認）':'New',approved:ja?'掲載中':'Listed',rejected:ja?'見送り':'Declined'};
   const st=stMap[r.status]||r.status||'';
-  const img=r.meta_image?`<img src="${esc(r.meta_image)}" alt="" loading="lazy" style="width:100%;border-radius:10px;margin:8px 0">`:'';
+  const img=r.meta_image?`<img src="${esc(r.meta_image)}" alt="" loading="lazy" decoding="async" style="width:100%;border-radius:10px;margin:8px 0">`:'';
   const title=r.meta_title?`<p style="margin:4px 0"><strong>${esc(r.meta_title)}</strong>${r.meta_author?'（'+esc(r.meta_author)+'）':''}</p>`:'';
   const desc=r.meta_desc?`<p class="desc" style="margin:4px 0">${esc(String(r.meta_desc).slice(0,200))}</p>`:'';
   const msg=r.message?`<p style="margin:4px 0;white-space:pre-wrap;line-height:1.7">${esc(r.message)}</p>`:'';
@@ -2490,7 +2492,7 @@ async function loadRealNews(){
       items.push({id:1000+i,cat:'ニュース',date:'今日',title:link||'今日のニュース',intro:text.slice(0,120),body:'<p>'+text+'</p>'+(u?'<p><a href="'+u+'" target="_blank" rel="noopener">ウィキペディアで続きを読む</a></p>':'')});
     }); }
     if(j&&j.tfa){ const t=j.tfa; items.push({id:1100,cat:'特集記事',date:'今日',title:strip(t.titles.display),intro:(t.extract||'').slice(0,120),thumb:(t.thumbnail&&t.thumbnail.source)||'',body:'<p>'+(t.extract||'')+'</p><p><a href="https://'+newsLang+'.wikipedia.org/wiki/'+encodeURIComponent(t.titles.canonical)+'" target="_blank" rel="noopener">ウィキペディアで続きを読む</a></p>'}); }
-    if(j.image&&j.image.thumbnail){ const im=j.image; const ttl=(im.title||'今日の写真').replace(/^File:/,'').replace(/\.[A-Za-z]+$/,''); const big=(im.image&&im.image.source)||im.thumbnail.source; items.push({id:1150,cat:'今日の写真',date:'今日',title:ttl,intro:'ウィキメディア・コモンズの「今日の写真」です。',thumb:im.thumbnail.source,body:'<p><img class="card-img" loading="lazy" src="'+big+'" alt=""></p><p>ウィキメディア・コモンズの「今日の写真」です。</p>'+(im.file_page?'<p><a href="'+im.file_page+'" target="_blank" rel="noopener">写真のページを見る</a></p>':'')}); }
+    if(j.image&&j.image.thumbnail){ const im=j.image; const ttl=(im.title||'今日の写真').replace(/^File:/,'').replace(/\.[A-Za-z]+$/,''); const big=(im.image&&im.image.source)||im.thumbnail.source; items.push({id:1150,cat:'今日の写真',date:'今日',title:ttl,intro:'ウィキメディア・コモンズの「今日の写真」です。',thumb:im.thumbnail.source,body:'<p><img class="card-img" loading="lazy" decoding="async" src="'+big+'" alt=""></p><p>ウィキメディア・コモンズの「今日の写真」です。</p>'+(im.file_page?'<p><a href="'+im.file_page+'" target="_blank" rel="noopener">写真のページを見る</a></p>':'')}); }
     if(j.mostread&&j.mostread.articles){ j.mostread.articles.slice(0,5).forEach((a,i)=>{ items.push({id:1200+i,cat:'よく読まれている記事',date:'今日',title:strip(a.titles.display),intro:(a.extract||'').slice(0,120),body:'<p>'+(a.extract||'')+'</p><p><a href="https://'+newsLang+'.wikipedia.org/wiki/'+encodeURIComponent(a.titles.canonical)+'" target="_blank" rel="noopener">ウィキペディアで続きを読む</a></p>'}); }); }
     /* 世界のニュース（英語版ウィキペディア「最近の出来事」から。ウィキニュース閉鎖に伴う切り替え） */
     try{
