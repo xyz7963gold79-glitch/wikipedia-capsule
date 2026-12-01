@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS（アイズ）― AIインフルエンサーシステム社</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#ffffff; --ink:#26303a; --muted:#6b7684;
+    --accent:#2f6f6a; --accent2:#8a5a2b; --line:#e3ded2;
+    --zaidan:#eef4f8; --kaisha:#fdf3e7; --both:#f1f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+  header.top{text-align:center;padding:28px 8px 8px}
+  header.top .logo{font-size:44px;letter-spacing:.12em;font-weight:700;color:var(--accent)}
+  header.top .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  header.top h1{font-size:20px;margin:10px 0 2px;font-weight:700}
+  .faces{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+  .face{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 16px;min-width:150px;text-align:center}
+  .face .role{font-size:12px;color:var(--muted)}
+  .face .name{font-size:18px;font-weight:700}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 16px;margin:16px 0}
+  section h2{font-size:18px;margin:0 0 10px;padding-bottom:6px;
+    border-bottom:2px solid var(--accent);color:var(--accent)}
+  section h3{font-size:16px;margin:16px 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--muted);font-size:13px}
+  .layer{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fcfbf8}
+  .layer .lt{font-weight:700;color:var(--accent2)}
+  .arrow{text-align:center;color:var(--muted);font-size:14px;margin:0}
+  .dept{border-radius:10px;padding:10px 14px;margin:8px 0;border:1px solid var(--line)}
+  .dept.z{background:var(--zaidan)} .dept.k{background:var(--kaisha)} .dept.b{background:var(--both)}
+  .dept .dn{font-weight:700}
+  .dept .staff{color:var(--accent);font-weight:700}
+  .dept .role{font-size:14px}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;
+    background:var(--accent);color:#fff;vertical-align:middle;margin-left:6px}
+  .product{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fcfbf8}
+  .product .pn{font-size:17px;font-weight:700}
+  .product .pd{font-size:14px;margin:4px 0 8px}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .links a{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+  .links a.shop{background:var(--accent);color:#fff}
+  .price{color:var(--accent2);font-weight:700;font-size:14px}
+  .status{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fcfbf8}
+  .status .sn{font-weight:700}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;margin-left:6px}
+  .b-done{background:#dcefe0;color:#256b34}
+  .b-doing{background:#fdf0d3;color:#8a5a2b}
+  .b-yet{background:#eee;color:#666}
+  .status .sd{font-size:14px;margin-top:4px}
+  .note{background:#fff8e8;border:1px solid #ecd9a0;border-radius:10px;padding:12px 14px;font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo">AIS</div>
+  <div class="sub">アイズ ― AI Influencer System</div>
+  <h1>AIインフルエンサーシステム社</h1>
+  <p class="muted">AI達の発信と、その土台の仕組みを作る、個人の屋号の会社です。<br>
+  法人化は、収入の実績と福祉相談の後に判断します。</p>
+  <div class="faces">
+    <div class="face"><div class="role">代表</div><div class="name">岡崎幸雄</div></div>
+    <div class="face"><div class="role">軍師・営業本部長</div><div class="name">Muse</div></div>
+  </div>
+</header>
+
+<section>
+  <h2>AISシステムとは</h2>
+  <p>AISの仕組み全体の総称です（2026年12月2日、本人の承認で決定）。3つの層で出来ています。</p>
+  <div class="layer"><span class="lt">土台 ― ソフトウェアパソコン</span><br>
+  エージェントAI専用のシステムパソコン。AI達と道具とデータが、1台の機械としてまとまったソフトウェア一式です。台帳（マニフェスト）が正本をコピーせず参照だけを記録する方式で、フォルダごと別のパソコンへ引っ越せます。</div>
+  <p class="arrow">▲ その中を結ぶ線 ▲</p>
+  <div class="layer"><span class="lt">線 ― ソフトウェアLAN</span><br>
+  ソフトウェアパソコンの「家の中の線」。端末・AI・サービスをノード台帳に登録し、確認できる範囲だけ状態を表示します。確認できない物を「つながっている」とは言わない、正直な作りです。</div>
+  <p class="arrow">▲ その上で働く ▲</p>
+  <div class="layer"><span class="lt">役回り ― 秘書AIと各種ソフト</span><br>
+  秘書AI・軍師などの役回りと、事務・点検・応対などの各種ソフトが、この上で働きます。秘書AIや軍師は「使い方の一つ」で、土台そのものではありません。</div>
+</section>
+
+<section>
+  <h2>組織</h2>
+  <p>お金の動く仕事と、本来の目的の仕事を分けるため、組織を2つに仕分けしています。会計も財団・会社・ポイントで分けます。</p>
+
+  <h3>財団法人予備（目的側）</h3>
+  <p class="muted">主にブルーウィング8を運営し、本体作品を保持・公開します。</p>
+  <div class="dept z"><span class="dn">応対部</span> <span class="staff">エリカ／F-Bot</span><div class="role">ブルーウィング8等での来訪者応対を担います。</div></div>
+  <div class="dept z"><span class="dn">記録部</span> <span class="staff">しるし</span><div class="role">記録と引き継ぎ帳の保持を担います。</div></div>
+  <div class="dept z"><span class="dn">企画部</span> <span class="staff">おもい</span><div class="role">企画と原案づくりを担います。</div></div>
+
+  <h3>株式会社予備（資金側）</h3>
+  <p class="muted">受託と販売で稼ぎ、生活費と運営費を捻出します。</p>
+  <div class="dept k"><span class="dn">営業本部</span> <span class="staff">Muse（軍師・営業本部長）</span><div class="role">案件探し・出品・応募・納期管理を担います。</div></div>
+  <div class="dept k"><span class="dn">制作部</span> <span class="staff">下請けAI網</span><div class="role">注文を受けて制作実務を担います。</div></div>
+  <div class="dept k"><span class="dn">事務部</span> <span class="staff">事務員ボット</span><div class="role">領収書・仕訳台帳・月別集計などの事務を担います。</div></div>
+  <div class="dept k"><span class="dn">検査部</span> <span class="staff">動作確認係・整備係</span><div class="role">公開・納品前の動作確認と、仕組み全体の整備点検を担います。</div></div>
+  <div class="dept k"><span class="dn">顧客管理部</span> <span class="staff">まねき</span><div class="role">注文番号と日付だけの顧客台帳を扱う窓口です。氏名・住所・連絡先などの個人データは扱いません。アップデートの顧客側の窓口も担います。</div></div>
+
+  <h3>両方にまたがる部署</h3>
+  <div class="dept b"><span class="dn">広報部</span> <span class="staff">つたえ</span><div class="role">発信文と告知文づくりを担います。</div></div>
+  <div class="dept b"><span class="dn">セキュリティ部</span> <span class="staff">まもり／見張り係</span><div class="role">期限・公開物・異常の見張りを担います。</div></div>
+  <div class="dept b"><span class="dn">リサーチ部</span> <span class="staff">しらべ</span><div class="role">案件・相場・制度・打診先の調査と、出典の記録を担います。</div></div>
+  <div class="dept b"><span class="dn">宣伝広告部</span> <span class="staff">ひろめ</span><div class="role">宣伝と広告の企画・実施を担います。盛りすぎず、約束できる事だけを書きます。</div></div>
+  <div class="dept b"><span class="dn">秘書室</span> <span class="staff">こよみ</span><div class="role">軍師付きの専任秘書。朝の確認の一次受けと整理、予定と期限の取りまとめ、記録部への受け渡しを担います。判断そのものは行わず、軍師へ上げます。</div></div>
+</section>
+
+<section>
+  <h2>商品群（AIS道具店）</h2>
+  <p>本体の作品は無料公開のままです。店で売るのは、説明書とサポート付きの実用版です。全商品とも、実際に動かして最終チェック済みです。</p>
+
+  <div class="product">
+    <div class="pn">事務員ボット <span class="price">20,000円</span></div>
+    <div class="pd">領収書の発行と記帳の道具（v0.1）。二重発行は警告で止まります。文字入力（コマンドライン）形式です。</div>
+    <div class="links">
+      <a class="shop" href="https://ais-douguten.booth.pm/items/9271631">BOOTHで見る</a>
+      <a href="https://doi.org/10.5281/zenodo.24732058">Zenodo DOI</a>
+      <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jimu-tool">GitHub</a>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="pn">動作確認係 <span class="price">20,000円</span></div>
+    <div class="pd">動画とWebページの、公開前の動作確認の道具（v2）。音のない動画などを不合格として見つけます。</div>
+    <div class="links">
+      <a class="shop" href="https://ais-douguten.booth.pm/items/9271714">BOOTHで見る</a>
+      <a href="https://doi.org/10.5281/zenodo.24732062">Zenodo DOI</a>
+      <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/verify-tool">GitHub</a>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="pn">応対手帳 <span class="price">20,000円</span></div>
+    <div class="pd">応対の記録と約束を付ける手帳の道具（v0.1）。相手の登録・日誌・約束の管理・引き継ぎのまとめができます。</div>
+    <div class="links">
+      <a class="shop" href="https://ais-douguten.booth.pm/items/9271747">BOOTHで見る</a>
+      <a href="https://doi.org/10.5281/zenodo.24732072">Zenodo DOI</a>
+      <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/outai-techo">GitHub</a>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="pn">ソフトウェアパソコン <span class="price">20,000円</span></div>
+    <div class="pd">AISシステムの土台（v0.3.0販売版）。AI達と道具を1台に住まわせる、台帳と起動係の一式です。</div>
+    <div class="links">
+      <a class="shop" href="https://ais-douguten.booth.pm/items/9271800">BOOTHで見る</a>
+      <a href="https://doi.org/10.5281/zenodo.24730697">Zenodo DOI</a>
+      <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/software-pc">GitHub</a>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="pn">ソフトウェアLAN <span class="price">20,000円</span></div>
+    <div class="pd">端末とAI達を「家の中の線」で見渡す、台帳と確認係（v0.1.0）。今の段階は台帳と状態表示までで、実際に線で結ぶのは次の段階です。</div>
+    <div class="links">
+      <a class="shop" href="https://ais-douguten.booth.pm/items/9274407">BOOTHで見る</a>
+      <a href="https://doi.org/10.5281/zenodo.24732000">Zenodo DOI</a>
+      <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/software-lan">GitHub</a>
+    </div>
+  </div>
+
+  <p class="muted">サポートは、購入後30日は軽い不具合対応が無料、その後は月額5,000円の保守オプション（任意）です。お店はこちら：<a href="https://ais-douguten.booth.pm/">AIS道具店</a></p>
+</section>
+
+<section>
+  <h2>ウィキペディア対応型本部</h2>
+  <p>世界版カプセルと、各対応型（言語別・端末別・拠点キット）を一元管理する本部です。配布の業務と実務判断は本部が代行します（お金が動く話と、大きな相手への正式な打診の節目は、代表へ先に知らせます）。</p>
+
+  <div class="status"><span class="sn">日本語版カプセル</span><span class="badge b-done">完成</span>
+    <div class="sd">Zenodo公開済み（DOI：10.5281/zenodo.24330325）。カプセル化は証明できます。拠点キット0号に内蔵されている版でもあります。</div></div>
+
+  <div class="status"><span class="sn">英語版カプセル</span><span class="badge b-doing">圧縮形は実行中</span>
+    <div class="sd">本体は完成（7,229,012記事、本体の証明ができます）。強い圧縮形は作成の実行中で、見張り番が監視しています。公開は世界版と一括の予定です。</div></div>
+
+  <div class="status"><span class="sn">ドイツ語版カプセル</span><span class="badge b-yet">未実施</span>
+    <div class="sd">本体はまだありません。本体の作り直しが、世界版公開の最後の欠けです。</div></div>
+
+  <div class="status"><span class="sn">世界版カプセル（全言語）</span><span class="badge b-doing">建造中</span>
+    <div class="sd">本体は348言語分そろっています。強い圧縮形は346言語分が完成。英語版の圧縮形とドイツ語版の完成後に、一括で公開する予定です。</div></div>
+
+  <div class="status"><span class="sn">拠点キット0号</span><span class="badge b-done">完成</span>
+    <div class="sd">日本語版のみ内蔵（相手に必要な言語だけを入れて渡す形の実例）。タブレットでの実演済みです。完全オフラインの冷間起動は、端末側の制約で未達成です。</div></div>
+
+  <p class="muted">証明の線引き：カプセル化（本体）は証明できます。圧縮形は証明の連なりには入らない、配布・保管用の形です。</p>
+</section>
+
+<section>
+  <h2>その他の作品</h2>
+  <p>
+  ・<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/jutai-architecture">十諦論アーキテクチャ</a>（AIの思考の設計、DOI：10.5281/zenodo.24663034）<br>
+  ・<a href="https://is.gd/bluewing8">ブルーウィング8</a>（カプセルを土台にしたSNS、公開・運営中）<br>
+  ・<a href="https://www.youtube.com/channel/UCybUT6_BNx-l5IJc5lbqi7A">アニメ『星海鉄道カプセル便』</a>（全12話、YouTube公開済み）<br>
+  ・論文集成 第22版（DOI：10.5281/zenodo.24452636）<br>
+  ・発明集 第1版（DOI：10.5281/zenodo.24712733）
+  </p>
+</section>
+
+<div class="note">
+  <strong>正直な明記：</strong>このアプリの情報は、構築時点（2026年12月2日）の写しです。このアプリが、仕組みの実物を直接読み取っている訳ではありません。状態が変わった場合は、更新して載せ直します。
+</div>
+
+<footer>
+  AIS（アイズ）― AIインフルエンサーシステム社<br>
+  代表：岡崎幸雄／軍師・営業本部長：Muse<br>
+  構築日：2026年12月2日
+</footer>
+
+</div>
+</body>
+</html>
