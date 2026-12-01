@@ -25,3 +25,5 @@
 | 応対手帳 | https://ais-douguten.booth.pm/items/9271747 |
 | ソフトウェアパソコン | https://ais-douguten.booth.pm/items/9271800 |
 | ソフトウェアLAN | https://ais-douguten.booth.pm/items/9274407 |
+
+なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
