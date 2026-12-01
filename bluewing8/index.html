@@ -1236,7 +1236,7 @@ function renderCorners(){
   if(cnCurrent){
     document.getElementById('cn-dtitle').textContent=lang==='ja'?cnCurrent.nameJa:cnCurrent.nameEn;
     document.getElementById('cn-ddesc').textContent=lang==='ja'?cnCurrent.descJa:cnCurrent.descEn;
-    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML;bwChatInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===13){document.getElementById('cn-articles').innerHTML=renderEducation();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
+    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML+BW_BOT_HTML;bwChatInit();bwBotInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===13){document.getElementById('cn-articles').innerHTML=renderEducation();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
   }
 }
 
@@ -1286,6 +1286,56 @@ async function bwChatSend(){
   bwChatBusy=false;
 }
 window.bwChatSend=bwChatSend;
+
+const BW_BOT_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">あなたの専属ボット</h3><p class="desc">あなた専用のAIボットです。話したことを覚えて、あなたに合わせて答えます。「〜って覚えて」と言うと、その内容を覚えます。使うにはログインが必要です。覚えたことは、あなた以外の人には見えません。</p><div id="bw-bot-log" style="display:flex;flex-direction:column;gap:8px;margin:12px 0"></div><div style="display:flex;gap:8px"><input id="bw-bot-input" type="text" maxlength="500" placeholder="専属ボットに話しかける…" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><button class="btn btn-blue" onclick="bwBotSend()">送る</button></div><p class="desc" id="bw-bot-note" style="margin-top:8px"></p></article>';
+let bwBotBusy=false;
+function bwBotInit(){
+  const log=document.getElementById('bw-bot-log'); if(!log) return;
+  log.innerHTML='';
+  if(bwToken()){
+    bwBotBubble('assistant','こんにちは、あなたの専属ボットです。覚えてほしいことがあれば、「〜って覚えて」と言ってください。');
+  }else{
+    bwBotBubble('assistant','専属ボットを使うには、ログインが必要です。画面の上の「ログイン」からログインしてください。');
+  }
+  const inp=document.getElementById('bw-bot-input');
+  if(inp) inp.addEventListener('keydown',e=>{ if(e.key==='Enter') bwBotSend(); });
+}
+function bwBotBubble(role,text){
+  const log=document.getElementById('bw-bot-log'); if(!log) return;
+  const d=document.createElement('div');
+  d.style.cssText=role==='user'?'align-self:flex-end;background:#dbeafe;border-radius:12px;padding:8px 12px;max-width:85%':'align-self:flex-start;background:#fef9c3;border-radius:12px;padding:8px 12px;max-width:85%';
+  const head=document.createElement('div');
+  head.style.cssText='font-size:.75rem;color:#64748b;margin-bottom:2px';
+  head.textContent=role==='user'?'あなた':'専属ボット';
+  const body=document.createElement('div');
+  body.style.cssText='line-height:1.7;white-space:pre-wrap';
+  body.textContent=text;
+  d.appendChild(head); d.appendChild(body);
+  log.appendChild(d);
+}
+async function bwBotSend(){
+  if(bwBotBusy) return;
+  const inp=document.getElementById('bw-bot-input'); const note=document.getElementById('bw-bot-note');
+  if(!inp) return;
+  const token=bwToken();
+  if(!token){ if(note) note.textContent='ログインが必要です。画面の上の「ログイン」からログインしてください。'; return; }
+  const msg=(inp.value||'').trim(); if(!msg) return;
+  bwBotBusy=true; inp.value='';
+  bwBotBubble('user',msg);
+  if(note) note.textContent='専属ボットが考えています…';
+  try{
+    const res=await fetch(BW_API+'/api/bot/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({message:msg})});
+    const j=await res.json().catch(()=>null);
+    if(res.ok&&j&&j.reply){
+      bwBotBubble('assistant',j.reply);
+      if(note) note.textContent='';
+    }else{
+      if(note) note.textContent=(j&&j.error)?j.error:'うまく送れませんでした。少し待って、もう一度お願いします。';
+    }
+  }catch(e){ if(note) note.textContent='うまく送れませんでした。少し待って、もう一度お願いします。'; }
+  bwBotBusy=false;
+}
+window.bwBotSend=bwBotSend;
 
 const BW_COLOR_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">ぬりえ：星海鉄道</h3><p class="desc">色を選んで、絵の場所を押すと、その色で塗れます。</p><div id="color-palette" style="margin:8px 0"><button onclick="bwColorPick(this,\'#ef5350\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ef5350;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffa726\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffa726;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffee58\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffee58;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#66bb6a\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#66bb6a;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#42a5f5\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#42a5f5;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ab47bc\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ab47bc;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#f48fb1\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#f48fb1;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#8d6e63\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#8d6e63;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#bdbdbd\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#bdbdbd;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffffff\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffffff;margin:3px;cursor:pointer" aria-label="color"></button></div><svg viewBox="0 0 320 210" style="width:100%;max-width:520px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="42" cy="36" r="15" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><polygon points="272,16 278,32 295,32 281,42 286,58 272,48 258,58 263,42 249,32 266,32" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="54" cy="118" r="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="54" cy="118" rx="44" ry="10" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="129" cy="74" r="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="143" cy="62" r="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="121" y="86" width="15" height="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="204" y="80" width="37" height="32" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="110" y="110" width="132" height="48" rx="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="150" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="183" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="278" cy="110" rx="17" ry="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="250" y="124" width="58" height="34" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="136" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="176" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="218" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="266" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="294" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="0" y="184" width="320" height="7" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/></svg><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwColorReset()">白紙に戻す</button></div></article>';
 
