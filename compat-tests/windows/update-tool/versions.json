@@ -1,0 +1,217 @@
+{
+ "name": "アップデートシステム（版の台帳）",
+ "version": "0.1.0",
+ "created": "2026-12-02",
+ "author_idea": "岡崎幸雄",
+ "note": "更新対象の台帳。版の正本は実物側の記録にあり、ここには写しと出どころ（version_source）を記録する。パスは作業場（workspace）起点の相対パス。秘密は含まない。",
+ "targets": [
+  {
+   "id": "software-pc",
+   "name": "ソフトウェアパソコン",
+   "internal": {
+    "path": "ai-pc",
+    "version": "0.3.0",
+    "version_source": {
+     "kind": "json-field",
+     "file": "ai-pc/manifest.json",
+     "field": "version"
+    },
+    "watch_files": [
+     "ai-pc/manifest.json",
+     "ai-pc/start.py",
+     "ai-pc/README.md"
+    ]
+   },
+   "sales": {
+    "package_dir": "your_files/販売パッケージ/ソフトウェアパソコン",
+    "zip": "your_files/販売パッケージ/ソフトウェアパソコン/ソフトウェアパソコン・販売パッケージ.zip",
+    "version": "0.2.1",
+    "version_source": {
+     "kind": "zip-json-field",
+     "file": "manifest.json",
+     "field": "version"
+    }
+   },
+   "zenodo": {
+    "state_file": "your_files/販売パッケージ/ソフトウェアパソコン/zenodo-state.json",
+    "version": "0.2.1",
+    "doi": "10.5281/zenodo.24730492"
+   },
+   "booth": {
+    "item_url": "https://ais-douguten.booth.pm/items/9271800",
+    "note": "商品ファイルの中身は機械で読めない。差し替え時はブラウザで手作業確認する"
+   },
+   "note": "2026-12-02 申し送り：社内版はアンドロイド対応型として 0.3.0 に先行して上げた。販売版（BOOTH／Zenodo）は 0.2.1 のまま。販売版への反映は今回行わず、次回の一括更新で販売版・Zenodo・BOOTH を 0.3.0 に揃える。",
+   "windows": {
+    "package": "your_files/Windows対応版/",
+    "note": "2026-12-02 申し送り：Windows対応版パッケージを用意済み（手順書・start.bat・ZIP）。社内版の版は 0.3.0 のまま（受け入れ準備であり道具の中身の変更ではない）。実機確認は第1号機の到着後"
+   }
+  },
+  {
+   "id": "jimu-tool",
+   "name": "事務員ボット",
+   "internal": {
+    "path": "jimu-tool",
+    "version": "0.1",
+    "version_source": {
+     "kind": "none",
+     "note": "版はREADME.mdの見出し「jimu-tool v0.1」が根拠。機械で読む欄は無いため、写しのみで管理する"
+    },
+    "watch_files": [
+     "jimu-tool/jimu.py"
+    ]
+   },
+   "sales": {
+    "package_dir": "your_files/販売パッケージ/事務員ボット",
+    "zip": "your_files/販売パッケージ/事務員ボット/事務員ボット・販売パッケージ.zip",
+    "version": "0.1",
+    "version_source": {
+     "kind": "none",
+     "note": "ZIP内に版の記録は無い。出品時の版を写しとして記録"
+    }
+   },
+   "zenodo": null,
+   "booth": {
+    "item_url": "https://ais-douguten.booth.pm/items/9271631",
+    "note": "商品ファイルの中身は機械で読めない。差し替え時はブラウザで手作業確認する"
+   }
+  },
+  {
+   "id": "verify-tool",
+   "name": "動作確認係",
+   "internal": {
+    "path": "verify-tool",
+    "version": "2",
+    "version_source": {
+     "kind": "none",
+     "note": "verify_video.py が v2（README.mdに記載）。ページ確認は版表記なし。代表して動画確認の版を記録"
+    },
+    "watch_files": [
+     "verify-tool/verify_video.py",
+     "verify-tool/verify_page.py"
+    ]
+   },
+   "sales": {
+    "package_dir": "your_files/販売パッケージ/動作確認係",
+    "zip": "your_files/販売パッケージ/動作確認係/動作確認係・販売パッケージ.zip",
+    "version": "2",
+    "version_source": {
+     "kind": "none",
+     "note": "ZIP内に版の記録は無い。出品時の版を写しとして記録"
+    }
+   },
+   "zenodo": null,
+   "booth": {
+    "item_url": "https://ais-douguten.booth.pm/items/9271714",
+    "note": "商品ファイルの中身は機械で読めない。差し替え時はブラウザで手作業確認する"
+   }
+  },
+  {
+   "id": "outai-techo",
+   "name": "応対手帳",
+   "internal": {
+    "path": "outai-techo",
+    "version": "0.1",
+    "version_source": {
+     "kind": "none",
+     "note": "試作バージョン0.1（商品説明文に明記）。機械で読む欄は無いため、写しのみで管理する"
+    },
+    "watch_files": [
+     "outai-techo/techo.py"
+    ]
+   },
+   "sales": {
+    "package_dir": "your_files/販売パッケージ/応対手帳",
+    "zip": "your_files/販売パッケージ/応対手帳/応対手帳・販売パッケージ.zip",
+    "version": "0.1",
+    "version_source": {
+     "kind": "none",
+     "note": "ZIP内に版の記録は無い。出品時の版を写しとして記録"
+    }
+   },
+   "zenodo": null,
+   "booth": {
+    "item_url": "https://ais-douguten.booth.pm/items/9271747",
+    "note": "商品ファイルの中身は機械で読めない。差し替え時はブラウザで手作業確認する"
+   }
+  },
+  {
+   "id": "ai-lan",
+   "name": "ソフトウェアLAN",
+   "internal": {
+    "path": "ai-lan",
+    "version": "0.1.0",
+    "version_source": {
+     "kind": "json-field",
+     "file": "ai-lan/nodes.json",
+     "field": "version"
+    },
+    "watch_files": [
+     "ai-lan/nodes.json",
+     "ai-lan/lan.py"
+    ]
+   },
+   "sales": null,
+   "zenodo": null,
+   "booth": null
+  },
+  {
+   "id": "maintenance-tool",
+   "name": "整備係（メンテナンスアプリ）",
+   "internal": {
+    "path": "maintenance-tool",
+    "version": "1",
+    "version_source": {
+     "kind": "json-field",
+     "file": "maintenance-tool/registry.json",
+     "field": "version"
+    },
+    "watch_files": [
+     "maintenance-tool/maint.py",
+     "maintenance-tool/registry.json"
+    ]
+   },
+   "sales": null,
+   "zenodo": null,
+   "booth": null
+  },
+  {
+   "id": "security-tool",
+   "name": "見張り係（セキュリティ）",
+   "internal": {
+    "path": "security-tool",
+    "version": null,
+    "version_source": {
+     "kind": "none",
+     "note": "版番号なし。ファイルの日付で古さを判定する。版の欄を足すのは今後の課題"
+    },
+    "watch_files": [
+     "security-tool/security_check.py"
+    ]
+   },
+   "sales": null,
+   "zenodo": null,
+   "booth": null
+  },
+  {
+   "id": "update-tool",
+   "name": "アップデート係（この仕組み自身）",
+   "internal": {
+    "path": "update-tool",
+    "version": "0.1.0",
+    "version_source": {
+     "kind": "json-field",
+     "file": "update-tool/versions.json",
+     "field": "version"
+    },
+    "watch_files": [
+     "update-tool/update_check.py",
+     "update-tool/versions.json"
+    ]
+   },
+   "sales": null,
+   "zenodo": null,
+   "booth": null
+  }
+ ]
+}

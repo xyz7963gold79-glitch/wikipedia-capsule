@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-02T05:21:06+09:00",
+  "source": "cron.list（エージェントが書き出し）",
+  "jobs": [
+    {
+      "id": "bluewing8-music-weekly",
+      "enabled": true,
+      "title": "ブルーウィング8 配信音楽の週次入れ替え"
+    },
+    {
+      "id": "bw8-inquiries-daily-check",
+      "enabled": true,
+      "title": "ブルーウィング8 窓口・申し込みの日次確認"
+    },
+    {
+      "id": "coconala-morning-check",
+      "enabled": true,
+      "title": "ココナラ 朝の確認（相談・注文）"
+    },
+    {
+      "id": "facebook-anison-weekly-posting",
+      "enabled": true,
+      "title": "Facebook アニソンリンク週次投稿"
+    },
+    {
+      "id": "facebook-complaints-evening",
+      "enabled": false,
+      "title": "Facebookクレーム確認（夕方）"
+    },
+    {
+      "id": "facebook-complaints-morning",
+      "enabled": true,
+      "title": "Facebookクレーム確認（朝）"
+    },
+    {
+      "id": "facebook-weekly-posting",
+      "enabled": true,
+      "title": "Facebook 週次投稿（各ページ）"
+    },
+    {
+      "id": "galaxy-video-posting-2026-11-04",
+      "enabled": false,
+      "title": "銀河鉄道動画のFacebook投稿（一回限り）"
+    },
+    {
+      "id": "gmail-daily-summary",
+      "enabled": true,
+      "title": "Gmail 朝のまとめ（大事な知らせだけ）"
+    },
+    {
+      "id": "instagram-complaints-evening",
+      "enabled": false,
+      "title": "Instagramクレーム確認（夕方）"
+    },
+    {
+      "id": "instagram-complaints-morning",
+      "enabled": false,
+      "title": "Instagramクレーム確認（朝）"
+    },
+    {
+      "id": "morning-briefing",
+      "enabled": true,
+      "title": "朝のブリーフィング"
+    },
+    {
+      "id": "quora-complaints-evening",
+      "enabled": false,
+      "title": "Quoraスペース クレーム確認（夕方）"
+    },
+    {
+      "id": "quora-complaints-morning",
+      "enabled": true,
+      "title": "Quoraスペース クレーム確認（朝）"
+    },
+    {
+      "id": "quora-weekly-posting",
+      "enabled": true,
+      "title": "Quoraスペース 週次投稿（全23スペース）"
+    },
+    {
+      "id": "supabase-token-renewal-2026-12-28",
+      "enabled": true,
+      "title": "Supabase鍵の期限のお知らせ"
+    },
+    {
+      "id": "threads-complaints-evening",
+      "enabled": false,
+      "title": "Threadsクレーム確認（夕方）"
+    },
+    {
+      "id": "threads-complaints-morning",
+      "enabled": false,
+      "title": "Threadsクレーム確認（朝）"
+    },
+    {
+      "id": "world-build-watchdog",
+      "enabled": false,
+      "title": "全世界版ビルド3ドライバの見張りと自動再開"
+    },
+    {
+      "id": "x-pause-recovery-check-2026-12-03",
+      "enabled": true,
+      "title": "Xの休み明け（12月3日）の回復確認"
+    }
+  ]
+}

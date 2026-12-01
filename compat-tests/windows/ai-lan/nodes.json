@@ -1,0 +1,130 @@
+{
+  "name": "ソフトウェアLAN（台帳）",
+  "version": "0.1.0",
+  "created": "2026-12-02",
+  "author_idea": "岡崎幸雄",
+  "note_secrets": "秘密（鍵・アドレスの細部）は一切含まない。鍵は Secure Vault と各接続の仕組みで管理する。",
+  "check_kinds": {
+    "vm-manifest": "ソフトウェアパソコン（ai-pc）の台帳に登録された部品として、作業場の中にファイルがあるかで確認する",
+    "public-url": "公開URLが開けるか（HTTPの応答）で確認する",
+    "registration": "接続の登録（コネクタ文書と道具）が作業場にあるかまでを確認する。到達そのものは確認しない",
+    "none": "今の段階では確認しない。台帳に載せるだけ"
+  },
+  "nodes": [
+    {
+      "id": "device-pixel8a",
+      "name": "本人のスマホ（Pixel 8a）",
+      "kind": "端末",
+      "role": "本人のメイン端末。本人とAI達の入口",
+      "place": "本人の手元",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "check": "none",
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "id": "device-tablet-tcl",
+      "name": "TCLタブレット",
+      "kind": "端末",
+      "role": "拠点キットの実演や、大きな画面での確認に使う端末",
+      "place": "本人の手元",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "check": "none",
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "id": "device-galaxy-a23",
+      "name": "Galaxy A23",
+      "kind": "端末",
+      "role": "予備の端末",
+      "place": "本人の手元",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "check": "none",
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "id": "vm-claude",
+      "name": "Claudeの仮想マシン（今の作業場）",
+      "kind": "作業場",
+      "role": "制作と保管の中心。ソフトウェアパソコンが置かれている場所",
+      "place": "作業場（~/workspace）",
+      "connect": "この台帳と確認プログラムが動いている場所そのもの",
+      "check": "vm-manifest",
+      "target": "ai-pc/manifest.json",
+      "status_note": "ソフトウェアパソコンの台帳が読めるかで確認する"
+    },
+    {
+      "id": "pc-first",
+      "name": "将来のパソコン（第1号機）",
+      "kind": "将来の機械",
+      "role": "2027年1〜2月に買う中古パソコン。ソフトウェアパソコンの引っ越し先で、家の中心になる予定",
+      "place": "未到着",
+      "connect": "到着後、Tailscale等で結ぶ候補。本人の案内付き手順になる",
+      "check": "none",
+      "status_note": "未到着"
+    },
+    {
+      "id": "ai-small",
+      "name": "小さいAI達（端末内AI・AISの社員）",
+      "kind": "AI達",
+      "role": "家の住人。そら・ひかり・かなで・エリカと、AISの社員（こころ・つむぎ・おもい・つたえ・しるし・まもり・しらべ）",
+      "place": "本人の端末の中と、作業場の台帳（ai-creator）",
+      "connect": "正本の記録はソフトウェアパソコンの台帳（ai-pc/manifest.json）が指す場所にある",
+      "check": "vm-manifest",
+      "target": "ai-creator/children",
+      "status_note": "記録の置き場所があるかで確認する（AI本人の応答までは確認しない）"
+    },
+    {
+      "id": "net-subcontractors",
+      "name": "下請けAI網（無料API）",
+      "kind": "下請け網",
+      "role": "外の職人達。Gemini・Groq・OpenRouter・NVIDIA・Cloudflare Workers AI等。注文を出して成果物を受け取る",
+      "place": "各社のAPI（外）",
+      "connect": "登録済みの接続（カスタムコネクタ）経由。鍵は金庫で管理し、台帳には書かない",
+      "check": "registration",
+      "target": "custom-connectors",
+      "status_note": "接続の登録があるかまで（APIの到達確認は鍵を使うため対象外）"
+    },
+    {
+      "id": "server-bluewing8-page",
+      "name": "ブルーウィング8（公開ページ）",
+      "kind": "公開側",
+      "role": "ブルーウィング8の公開サイト（GitHub Pages）",
+      "place": "GitHub Pages",
+      "connect": "公開URLで誰でも開ける",
+      "check": "public-url",
+      "target": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/",
+      "status_note": "公開URLが開けるかで確認する"
+    },
+    {
+      "id": "server-bluewing8-api",
+      "name": "ブルーウィング8（サーバー）",
+      "kind": "公開側",
+      "role": "ブルーウィング8のAPIサーバー（Cloudflare Workers＋D1）",
+      "place": "Cloudflare",
+      "connect": "公開URLで届く",
+      "check": "public-url",
+      "target": "https://bluewing8-api.xyz7963gold79.workers.dev",
+      "status_note": "公開URLが応答するかで確認する"
+    },
+    {
+      "id": "store-drive",
+      "name": "Google Drive（保管の倉庫）",
+      "kind": "公開側",
+      "role": "大きなファイルの受け渡しと、写しの保管",
+      "place": "Google Drive",
+      "connect": "接続済みのコネクタ経由。本人との共有リンクでも受け渡す",
+      "check": "none",
+      "status_note": "確認の範囲外（台帳のみ。開くには認証が要るため）"
+    },
+    {
+      "id": "store-zenodo",
+      "name": "Zenodo（公開の記録）",
+      "kind": "公開側",
+      "role": "作品とソフトウェアの公開記録（DOI）",
+      "place": "Zenodo",
+      "connect": "登録済みの接続経由で登録し、公開ページは誰でも開ける",
+      "check": "none",
+      "status_note": "確認の範囲外（台帳のみ）"
+    }
+  ]
+}
