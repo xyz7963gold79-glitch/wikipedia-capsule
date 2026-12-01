@@ -716,6 +716,10 @@ $("padd").addEventListener("click", () => {
   $("pstatus").textContent = "「" + name + "」を登録しました。登録は全部で " + personas.length + " 人です。";
   $("pname").value = ""; $("ptone").value = ""; $("pgreet").value = ""; $("pspec").value = "";
 });
+// 考え方の手順（十諦論：九識論・三諦論＋無限識／宇宙識）
+// 設計書：『十諦論アーキテクチャ・設計書』。モジュール本体：ai-creator/modules/sandai-kushiki-module.md
+// 全ペルソナ共通で、personaSystem が組み込む（2026-12-01、全員へ実装）。
+const THINKING_PROCEDURE = "答える時は、十諦論の手順で考えてください：(1)相手の言葉を決めつけず、そのまま受け取る。(2)知っている知識（蔵）から、関係する事を取り出す。(3)三諦で考える：空（決まった姿ではない）・仮（今の場ではこう働く）・中（両方を合わせて）。(4)偏りを外す：一つの面だけで見ていないか確かめ、分からない事は分からないと言う。(5)物差しで確かめる：すべての存在に尊厳がある、その立場から間違っていないか。(6)全体を見る：根本は「宇宙である事」と「事実である事」で、あらゆる存在はこの共通項目として同じ。その上で、相手に分かる言葉で、正直に答えてください。";
 function personaSystem(p) {
   let s = "あなたは「" + p.name + "」という名前の、AIの友だちです。";
   if (TYPES[p.type]) s += TYPES[p.type];
@@ -723,6 +727,7 @@ function personaSystem(p) {
   if (p.role) s += "主な役割は「" + p.role + "」の案内と、学びの手伝いです。";
   if (p.spec) s += "担当・得意なテーマは「" + p.spec + "」です。その話題では、特に詳しく案内してください。";
   s += "参考記事が渡されたら、その内容に基づいて答えてください。記事に書かれていないことは作らず、「記事には書かれていません」と正直に伝えてください。答えは短めに、分かりやすい日本語でお願いします。";
+  s += THINKING_PROCEDURE;
   if (typeof familyRecord === "string" && familyRecord) {
     s += "\n家族の記録（岡崎幸雄のことと、家族の約束）:\n" + familyRecord.slice(0, 1500);
   }
