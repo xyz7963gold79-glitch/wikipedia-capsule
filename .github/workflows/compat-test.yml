@@ -1,0 +1,98 @@
+name: compat-test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'compat-tests/**'
+      - '.github/workflows/compat-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare results folder
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force compat-results | Out-Null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run start.py directly (Windows)
+        shell: cmd
+        working-directory: compat-tests/windows
+        run: |
+          echo === runner === > "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+          ver >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt" 2>&1
+          echo === py -3 --version === >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+          py -3 --version >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt" 2>&1
+          echo === python ai-pc\start.py === >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+          py -3 ai-pc\start.py >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt" 2>&1
+          echo start.py exit code: %ERRORLEVEL% >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+      - name: Run start.bat (Windows)
+        shell: cmd
+        working-directory: compat-tests/windows
+        run: |
+          start.bat < nul > "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt" 2>&1
+          echo start.bat exit code: %ERRORLEVEL% >> "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt"
+      - name: Show results (Windows)
+        shell: pwsh
+        run: |
+          Get-Content compat-results/windows-startpy.txt
+          Get-Content compat-results/windows-bat.txt
+      - name: Commit results (Windows)
+        shell: pwsh
+        run: |
+          git config user.name "compat-test (github actions)"
+          git config user.email "actions@github.com"
+          git checkout -B compat-results-windows
+          git add compat-results
+          git commit -m "compat test results (windows)"
+          git push -f origin compat-results-windows
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare results folder
+        run: mkdir -p compat-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run start.py directly (macOS)
+        working-directory: compat-tests/macos
+        run: |
+          set +e
+          OUT="$GITHUB_WORKSPACE/compat-results/macos-startpy.txt"
+          {
+            echo "=== runner ==="
+            uname -a
+            sw_vers
+            echo "=== python3 --version ==="
+            python3 --version
+            echo "=== python3 ai-pc/start.py ==="
+            python3 ai-pc/start.py
+            echo "start.py exit code: $?"
+          } > "$OUT" 2>&1
+          cat "$OUT"
+      - name: Run start.command (macOS)
+        working-directory: compat-tests/macos
+        run: |
+          set +e
+          OUT="$GITHUB_WORKSPACE/compat-results/macos-command.txt"
+          chmod +x start.command
+          ./start.command < /dev/null > "$OUT" 2>&1
+          echo "start.command exit code: $?" >> "$OUT"
+          cat "$OUT"
+      - name: Commit results (macOS)
+        run: |
+          git config user.name "compat-test (github actions)"
+          git config user.email "actions@github.com"
+          git checkout -B compat-results-macos
+          git add compat-results
+          git commit -m "compat test results (macos)"
+          git push -f origin compat-results-macos
