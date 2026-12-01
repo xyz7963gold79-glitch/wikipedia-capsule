@@ -33,18 +33,18 @@ jobs:
           echo === python ai-pc\start.py === >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
           py -3 ai-pc\start.py >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt" 2>&1
           echo start.py exit code: %ERRORLEVEL% >> "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+          type "%GITHUB_WORKSPACE%\compat-results\windows-startpy.txt"
+          exit /b 0
       - name: Run start.bat (Windows)
         shell: cmd
         working-directory: compat-tests/windows
         run: |
-          start.bat < nul > "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt" 2>&1
+          call start.bat < nul > "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt" 2>&1
           echo start.bat exit code: %ERRORLEVEL% >> "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt"
-      - name: Show results (Windows)
-        shell: pwsh
-        run: |
-          Get-Content compat-results/windows-startpy.txt
-          Get-Content compat-results/windows-bat.txt
+          type "%GITHUB_WORKSPACE%\compat-results\windows-bat.txt"
+          exit /b 0
       - name: Commit results (Windows)
+        if: always()
         shell: pwsh
         run: |
           git config user.name "compat-test (github actions)"
@@ -89,6 +89,7 @@ jobs:
           echo "start.command exit code: $?" >> "$OUT"
           cat "$OUT"
       - name: Commit results (macOS)
+        if: always()
         run: |
           git config user.name "compat-test (github actions)"
           git config user.email "actions@github.com"
