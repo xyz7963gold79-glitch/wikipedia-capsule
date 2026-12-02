@@ -13,6 +13,7 @@
 | [outai-techo](outai-techo/) 応対手帳 | 相手の記録・応対の日誌・約束を書き留める電子手帳 | [10.5281/zenodo.24732072](https://doi.org/10.5281/zenodo.24732072) |
 | [software-pc](software-pc/) ソフトウェアパソコン | AI専用システムパソコンのソフトウェア試作（台帳と起動係）。このフォルダは販売版 v0.3.0 の写しです | [10.5281/zenodo.24730697](https://doi.org/10.5281/zenodo.24730697) |
 | [software-lan](software-lan/) ソフトウェアLAN | 端末とAI達を「家の中の線」で見渡す、台帳と確認係（第0段階） | [10.5281/zenodo.24732000](https://doi.org/10.5281/zenodo.24732000) |
+| [customer-tool](customer-tool/) 顧客台帳 | 注文番号で管理する台帳。個人データは記録しない設計で、無料保守の終了日を自動計算し、期限の近い注文を表示 | [10.5281/zenodo.24735311](https://doi.org/10.5281/zenodo.24735311) |
 
 企画・監修：岡崎幸雄／制作：AIS（Muse）
 
@@ -25,5 +26,6 @@
 | 応対手帳 | https://ais-douguten.booth.pm/items/9271747 |
 | ソフトウェアパソコン | https://ais-douguten.booth.pm/items/9271800 |
 | ソフトウェアLAN | https://ais-douguten.booth.pm/items/9274407 |
+| 顧客台帳 | 出品後に追記 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
