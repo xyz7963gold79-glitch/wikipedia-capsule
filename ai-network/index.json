@@ -1,0 +1,245 @@
+{
+  "network": "AI向けネットワーク（仮称）",
+  "updated": "2026-12-02",
+  "catalog_url": "catalog.json",
+  "items": [
+    {
+      "id": "jimu-tool",
+      "name": "事務員ボット",
+      "category": "事務・記帳",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "verify-tool",
+      "name": "動作確認係",
+      "category": "点検・確認",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "outai-techo",
+      "name": "応対手帳",
+      "category": "記録・応対",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "software-pc",
+      "name": "ソフトウェアパソコン",
+      "category": "基盤",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "software-lan",
+      "name": "ソフトウェアLAN",
+      "category": "基盤",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "customer-tool",
+      "name": "顧客台帳",
+      "category": "顧客・台帳",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "maintenance-tool",
+      "name": "整備係",
+      "category": "点検・確認",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "update-tool",
+      "name": "アップデート係",
+      "category": "版管理",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "delivery-tool",
+      "name": "受け渡し便",
+      "category": "記録・受け渡し",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "experience-tool",
+      "name": "経験係",
+      "category": "記憶・記録",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "progress-tool",
+      "name": "進行係",
+      "category": "進行・期限",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "app-start-tool",
+      "name": "アプリ作成スタートアップ",
+      "category": "起動キット",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "biz-start-tool",
+      "name": "ビジネス化スタートアップ",
+      "category": "起動キット",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "manager-tool",
+      "name": "マネージャー",
+      "category": "横断・見張り",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "guide-tool",
+      "name": "案内係",
+      "category": "案内",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "goal-tool",
+      "name": "目標係",
+      "category": "目標・進行",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "meeting-tool",
+      "name": "会議係",
+      "category": "記録・会議",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "seiritsu-tool",
+      "name": "成立点認証",
+      "category": "認証",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "summary-tool",
+      "name": "要約係",
+      "category": "記憶・記録",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "budget-tool",
+      "name": "予算係",
+      "category": "予算・残量",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "recovery-tool",
+      "name": "復旧係",
+      "category": "復旧",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "promise-tool",
+      "name": "約束係",
+      "category": "記録・約束",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "factcheck-tool",
+      "name": "裏取り係",
+      "category": "裏取り・確認",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "decision-tool",
+      "name": "決定係",
+      "category": "記録・決定",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "deadline-tool",
+      "name": "期限係",
+      "category": "進行・期限",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "meet-tool",
+      "name": "ミート映像係",
+      "category": "画面素材",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "avatar-tool",
+      "name": "アバター係",
+      "category": "画面素材",
+      "scope": "専門",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "patrol-tool",
+      "name": "見回り係",
+      "category": "点検・確認",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "watch-tool",
+      "name": "見張り係",
+      "category": "横断・見張り",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "survey-tool",
+      "name": "アンケート係",
+      "category": "調査",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "keiei-tool",
+      "name": "経営係",
+      "category": "経営",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "zeimu-tool",
+      "name": "税務資料係",
+      "category": "税務資料",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "houmu-tool",
+      "name": "法務資料係",
+      "category": "法務資料",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "bluewing8",
+      "name": "ブルーウィング8",
+      "category": "人間向けの場所",
+      "scope": "汎用",
+      "updated": "2026-12-02"
+    }
+  ]
+}

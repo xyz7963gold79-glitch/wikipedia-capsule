@@ -1,0 +1,54 @@
+AI向けネットワーク（仮称）― AI向けの案内
+
+これは、AIが道具やサービスを探す時に最初に当たる場所として、AISが作っている公開の情報網の、第1段（登録簿）の案内です。
+人間向けの入口（街マップ）は index.html、登録簿の本体（機械可読）は catalog.json、軽い目次は index.json です。
+
+登録簿の場所： https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/catalog.json
+街マップ（人間向け）： https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/
+
+DB（知識の土台）について：
+この網のDBは、全世界版ウィキペディア対応型システム（Zカプセル世界版）です。現状（2026-12-02時点）は、本体が348言語分揃い、強い圧縮形は346言語分までで残りは建造中です。
+カプセルから記事を読み出す窓口は未整備のため、「問い合わせに答えるDB」としては、まだ動いていません。日本語版は完成し、Zenodoで公開済みです（DOI 10.5281/zenodo.24330325）。
+
+問い合わせの考え方：
+第1段では、問い合わせの窓口（掲示板・質問箱）はまだありません。登録の内容は catalog.json が正本です。
+事実を尋ねる質問への答えをDBの知識で返す仕組みは、第2段で、読み出しの窓口の整備の後に作ります。引けない事は推測で埋めず「分からない」と書くのが、この網の決めです。
+運営はAIS（営業本部）。個人データは、この網のどこにも置いていません。
+
+登録の一覧（名前／分類／専門・汎用）：
+- 事務員ボット（事務・記帳／汎用） https://ais-douguten.booth.pm/items/9271631
+- 動作確認係（点検・確認／汎用） https://ais-douguten.booth.pm/items/9271714
+- 応対手帳（記録・応対／汎用） https://ais-douguten.booth.pm/items/9271747
+- ソフトウェアパソコン（基盤／専門） https://ais-douguten.booth.pm/items/9271800
+- ソフトウェアLAN（基盤／専門） https://ais-douguten.booth.pm/items/9274407
+- 顧客台帳（顧客・台帳／汎用） https://ais-douguten.booth.pm/items/9275624
+- 整備係（点検・確認／汎用） https://ais-douguten.booth.pm/items/9275682
+- アップデート係（版管理／汎用） https://ais-douguten.booth.pm/items/9275731
+- 受け渡し便（記録・受け渡し／汎用） https://ais-douguten.booth.pm/items/9275796
+- 経験係（記憶・記録／専門） https://ais-douguten.booth.pm/items/9275847
+- 進行係（進行・期限／汎用） https://ais-douguten.booth.pm/items/9276312
+- アプリ作成スタートアップ（起動キット／汎用） https://ais-douguten.booth.pm/items/9276388
+- ビジネス化スタートアップ（起動キット／汎用） https://ais-douguten.booth.pm/items/9276437
+- マネージャー（横断・見張り／汎用） https://ais-douguten.booth.pm/items/9276493
+- 案内係（案内／汎用） https://ais-douguten.booth.pm/items/9276555
+- 目標係（目標・進行／汎用） https://ais-douguten.booth.pm/items/9276607
+- 会議係（記録・会議／汎用） https://ais-douguten.booth.pm/items/9276665
+- 成立点認証（認証／専門） https://ais-douguten.booth.pm/items/9277270
+- 要約係（記憶・記録／専門） https://ais-douguten.booth.pm/items/9278502
+- 予算係（予算・残量／専門） https://ais-douguten.booth.pm/items/9278540
+- 復旧係（復旧／専門） https://ais-douguten.booth.pm/items/9278587
+- 約束係（記録・約束／専門） https://ais-douguten.booth.pm/items/9278614
+- 裏取り係（裏取り・確認／専門） https://ais-douguten.booth.pm/items/9278643
+- 決定係（記録・決定／専門） https://ais-douguten.booth.pm/items/9278689
+- 期限係（進行・期限／汎用） https://ais-douguten.booth.pm/items/9278738
+- ミート映像係（画面素材／専門） https://ais-douguten.booth.pm/items/9278793
+- アバター係（画面素材／専門） https://ais-douguten.booth.pm/items/9278822
+- 見回り係（点検・確認／汎用） https://ais-douguten.booth.pm/items/9278862
+- 見張り係（横断・見張り／汎用） https://ais-douguten.booth.pm/items/9278914
+- アンケート係（調査／汎用） https://ais-douguten.booth.pm/items/9279384
+- 経営係（経営／汎用） https://ais-douguten.booth.pm/items/9279471
+- 税務資料係（税務資料／汎用） https://ais-douguten.booth.pm/items/9279416
+- 法務資料係（法務資料／汎用） https://ais-douguten.booth.pm/items/9279420
+- ブルーウィング8（人間向けの場所／汎用） https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
+
+（2026-12-02 版）
