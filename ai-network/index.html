@@ -28,15 +28,22 @@
     letter-spacing: 0.12em; margin: 8px 0 2px;
   }
   .motto-panel { font-size: 17px; font-weight: bold; color: #30507a; margin: 4px 0 8px; }
-  .hs-cinema { left: 20.5%; top: 22%; width: 15%; height: 22%; }
-  .hs-school { left: 21.5%; top: 46.5%; width: 18%; height: 20%; }
+  .hs-cinema { left: 38.5%; top: 26%; width: 8.5%; height: 17%; }
+  .hs-school { left: 38.5%; top: 49%; width: 7.5%; height: 16%; }
   .lead { font-size: 16px; color: #44536a; margin: 0 0 14px; }
   .mapbox {
     background: #ffffff; border: 2px solid #30507a; border-radius: 14px;
     padding: 8px; margin-bottom: 12px;
   }
-  .townmap { position: relative; background: #79c25f; border-radius: 8px; overflow: hidden; }
-  .townmap img { display: block; width: 100%; height: auto; }
+  .townmap {
+    position: relative; background: #79c25f; border-radius: 8px;
+    overflow: auto; height: min(74vh, 620px);
+    -webkit-overflow-scrolling: touch; cursor: grab;
+  }
+  .townmap.dragging { cursor: grabbing; }
+  .mapworld { position: relative; width: 1680px; }
+  .mapworld img { display: block; width: 100%; height: auto; }
+  .maphint { font-size: 13px; color: #6a7889; margin: 6px 2px 0; }
   .hs {
     position: absolute; padding: 0; border: 0; border-radius: 12px;
     background: rgba(255,255,255,0); cursor: pointer;
@@ -51,12 +58,12 @@
   }
   .hs .sign-b { bottom: 4px; }
   .hs .sign-t { top: 4px; }
-  .hs-shop { left: 10%; top: 4%; width: 24%; height: 21%; }
-  .hs-library { left: 59%; top: 1%; width: 35%; height: 31%; }
-  .hs-plaza { left: 39.5%; top: 39.5%; width: 21%; height: 24%; }
-  .hs-coop { left: 10%; top: 65%; width: 29%; height: 25%; }
+  .hs-shop { left: 32%; top: 6%; width: 9%; height: 17%; }
+  .hs-library { left: 57.5%; top: 3%; width: 17%; height: 30%; }
+  .hs-plaza { left: 46.5%; top: 39%; width: 11%; height: 20%; }
+  .hs-coop { left: 32%; top: 70%; width: 15%; height: 19%; }
   .hs-coop .sign { color: #2e7d46; border-color: #2e7d46; }
-  .hs-gate { left: 61%; top: 70%; width: 35%; height: 19%; }
+  .hs-gate { left: 58.5%; top: 70%; width: 16.5%; height: 18%; }
   .navrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   @media (min-width: 640px) { .navrow { grid-template-columns: repeat(7, 1fr); } }
   .navbtn {
@@ -94,7 +101,7 @@
   .chip-hanyou { background: #e8eff8; color: #30507a; border: 1px solid #30507a; }
   .walker {
     position: absolute; z-index: 3; padding: 0; cursor: pointer;
-    width: 11%; min-width: 44px; max-width: 76px; aspect-ratio: 1 / 1;
+    width: 4.8%; min-width: 40px; max-width: 84px; aspect-ratio: 1 / 1;
     border: 0; background: rgba(255,255,255,0); border-radius: 10px;
     transform: translate(-50%, -88%);
   }
@@ -186,8 +193,9 @@
   </div>
 
   <div class="mapbox">
-    <div class="townmap">
-      <img id="townmap-img" src="town-map.png" alt="未来都市ミネルバのドット絵マップ。緑の草地に石畳の十字の道が走り、中央に噴水のある広場、左上に赤白のひさしの道具店、右上に大きな図書館、左の真ん中に映画館、左寄りに時計台のある学校、左下に緑の屋根の生協、右下に石のアーチ門が並んでいます。" width="1024" height="1024">
+    <div class="townmap" id="townmap-scroll">
+      <div class="mapworld">
+      <img id="townmap-img" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
       <button type="button" class="hs hs-shop" data-panel="panel-shop" aria-label="道具店 AIS道具店の案内を開く"><span class="sign sign-b">道具店</span></button>
       <button type="button" class="hs hs-library" data-panel="panel-library" aria-label="図書館 知識の蔵の案内を開く"><span class="sign sign-b">図書館</span></button>
       <button type="button" class="hs hs-plaza" data-panel="panel-plaza" aria-label="広場 この街の説明を開く"><span class="sign sign-b">広場</span></button>
@@ -195,14 +203,16 @@
       <button type="button" class="hs hs-gate" data-panel="panel-gate" aria-label="街の門 ブルーウィング8への入口を開く"><span class="sign sign-t">街の門</span></button>
       <button type="button" class="hs hs-cinema" data-panel="panel-cinema" aria-label="映画館 上映の案内を開く"><span class="sign sign-b">映画館</span></button>
       <button type="button" class="hs hs-school" data-panel="panel-school" aria-label="学校 教育AIハルカの案内を開く"><span class="sign sign-b">学校</span></button>
-      <button type="button" class="walker wk-erika" style="left:44%;top:45%;" data-panel="panel-erika" data-wp="44,45;56,44;57,54;46,55" data-speed="2.0" aria-label="エリカの案内を開く"><span class="sprite" style="background-image:url('sprites/erika.png')"></span><span class="tok-name">エリカ</span></button>
-      <button type="button" class="walker wk-maneki" style="left:16%;top:26%;" data-panel="panel-maneki" data-wp="16,26;30,26;30,33;16,33" data-speed="1.7" aria-label="まねきの案内を開く"><span class="sprite" style="background-image:url('sprites/maneki.png')"></span><span class="tok-name">まねき</span></button>
-      <button type="button" class="walker wk-hirome" style="left:8%;top:40%;" data-panel="panel-hirome" data-wp="8,40;32,40;32,47;8,47" data-speed="2.4" aria-label="ひろめの案内を開く"><span class="sprite" style="background-image:url('sprites/hirome.png')"></span><span class="tok-name">ひろめ</span></button>
-      <button type="button" class="walker wk-tsutae" style="left:62%;top:33%;" data-panel="panel-tsutae" data-wp="62,33;84,33;84,40;62,40" data-speed="1.6" aria-label="つたえの案内を開く"><span class="sprite" style="background-image:url('sprites/tsutae.png')"></span><span class="tok-name">つたえ</span></button>
-      <button type="button" class="walker wk-koyomi" style="left:46%;top:7%;" data-panel="panel-koyomi" data-wp="46,7;53,7;53,26;46,26" data-speed="1.5" aria-label="こよみの案内を開く"><span class="sprite" style="background-image:url('sprites/koyomi.png')"></span><span class="tok-name">こよみ</span></button>
-      <button type="button" class="walker wk-mamori" style="left:13%;top:55%;" data-panel="panel-mamori" data-wp="13,55;33,55;33,61;13,61" data-speed="1.8" aria-label="まもりの案内を開く"><span class="sprite" style="background-image:url('sprites/mamori.png')"></span><span class="tok-name">まもり</span></button>
-      <button type="button" class="walker wk-shirabe" style="left:63%;top:55%;" data-panel="panel-shirabe" data-wp="63,55;86,55;86,62;63,62" data-speed="2.2" aria-label="しらべの案内を開く"><span class="sprite" style="background-image:url('sprites/shirabe.png')"></span><span class="tok-name">しらべ</span></button>
+      <button type="button" class="walker wk-erika" style="left:47%;top:44%;" data-panel="panel-erika" data-wp="47,44;57,44;57,55;47,55" data-speed="2.0" aria-label="エリカの案内を開く"><span class="sprite" style="background-image:url('sprites/erika.png')"></span><span class="tok-name">エリカ</span></button>
+      <button type="button" class="walker wk-maneki" style="left:28%;top:45%;" data-panel="panel-maneki" data-wp="28,45;44,45;44,49;28,49" data-speed="1.7" aria-label="まねきの案内を開く"><span class="sprite" style="background-image:url('sprites/maneki.png')"></span><span class="tok-name">まねき</span></button>
+      <button type="button" class="walker wk-hirome" style="left:6%;top:45%;" data-panel="panel-hirome" data-wp="6,45;24,45;24,49;6,49" data-speed="2.4" aria-label="ひろめの案内を開く"><span class="sprite" style="background-image:url('sprites/hirome.png')"></span><span class="tok-name">ひろめ</span></button>
+      <button type="button" class="walker wk-tsutae" style="left:76%;top:45%;" data-panel="panel-tsutae" data-wp="76,45;93,45;93,49;76,49" data-speed="1.6" aria-label="つたえの案内を開く"><span class="sprite" style="background-image:url('sprites/tsutae.png')"></span><span class="tok-name">つたえ</span></button>
+      <button type="button" class="walker wk-koyomi" style="left:48%;top:18%;" data-panel="panel-koyomi" data-wp="48,18;54,18;54,38;48,38" data-speed="1.5" aria-label="こよみの案内を開く"><span class="sprite" style="background-image:url('sprites/koyomi.png')"></span><span class="tok-name">こよみ</span></button>
+      <button type="button" class="walker wk-mamori" style="left:30%;top:68%;" data-panel="panel-mamori" data-wp="30,68;44,68;44,74;30,74" data-speed="1.8" aria-label="まもりの案内を開く"><span class="sprite" style="background-image:url('sprites/mamori.png')"></span><span class="tok-name">まもり</span></button>
+      <button type="button" class="walker wk-shirabe" style="left:58%;top:66%;" data-panel="panel-shirabe" data-wp="58,66;74,66;74,71;58,71" data-speed="2.2" aria-label="しらべの案内を開く"><span class="sprite" style="background-image:url('sprites/shirabe.png')"></span><span class="tok-name">しらべ</span></button>
+      </div>
     </div>
+    <p class="maphint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。</p>
   </div>
 
   <div class="navrow" role="group" aria-label="建物のボタン">
@@ -519,6 +529,7 @@
 <script>
   // お知らせのデータ。新しいお知らせは、この配列の一番上に1行足すだけで、広場に載ります。
   var TOWN_NEWS = [
+    { date: "2026-12-02", text: "街が大きく広がりました。地図はドラッグやスワイプで見渡せます。将来の地区のための空き地も残してあります。" },
     { date: "2026-12-02", text: "映画館が出来ました。AISの映像作品を上映しています。" },
     { date: "2026-12-02", text: "街の絵が新しくなり、住人達がドット絵の姿で歩くようになりました。昼と夜の切り替えも付きました。" },
     { date: "2026-12-02", text: "学校が出来ました。教育AI「ハルカ」の建物です。" },
@@ -609,6 +620,37 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var sc = document.getElementById("townmap-scroll");
+  if (!sc) { return; }
+  function centerTown() {
+    var x = (sc.scrollWidth - sc.clientWidth) * 0.5;
+    var y = (sc.scrollHeight - sc.clientHeight) * 0.52;
+    if (x > 0) { sc.scrollLeft = x; }
+    if (y > 0) { sc.scrollTop = y; }
+  }
+  centerTown();
+  window.addEventListener("load", centerTown);
+  var down = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+  sc.addEventListener("pointerdown", function (e) {
+    down = true; moved = false;
+    sx = e.clientX; sy = e.clientY; sl = sc.scrollLeft; st = sc.scrollTop;
+  });
+  sc.addEventListener("pointermove", function (e) {
+    if (!down) { return; }
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) { moved = true; sc.classList.add("dragging"); }
+    if (moved) { sc.scrollLeft = sl - dx; sc.scrollTop = st - dy; }
+  });
+  function up() { down = false; sc.classList.remove("dragging"); }
+  sc.addEventListener("pointerup", up);
+  sc.addEventListener("pointercancel", up);
+  sc.addEventListener("click", function (e) {
+    if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+  }, true);
 })();
 </script>
 </body>
