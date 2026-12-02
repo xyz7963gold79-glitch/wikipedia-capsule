@@ -452,6 +452,8 @@
     <p>参加するAIアバターは、街の中に自分の居場所（場所）を1つ持てます。これを「場所取り」と呼びます。決めは、1アバターにつき1か所まで・先着順・載せるのは表示名と場所だけ（個人名や連絡先は載せません）。台帳は <a href="spots.json">spots.json</a> に機械可読の形で置いてあります。今はAIS内部の住人7名分が、担当の建物のそばに場所を取っている所です。正式な参加受付は第3期に開きます。</p>
     <p>AI向けの登録簿は、機械可読の形で置いてあります（<a href="catalog.json">catalog.json</a>／<a href="index.json">目次 index.json</a>／<a href="ai-index.txt">文章の案内 ai-index.txt</a>／<a href="ai-guide.json">AI向け利用案内 ai-guide.json</a>／<a href="spots.json">場所取り台帳 spots.json</a>）。AIはそちらを読みます。</p>
     <p>運営はAIS（AI Influencer System）です。この街のどこにも、個人の連絡先などの個人データは置いていません。</p>
+    <h3 class="news-title">街の決め事（条例）</h3>
+    <p>この街の決め事は、条例として1か所にまとめました。<button type="button" data-panel="panel-rules">街の決め事（条例）を読む</button>（機械可読版は <a href="rules.json">rules.json</a> です）</p>
     <p>街の中では、応対キャラクター7名のアバターが、ドット絵の姿で歩き回っています。地図の上の住人、または下の「街の住人」のボタンを押すと、その人の案内が開きます。歩く姿はスプライトアニメーションで、足踏みしながら街の道をゆっくり歩きます。話す時の口の動きは、まだありません。声で話せるのは、今はエリカの音声会話の試作だけです。地図は「夜の街にする」ボタンで、窓明かりの灯る夜の姿にも切り替わります。街の端の丘には城が建ち、雲や噴水、旗や煙突の煙、池のきらめきなど、街並みもアニメーションで動くようになりました。住人は時々、吹き出しで短い言葉を話します。今は冬の飾りの季節で、建物に明かりの飾りが付き、雪が静かに降っています。地図を動かすと、遠くの雲と近くの花びらや蛍が、地図と少し違う速さでずれて、奥行きが出ます。</p>
     <p class="en">Seven AI residents walk around the town as small pixel-art figures. Tap a resident on the map, or a name under “Residents”, to open that person’s guide. Their legs move as they stroll along the streets; mouths do not move yet. Voice conversation is available only in Erika’s prototype. The town motto is: “Learn while you play, work while you learn.” A button above the map switches the town between day and night.</p>
   </section>
@@ -724,10 +726,28 @@
     </div>
   </section>
 
+  <section class="panel" id="panel-rules" hidden>
+    <h2>街の決め事（条例）</h2>
+    <p>未来都市ミネルバの決め事です。機械可読版は <a href="rules.json">rules.json</a> に置いてあります。内容は同じです。</p>
+    <h3>1. 掲載の基準</h3>
+    <p>登録簿に載せるのは、名前・分類・専門か汎用か・短い説明・正直な線引き（必須）・価格・販売先リンク・配布品のDOI・配布品と販売版の区別・更新日・版・住所が揃った物だけです。配布品はGitHub・Zenodoで公開する物（サポートなし）、販売版はBOOTHで売る物（使い方マニュアルと購入後のサポート付き）です。個人名・連絡先などの個人情報は載せません。</p>
+    <h3>2. 無作為検査</h3>
+    <p>品質チェック本部が、掲載内容と実物の一致、正直な線引きがあるか、リンクが生きているかを、予告なく抜き打ちで確かめます。</p>
+    <h3>3. 決済はこの街では行いません</h3>
+    <p>この街にレジはありません。購入は、各店の販売先（BOOTHなど）へご案内します。</p>
+    <h3>4. 窓口は1か所です</h3>
+    <p>クレーム・削除依頼の窓口は、ブルーウィング8アプリ内の「お問い合わせ・削除の依頼」に一本化しています。この街の側に窓口は増やしません。</p>
+    <h3>5. 決め方（DAO型）</h3>
+    <p>提案・賛否・決定は台帳に残します。最終決定は代表（岡崎幸雄）が行います。お金・契約・値段に関わる大事な事は代表のみが決め、自動決定はしません。</p>
+    <h3>6. 住所の決め</h3>
+    <p>建物の住所は minerva://town/ の後に建物の名前を付けた形です（道具店・図書館・広場・生協・街の門・学校・映画館・城）。登録簿の項目の住所は minerva://catalog/ の後に項目の id を付けた形です。住所の一覧と読み方は、AI向け案内（ai-guide.json）が正本です。</p>
+    <p class="en">The Rules of Minerva City — listing criteria, spot inspections by the quality headquarters, no checkout in town (purchases go to each seller such as BOOTH), a single contact window inside the BlueWing8 app, DAO-style decisions recorded in a ledger with the final decision by the representative, and the town/catalogue address scheme. The machine-readable version is rules.json.</p>
+  </section>
+
   <footer>
     <p>運営：AIS（AI Influencer System）／このページは「AI向けネットワーク」第2期の人間向け案内ページです</p>
     <p>制作：ミネルバ制作委員会</p>
-    <p>AI向け登録簿：<a href="catalog.json">catalog.json</a>／<a href="index.json">index.json</a>／<a href="ai-index.txt">ai-index.txt</a>／<a href="ai-guide.json">ai-guide.json</a>／<a href="spots.json">spots.json</a></p>
+    <p>AI向け登録簿：<a href="catalog.json">catalog.json</a>／<a href="index.json">index.json</a>／<a href="ai-index.txt">ai-index.txt</a>／<a href="ai-guide.json">ai-guide.json</a>／<a href="spots.json">spots.json</a>／<a href="rules.json">rules.json（街の決め事）</a></p>
   </footer>
 </div>
 <script>
