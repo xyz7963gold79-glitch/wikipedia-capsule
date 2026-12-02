@@ -1,0 +1,279 @@
+{
+  "media": [
+    {
+      "id": "M-0001",
+      "name": "Facebook",
+      "kind": "SNS",
+      "min_interval": 3,
+      "note": "商品告知は3〜4日に1件。他の告知と同日にしない"
+    },
+    {
+      "id": "M-0002",
+      "name": "Quora",
+      "kind": "Q&A・スペース",
+      "min_interval": 3,
+      "note": "週次投稿（火曜14:22枠）の中で、スペースの話題に合う物だけ"
+    },
+    {
+      "id": "M-0003",
+      "name": "note",
+      "kind": "記事",
+      "min_interval": 3,
+      "note": "月に1〜2本。売り込みの記事にはしない"
+    },
+    {
+      "id": "M-0004",
+      "name": "ブルーウィング8",
+      "kind": "自社SNS",
+      "min_interval": 3,
+      "note": "節目ごとに1件。公式枠で「宣伝」と分かる形にする。連投はしない"
+    },
+    {
+      "id": "M-0005",
+      "name": "YouTube",
+      "kind": "動画",
+      "min_interval": 3,
+      "note": "宣伝は概要欄の冒頭に明記。有料プロモーション申告をオン"
+    },
+    {
+      "id": "M-0006",
+      "name": "TikTok",
+      "kind": "動画",
+      "min_interval": 3,
+      "note": "AI生成の表示をオン"
+    },
+    {
+      "id": "M-0007",
+      "name": "Pinterest",
+      "kind": "SNS",
+      "min_interval": 3,
+      "note": "入口アプリ等の紹介"
+    },
+    {
+      "id": "M-0008",
+      "name": "X",
+      "kind": "SNS",
+      "min_interval": 3,
+      "note": "投稿は代表本人が自分で押す形。文面は係が用意する"
+    }
+  ],
+  "plans": [
+    {
+      "id": "P-0001",
+      "date": "2026-12-05",
+      "media": "Facebook",
+      "topic": "事務員ボット",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0002",
+      "date": "2026-12-09",
+      "media": "Facebook",
+      "topic": "動作確認係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0003",
+      "date": "2026-12-12",
+      "media": "Facebook",
+      "topic": "応対手帳",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0004",
+      "date": "2026-12-16",
+      "media": "Facebook",
+      "topic": "ソフトウェアパソコン",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0005",
+      "date": "2026-12-19",
+      "media": "Facebook",
+      "topic": "要約係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0006",
+      "date": "2026-12-22",
+      "media": "Facebook",
+      "topic": "予算係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0007",
+      "date": "2026-12-26",
+      "media": "Facebook",
+      "topic": "復旧係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0008",
+      "date": "2026-12-29",
+      "media": "Facebook",
+      "topic": "約束係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0009",
+      "date": "2027-01-02",
+      "media": "Facebook",
+      "topic": "裏取り係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0010",
+      "date": "2027-01-05",
+      "media": "Facebook",
+      "topic": "決定係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0011",
+      "date": "2027-01-09",
+      "media": "Facebook",
+      "topic": "期限係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0012",
+      "date": "2027-01-12",
+      "media": "Facebook",
+      "topic": "ミート映像係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0013",
+      "date": "2027-01-16",
+      "media": "Facebook",
+      "topic": "アバター係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0014",
+      "date": "2027-01-19",
+      "media": "Facebook",
+      "topic": "見回り係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0015",
+      "date": "2027-01-23",
+      "media": "Facebook",
+      "topic": "見張り係",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0016",
+      "date": "2027-01-27",
+      "media": "Facebook",
+      "topic": "新商品3件（こまち・演出ボット・フレンボット）まとめ紹介",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    },
+    {
+      "id": "P-0017",
+      "date": "2026-12-08",
+      "media": "Quora",
+      "topic": "AIS紹介文＋宣伝ショート＋入口アプリ（週次投稿）",
+      "copy_id": "",
+      "status": "予定",
+      "note": "巡回表より取り込み"
+    }
+  ],
+  "copies": [],
+  "records": [
+    {
+      "id": "R-0001",
+      "date": "2026-12-02",
+      "media": "note",
+      "topic": "AISシステムの紹介（第1弾）",
+      "url": "",
+      "reactions": 0,
+      "inquiries": 0,
+      "sales": 0,
+      "result": "巡回表・実施報告より取り込み"
+    },
+    {
+      "id": "R-0002",
+      "date": "2026-12-02",
+      "media": "ブルーウィング8",
+      "topic": "id:6014 AISシステムと道具一式",
+      "url": "",
+      "reactions": 0,
+      "inquiries": 0,
+      "sales": 0,
+      "result": "巡回表・実施報告より取り込み"
+    },
+    {
+      "id": "R-0003",
+      "date": "2026-12-02",
+      "media": "ブルーウィング8",
+      "topic": "id:6015 AIS道具店のご紹介（15秒）",
+      "url": "",
+      "reactions": 0,
+      "inquiries": 0,
+      "sales": 0,
+      "result": "巡回表・実施報告より取り込み"
+    },
+    {
+      "id": "R-0004",
+      "date": "2026-12-03",
+      "media": "ブルーウィング8",
+      "topic": "id:6019 新商品3件（こまち・演出ボット・フレンボット）",
+      "url": "",
+      "reactions": 0,
+      "inquiries": 0,
+      "sales": 0,
+      "result": "巡回表・実施報告より取り込み"
+    },
+    {
+      "id": "R-0005",
+      "date": "2026-12-03",
+      "media": "Facebook",
+      "topic": "AISアンケート第1回",
+      "url": "",
+      "reactions": 0,
+      "inquiries": 0,
+      "sales": 0,
+      "result": "巡回表・実施報告より取り込み"
+    }
+  ],
+  "seq": {
+    "M": 8,
+    "P": 17,
+    "C": 0,
+    "R": 5
+  }
+}
