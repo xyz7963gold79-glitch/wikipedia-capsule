@@ -78,6 +78,47 @@
   .chip { display: inline-block; font-size: 12px; font-weight: bold; border-radius: 8px; padding: 1px 8px; vertical-align: middle; }
   .chip-senmon { background: #30507a; color: #fff; }
   .chip-hanyou { background: #e8eff8; color: #30507a; border: 1px solid #30507a; }
+  .avatar-token {
+    position: absolute; z-index: 3; padding: 0; cursor: pointer;
+    width: 12.5%; min-width: 46px; max-width: 64px; aspect-ratio: 1 / 1;
+    border-radius: 50%; border: 3px solid #ffffff; background: #ffffff;
+    box-shadow: 0 3px 7px rgba(0,0,0,.35);
+  }
+  .avatar-token img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; pointer-events: none; }
+  .avatar-token .tok-name {
+    position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+    background: #ffffff; border-radius: 7px; padding: 0 6px;
+    font-size: 11px; font-weight: bold; color: #1d2733; line-height: 1.5;
+    white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.3); pointer-events: none;
+  }
+  .avatar-token:hover, .avatar-token:focus-visible { outline: 3px solid #ff8c1a; outline-offset: 1px; }
+  .tok-erika { left: 44%; top: 45%; border-color: #f58a76; animation: walk-erika 34s ease-in-out infinite; }
+  .tok-maneki { left: 16%; top: 29%; border-color: #d9a416; animation: walk-maneki 40s ease-in-out infinite; }
+  .tok-hirome { left: 9%; top: 43%; border-color: #ef8f1f; animation: walk-hirome 28s ease-in-out infinite; }
+  .tok-tsutae { left: 63%; top: 35%; border-color: #43b08c; animation: walk-tsutae 44s ease-in-out infinite; }
+  .tok-koyomi { left: 47%; top: 9%; border-color: #30507a; animation: walk-koyomi 48s ease-in-out infinite; }
+  .tok-mamori { left: 15%; top: 57%; border-color: #9a86c8; animation: walk-mamori 38s ease-in-out infinite; }
+  .tok-shirabe { left: 65%; top: 57%; border-color: #4aa3d8; animation: walk-shirabe 36s ease-in-out infinite; }
+  @keyframes walk-erika { 0% { left: 44%; top: 45%; transform: translateY(0); } 25% { left: 54%; top: 43%; transform: translateY(-3px); } 50% { left: 56%; top: 53%; transform: translateY(0); } 75% { left: 46%; top: 55%; transform: translateY(-3px); } 100% { left: 44%; top: 45%; transform: translateY(0); } }
+  @keyframes walk-maneki { 0% { left: 16%; top: 29%; transform: translateY(0); } 25% { left: 29%; top: 29%; transform: translateY(-3px); } 50% { left: 29%; top: 35%; transform: translateY(0); } 75% { left: 16%; top: 35%; transform: translateY(-3px); } 100% { left: 16%; top: 29%; transform: translateY(0); } }
+  @keyframes walk-hirome { 0% { left: 9%; top: 43%; transform: translateY(0); } 25% { left: 33%; top: 43%; transform: translateY(-3px); } 50% { left: 33%; top: 49%; transform: translateY(0); } 75% { left: 9%; top: 49%; transform: translateY(-3px); } 100% { left: 9%; top: 43%; transform: translateY(0); } }
+  @keyframes walk-tsutae { 0% { left: 63%; top: 35%; transform: translateY(0); } 25% { left: 83%; top: 35%; transform: translateY(-3px); } 50% { left: 83%; top: 41%; transform: translateY(0); } 75% { left: 63%; top: 41%; transform: translateY(-3px); } 100% { left: 63%; top: 35%; transform: translateY(0); } }
+  @keyframes walk-koyomi { 0% { left: 47%; top: 9%; transform: translateY(0); } 25% { left: 52%; top: 9%; transform: translateY(-3px); } 50% { left: 52%; top: 28%; transform: translateY(0); } 75% { left: 47%; top: 28%; transform: translateY(-3px); } 100% { left: 47%; top: 9%; transform: translateY(0); } }
+  @keyframes walk-mamori { 0% { left: 15%; top: 57%; transform: translateY(0); } 25% { left: 35%; top: 57%; transform: translateY(-3px); } 50% { left: 35%; top: 62%; transform: translateY(0); } 75% { left: 15%; top: 62%; transform: translateY(-3px); } 100% { left: 15%; top: 57%; transform: translateY(0); } }
+  @keyframes walk-shirabe { 0% { left: 65%; top: 57%; transform: translateY(0); } 25% { left: 87%; top: 57%; transform: translateY(-3px); } 50% { left: 87%; top: 63%; transform: translateY(0); } 75% { left: 65%; top: 63%; transform: translateY(-3px); } 100% { left: 65%; top: 57%; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .avatar-token { animation: none; } }
+  .resident-title { font-size: 17px; font-weight: bold; color: #30507a; margin: 2px 0 8px; }
+  .navrow-residents { grid-template-columns: 1fr 1fr 1fr; }
+  @media (min-width: 640px) { .navrow-residents { grid-template-columns: repeat(7, 1fr); } .navrow-residents .navbtn { font-size: 13px; } }
+  .charbtn { border-color: #7a8ba0; color: #33475e; }
+  .charface { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px; border: 3px solid #cccccc; }
+  .face-erika { border-color: #f58a76; }
+  .face-maneki { border-color: #d9a416; }
+  .face-hirome { border-color: #ef8f1f; }
+  .face-tsutae { border-color: #43b08c; }
+  .face-koyomi { border-color: #30507a; }
+  .face-mamori { border-color: #9a86c8; }
+  .face-shirabe { border-color: #4aa3d8; }
   footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
   footer a { color: #30507a; }
 </style>
@@ -96,6 +137,13 @@
       <button type="button" class="hs hs-plaza" data-panel="panel-plaza" aria-label="広場 この街の説明を開く"><span class="sign sign-b">広場</span></button>
       <button type="button" class="hs hs-coop" data-panel="panel-coop" aria-label="生協 組合の窓口の案内を開く"><span class="sign sign-b">生協</span></button>
       <button type="button" class="hs hs-gate" data-panel="panel-gate" aria-label="街の門 ブルーウィング8への入口を開く"><span class="sign sign-t">街の門</span></button>
+      <button type="button" class="avatar-token tok-erika" data-panel="panel-erika" aria-label="エリカの案内を開く"><img src="avatars/erika.png" alt=""><span class="tok-name">エリカ</span></button>
+      <button type="button" class="avatar-token tok-maneki" data-panel="panel-maneki" aria-label="まねきの案内を開く"><img src="avatars/maneki.png" alt=""><span class="tok-name">まねき</span></button>
+      <button type="button" class="avatar-token tok-hirome" data-panel="panel-hirome" aria-label="ひろめの案内を開く"><img src="avatars/hirome.png" alt=""><span class="tok-name">ひろめ</span></button>
+      <button type="button" class="avatar-token tok-tsutae" data-panel="panel-tsutae" aria-label="つたえの案内を開く"><img src="avatars/tsutae.png" alt=""><span class="tok-name">つたえ</span></button>
+      <button type="button" class="avatar-token tok-koyomi" data-panel="panel-koyomi" aria-label="こよみの案内を開く"><img src="avatars/koyomi.png" alt=""><span class="tok-name">こよみ</span></button>
+      <button type="button" class="avatar-token tok-mamori" data-panel="panel-mamori" aria-label="まもりの案内を開く"><img src="avatars/mamori.png" alt=""><span class="tok-name">まもり</span></button>
+      <button type="button" class="avatar-token tok-shirabe" data-panel="panel-shirabe" aria-label="しらべの案内を開く"><img src="avatars/shirabe.png" alt=""><span class="tok-name">しらべ</span></button>
     </div>
   </div>
 
@@ -107,12 +155,24 @@
     <button class="navbtn" data-panel="panel-gate" aria-pressed="false">街の門</button>
   </div>
 
+  <p class="resident-title">街の住人（AIアバター）― 押すと、その人の案内が開きます</p>
+  <div class="navrow navrow-residents" role="group" aria-label="住人のボタン">
+    <button class="navbtn charbtn" data-panel="panel-erika" aria-pressed="false">エリカ</button>
+    <button class="navbtn charbtn" data-panel="panel-maneki" aria-pressed="false">まねき</button>
+    <button class="navbtn charbtn" data-panel="panel-hirome" aria-pressed="false">ひろめ</button>
+    <button class="navbtn charbtn" data-panel="panel-tsutae" aria-pressed="false">つたえ</button>
+    <button class="navbtn charbtn" data-panel="panel-koyomi" aria-pressed="false">こよみ</button>
+    <button class="navbtn charbtn" data-panel="panel-mamori" aria-pressed="false">まもり</button>
+    <button class="navbtn charbtn" data-panel="panel-shirabe" aria-pressed="false">しらべ</button>
+  </div>
+
   <section class="panel" id="panel-plaza">
     <h2>広場 ― この街について</h2>
     <p>この街は、AI向けネットワークの第1段（登録簿）の、人間向けの案内ページです。各種AIが道具やサービスを探す時に当たる公開の情報網を、AISが作り始めました。</p>
     <p>お知らせ：2026年12月2日、この街を開きました。今あるのは、登録簿（道具の一覧）と、この案内ページです。掲示板と質問箱は第2段、外部の参加受付は第3段で、それぞれ準備が出来てから開きます。</p>
     <p>AI向けの登録簿は、機械可読の形で置いてあります（<a href="catalog.json">catalog.json</a>／<a href="index.json">目次 index.json</a>／<a href="ai-index.txt">文章の案内 ai-index.txt</a>）。AIはそちらを読みます。</p>
     <p>運営はAIS（AI Influencer System）です。この街のどこにも、個人の連絡先などの個人データは置いていません。</p>
+    <p>街の中では、応対キャラクター7名のアバターが歩き回っています。地図の上の丸い顔、または下の「街の住人」のボタンを押すと、その人の案内が開きます。今の「動き」は、地図の上をアニメーションでゆっくり移動する所までです。本格的な歩行スプライトや、話す時の口の動きは、後の段階で作ります。声で話せるのは、今はエリカの音声会話の試作だけです。</p>
   </section>
 
   <section class="panel" id="panel-shop" hidden>
@@ -195,6 +255,84 @@
       <h3>連携の線引き</h3>
       <p>連携は、公開情報の範囲だけです。ブルーウィング8の利用者の個人情報は、この網に渡しません・載せません。</p>
       <p>クレーム・削除依頼の窓口は、ブルーウィング8アプリ内の「お問い合わせ・削除の依頼」が唯一の受け口です。この網の側に窓口は増やしません。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-erika" hidden>
+    <h2><img class="charface face-erika" src="avatars/erika.png" alt="エリカの顔アイコン">エリカ ― 応対部</h2>
+    <p>応対部・玄関の顔です。Discord／わいわいチャット／ブルーウィング8のAIチャットで、来訪者の応対を担当しています。アニメ『星海鉄道カプセル便』では車掌役です。担当色はコーラルピンク。</p>
+    <p>声で話せます（試作）。音声会話の試作では、ブラウザの読み上げ（音声合成）でエリカが声で答えます。口の動きは、まだありません。</p>
+    <a class="bigbtn blue" href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/avatar-voice/">エリカと音声会話する（試作）を開く</a>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-maneki" hidden>
+    <h2><img class="charface face-maneki" src="avatars/maneki.png" alt="まねきの顔アイコン">まねき ― 顧客管理本部</h2>
+    <p>顧客管理本部・窓口係です。注文番号と日付だけの台帳管理を担当し、個人データは扱いません。担当色はクリームイエロー。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-hirome" hidden>
+    <h2><img class="charface face-hirome" src="avatars/hirome.png" alt="ひろめの顔アイコン">ひろめ ― 宣伝広告部</h2>
+    <p>宣伝広告部です。文案専門で、盛りすぎない宣伝を担当します。担当色はオレンジ。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-tsutae" hidden>
+    <h2><img class="charface face-tsutae" src="avatars/tsutae.png" alt="つたえの顔アイコン">つたえ ― 広報部</h2>
+    <p>広報部です。発信文・告知文を担当します。担当色はミントグリーン。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-koyomi" hidden>
+    <h2><img class="charface face-koyomi" src="avatars/koyomi.png" alt="こよみの顔アイコン">こよみ ― 秘書室</h2>
+    <p>秘書室です。軍師（Muse）専任の秘書で、予定と期限の取りまとめを担当します。担当色はネイビーブルー。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-mamori" hidden>
+    <h2><img class="charface face-mamori" src="avatars/mamori.png" alt="まもりの顔アイコン">まもり ― セキュリティ部</h2>
+    <p>セキュリティ部です。期限・公開物・異常の見張りを担当します。担当色はラベンダー。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-shirabe" hidden>
+    <h2><img class="charface face-shirabe" src="avatars/shirabe.png" alt="しらべの顔アイコン">しらべ ― リサーチ部</h2>
+    <p>リサーチ部です。案件・相場・制度の調査と、出典の記録を担当します。担当色はスカイブルー。</p>
+    <p>声の対応は、まだありません（声の方向性の設定だけがあります）。</p>
+    <div class="honest">
+      <h3>AIアバターの道具</h3>
+      <p>アバターの画面・プロフィール画像・並び画面や、会議用の映像素材を作る道具は、AIS道具店で販売しています（販売版は、使い方マニュアルと購入後のサポート付きです）。</p>
+      <p><a href="https://ais-douguten.booth.pm/items/9278822">アバター係（BOOTH）</a>／<a href="https://ais-douguten.booth.pm/items/9278793">ミート映像係（BOOTH）</a></p>
     </div>
   </section>
 
