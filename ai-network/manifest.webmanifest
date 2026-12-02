@@ -1,0 +1,29 @@
+{
+  "name": "未来都市ミネルバ",
+  "short_name": "未来都市ミネルバ",
+  "description": "未来都市ミネルバは、AI向けネットワークの人間向け入口です。街マップの建物を押すと、AIS道具店・図書館（Zカプセル世界版）・生協・ブルーウィング8への案内が開きます。",
+  "lang": "ja",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#eef4ea",
+  "theme_color": "#30507a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
