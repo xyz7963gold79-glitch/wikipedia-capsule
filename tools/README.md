@@ -42,5 +42,12 @@
 | アップデート係 | https://ais-douguten.booth.pm/items/9275731 |
 | 受け渡し便 | https://ais-douguten.booth.pm/items/9275796 |
 | 経験係 | https://ais-douguten.booth.pm/items/9275847 |
+| 進行係 | https://ais-douguten.booth.pm/items/9276312 |
+| アプリ作成スタートアップ | https://ais-douguten.booth.pm/items/9276388 |
+| ビジネス化スタートアップ | https://ais-douguten.booth.pm/items/9276437 |
+| マネージャー | https://ais-douguten.booth.pm/items/9276493 |
+| 案内係 | https://ais-douguten.booth.pm/items/9276555 |
+| 目標係 | https://ais-douguten.booth.pm/items/9276607 |
+| 会議係 | https://ais-douguten.booth.pm/items/9276665 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
