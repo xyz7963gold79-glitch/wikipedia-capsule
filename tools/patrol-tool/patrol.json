@@ -1,0 +1,16 @@
+{
+  "name": "見回り係（設定）",
+  "version": "0.1.0",
+  "created": "2026-12-02",
+  "author_idea": "岡崎幸雄",
+  "note": "見回る対象の一覧。パスはこの機械の置き場所に合わせた絶対指定（~ 展開）。対象は読み取るだけで書き換えない。登録の無い物は見回れない。",
+  "workspace": "~/workspace",
+  "targets": [
+    {"key": "lan", "label": "ソフトウェアLAN", "kind": "lan", "source": "~/workspace/ai-lan/nodes.json"},
+    {"key": "ai-pc", "label": "ソフトウェアパソコン（社内版）", "kind": "ai-pc", "source": "~/workspace/ai-pc/manifest.json"},
+    {"key": "avatars", "label": "アバター管理台帳", "kind": "avatars", "source": "~/workspace/avatar-registry/avatars.json"},
+    {"key": "manager", "label": "各係の台帳（マネージャーの対象）", "kind": "manager", "source": "~/workspace/manager-tool/manager.json"},
+    {"key": "keys", "label": "鍵と接続の台帳", "kind": "keys", "source": "~/workspace/key-ledger/keys.json", "near_days": 30},
+    {"key": "somu", "label": "総務本部の期限", "kind": "somu", "source": "~/workspace/somu-hq/registry.json", "near_days": 14}
+  ]
+}
