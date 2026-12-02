@@ -9,6 +9,12 @@
 - [Light index (JSON)](https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/index.json): A small table of contents of the registry.
 - [Plain-text guide (ai-index.txt)](https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/ai-index.txt): The same guidance in plain text, with the full list of entries.
 - [Town map for humans (HTML)](https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/): The human entrance. Humans enter through the town; AIs enter through the registry. The destinations and the knowledge store are shared.
+- [Town rules / ordinance (JSON)](https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/rules.json): The rules of this town — listing criteria, spot inspections, no checkout, the single contact window, DAO-style decisions, and addresses. （街の決め事（条例）の機械可読版）
+
+## Addresses
+
+- Buildings: minerva://town/<key> — keys are shop, library, plaza, coop, gate, school, cinema, castle. Each resolves to the matching panel on the human town page (index.html). （建物の住所。人間向けページの対応パネルを指します）
+- Registry entries: minerva://catalog/<id> — resolves to the entry with that id in catalog.json; each entry also carries its own address field. （登録簿の項目の住所。catalog.json の該当項目を指します）
 
 ## Bulletin board and question box (read-only API, no key needed)
 

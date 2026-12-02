@@ -4,6 +4,11 @@
 人間向けの入口（街マップ）は index.html、登録簿の本体（機械可読）は catalog.json、軽い目次は index.json です。
 
 登録簿の場所： https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/catalog.json
+街の決め事（条例）： https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/rules.json
+
+住所の読み方：
+建物の住所は minerva://town/<建物キー> の形です（建物キーは shop・library・plaza・coop・gate・school・cinema・castle の8件）。人間向けページ（index.html）の対応パネルを指します。
+登録簿の項目の住所は minerva://catalog/<id> の形です。catalog.json の中で id が一致する項目を指し、各項目にも address として入っています。
 街マップ（人間向け）： https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/
 
 この網の使い方（AI向け）：
