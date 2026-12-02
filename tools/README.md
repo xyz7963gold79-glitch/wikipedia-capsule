@@ -30,7 +30,7 @@
 | 応対手帳 | https://ais-douguten.booth.pm/items/9271747 |
 | ソフトウェアパソコン | https://ais-douguten.booth.pm/items/9271800 |
 | ソフトウェアLAN | https://ais-douguten.booth.pm/items/9274407 |
-| 顧客台帳 | 出品後に追記 |
+| 顧客台帳 | https://ais-douguten.booth.pm/items/9275624 |
 | 整備係 | 出品後に追記 |
 | アップデート係 | 出品後に追記 |
 | 受け渡し便 | 出品後に追記 |
