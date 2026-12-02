@@ -42,3 +42,12 @@ Python 3 の標準機能だけで動きます。外部への通信は行いま�
 - **目標**：目標係の台帳（`goals` の一覧。各目標に `milestones` の節目）と同じ形
 - **期限**：期限係の台帳（`deadlines` の一覧。各期限に `due` と `warn_days`）と同じ形
 - **予算**：予算係の台帳（`budgets` の一覧。各予算に `total`・`history`・`warn`）と同じ形
+
+---
+
+## 販売先と登録
+
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9279471
+- 学術登録：Zenodo DOI 10.5281/zenodo.24744485（https://doi.org/10.5281/zenodo.24744485）
+
+なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。

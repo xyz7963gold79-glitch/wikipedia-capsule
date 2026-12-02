@@ -77,5 +77,9 @@
 | アバター係 | https://ais-douguten.booth.pm/items/9278822 |
 | 見回り係 | https://ais-douguten.booth.pm/items/9278862 |
 | 見張り係 | https://ais-douguten.booth.pm/items/9278914 |
+| アンケート係 | https://ais-douguten.booth.pm/items/9279384 |
+| 経営係 | https://ais-douguten.booth.pm/items/9279471 |
+| 税務資料係 | https://ais-douguten.booth.pm/items/9279416 |
+| 法務資料係 | https://ais-douguten.booth.pm/items/9279420 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
