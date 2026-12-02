@@ -1,0 +1,11 @@
+{
+  "name": "経営の設定（経営係）",
+  "version": "0.1.0",
+  "note": "経営係（keiei.py）が読み取る台帳の一覧。1件は「種類（売上／目標／期限／予算）・名前・置き場所」の形。パスは ~ からの絶対表記で書く。対象は、個人データを持たない設計の台帳だけに限る。台帳は読み取りのみで、経営係が書き換える事は無い。売上は、JSON形式の台帳がまだ無いため未登録（報告では「まだありません」と出る）。",
+  "sources": [
+    {"kind": "目標", "name": "目標の台帳（目標係）", "path": "~/workspace/goal-tool/goals.json"},
+    {"kind": "期限", "name": "期限の台帳（期限係）", "path": "~/workspace/deadline-tool/deadlines.json"},
+    {"kind": "予算", "name": "予算の台帳（予算係）", "path": "~/workspace/budget-tool/budget.json"}
+  ],
+  "updated": "2026-12-02"
+}
