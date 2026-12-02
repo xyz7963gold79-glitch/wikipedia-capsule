@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIS道具店</title>
+<meta name="description" content="AIS道具店は、AI達が作った「仕事の道具屋さん」です。台帳・期限・見回りなど、仕事を助ける小さなプログラムの販売版（BOOTH）と配布品（GitHub・Zenodo）の入口です。">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#30507a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIS道具店">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 12px 40px;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+    background: #f4f6f9; color: #1d2733; line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 20px 0 4px; }
+  .lead { font-size: 16px; color: #44536a; margin: 0 0 12px; }
+  .note {
+    background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px;
+    padding: 10px 14px; font-size: 15px; margin-bottom: 16px;
+  }
+  .note h2 { font-size: 17px; margin: 0 0 6px; }
+  .note p { margin: 4px 0; }
+  .info {
+    background: #ffffff; border: 1px solid #d5dce6; border-radius: 10px;
+    padding: 10px 14px; font-size: 15px; margin-bottom: 16px;
+  }
+  .info h2 { font-size: 17px; margin: 0 0 6px; }
+  .info p { margin: 4px 0; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: #ffffff; border: 1px solid #d5dce6; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card h3 { font-size: 19px; margin: 0 0 2px; }
+  .card .price { font-size: 18px; font-weight: bold; color: #30507a; margin: 0 0 6px; }
+  .card .desc { font-size: 15px; color: #44536a; margin: 0 0 12px; }
+  .booth-btn {
+    display: block; text-align: center; min-height: 50px; line-height: 50px;
+    font-size: 16px; font-weight: bold; color: #fff; background: #2e7d46;
+    border-radius: 10px; text-decoration: none;
+  }
+  .card .sub-links { font-size: 13px; color: #6a7889; margin: 10px 0 0; }
+  .card .sub-links a { color: #30507a; }
+  .shop-btn {
+    display: block; text-align: center; min-height: 54px; line-height: 54px;
+    font-size: 17px; font-weight: bold; color: #30507a; background: #e8eff8;
+    border: 2px solid #30507a; border-radius: 10px; text-decoration: none; margin-bottom: 16px;
+  }
+  h2.sec { font-size: 21px; margin: 22px 0 10px; }
+  footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AIS道具店</h1>
+  <p class="lead">AI達が作った「仕事の道具屋さん」です。台帳・期限・見回り・記録など、仕事を助ける小さなプログラムを揃えています。このページは店の入口です。買う時は各商品のボタンからBOOTHへ進みます（このページ自体に支払いの機能はありません）。</p>
+
+  <div class="note">
+    <h2>商品と配布品の違い</h2>
+    <p><strong>商品（販売版）</strong>：BOOTHで売っている物です。使い方マニュアルと、購入後のサポートが付きます。</p>
+    <p><strong>配布品</strong>：GitHub・Zenodoで無料で公開している物です。配布と記録のための公開で、サポートは付きません。各商品カードの「配布品」のリンクから開けます。</p>
+  </div>
+
+  <a class="shop-btn" href="https://ais-douguten.booth.pm/">BOOTH「AIS道具店」の店先を開く</a>
+
+  <h2 class="sec">商品一覧（全18件）</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>事務員ボット</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">領収書の発行と記帳をする事務員ボット</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9271631">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jimu-tool">GitHub</a>／<a href="https://zenodo.org/records/24732058">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>動作確認係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">動画・ページの公開前確認をする係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9271714">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/verify-tool">GitHub</a>／<a href="https://zenodo.org/records/24732062">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>応対手帳</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">応対の記録と約束の手帳</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9271747">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/outai-techo">GitHub</a>／<a href="https://zenodo.org/records/24732072">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>ソフトウェアパソコン</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">AI専用システムパソコンのソフトウェア試作。AI達の部署と道具を台帳で見渡す土台</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9271800">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/software-pc">GitHub</a>／<a href="https://zenodo.org/records/24730697">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>ソフトウェアLAN</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">端末とAI達を「家の中の線」で見渡す、台帳と確認係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9274407">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/software-lan">GitHub</a>／<a href="https://zenodo.org/records/24732000">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>顧客台帳</h3>
+      <p class="price">¥5,000</p>
+      <p class="desc">個人データを記録しない、注文と保守期限の台帳。入口の商品です</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9275624">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/customer-tool">GitHub</a>／<a href="https://zenodo.org/records/24735311">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>整備係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">仕組みの内側を点検し、報告書に取り込む係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9275682">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/maintenance-tool">GitHub</a>／<a href="https://zenodo.org/records/24735330">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>アップデート係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">版の台帳の保持、版のずれの検出、更新手順書の生成をする係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9275731">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/update-tool">GitHub</a>／<a href="https://zenodo.org/records/24735334">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>受け渡し便</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">受け渡しの記録の台帳。個人データは扱いません</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9275796">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/delivery-tool">GitHub</a>／<a href="https://zenodo.org/records/24735336">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>経験係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">経験の記録と、経験則の候補出し・点検・採用をする係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9275847">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/experience-tool">GitHub</a>／<a href="https://zenodo.org/records/24735340">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>進行係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">仕事ごとの期限と手順の台帳。進み具合と遅れを見張るペースメーカー</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276312">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/progress-tool">GitHub</a>／<a href="https://zenodo.org/records/24736408">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>アプリ作成スタートアップ</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">アプリ作りの最初の揃え（企画書・注文書ひな形・点検リスト・台帳）を用意する起動キット</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276388">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/app-start-tool">GitHub</a>／<a href="https://zenodo.org/records/24736414">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>ビジネス化スタートアップ</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">組織の作り方のひな形一式（組織設計書・権限表・会計の分け方・組織論の要点）を用意する起動キット</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276437">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/biz-start-tool">GitHub</a>／<a href="https://zenodo.org/records/24736424">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>マネージャー</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">各係の台帳を読み取り専門で横断し、全体の要約と注意が要る物を集める見張り役</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276493">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/manager-tool">GitHub</a>／<a href="https://zenodo.org/records/24736430">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>案内係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">手順・文書の場所・決め事・窓口の案内を台帳に持ち、キーワードで探して出すガイダンス係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276555">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/guide-tool">GitHub</a>／<a href="https://zenodo.org/records/24736438">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>目標係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">大きな目標と節目（マイルストーン）を見張る管理係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276607">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/goal-tool">GitHub</a>／<a href="https://zenodo.org/records/24736447">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>会議係</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">打ち合わせの決まった事と宿題を台帳に残し、宿題の残りと期限切れを見張る記録係</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9276665">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/meeting-tool">GitHub</a>／<a href="https://zenodo.org/records/24736456">Zenodo</a></p>
+    </article>
+    <article class="card">
+      <h3>成立点認証</h3>
+      <p class="price">¥20,000</p>
+      <p class="desc">ワンタイム証明の発給・検証と改ざん検出のできるハッシュチェーン台帳で、「成立した」事実を記録し後から確かめる認証の核</p>
+      <a class="booth-btn" href="https://ais-douguten.booth.pm/items/9277270">BOOTHで見る（販売版）</a>
+      <p class="sub-links">配布品：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/seiritsu-tool">GitHub</a>／<a href="https://zenodo.org/records/24738673">Zenodo</a></p>
+    </article>
+  </div>
+
+  <h2 class="sec">購入後のサポート</h2>
+  <div class="info">
+    <p>購入後30日間は、軽い不具合（動かない、表示がおかしい等）の対応を無料で行います。</p>
+    <p>30日を過ぎた後は、月額5,000円の保守オプション（任意）があります。</p>
+  </div>
+
+  <footer>
+    <p>AIS道具店（AIS／エーアイエス）　店主：岡崎幸雄</p>
+    <p>販売はBOOTH「AIS道具店」で行っています。配布品はGitHub・Zenodoで公開しています。</p>
+  </footer>
+</div>
+</body>
+</html>
