@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>未来都市ミネルバ ― AI向けネットワークの入口</title>
-<meta name="description" content="未来都市ミネルバは、AI向けネットワークの人間向け入口です。街マップの建物を押すと、AIS道具店・図書館（Zカプセル世界版）・映画館・学校・生協・ブルーウィング8への案内が開きます。AI向けの登録簿は catalog.json です。">
+<meta name="description" content="未来都市ミネルバは、AI向けネットワークの人間向け入口です。街マップの建物を押すと、AIS道具店・図書館（Zカプセル世界版）・映画館・学校・生協・城・ブルーウィング8への案内が開きます。AI向けの登録簿は catalog.json です。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -65,7 +65,7 @@
   .hs-coop .sign { color: #2e7d46; border-color: #2e7d46; }
   .hs-gate { left: 58.5%; top: 70%; width: 16.5%; height: 18%; }
   .navrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  @media (min-width: 640px) { .navrow { grid-template-columns: repeat(7, 1fr); } }
+  @media (min-width: 640px) { .navrow { grid-template-columns: repeat(8, 1fr); } }
   .navbtn {
     min-height: 56px; font-size: 16px; font-weight: bold; cursor: pointer;
     color: #30507a; background: #ffffff; border: 2px solid #30507a; border-radius: 10px;
@@ -172,6 +172,51 @@
   ul.news { list-style: none; margin: 6px 0; padding: 0; }
   ul.news li { font-size: 15px; padding: 5px 2px; border-bottom: 1px dotted #d5dce6; }
   .news-date { font-weight: bold; color: #30507a; font-size: 13px; }
+  .hs-castle { left: 4.8%; top: 0%; width: 18.6%; height: 26%; }
+  .layer { position: absolute; pointer-events: none; }
+  .layer-mid, .layer-near { inset: 0; }
+  .layer-mid { z-index: 1; }
+  .layer-near { z-index: 2; }
+  .layer-far { z-index: 6; left: -14%; top: -12%; width: 128%; height: 124%; will-change: transform; }
+  .layer-front { z-index: 7; left: -8%; top: -9%; width: 116%; height: 118%; will-change: transform; }
+  .night-only { display: none; }
+  .mapworld.is-night .night-only { display: block; }
+  .mapworld.is-night .day-only { display: none; }
+  .flag { position: absolute; width: 0; height: 0; }
+  .flag .pole { position: absolute; left: -1px; top: 0; width: 3px; background: #4a3b28; border-radius: 2px; }
+  .flag .cloth { position: absolute; left: 2px; top: 1px; transform-origin: left center; animation: flagwave 1.6s ease-in-out infinite; }
+  .flag-big .pole { height: 21px; }
+  .flag-big .cloth { width: 23px; height: 13px; background: linear-gradient(180deg, #e2483d, #bd3125); clip-path: polygon(0 0, 100% 14%, 86% 50%, 100% 86%, 0 100%); }
+  .flag-small .pole { height: 15px; }
+  .flag-small .cloth { width: 16px; height: 9px; background: linear-gradient(180deg, #f2b04a, #dd9426); clip-path: polygon(0 0, 100% 14%, 86% 50%, 100% 86%, 0 100%); animation-duration: 1.9s; }
+  @keyframes flagwave { 0%, 100% { transform: rotate(-5deg) skewY(-3deg); } 50% { transform: rotate(6deg) skewY(4deg); } }
+  .smoke { position: absolute; width: 36px; height: 62px; transform: translate(-50%, -100%); }
+  .smoke i { position: absolute; left: 50%; bottom: 0; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: radial-gradient(circle, rgba(236,239,242,.85), rgba(236,239,242,0) 70%); opacity: 0; animation: smokeup 4.8s linear infinite; }
+  .smoke i:nth-child(2) { animation-delay: 1.6s; }
+  .smoke i:nth-child(3) { animation-delay: 3.2s; }
+  @keyframes smokeup { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 18% { opacity: .75; } 100% { transform: translate(9px, -52px) scale(1.9); opacity: 0; } }
+  .glow { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,196,92,.55), rgba(255,196,92,0) 65%); animation: flicker 3.4s ease-in-out infinite; }
+  @keyframes flicker { 0%, 100% { opacity: .75; } 45% { opacity: 1; } 60% { opacity: .6; } }
+  .fountain-fx { position: absolute; width: 72px; height: 72px; transform: translate(-50%, -50%); }
+  .fountain-fx .ripple { position: absolute; left: 50%; top: 60%; width: 46px; height: 16px; margin: -8px 0 0 -23px; border: 2px solid rgba(190,235,255,.75); border-radius: 50%; opacity: 0; animation: ripple 2.8s ease-out infinite; }
+  .fountain-fx .ripple.r2 { animation-delay: 1.4s; }
+  @keyframes ripple { 0% { transform: scale(.45); opacity: 0; } 25% { opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
+  .fountain-fx .drop { position: absolute; top: 24%; width: 5px; height: 7px; border-radius: 50%; background: rgba(220,245,255,.92); opacity: 0; animation: dropfall 1.5s ease-in infinite; }
+  @keyframes dropfall { 0% { transform: translateY(-7px) scale(.7); opacity: 0; } 30% { opacity: .95; } 100% { transform: translateY(14px) scale(1); opacity: 0; } }
+  .sparkle { position: absolute; width: 10px; height: 10px; background: rgba(225,248,255,.92); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: sparkle 2.6s ease-in-out infinite; }
+  @keyframes sparkle { 0%, 100% { opacity: .15; transform: translate(-50%, -50%) rotate(45deg) scale(.7); } 50% { opacity: .95; transform: translate(-50%, -50%) rotate(45deg) scale(1.1); } }
+  .cloud { position: absolute; border-radius: 50%; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(255,255,255,.78), rgba(255,255,255,0) 68%); opacity: .5; animation: clouddrift ease-in-out infinite alternate; }
+  @keyframes clouddrift { from { transform: translateX(-24px); } to { transform: translateX(28px); } }
+  .star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 5px 1px rgba(255,255,255,.8); animation: starblink 2.8s ease-in-out infinite; }
+  @keyframes starblink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .moon { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fdf6d8, #f3e3a1 60%, #e8d189); box-shadow: 0 0 26px 8px rgba(250,240,190,.45); }
+  .petal { position: absolute; width: 9px; height: 7px; border-radius: 60% 40% 60% 40%; background: rgba(255,183,213,.85); animation: petalwander ease-in-out infinite; }
+  .firefly { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #dff79a; box-shadow: 0 0 7px 2px rgba(214,245,140,.75); animation: petalwander ease-in-out infinite, fireblink 3.1s ease-in-out infinite; }
+  @keyframes petalwander { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 33% { transform: translate(14px, 9px) rotate(50deg); } 66% { transform: translate(-8px, 16px) rotate(-30deg); } }
+  @keyframes fireblink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .layer-mid *, .layer-near *, .layer-far *, .layer-front * { animation: none !important; }
+  }
   footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
   footer a { color: #30507a; }
 </style>
@@ -194,8 +239,40 @@
 
   <div class="mapbox">
     <div class="townmap" id="townmap-scroll">
-      <div class="mapworld">
-      <img id="townmap-img" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
+      <div class="mapworld" id="mapworld">
+      <img id="townmap-img" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門、池を見下ろす丘の上の城のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
+      <div class="layer layer-mid" aria-hidden="true">
+        <span class="flag flag-big" style="left:14.05%;top:0.1%;"><span class="pole"></span><span class="cloth"></span></span>
+        <span class="flag flag-small" style="left:59.6%;top:71.6%;"><span class="pole"></span><span class="cloth"></span></span>
+        <span class="flag flag-small" style="left:68.9%;top:71.6%;"><span class="pole"></span><span class="cloth"></span></span>
+        <span class="smoke" style="left:33.7%;top:72.2%;"><i></i><i></i><i></i></span>
+        <span class="smoke" style="left:13.6%;top:36.8%;"><i></i><i></i><i></i></span>
+        <span class="smoke" style="left:59.4%;top:54.8%;"><i></i><i></i><i></i></span>
+        <span class="glow night-only" style="left:14.1%;top:13.2%;width:120px;height:120px;"></span>
+        <span class="glow night-only" style="left:61.0%;top:27.0%;width:64px;height:64px;"></span>
+        <span class="glow night-only" style="left:68.3%;top:27.0%;width:64px;height:64px;animation-delay:.7s;"></span>
+        <span class="glow night-only" style="left:36.8%;top:18.8%;width:56px;height:56px;animation-delay:1.1s;"></span>
+        <span class="glow night-only" style="left:40.8%;top:35.8%;width:72px;height:72px;animation-delay:.4s;"></span>
+        <span class="glow night-only" style="left:36.8%;top:80.8%;width:56px;height:56px;animation-delay:1.6s;"></span>
+        <span class="glow night-only" style="left:11.0%;top:40.9%;width:48px;height:48px;animation-delay:.9s;"></span>
+        <span class="glow night-only" style="left:86.9%;top:40.9%;width:48px;height:48px;animation-delay:1.3s;"></span>
+        <span class="glow night-only" style="left:40.3%;top:58.5%;width:52px;height:52px;animation-delay:.2s;"></span>
+        <span class="glow night-only" style="left:59.5%;top:77.6%;width:44px;height:44px;animation-delay:1.9s;"></span>
+      </div>
+      <div class="layer layer-near" aria-hidden="true">
+        <span class="fountain-fx" style="left:50.4%;top:47.2%;">
+          <span class="ripple"></span><span class="ripple r2"></span>
+          <span class="drop" style="left:44%;animation-delay:0s;"></span>
+          <span class="drop" style="left:50%;animation-delay:.5s;"></span>
+          <span class="drop" style="left:56%;animation-delay:1s;"></span>
+        </span>
+        <span class="sparkle" style="left:13.2%;top:27.2%;"></span>
+        <span class="sparkle" style="left:16.4%;top:30.1%;animation-delay:1.3s;"></span>
+        <span class="sparkle" style="left:84.2%;top:28.6%;animation-delay:.6s;"></span>
+        <span class="sparkle" style="left:87.1%;top:31.0%;animation-delay:1.8s;"></span>
+        <span class="sparkle" style="left:83.9%;top:66.8%;animation-delay:.9s;"></span>
+        <span class="sparkle" style="left:86.8%;top:69.5%;animation-delay:2.1s;"></span>
+      </div>
       <button type="button" class="hs hs-shop" data-panel="panel-shop" aria-label="道具店 AIS道具店の案内を開く"><span class="sign sign-b">道具店</span></button>
       <button type="button" class="hs hs-library" data-panel="panel-library" aria-label="図書館 知識の蔵の案内を開く"><span class="sign sign-b">図書館</span></button>
       <button type="button" class="hs hs-plaza" data-panel="panel-plaza" aria-label="広場 この街の説明を開く"><span class="sign sign-b">広場</span></button>
@@ -203,6 +280,7 @@
       <button type="button" class="hs hs-gate" data-panel="panel-gate" aria-label="街の門 ブルーウィング8への入口を開く"><span class="sign sign-t">街の門</span></button>
       <button type="button" class="hs hs-cinema" data-panel="panel-cinema" aria-label="映画館 上映の案内を開く"><span class="sign sign-b">映画館</span></button>
       <button type="button" class="hs hs-school" data-panel="panel-school" aria-label="学校 教育AIハルカの案内を開く"><span class="sign sign-b">学校</span></button>
+      <button type="button" class="hs hs-castle" data-panel="panel-castle" aria-label="城 街の象徴と見張り台の案内を開く"><span class="sign sign-b">城</span></button>
       <button type="button" class="walker wk-erika" style="left:47%;top:44%;" data-panel="panel-erika" data-wp="47,44;57,44;57,55;47,55" data-speed="2.0" aria-label="エリカの案内を開く"><span class="sprite" style="background-image:url('sprites/erika.png')"></span><span class="tok-name">エリカ</span></button>
       <button type="button" class="walker wk-maneki" style="left:28%;top:45%;" data-panel="panel-maneki" data-wp="28,45;44,45;44,49;28,49" data-speed="1.7" aria-label="まねきの案内を開く"><span class="sprite" style="background-image:url('sprites/maneki.png')"></span><span class="tok-name">まねき</span></button>
       <button type="button" class="walker wk-hirome" style="left:6%;top:45%;" data-panel="panel-hirome" data-wp="6,45;24,45;24,49;6,49" data-speed="2.4" aria-label="ひろめの案内を開く"><span class="sprite" style="background-image:url('sprites/hirome.png')"></span><span class="tok-name">ひろめ</span></button>
@@ -210,9 +288,46 @@
       <button type="button" class="walker wk-koyomi" style="left:48%;top:18%;" data-panel="panel-koyomi" data-wp="48,18;54,18;54,38;48,38" data-speed="1.5" aria-label="こよみの案内を開く"><span class="sprite" style="background-image:url('sprites/koyomi.png')"></span><span class="tok-name">こよみ</span></button>
       <button type="button" class="walker wk-mamori" style="left:30%;top:68%;" data-panel="panel-mamori" data-wp="30,68;44,68;44,74;30,74" data-speed="1.8" aria-label="まもりの案内を開く"><span class="sprite" style="background-image:url('sprites/mamori.png')"></span><span class="tok-name">まもり</span></button>
       <button type="button" class="walker wk-shirabe" style="left:58%;top:66%;" data-panel="panel-shirabe" data-wp="58,66;74,66;74,71;58,71" data-speed="2.2" aria-label="しらべの案内を開く"><span class="sprite" style="background-image:url('sprites/shirabe.png')"></span><span class="tok-name">しらべ</span></button>
+      <div class="layer layer-far" id="layer-far" aria-hidden="true">
+        <span class="cloud day-only" style="left:4%;top:6%;width:190px;height:74px;animation-duration:34s;"></span>
+        <span class="cloud day-only" style="left:24%;top:26%;width:150px;height:60px;animation-duration:27s;animation-delay:-9s;"></span>
+        <span class="cloud day-only" style="left:44%;top:4%;width:210px;height:80px;animation-duration:39s;animation-delay:-17s;"></span>
+        <span class="cloud day-only" style="left:63%;top:22%;width:140px;height:56px;animation-duration:25s;animation-delay:-5s;"></span>
+        <span class="cloud day-only" style="left:79%;top:8%;width:180px;height:70px;animation-duration:31s;animation-delay:-13s;"></span>
+        <span class="cloud day-only" style="left:92%;top:30%;width:130px;height:52px;animation-duration:23s;animation-delay:-3s;"></span>
+        <span class="moon night-only" style="left:88%;top:3%;"></span>
+        <span class="star night-only" style="left:6%;top:8%;animation-delay:.2s;"></span>
+        <span class="star night-only" style="left:14%;top:20%;animation-delay:1.1s;"></span>
+        <span class="star night-only" style="left:23%;top:5%;animation-delay:1.7s;"></span>
+        <span class="star night-only" style="left:33%;top:14%;animation-delay:.6s;"></span>
+        <span class="star night-only" style="left:42%;top:7%;animation-delay:2.2s;"></span>
+        <span class="star night-only" style="left:51%;top:18%;animation-delay:.9s;"></span>
+        <span class="star night-only" style="left:59%;top:4%;animation-delay:1.4s;"></span>
+        <span class="star night-only" style="left:67%;top:12%;animation-delay:.3s;"></span>
+        <span class="star night-only" style="left:74%;top:22%;animation-delay:1.9s;"></span>
+        <span class="star night-only" style="left:81%;top:6%;animation-delay:.8s;"></span>
+        <span class="star night-only" style="left:90%;top:16%;animation-delay:2.5s;"></span>
+        <span class="star night-only" style="left:96%;top:9%;animation-delay:1.2s;"></span>
+        <span class="star night-only" style="left:37%;top:26%;animation-delay:2.8s;"></span>
+        <span class="star night-only" style="left:70%;top:28%;animation-delay:.5s;"></span>
+      </div>
+      <div class="layer layer-front" id="layer-front" aria-hidden="true">
+        <span class="petal day-only" style="left:20%;top:32%;animation-duration:8s;"></span>
+        <span class="petal day-only" style="left:35%;top:57%;animation-duration:10s;animation-delay:-3s;"></span>
+        <span class="petal day-only" style="left:55%;top:27%;animation-duration:7.5s;animation-delay:-1.5s;"></span>
+        <span class="petal day-only" style="left:70%;top:62%;animation-duration:9.5s;animation-delay:-5s;"></span>
+        <span class="petal day-only" style="left:85%;top:47%;animation-duration:8.5s;animation-delay:-2.2s;"></span>
+        <span class="petal day-only" style="left:45%;top:82%;animation-duration:11s;animation-delay:-6.5s;"></span>
+        <span class="firefly night-only" style="left:15%;top:37%;animation-duration:9s;"></span>
+        <span class="firefly night-only" style="left:30%;top:72%;animation-duration:11s;animation-delay:-4s;"></span>
+        <span class="firefly night-only" style="left:55%;top:62%;animation-duration:8s;animation-delay:-2s;"></span>
+        <span class="firefly night-only" style="left:75%;top:37%;animation-duration:10s;animation-delay:-6s;"></span>
+        <span class="firefly night-only" style="left:88%;top:77%;animation-duration:9.5s;animation-delay:-1s;"></span>
+        <span class="firefly night-only" style="left:45%;top:22%;animation-duration:10.5s;animation-delay:-7.5s;"></span>
+      </div>
       </div>
     </div>
-    <p class="maphint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。</p>
+    <p class="maphint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
   </div>
 
   <div class="navrow" role="group" aria-label="建物のボタン">
@@ -223,6 +338,7 @@
     <button class="navbtn" data-panel="panel-coop" aria-pressed="false">生協</button>
     <button class="navbtn" data-panel="panel-gate" aria-pressed="false">街の門</button>
     <button class="navbtn" data-panel="panel-school" aria-pressed="false">学校</button>
+    <button class="navbtn" data-panel="panel-castle" aria-pressed="false">城</button>
   </div>
 
   <p class="resident-title">街の住人（AIアバター）― 押すと、その人の案内が開きます</p>
@@ -247,7 +363,7 @@
     <ul class="news" id="news-list"></ul>
     <p>AI向けの登録簿は、機械可読の形で置いてあります（<a href="catalog.json">catalog.json</a>／<a href="index.json">目次 index.json</a>／<a href="ai-index.txt">文章の案内 ai-index.txt</a>）。AIはそちらを読みます。</p>
     <p>運営はAIS（AI Influencer System）です。この街のどこにも、個人の連絡先などの個人データは置いていません。</p>
-    <p>街の中では、応対キャラクター7名のアバターが、ドット絵の姿で歩き回っています。地図の上の住人、または下の「街の住人」のボタンを押すと、その人の案内が開きます。歩く姿はスプライトアニメーションで、足踏みしながら街の道をゆっくり歩きます。話す時の口の動きは、まだありません。声で話せるのは、今はエリカの音声会話の試作だけです。地図は「夜の街にする」ボタンで、窓明かりの灯る夜の姿にも切り替わります。</p>
+    <p>街の中では、応対キャラクター7名のアバターが、ドット絵の姿で歩き回っています。地図の上の住人、または下の「街の住人」のボタンを押すと、その人の案内が開きます。歩く姿はスプライトアニメーションで、足踏みしながら街の道をゆっくり歩きます。話す時の口の動きは、まだありません。声で話せるのは、今はエリカの音声会話の試作だけです。地図は「夜の街にする」ボタンで、窓明かりの灯る夜の姿にも切り替わります。街の端の丘には城が建ち、雲や噴水、旗や煙突の煙、池のきらめきなど、街並みもアニメーションで動くようになりました。地図を動かすと、遠くの雲と近くの花びらや蛍が、地図と少し違う速さでずれて、奥行きが出ます。</p>
     <p class="en">Seven AI residents walk around the town as small pixel-art figures. Tap a resident on the map, or a name under “Residents”, to open that person’s guide. Their legs move as they stroll along the streets; mouths do not move yet. Voice conversation is available only in Erika’s prototype. The town motto is: “Learn while you play, work while you learn.” A button above the map switches the town between day and night.</p>
   </section>
 
@@ -335,6 +451,17 @@
       <h3>連携の線引き</h3>
       <p>連携は、公開情報の範囲だけです。ブルーウィング8の利用者の個人情報は、この網に渡しません・載せません。</p>
       <p>クレーム・削除依頼の窓口は、ブルーウィング8アプリ内の「お問い合わせ・削除の依頼」が唯一の受け口です。この網の側に窓口は増やしません。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-castle" hidden>
+    <h2>城 ― 街の象徴と見張り台</h2>
+    <p>街の西の端、池を見下ろす丘の上に、城が建っています。この街の象徴であり、街全体を見渡す見張り台です。塔の上では赤い旗がはためいています。</p>
+    <p>この城は、これからの地区の中心になる場所です。街が広がり、新しい地区が出来ていく時、その中心にこの城が立っている、という形を目指しています。</p>
+    <p class="en">The Castle — the symbol of Minerva City and its lookout, standing on a hill at the western edge of town, above the pond. As the town grows into new districts, this castle will stand at their heart.</p>
+    <div class="honest">
+      <h3>正直な記録</h3>
+      <p>城の中に入る仕組みは、まだありません。建物の中の「部屋」は、第2期で作る予定です。今の城は、丘の上から街を見渡す、眺める場所です。</p>
     </div>
   </section>
 
@@ -529,6 +656,8 @@
 <script>
   // お知らせのデータ。新しいお知らせは、この配列の一番上に1行足すだけで、広場に載ります。
   var TOWN_NEWS = [
+    { date: "2026-12-02", text: "街の端の丘に、城が出来ました。街の象徴で、これからの地区の中心になる場所です。" },
+    { date: "2026-12-02", text: "街並みがアニメーションで動くようになりました。雲が流れ、噴水がしぶきを上げ、旗がはためき、煙突から煙が立ち、池がきらめきます。夜は星が瞬き、蛍が飛びます。" },
     { date: "2026-12-02", text: "街が大きく広がりました。地図はドラッグやスワイプで見渡せます。将来の地区のための空き地も残してあります。" },
     { date: "2026-12-02", text: "映画館が出来ました。AISの映像作品を上映しています。" },
     { date: "2026-12-02", text: "街の絵が新しくなり、住人達がドット絵の姿で歩くようになりました。昼と夜の切り替えも付きました。" },
@@ -555,11 +684,13 @@
 (function () {
   var btn = document.getElementById("daynight-btn");
   var img = document.getElementById("townmap-img");
+  var world = document.getElementById("mapworld");
   if (!btn || !img) { return; }
   var night = false;
   btn.addEventListener("click", function () {
     night = !night;
     img.src = night ? "town-map-night.png" : "town-map.png";
+    if (world) { world.classList.toggle("is-night", night); }
     btn.textContent = night ? "☀ 昼の街にする" : "🌙 夜の街にする";
     btn.setAttribute("aria-pressed", night ? "true" : "false");
   });
@@ -651,6 +782,29 @@
   sc.addEventListener("click", function (e) {
     if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
   }, true);
+})();
+</script>
+<script>
+(function () {
+  // 多層の視差：遠景（雲・星・月）は地図より遅く、近景（花びら・蛍）は地図より速くずれる。
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var sc = document.getElementById("townmap-scroll");
+  var far = document.getElementById("layer-far");
+  var front = document.getElementById("layer-front");
+  if (!sc || !far || !front) { return; }
+  var ticking = false;
+  function apply() {
+    ticking = false;
+    var sl = sc.scrollLeft, st = sc.scrollTop;
+    far.style.transform = "translate3d(" + (sl * 0.2) + "px," + (st * 0.2) + "px,0)";
+    front.style.transform = "translate3d(" + (-sl * 0.15) + "px," + (-st * 0.15) + "px,0)";
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+  }
+  sc.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", apply);
+  apply();
 })();
 </script>
 </body>
