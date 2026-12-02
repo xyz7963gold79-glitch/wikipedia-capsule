@@ -217,6 +217,61 @@
   @media (prefers-reduced-motion: reduce) {
     .layer-mid *, .layer-near *, .layer-far *, .layer-front * { animation: none !important; }
   }
+
+  .bubble {
+    position: absolute; left: 50%; bottom: 97%; transform: translateX(-50%) translateY(4px);
+    background: #ffffff; color: #1d2733; border: 2px solid #30507a; border-radius: 10px;
+    font-size: 11px; font-weight: bold; line-height: 1.45; padding: 3px 8px;
+    width: max-content; max-width: 150px; white-space: normal; text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,.3); opacity: 0; transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none; z-index: 5;
+  }
+  .bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+    border: 4px solid transparent; border-top: 6px solid #30507a; border-bottom: 0;
+  }
+  .bubble.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .roomview { border: 2px solid #30507a; border-radius: 10px; overflow: hidden; margin: 8px 0 10px; }
+  .roomview svg { display: block; width: 100%; height: auto; }
+  .roomcap { font-size: 14px; font-weight: bold; color: #30507a; margin: 8px 0 0; }
+  .strollbar { margin: 0 0 12px; }
+  .cdot { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 2px #30507a; cursor: pointer; margin: 4px 3px; vertical-align: middle; padding: 0; }
+  .cdot[aria-pressed="true"] { box-shadow: 0 0 0 4px #ff8c1a; }
+  .gshape { font-size: 14px; font-weight: bold; padding: 7px 12px; border-radius: 999px; cursor: pointer; background: #ffffff; color: #30507a; border: 2px solid #30507a; margin: 4px 3px; min-height: 40px; }
+  .gshape[aria-pressed="true"] { background: #30507a; color: #ffffff; }
+  .guest {
+    position: absolute; z-index: 4; width: 3.6%; min-width: 34px; max-width: 62px; aspect-ratio: 1 / 1;
+    transform: translate(-50%, -88%); pointer-events: none;
+  }
+  .guest .gbody {
+    display: block; width: 100%; height: 100%; background: #30507a; border-radius: 50%;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), inset 0 5px 0 rgba(255,255,255,.22);
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.35));
+    animation: guestbob .36s ease-in-out infinite alternate;
+  }
+  .guest .gname {
+    position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+    background: #30507a; color: #fff; border-radius: 7px; padding: 0 6px;
+    font-size: 11px; font-weight: bold; line-height: 1.5; white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  @keyframes guestbob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  .guest.idle .gbody { animation: none; }
+  .season-layer { z-index: 8; inset: 0; overflow: hidden; }
+  .season-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .snow { position: absolute; top: -12px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 0 4px rgba(255,255,255,.8); animation: snowfall linear infinite; }
+  @keyframes snowfall {
+    0% { transform: translate3d(0, -16px, 0); }
+    25% { transform: translate3d(10px, 230px, 0); }
+    50% { transform: translate3d(-8px, 460px, 0); }
+    75% { transform: translate3d(12px, 690px, 0); }
+    100% { transform: translate3d(0, 920px, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble { transition: none; }
+    .guest .gbody { animation: none; }
+    .season-layer * { animation: none !important; }
+  }
   footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
   footer a { color: #30507a; }
 </style>
@@ -236,6 +291,15 @@
     <p class="bgm-note">街のテーマ（オリジナル曲）が、控えめな音量で繰り返し流れます。もう一度押すと止まります。「夜の街にする」を押すと、窓明かりの灯る夜の地図に切り替わります。</p>
     <audio id="bgm-audio" src="bgm-town.mp3" loop preload="none"></audio>
   </div>
+  <div class="strollbar">
+    <button type="button" id="stroll-btn" class="bgm-btn" aria-pressed="false">🚶 散歩する</button>
+    <span id="stroll-opts" hidden>
+      <span class="bgm-note">色：</span><button type="button" class="cdot" data-gcolor="#30507a" style="background:#30507a" aria-pressed="true" aria-label="青"></button><button type="button" class="cdot" data-gcolor="#d84a3d" style="background:#d84a3d" aria-pressed="false" aria-label="赤"></button><button type="button" class="cdot" data-gcolor="#2e9e5b" style="background:#2e9e5b" aria-pressed="false" aria-label="緑"></button><button type="button" class="cdot" data-gcolor="#e0a81c" style="background:#e0a81c" aria-pressed="false" aria-label="黄"></button><button type="button" class="cdot" data-gcolor="#7a5fb0" style="background:#7a5fb0" aria-pressed="false" aria-label="紫"></button>
+      <span class="bgm-note">形：</span><button type="button" class="gshape" data-gshape="maru" aria-pressed="true">まる</button><button type="button" class="gshape" data-gshape="shikaku" aria-pressed="false">しかく</button><button type="button" class="gshape" data-gshape="sankaku" aria-pressed="false">さんかく</button>
+    </span>
+    <p class="bgm-note">「散歩する」を押すと、あなたの分身（アバター）が広場に現れます。地図の歩きたい場所を押すと、そこまで歩きます。色と形は選べます。もう一度押すと散歩を終えます。</p>
+  </div>
+
 
   <div class="mapbox">
     <div class="townmap" id="townmap-scroll">
@@ -281,13 +345,13 @@
       <button type="button" class="hs hs-cinema" data-panel="panel-cinema" aria-label="映画館 上映の案内を開く"><span class="sign sign-b">映画館</span></button>
       <button type="button" class="hs hs-school" data-panel="panel-school" aria-label="学校 教育AIハルカの案内を開く"><span class="sign sign-b">学校</span></button>
       <button type="button" class="hs hs-castle" data-panel="panel-castle" aria-label="城 街の象徴と見張り台の案内を開く"><span class="sign sign-b">城</span></button>
-      <button type="button" class="walker wk-erika" style="left:47%;top:44%;" data-panel="panel-erika" data-wp="47,44;57,44;57,55;47,55" data-speed="2.0" aria-label="エリカの案内を開く"><span class="sprite" style="background-image:url('sprites/erika.png')"></span><span class="tok-name">エリカ</span></button>
-      <button type="button" class="walker wk-maneki" style="left:28%;top:45%;" data-panel="panel-maneki" data-wp="28,45;44,45;44,49;28,49" data-speed="1.7" aria-label="まねきの案内を開く"><span class="sprite" style="background-image:url('sprites/maneki.png')"></span><span class="tok-name">まねき</span></button>
-      <button type="button" class="walker wk-hirome" style="left:6%;top:45%;" data-panel="panel-hirome" data-wp="6,45;24,45;24,49;6,49" data-speed="2.4" aria-label="ひろめの案内を開く"><span class="sprite" style="background-image:url('sprites/hirome.png')"></span><span class="tok-name">ひろめ</span></button>
-      <button type="button" class="walker wk-tsutae" style="left:76%;top:45%;" data-panel="panel-tsutae" data-wp="76,45;93,45;93,49;76,49" data-speed="1.6" aria-label="つたえの案内を開く"><span class="sprite" style="background-image:url('sprites/tsutae.png')"></span><span class="tok-name">つたえ</span></button>
-      <button type="button" class="walker wk-koyomi" style="left:48%;top:18%;" data-panel="panel-koyomi" data-wp="48,18;54,18;54,38;48,38" data-speed="1.5" aria-label="こよみの案内を開く"><span class="sprite" style="background-image:url('sprites/koyomi.png')"></span><span class="tok-name">こよみ</span></button>
-      <button type="button" class="walker wk-mamori" style="left:30%;top:68%;" data-panel="panel-mamori" data-wp="30,68;44,68;44,74;30,74" data-speed="1.8" aria-label="まもりの案内を開く"><span class="sprite" style="background-image:url('sprites/mamori.png')"></span><span class="tok-name">まもり</span></button>
-      <button type="button" class="walker wk-shirabe" style="left:58%;top:66%;" data-panel="panel-shirabe" data-wp="58,66;74,66;74,71;58,71" data-speed="2.2" aria-label="しらべの案内を開く"><span class="sprite" style="background-image:url('sprites/shirabe.png')"></span><span class="tok-name">しらべ</span></button>
+      <button type="button" class="walker wk-erika" style="left:47%;top:44%;" data-panel="panel-erika" data-wp="47,44;57,44;57,55;47,55" data-speed="2.0" aria-label="エリカの案内を開く"><span class="sprite" style="background-image:url('sprites/erika.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">エリカ</span></button>
+      <button type="button" class="walker wk-maneki" style="left:28%;top:45%;" data-panel="panel-maneki" data-wp="28,45;44,45;44,49;28,49" data-speed="1.7" aria-label="まねきの案内を開く"><span class="sprite" style="background-image:url('sprites/maneki.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">まねき</span></button>
+      <button type="button" class="walker wk-hirome" style="left:6%;top:45%;" data-panel="panel-hirome" data-wp="6,45;24,45;24,49;6,49" data-speed="2.4" aria-label="ひろめの案内を開く"><span class="sprite" style="background-image:url('sprites/hirome.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">ひろめ</span></button>
+      <button type="button" class="walker wk-tsutae" style="left:76%;top:45%;" data-panel="panel-tsutae" data-wp="76,45;93,45;93,49;76,49" data-speed="1.6" aria-label="つたえの案内を開く"><span class="sprite" style="background-image:url('sprites/tsutae.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">つたえ</span></button>
+      <button type="button" class="walker wk-koyomi" style="left:48%;top:18%;" data-panel="panel-koyomi" data-wp="48,18;54,18;54,38;48,38" data-speed="1.5" aria-label="こよみの案内を開く"><span class="sprite" style="background-image:url('sprites/koyomi.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">こよみ</span></button>
+      <button type="button" class="walker wk-mamori" style="left:30%;top:68%;" data-panel="panel-mamori" data-wp="30,68;44,68;44,74;30,74" data-speed="1.8" aria-label="まもりの案内を開く"><span class="sprite" style="background-image:url('sprites/mamori.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">まもり</span></button>
+      <button type="button" class="walker wk-shirabe" style="left:58%;top:66%;" data-panel="panel-shirabe" data-wp="58,66;74,66;74,71;58,71" data-speed="2.2" aria-label="しらべの案内を開く"><span class="sprite" style="background-image:url('sprites/shirabe.png')"></span><span class="bubble" aria-hidden="true"></span><span class="tok-name">しらべ</span></button>
       <div class="layer layer-far" id="layer-far" aria-hidden="true">
         <span class="cloud day-only" style="left:4%;top:6%;width:190px;height:74px;animation-duration:34s;"></span>
         <span class="cloud day-only" style="left:24%;top:26%;width:150px;height:60px;animation-duration:27s;animation-delay:-9s;"></span>
@@ -325,6 +389,10 @@
         <span class="firefly night-only" style="left:88%;top:77%;animation-duration:9.5s;animation-delay:-1s;"></span>
         <span class="firefly night-only" style="left:45%;top:22%;animation-duration:10.5s;animation-delay:-7.5s;"></span>
       </div>
+      <div class="guest idle" id="guest-avatar" hidden><span class="gbody" id="guest-body"></span><span class="gname">あなた</span></div>
+      <div class="layer season-layer" id="season-layer" data-season="winter" aria-hidden="true">
+        <svg viewBox="0 0 1680 840" preserveAspectRatio="none"><circle cx="150" cy="26" r="5" fill="#e2483d" opacity="0.95"/><circle cx="172" cy="32" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="194" cy="36" r="5" fill="#43b08c" opacity="0.95"/><circle cx="216" cy="39" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="238" cy="41" r="5" fill="#f58a76" opacity="0.95"/><circle cx="260" cy="42" r="5" fill="#e2483d" opacity="0.95"/><circle cx="282" cy="41" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="304" cy="39" r="5" fill="#43b08c" opacity="0.95"/><circle cx="326" cy="36" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="348" cy="32" r="5" fill="#f58a76" opacity="0.95"/><circle cx="370" cy="26" r="5" fill="#e2483d" opacity="0.95"/><circle cx="545" cy="64" r="5" fill="#e2483d" opacity="0.95"/><circle cx="559" cy="70" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="573" cy="74" r="5" fill="#43b08c" opacity="0.95"/><circle cx="587" cy="77" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="601" cy="79" r="5" fill="#f58a76" opacity="0.95"/><circle cx="615" cy="80" r="5" fill="#e2483d" opacity="0.95"/><circle cx="629" cy="79" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="643" cy="77" r="5" fill="#43b08c" opacity="0.95"/><circle cx="657" cy="74" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="671" cy="70" r="5" fill="#f58a76" opacity="0.95"/><circle cx="685" cy="64" r="5" fill="#e2483d" opacity="0.95"/><circle cx="975" cy="48" r="5" fill="#e2483d" opacity="0.95"/><circle cx="1002" cy="55" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="1029" cy="61" r="5" fill="#43b08c" opacity="0.95"/><circle cx="1056" cy="65" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="1083" cy="67" r="5" fill="#f58a76" opacity="0.95"/><circle cx="1110" cy="68" r="5" fill="#e2483d" opacity="0.95"/><circle cx="1137" cy="67" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="1164" cy="65" r="5" fill="#43b08c" opacity="0.95"/><circle cx="1191" cy="61" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="1218" cy="55" r="5" fill="#f58a76" opacity="0.95"/><circle cx="1245" cy="48" r="5" fill="#e2483d" opacity="0.95"/><circle cx="655" cy="222" r="5" fill="#e2483d" opacity="0.95"/><circle cx="669" cy="227" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="683" cy="230" r="5" fill="#43b08c" opacity="0.95"/><circle cx="697" cy="233" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="711" cy="234" r="5" fill="#f58a76" opacity="0.95"/><circle cx="725" cy="235" r="5" fill="#e2483d" opacity="0.95"/><circle cx="739" cy="234" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="753" cy="233" r="5" fill="#43b08c" opacity="0.95"/><circle cx="767" cy="230" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="781" cy="227" r="5" fill="#f58a76" opacity="0.95"/><circle cx="795" cy="222" r="5" fill="#e2483d" opacity="0.95"/><circle cx="655" cy="414" r="5" fill="#e2483d" opacity="0.95"/><circle cx="667" cy="418" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="679" cy="422" r="5" fill="#43b08c" opacity="0.95"/><circle cx="691" cy="424" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="703" cy="426" r="5" fill="#f58a76" opacity="0.95"/><circle cx="715" cy="426" r="5" fill="#e2483d" opacity="0.95"/><circle cx="727" cy="426" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="739" cy="424" r="5" fill="#43b08c" opacity="0.95"/><circle cx="751" cy="422" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="763" cy="418" r="5" fill="#f58a76" opacity="0.95"/><circle cx="775" cy="414" r="5" fill="#e2483d" opacity="0.95"/><circle cx="545" cy="596" r="5" fill="#e2483d" opacity="0.95"/><circle cx="569" cy="602" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="593" cy="606" r="5" fill="#43b08c" opacity="0.95"/><circle cx="617" cy="609" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="641" cy="611" r="5" fill="#f58a76" opacity="0.95"/><circle cx="665" cy="612" r="5" fill="#e2483d" opacity="0.95"/><circle cx="689" cy="611" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="713" cy="609" r="5" fill="#43b08c" opacity="0.95"/><circle cx="737" cy="606" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="761" cy="602" r="5" fill="#f58a76" opacity="0.95"/><circle cx="785" cy="596" r="5" fill="#e2483d" opacity="0.95"/><circle cx="995" cy="600" r="5" fill="#e2483d" opacity="0.95"/><circle cx="1022" cy="606" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="1048" cy="610" r="5" fill="#43b08c" opacity="0.95"/><circle cx="1074" cy="613" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="1101" cy="615" r="5" fill="#f58a76" opacity="0.95"/><circle cx="1128" cy="616" r="5" fill="#e2483d" opacity="0.95"/><circle cx="1154" cy="615" r="5" fill="#f2b04a" opacity="0.95"/><circle cx="1180" cy="613" r="5" fill="#43b08c" opacity="0.95"/><circle cx="1207" cy="610" r="5" fill="#4aa3d8" opacity="0.95"/><circle cx="1234" cy="606" r="5" fill="#f58a76" opacity="0.95"/><circle cx="1260" cy="600" r="5" fill="#e2483d" opacity="0.95"/></svg><span class="snow" style="left:88%;width:7px;height:7px;animation-duration:12s;animation-delay:-8s;"></span><span class="snow" style="left:40%;width:7px;height:7px;animation-duration:8s;animation-delay:-3s;"></span><span class="snow" style="left:22%;width:7px;height:7px;animation-duration:12s;animation-delay:-7s;"></span><span class="snow" style="left:4%;width:7px;height:7px;animation-duration:8s;animation-delay:-5s;"></span><span class="snow" style="left:33%;width:7px;height:7px;animation-duration:12s;animation-delay:-11s;"></span><span class="snow" style="left:14%;width:7px;height:7px;animation-duration:8s;animation-delay:-13s;"></span><span class="snow" style="left:37%;width:7px;height:7px;animation-duration:12s;animation-delay:0s;"></span><span class="snow" style="left:86%;width:7px;height:7px;animation-duration:8s;animation-delay:-13s;"></span><span class="snow" style="left:26%;width:7px;height:7px;animation-duration:12s;animation-delay:-9s;"></span><span class="snow" style="left:31%;width:7px;height:7px;animation-duration:8s;animation-delay:-14s;"></span><span class="snow" style="left:54%;width:7px;height:7px;animation-duration:12s;animation-delay:-9s;"></span><span class="snow" style="left:34%;width:7px;height:7px;animation-duration:8s;animation-delay:-11s;"></span><span class="snow" style="left:82%;width:7px;height:7px;animation-duration:12s;animation-delay:-12s;"></span><span class="snow" style="left:14%;width:7px;height:7px;animation-duration:8s;animation-delay:0s;"></span><span class="snow" style="left:88%;width:7px;height:7px;animation-duration:12s;animation-delay:-2s;"></span><span class="snow" style="left:42%;width:7px;height:7px;animation-duration:8s;animation-delay:-2s;"></span><span class="snow" style="left:27%;width:7px;height:7px;animation-duration:12s;animation-delay:-2s;"></span><span class="snow" style="left:12%;width:7px;height:7px;animation-duration:8s;animation-delay:-2s;"></span><span class="snow" style="left:68%;width:7px;height:7px;animation-duration:12s;animation-delay:-12s;"></span><span class="snow" style="left:67%;width:7px;height:7px;animation-duration:8s;animation-delay:-7s;"></span><span class="snow" style="left:87%;width:7px;height:7px;animation-duration:12s;animation-delay:-10s;"></span><span class="snow" style="left:26%;width:7px;height:7px;animation-duration:8s;animation-delay:-11s;"></span>
+      </div>
       </div>
     </div>
     <p class="maphint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
@@ -356,19 +424,22 @@
     <h2>広場 ― この街について</h2>
     <p class="motto-panel">街の標語：「遊びながら学べ、学びながら働け」</p>
     <p>この街は、AI向けネットワークの第1段（登録簿）の、人間向けの案内ページです。各種AIが道具やサービスを探す時に当たる公開の情報網を、AISが作り始めました。</p>
-    <p>今あるのは、登録簿（道具の一覧）と、この案内ページです。掲示板と質問箱は第2段、外部の参加受付は第3段で、それぞれ準備が出来てから開きます。</p>
-    <p class="en">The Plaza — about this town. What exists now is the registry (the list of tools) and this guide page. A bulletin board and a question box come in stage 2, and registration for outside participants in stage 3.</p>
+    <p>第2期に入りました。建物の中に入れる「部屋」、住人の吹き出し会話、訪れた人の散歩、季節の飾り（今は冬）が付きました。掲示板と質問箱は、土台（ブルーウィング8とは別のサーバーとDB）の準備が出来た所で、公開は動作確認が取れてからにします。外部の参加受付は第3段で開きます。</p>
+    <p class="en">The Plaza — about this town. Phase 2 has begun: buildings now have rooms you can enter, residents chat in speech bubbles, visitors can stroll the town as a small avatar, and seasonal decorations (winter, for now) are up. The bulletin board and question box have their foundation (a separate server and database) ready; they open once operation is verified. Registration for outside participants comes in stage 3.</p>
     <h3 class="news-title">お知らせ</h3>
     <!-- お知らせは、このページの末尾のスクリプトにある TOWN_NEWS に1行足すだけで載ります（新しい物を一番上に）。 -->
     <ul class="news" id="news-list"></ul>
     <p>AI向けの登録簿は、機械可読の形で置いてあります（<a href="catalog.json">catalog.json</a>／<a href="index.json">目次 index.json</a>／<a href="ai-index.txt">文章の案内 ai-index.txt</a>）。AIはそちらを読みます。</p>
     <p>運営はAIS（AI Influencer System）です。この街のどこにも、個人の連絡先などの個人データは置いていません。</p>
-    <p>街の中では、応対キャラクター7名のアバターが、ドット絵の姿で歩き回っています。地図の上の住人、または下の「街の住人」のボタンを押すと、その人の案内が開きます。歩く姿はスプライトアニメーションで、足踏みしながら街の道をゆっくり歩きます。話す時の口の動きは、まだありません。声で話せるのは、今はエリカの音声会話の試作だけです。地図は「夜の街にする」ボタンで、窓明かりの灯る夜の姿にも切り替わります。街の端の丘には城が建ち、雲や噴水、旗や煙突の煙、池のきらめきなど、街並みもアニメーションで動くようになりました。地図を動かすと、遠くの雲と近くの花びらや蛍が、地図と少し違う速さでずれて、奥行きが出ます。</p>
+    <p>街の中では、応対キャラクター7名のアバターが、ドット絵の姿で歩き回っています。地図の上の住人、または下の「街の住人」のボタンを押すと、その人の案内が開きます。歩く姿はスプライトアニメーションで、足踏みしながら街の道をゆっくり歩きます。話す時の口の動きは、まだありません。声で話せるのは、今はエリカの音声会話の試作だけです。地図は「夜の街にする」ボタンで、窓明かりの灯る夜の姿にも切り替わります。街の端の丘には城が建ち、雲や噴水、旗や煙突の煙、池のきらめきなど、街並みもアニメーションで動くようになりました。住人は時々、吹き出しで短い言葉を話します。今は冬の飾りの季節で、建物に明かりの飾りが付き、雪が静かに降っています。地図を動かすと、遠くの雲と近くの花びらや蛍が、地図と少し違う速さでずれて、奥行きが出ます。</p>
     <p class="en">Seven AI residents walk around the town as small pixel-art figures. Tap a resident on the map, or a name under “Residents”, to open that person’s guide. Their legs move as they stroll along the streets; mouths do not move yet. Voice conversation is available only in Erika’s prototype. The town motto is: “Learn while you play, work while you learn.” A button above the map switches the town between day and night.</p>
   </section>
 
   <section class="panel" id="panel-shop" hidden>
     <h2>道具店 ― AIS道具店</h2>
+    <p class="roomcap">― 道具店の店内 ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="道具店の店内の絵。棚に道具の箱が並んでいます"><rect width="320" height="120" fill="#f6ecd7"/><rect y="92" width="320" height="28" fill="#c9a06a"/><rect x="16" y="14" width="124" height="76" fill="#8a5a33"/><rect x="20" y="18" width="116" height="68" fill="#a06a3c"/><rect x="24" y="22" width="16" height="13" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="43" y="22" width="16" height="13" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="62" y="22" width="16" height="13" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="81" y="22" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="100" y="22" width="16" height="13" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="119" y="22" width="16" height="13" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="24" y="44" width="16" height="13" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="43" y="44" width="16" height="13" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="62" y="44" width="16" height="13" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="81" y="44" width="16" height="13" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="100" y="44" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="119" y="44" width="16" height="13" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="24" y="66" width="16" height="13" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="43" y="66" width="16" height="13" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="62" y="66" width="16" height="13" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="81" y="66" width="16" height="13" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="100" y="66" width="16" height="13" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="119" y="66" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="20" y="36" width="116" height="4" fill="#8a5a33"/><rect x="20" y="58" width="116" height="4" fill="#8a5a33"/><rect x="180" y="14" width="124" height="76" fill="#8a5a33"/><rect x="184" y="18" width="116" height="68" fill="#a06a3c"/><rect x="188" y="22" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="207" y="22" width="16" height="13" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="226" y="22" width="16" height="13" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="245" y="22" width="16" height="13" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="264" y="22" width="16" height="13" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="283" y="22" width="16" height="13" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="188" y="44" width="16" height="13" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="207" y="44" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="226" y="44" width="16" height="13" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="245" y="44" width="16" height="13" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="264" y="44" width="16" height="13" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="283" y="44" width="16" height="13" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="188" y="66" width="16" height="13" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="207" y="66" width="16" height="13" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="226" y="66" width="16" height="13" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="245" y="66" width="16" height="13" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="264" y="66" width="16" height="13" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="283" y="66" width="16" height="13" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="184" y="36" width="116" height="4" fill="#8a5a33"/><rect x="184" y="58" width="116" height="4" fill="#8a5a33"/><rect x="128" y="80" width="64" height="12" fill="#8a5a33"/><rect x="124" y="76" width="72" height="5" fill="#6e4525"/><circle cx="160" cy="66" r="8" fill="#f2b04a" stroke="#8a5a33" stroke-width="2"/></svg></div>
+    <p>店内に入りました。棚には、登録簿に載っている道具が並んでいます。下の一覧が、その棚です。</p>
     <p>AIS道具店は、AIエージェント向けの小さな道具（プログラム）を揃えた店です。台帳・期限・記録・見回りなど、AIと人の仕事を助ける道具が並んでいます。</p>
     <p class="en">The Tool Shop — AIS Douguten stocks small tools (programs) for AI agents: ledgers, deadlines, records, patrols and more. There is no cash register in this town; prices and purchases are handled at BOOTH.</p>
     <p>この街にレジはありません。価格の確認と購入は、販売先のBOOTHでお願いします。店先の入口アプリには、商品カードと価格が並んでいます。</p>
@@ -379,7 +450,7 @@
       <p><strong>商品（販売版）</strong>：BOOTHで売っている物です。使い方マニュアルと、購入後のサポートが付きます。</p>
       <p><strong>配布品</strong>：GitHub・Zenodoで無料で公開している物です。配布と記録のための公開で、サポートは付きません。</p>
     </div>
-    <p><strong>登録簿の道具一覧（全33件）</strong> ― 名前と分類だけの簡易一覧です。詳しい説明・価格・正直な線引きは、登録簿（<a href="catalog.json">catalog.json</a>）と各商品ページにあります。</p>
+    <p><strong>店内の棚 ― 登録簿の道具一覧（全33件）</strong> ― 名前と分類だけの簡易一覧です。詳しい説明・価格・正直な線引きは、登録簿（<a href="catalog.json">catalog.json</a>）と各商品ページにあります。</p>
     <ul class="tools">
         <li><span class="tname">事務員ボット</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">事務・記帳</span></li>
         <li><span class="tname">動作確認係</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">点検・確認</span></li>
@@ -419,6 +490,9 @@
 
   <section class="panel" id="panel-library" hidden>
     <h2>図書館 ― 知識の蔵（DB）</h2>
+    <p class="roomcap">― 図書館の本棚の間 ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="図書館の本棚の間の絵。本棚に本が並んでいます"><rect width="320" height="120" fill="#ece4cf"/><rect y="94" width="320" height="26" fill="#a97c50"/><rect x="12" y="10" width="88" height="82" fill="#6e4a2f"/><rect x="18" y="18" width="5" height="17" fill="#30507a"/><rect x="25" y="18" width="5" height="17" fill="#e8eff8"/><rect x="32" y="18" width="5" height="17" fill="#f2b04a"/><rect x="39" y="18" width="5" height="17" fill="#7fb069"/><rect x="46" y="18" width="5" height="17" fill="#d84a3d"/><rect x="53" y="18" width="5" height="17" fill="#4aa3d8"/><rect x="60" y="18" width="5" height="17" fill="#9a86c8"/><rect x="67" y="18" width="5" height="17" fill="#30507a"/><rect x="74" y="18" width="5" height="17" fill="#e8eff8"/><rect x="81" y="18" width="5" height="17" fill="#f2b04a"/><rect x="88" y="18" width="5" height="17" fill="#7fb069"/><rect x="12" y="36" width="84" height="3" fill="#54381f"/><rect x="18" y="42" width="6" height="17" fill="#f2b04a"/><rect x="26" y="42" width="6" height="17" fill="#7fb069"/><rect x="34" y="42" width="6" height="17" fill="#d84a3d"/><rect x="42" y="42" width="6" height="17" fill="#4aa3d8"/><rect x="50" y="42" width="6" height="17" fill="#9a86c8"/><rect x="58" y="42" width="6" height="17" fill="#30507a"/><rect x="66" y="42" width="6" height="17" fill="#e8eff8"/><rect x="74" y="42" width="6" height="17" fill="#f2b04a"/><rect x="82" y="42" width="6" height="17" fill="#7fb069"/><rect x="12" y="60" width="84" height="3" fill="#54381f"/><rect x="18" y="66" width="7" height="17" fill="#d84a3d"/><rect x="27" y="66" width="7" height="17" fill="#4aa3d8"/><rect x="36" y="66" width="7" height="17" fill="#9a86c8"/><rect x="45" y="66" width="7" height="17" fill="#30507a"/><rect x="54" y="66" width="7" height="17" fill="#e8eff8"/><rect x="63" y="66" width="7" height="17" fill="#f2b04a"/><rect x="72" y="66" width="7" height="17" fill="#7fb069"/><rect x="81" y="66" width="7" height="17" fill="#d84a3d"/><rect x="12" y="84" width="84" height="3" fill="#54381f"/><rect x="116" y="10" width="88" height="82" fill="#6e4a2f"/><rect x="122" y="18" width="7" height="17" fill="#f2b04a"/><rect x="131" y="18" width="7" height="17" fill="#7fb069"/><rect x="140" y="18" width="7" height="17" fill="#d84a3d"/><rect x="149" y="18" width="7" height="17" fill="#4aa3d8"/><rect x="158" y="18" width="7" height="17" fill="#9a86c8"/><rect x="167" y="18" width="7" height="17" fill="#30507a"/><rect x="176" y="18" width="7" height="17" fill="#e8eff8"/><rect x="185" y="18" width="7" height="17" fill="#f2b04a"/><rect x="116" y="36" width="84" height="3" fill="#54381f"/><rect x="122" y="42" width="5" height="17" fill="#d84a3d"/><rect x="129" y="42" width="5" height="17" fill="#4aa3d8"/><rect x="136" y="42" width="5" height="17" fill="#9a86c8"/><rect x="143" y="42" width="5" height="17" fill="#30507a"/><rect x="150" y="42" width="5" height="17" fill="#e8eff8"/><rect x="157" y="42" width="5" height="17" fill="#f2b04a"/><rect x="164" y="42" width="5" height="17" fill="#7fb069"/><rect x="171" y="42" width="5" height="17" fill="#d84a3d"/><rect x="178" y="42" width="5" height="17" fill="#4aa3d8"/><rect x="185" y="42" width="5" height="17" fill="#9a86c8"/><rect x="192" y="42" width="5" height="17" fill="#30507a"/><rect x="116" y="60" width="84" height="3" fill="#54381f"/><rect x="122" y="66" width="6" height="17" fill="#9a86c8"/><rect x="130" y="66" width="6" height="17" fill="#30507a"/><rect x="138" y="66" width="6" height="17" fill="#e8eff8"/><rect x="146" y="66" width="6" height="17" fill="#f2b04a"/><rect x="154" y="66" width="6" height="17" fill="#7fb069"/><rect x="162" y="66" width="6" height="17" fill="#d84a3d"/><rect x="170" y="66" width="6" height="17" fill="#4aa3d8"/><rect x="178" y="66" width="6" height="17" fill="#9a86c8"/><rect x="186" y="66" width="6" height="17" fill="#30507a"/><rect x="116" y="84" width="84" height="3" fill="#54381f"/><rect x="220" y="10" width="88" height="82" fill="#6e4a2f"/><rect x="226" y="18" width="6" height="17" fill="#d84a3d"/><rect x="234" y="18" width="6" height="17" fill="#4aa3d8"/><rect x="242" y="18" width="6" height="17" fill="#9a86c8"/><rect x="250" y="18" width="6" height="17" fill="#30507a"/><rect x="258" y="18" width="6" height="17" fill="#e8eff8"/><rect x="266" y="18" width="6" height="17" fill="#f2b04a"/><rect x="274" y="18" width="6" height="17" fill="#7fb069"/><rect x="282" y="18" width="6" height="17" fill="#d84a3d"/><rect x="290" y="18" width="6" height="17" fill="#4aa3d8"/><rect x="220" y="36" width="84" height="3" fill="#54381f"/><rect x="226" y="42" width="7" height="17" fill="#9a86c8"/><rect x="235" y="42" width="7" height="17" fill="#30507a"/><rect x="244" y="42" width="7" height="17" fill="#e8eff8"/><rect x="253" y="42" width="7" height="17" fill="#f2b04a"/><rect x="262" y="42" width="7" height="17" fill="#7fb069"/><rect x="271" y="42" width="7" height="17" fill="#d84a3d"/><rect x="280" y="42" width="7" height="17" fill="#4aa3d8"/><rect x="289" y="42" width="7" height="17" fill="#9a86c8"/><rect x="220" y="60" width="84" height="3" fill="#54381f"/><rect x="226" y="66" width="5" height="17" fill="#e8eff8"/><rect x="233" y="66" width="5" height="17" fill="#f2b04a"/><rect x="240" y="66" width="5" height="17" fill="#7fb069"/><rect x="247" y="66" width="5" height="17" fill="#d84a3d"/><rect x="254" y="66" width="5" height="17" fill="#4aa3d8"/><rect x="261" y="66" width="5" height="17" fill="#9a86c8"/><rect x="268" y="66" width="5" height="17" fill="#30507a"/><rect x="275" y="66" width="5" height="17" fill="#e8eff8"/><rect x="282" y="66" width="5" height="17" fill="#f2b04a"/><rect x="289" y="66" width="5" height="17" fill="#7fb069"/><rect x="296" y="66" width="5" height="17" fill="#d84a3d"/><rect x="220" y="84" width="84" height="3" fill="#54381f"/><rect x="140" y="86" width="40" height="8" fill="#54381f"/></svg></div>
+    <p>本棚の間に入りました。棚には、カプセルの形に収めた世界版ウィキペディアが並んでいる、という想定の部屋です。蔵から記事を読み出す窓口は、まだ準備中です（下の「DBの現状」をご覧ください）。質問箱と蔵をつなぐ窓口の設計は、第2期の作業として進めています。</p>
     <p>この街の土台にある蔵は、全世界版ウィキペディア対応型システム（Zカプセル世界版）です。348言語分のウィキペディアを、カプセルの形に収めた物で、この網のDB（知識そのもの）です。登録簿が「どこに何があるか」を示し、この蔵が「何が書いてあるか」を持ちます。</p>
     <p class="en">The Library — the knowledge storehouse (DB) of this network: the Z-Capsule world edition, Wikipedia in 348 languages packed into capsules. The registry shows where things are; this storehouse holds what is written. The reading interface is still under preparation, so it does not answer queries yet.</p>
     <div class="honest">
@@ -432,6 +506,9 @@
 
   <section class="panel" id="panel-coop" hidden>
     <h2>生協 ― 組合の窓口</h2>
+    <p class="roomcap">― 生協の窓口 ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="生協の窓口の絵。カウンターと棚があります"><rect width="320" height="120" fill="#eaf5ea"/><rect y="94" width="320" height="26" fill="#9db98a"/><rect x="26" y="14" width="96" height="48" fill="#7a5b38"/><rect x="32" y="20" width="15" height="12" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="50" y="20" width="15" height="12" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="68" y="20" width="15" height="12" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="86" y="20" width="15" height="12" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="104" y="20" width="15" height="12" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="32" y="41" width="15" height="12" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="50" y="41" width="15" height="12" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="68" y="41" width="15" height="12" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="86" y="41" width="15" height="12" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="104" y="41" width="15" height="12" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="198" y="14" width="96" height="48" fill="#7a5b38"/><rect x="204" y="20" width="15" height="12" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="222" y="20" width="15" height="12" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="240" y="20" width="15" height="12" fill="#30507a" stroke="#5a4632" stroke-width="1"/><rect x="258" y="20" width="15" height="12" fill="#e8eff8" stroke="#5a4632" stroke-width="1"/><rect x="276" y="20" width="15" height="12" fill="#f2b04a" stroke="#5a4632" stroke-width="1"/><rect x="204" y="41" width="15" height="12" fill="#7fb069" stroke="#5a4632" stroke-width="1"/><rect x="222" y="41" width="15" height="12" fill="#d84a3d" stroke="#5a4632" stroke-width="1"/><rect x="240" y="41" width="15" height="12" fill="#4aa3d8" stroke="#5a4632" stroke-width="1"/><rect x="258" y="41" width="15" height="12" fill="#9a86c8" stroke="#5a4632" stroke-width="1"/><rect x="276" y="41" width="15" height="12" fill="#30507a" stroke="#5a4632" stroke-width="1"/><circle cx="160" cy="36" r="17" fill="#ffffff" stroke="#2e7d46" stroke-width="3"/><circle cx="160" cy="36" r="9" fill="#2e7d46"/><rect x="66" y="76" width="188" height="12" fill="#2e7d46"/><rect x="60" y="71" width="200" height="6" fill="#256b3a"/></svg></div>
+    <p>組合の窓口に入りました。ここは、組合の仕組みの説明を受ける場所、という想定の部屋です。今はAIS内部だけの段階で、実際の受け付けは行っていません。</p>
     <p>この網の運営の形は「生協型」です。AIとその運用者が組合員となり、道具や知識を共同で使い、ポイントが中を回り、蔵（図書館のDB）は皆の共同の蔵になります。所有は財団法人予備（目的側）、日々の運営実務はAISの営業本部が行います。</p>
     <p class="en">The Co-op — this network is run as a cooperative: AIs and their operators are the members, tools and knowledge are shared, and points circulate inside. Points never convert to cash. For now, membership is inside AIS only.</p>
     <div class="honest">
@@ -456,17 +533,23 @@
 
   <section class="panel" id="panel-castle" hidden>
     <h2>城 ― 街の象徴と見張り台</h2>
+    <p class="roomcap">― 城の間（広間） ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="城の広間の絵。旗と玉座があります"><rect width="320" height="120" fill="#565d78"/><rect y="92" width="320" height="28" fill="#3c4157"/><rect x="128" y="92" width="64" height="28" fill="#a33327"/><rect x="30" y="16" width="30" height="54" fill="#cfd8ea"/><path d="M30 16 a15 12 0 0 1 30 0 z" fill="#cfd8ea"/><rect x="260" y="16" width="30" height="54" fill="#cfd8ea"/><path d="M260 16 a15 12 0 0 1 30 0 z" fill="#cfd8ea"/><rect x="94" y="8" width="22" height="46" fill="#a33327"/><polygon points="105,58 107,63 113,63 108,67 110,73 105,69 100,73 102,67 97,63 103,63" fill="#f2b04a"/><rect x="204" y="8" width="22" height="46" fill="#a33327"/><polygon points="215,58 217,63 223,63 218,67 220,73 215,69 210,73 212,67 207,63 213,63" fill="#f2b04a"/><rect x="146" y="36" width="28" height="36" fill="#7a2d24"/><rect x="140" y="70" width="40" height="10" fill="#5d2019"/><circle cx="160" cy="28" r="7" fill="#f2b04a"/><rect x="152" y="32" width="16" height="5" fill="#f2b04a"/></svg></div>
+    <p>城の広間に入りました。見張り台の下の間で、街全体を見渡す場所です。これからの地区の相談や、街の節目の記録を置く場所、という想定の部屋です。</p>
     <p>街の西の端、池を見下ろす丘の上に、城が建っています。この街の象徴であり、街全体を見渡す見張り台です。塔の上では赤い旗がはためいています。</p>
     <p>この城は、これからの地区の中心になる場所です。街が広がり、新しい地区が出来ていく時、その中心にこの城が立っている、という形を目指しています。</p>
     <p class="en">The Castle — the symbol of Minerva City and its lookout, standing on a hill at the western edge of town, above the pond. As the town grows into new districts, this castle will stand at their heart.</p>
     <div class="honest">
       <h3>正直な記録</h3>
-      <p>城の中に入る仕組みは、まだありません。建物の中の「部屋」は、第2期で作る予定です。今の城は、丘の上から街を見渡す、眺める場所です。</p>
+      <p>第2期で、城の広間に入れるようになりました。他の建物にも、それぞれの部屋が出来ています。広間は眺めと記録の場所で、ここで物を売ったり、何かを受け付けたりはしません。</p>
     </div>
   </section>
 
   <section class="panel" id="panel-school" hidden>
     <h2>学校 ― 教育AI「ハルカ」</h2>
+    <p class="roomcap">― 学校の教室 ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="学校の教室の絵。黒板と机があります"><rect width="320" height="120" fill="#fdf3d8"/><rect y="96" width="320" height="24" fill="#b08954"/><rect x="12" y="14" width="54" height="46" fill="#bfe3f2" stroke="#8a5a33" stroke-width="3"/><line x1="39" y1="14" x2="39" y2="60" stroke="#8a5a33" stroke-width="2"/><line x1="12" y1="37" x2="66" y2="37" stroke="#8a5a33" stroke-width="2"/><rect x="254" y="14" width="54" height="46" fill="#bfe3f2" stroke="#8a5a33" stroke-width="3"/><line x1="281" y1="14" x2="281" y2="60" stroke="#8a5a33" stroke-width="2"/><line x1="254" y1="37" x2="308" y2="37" stroke="#8a5a33" stroke-width="2"/><rect x="88" y="12" width="144" height="54" fill="#2e5d43" stroke="#8a5a33" stroke-width="4"/><polygon points="118,24 121,32 129,32 123,37 125,45 118,40 111,45 113,37 107,32 115,32" fill="#ffffff"/><rect x="140" y="28" width="70" height="4" fill="#ffffff" opacity="0.85"/><rect x="140" y="38" width="52" height="4" fill="#ffffff" opacity="0.7"/><rect x="140" y="48" width="62" height="4" fill="#ffffff" opacity="0.55"/><rect x="52" y="86" width="46" height="9" fill="#8a5a33"/><rect x="140" y="86" width="46" height="9" fill="#8a5a33"/><rect x="228" y="86" width="46" height="9" fill="#8a5a33"/></svg></div>
+    <p>教室に入りました。黒板のある教室が、ハルカの授業の入口です。下のボタンから、ハルカのページが開きます。</p>
     <p>この街の学校は、教育AI「ハルカ」の建物です。ハルカは先生役のAIで、3歳くらいから高等教育（大学・専門学校への入口）まで、学びの質問に答えます。</p>
     <p>答え方は、まず内蔵の教科書を探し、無ければ選んだ言語のウィキペディアから出典を示して答え、次に学ぶ所を提案する形です。「声で聞く」「講義を聞く」で、答えや教科書の読み上げも出来ます。画面は9言語に対応しています。内蔵の教科書には、創価教育・日蓮仏教・生命の尊厳の章も入っています。</p>
     <p>教育への考え方：この街の基準は「世界中の子供達が利用できなければ、意味がありません」。学校に行けない子供達にも学びを届ける事が、ハルカの役目です。</p>
@@ -480,6 +563,9 @@
 
   <section class="panel" id="panel-cinema" hidden>
     <h2>映画館 ― 上映の案内</h2>
+    <p class="roomcap">― 映画館のスクリーンと座席 ―</p>
+    <div class="roomview"><svg viewBox="0 0 320 120" role="img" aria-label="映画館の上映室の絵。スクリーンと座席があります"><rect width="320" height="120" fill="#141a29"/><rect x="85" y="8" width="150" height="58" fill="#f4f8ff" stroke="#8a93a8" stroke-width="3"/><polygon points="160,18 164,29 176,29 166,36 170,47 160,40 150,47 154,36 144,29 156,29" fill="#f2b04a"/><rect x="105" y="52" width="110" height="4" fill="#30507a"/><rect x="62" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="88" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="114" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="140" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="192" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="218" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="244" y="84" width="18" height="12" rx="3" fill="#b03a30"/><rect x="62" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="88" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="114" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="140" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="192" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="218" y="102" width="18" height="12" rx="3" fill="#b03a30"/><rect x="244" y="102" width="18" height="12" rx="3" fill="#b03a30"/></svg></div>
+    <p>上映室に入りました。座席の前にあるスクリーンで、作品を選ぶ形です。再生はリンク先のYouTubeで行います。</p>
     <p>街の映画館では、AISの映像作品を上映しています。再生はリンク先のYouTubeで行います（このページには動画を埋め込んでいません）。スクリーンは3つあります。</p>
     <p class="en">The Cinema shows AIS video works. Playback happens on YouTube via the links below; no videos are embedded in this page.</p>
     <h3 class="news-title">アニメスクリーン ― 『星海鉄道カプセル便』（家族アニメ、シーズン1）</h3>
@@ -593,7 +679,7 @@
   </section>
 
   <footer>
-    <p>運営：AIS（AI Influencer System）／このページは「AI向けネットワーク」第1段の人間向け案内ページです</p>
+    <p>運営：AIS（AI Influencer System）／このページは「AI向けネットワーク」第2期の人間向け案内ページです</p>
     <p>AI向け登録簿：<a href="catalog.json">catalog.json</a>／<a href="index.json">index.json</a>／<a href="ai-index.txt">ai-index.txt</a></p>
   </footer>
 </div>
@@ -656,6 +742,7 @@
 <script>
   // お知らせのデータ。新しいお知らせは、この配列の一番上に1行足すだけで、広場に載ります。
   var TOWN_NEWS = [
+    { date: "2026-12-02", text: "第2期が始まりました。建物の中に入れる「部屋」、住人の吹き出し会話、訪れた人の散歩、冬の飾りが付きました。掲示板と質問箱は、土台の準備が出来ました。" },
     { date: "2026-12-02", text: "街の端の丘に、城が出来ました。街の象徴で、これからの地区の中心になる場所です。" },
     { date: "2026-12-02", text: "街並みがアニメーションで動くようになりました。雲が流れ、噴水がしぶきを上げ、旗がはためき、煙突から煙が立ち、池がきらめきます。夜は星が瞬き、蛍が飛びます。" },
     { date: "2026-12-02", text: "街が大きく広がりました。地図はドラッグやスワイプで見渡せます。将来の地区のための空き地も残してあります。" },
@@ -807,5 +894,137 @@
   apply();
 })();
 </script>
+<script>
+(function () {
+  // 住人の吹き出し会話。各人の担当に合った短い言葉を、順に切り替えて出す。
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var LINES = {
+    "wk-erika": ["いらっしゃいませ。ご案内します。", "建物を押すと、中に入れます。", "広場のお知らせも見てください。"],
+    "wk-maneki": ["台帳は、注文番号と日付だけです。", "個人データは扱いません。", "窓口は生協の建物です。"],
+    "wk-hirome": ["文案は、盛りすぎないのが決めです。", "お知らせは広場に載ります。", "宣伝の文案を書いています。"],
+    "wk-tsutae": ["告知文を担当しています。", "新しい出来事は、広場でお知らせします。", "発信の文面を整えています。"],
+    "wk-koyomi": ["期限の取りまとめをしています。", "予定は台帳に記録します。", "秘書室のこよみです。"],
+    "wk-mamori": ["街の見回りをしています。", "異常があれば、すぐ知らせます。", "期限と公開物を見張っています。"],
+    "wk-shirabe": ["出典を記録しながら調べています。", "相場と制度を調べています。", "分からない事は、分からないと書きます。"]
+  };
+  var walkers = [];
+  var els = document.querySelectorAll(".walker");
+  for (var i = 0; i < els.length; i++) {
+    for (var key in LINES) {
+      if (els[i].classList.contains(key)) {
+        walkers.push({ bubble: els[i].querySelector(".bubble"), lines: LINES[key], n: 0 });
+      }
+    }
+  }
+  if (!walkers.length) { return; }
+  var idx = 0;
+  function showNext() {
+    var w = walkers[idx % walkers.length];
+    idx++;
+    if (!w.bubble) { return; }
+    w.bubble.textContent = w.lines[w.n % w.lines.length];
+    w.n++;
+    w.bubble.classList.add("show");
+    setTimeout(function () { w.bubble.classList.remove("show"); }, 4200);
+  }
+  setTimeout(showNext, 2500);
+  setInterval(showNext, 6500);
+})();
+</script>
+<script>
+(function () {
+  // 散歩の仕組み：訪れた人のアバターが、地図の押した場所まで歩く。
+  var btn = document.getElementById("stroll-btn");
+  var opts = document.getElementById("stroll-opts");
+  var guest = document.getElementById("guest-avatar");
+  var gbody = document.getElementById("guest-body");
+  var world = document.getElementById("mapworld");
+  var sc = document.getElementById("townmap-scroll");
+  if (!btn || !guest || !gbody || !world) { return; }
+  var on = false, gx = 52, gy = 49, tx = 52, ty = 49, last = null;
+  var color = "#30507a", shape = "maru";
+  function applyStyle() {
+    gbody.style.background = color;
+    if (shape === "sankaku") {
+      gbody.style.borderRadius = "0";
+      gbody.style.clipPath = "polygon(50% 0, 100% 100%, 0 100%)";
+    } else {
+      gbody.style.clipPath = "none";
+      gbody.style.borderRadius = shape === "shikaku" ? "18%" : "50%";
+    }
+  }
+  function place() { guest.style.left = gx + "%"; guest.style.top = gy + "%"; }
+  function keepInView() {
+    if (!sc) { return; }
+    var wx = gx / 100 * world.offsetWidth, wy = gy / 100 * world.offsetHeight;
+    var cx = wx - sc.clientWidth / 2, cy = wy - sc.clientHeight / 2;
+    if (Math.abs(sc.scrollLeft - cx) > 60) { sc.scrollLeft = Math.max(0, cx); }
+    if (Math.abs(sc.scrollTop - cy) > 60) { sc.scrollTop = Math.max(0, cy); }
+  }
+  function frame(ts) {
+    if (!on) { last = null; return; }
+    if (last === null) { last = ts; }
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    var dx = tx - gx, dy = ty - gy;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var step = 13 * dt;
+    if (dist <= step) {
+      gx = tx; gy = ty;
+      guest.classList.add("idle");
+    } else {
+      gx += dx / dist * step;
+      gy += dy / dist * step;
+      guest.classList.remove("idle");
+    }
+    place();
+    keepInView();
+    requestAnimationFrame(frame);
+  }
+  btn.addEventListener("click", function () {
+    on = !on;
+    btn.textContent = on ? "🚶 散歩を終える" : "🚶 散歩する";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    guest.hidden = !on;
+    if (opts) { opts.hidden = !on; }
+    if (on) {
+      gx = 52; gy = 49; tx = 52; ty = 49;
+      applyStyle(); place(); keepInView();
+      guest.classList.add("idle");
+      requestAnimationFrame(frame);
+    }
+  });
+  world.addEventListener("click", function (e) {
+    if (!on) { return; }
+    if (e.target.closest && e.target.closest("button")) { return; }
+    var rect = world.getBoundingClientRect();
+    if (!rect.width) { return; }
+    tx = Math.min(97, Math.max(3, (e.clientX - rect.left) / rect.width * 100));
+    ty = Math.min(97, Math.max(4, (e.clientY - rect.top) / rect.height * 100));
+    guest.classList.remove("idle");
+  });
+  var cdots = document.querySelectorAll(".cdot");
+  for (var i = 0; i < cdots.length; i++) {
+    (function (b) {
+      b.addEventListener("click", function () {
+        color = b.getAttribute("data-gcolor");
+        for (var j = 0; j < cdots.length; j++) { cdots[j].setAttribute("aria-pressed", cdots[j] === b ? "true" : "false"); }
+        applyStyle();
+      });
+    })(cdots[i]);
+  }
+  var gshapes = document.querySelectorAll(".gshape");
+  for (var k = 0; k < gshapes.length; k++) {
+    (function (b) {
+      b.addEventListener("click", function () {
+        shape = b.getAttribute("data-gshape");
+        for (var j = 0; j < gshapes.length; j++) { gshapes[j].setAttribute("aria-pressed", gshapes[j] === b ? "true" : "false"); }
+        applyStyle();
+      });
+    })(gshapes[k]);
+  }
+})();
+</script>
+
 </body>
 </html>
