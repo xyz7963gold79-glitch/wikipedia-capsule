@@ -68,5 +68,10 @@
 | 約束係 | https://ais-douguten.booth.pm/items/9278614 |
 | 裏取り係 | https://ais-douguten.booth.pm/items/9278643 |
 | 決定係 | https://ais-douguten.booth.pm/items/9278689 |
+| 期限係 | https://ais-douguten.booth.pm/items/9278738 |
+| ミート映像係 | https://ais-douguten.booth.pm/items/9278793 |
+| アバター係 | https://ais-douguten.booth.pm/items/9278822 |
+| 見回り係 | https://ais-douguten.booth.pm/items/9278862 |
+| 見張り係 | https://ais-douguten.booth.pm/items/9278914 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。

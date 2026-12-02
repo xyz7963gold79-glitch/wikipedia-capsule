@@ -43,3 +43,12 @@ python3 patrol.py report   見回り報告書を reports/ に生成
 
 Python 3 の標準機能だけで動きます。外部への通信は行いません。
 日付の扱いは、実行した日（この機械のローカルの日付）で行います。
+
+---
+
+## 販売先と登録
+
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9278862
+- 学術登録：Zenodo DOI 10.5281/zenodo.24741966（https://doi.org/10.5281/zenodo.24741966）
+
+なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
