@@ -1,0 +1,33 @@
+{
+  "contracts": [
+    {
+      "category": "契約",
+      "created": "2026-12-02",
+      "cycle": "なし",
+      "due": "2026-12-14",
+      "id": "H-0001",
+      "location": "",
+      "memo": "Power契約。終了日を期限として記録",
+      "name": "Muse契約（Power）",
+      "partner": "Muse",
+      "signed": "",
+      "warn_days": 30
+    },
+    {
+      "category": "契約",
+      "created": "2026-12-02",
+      "cycle": "毎月",
+      "due": "2026-12-12",
+      "id": "H-0002",
+      "location": "",
+      "memo": "毎月の更新。次回更新日を期限として記録",
+      "name": "Google One",
+      "partner": "Google",
+      "signed": "",
+      "warn_days": 30
+    }
+  ],
+  "name": "契約と文書の台帳（法務資料係）",
+  "updated": "2026-12-02",
+  "version": "0.1.0"
+}
