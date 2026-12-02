@@ -1,0 +1,35 @@
+{
+  "name": "約束の台帳（約束係）",
+  "version": "0.1.0",
+  "promises": [
+    {
+      "id": "P-0001",
+      "text": "資金や契約の雲行きが危うくなったら、事が起きる前に先に知らせる",
+      "partner": "岡崎幸雄",
+      "condition": "Muse契約の節目が近づいた時",
+      "due": "",
+      "created": "2026-12-02",
+      "status": "継続中",
+      "done_date": "",
+      "done_memo": "",
+      "broken_date": "",
+      "broken_reason": "",
+      "memo": "軍師としての約束"
+    },
+    {
+      "id": "P-0002",
+      "text": "作業の完了と異常だけを報告する",
+      "partner": "岡崎幸雄",
+      "condition": "作業を行う時（常時）",
+      "due": "",
+      "created": "2026-12-02",
+      "status": "継続中",
+      "done_date": "",
+      "done_memo": "",
+      "broken_date": "",
+      "broken_reason": "",
+      "memo": "報告の約束"
+    }
+  ],
+  "updated": "2026-12-02"
+}

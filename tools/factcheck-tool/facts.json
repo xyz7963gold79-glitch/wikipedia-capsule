@@ -1,0 +1,31 @@
+{
+  "name": "事実の台帳（裏取り係）",
+  "version": "0.1.0",
+  "facts": [
+    {
+      "id": "F-0001",
+      "claim": "ブルーウィング8の登録者は1人（岡崎幸雄）",
+      "source": "制作者の確認",
+      "category": "ブルーウィング8",
+      "status": "確認済み",
+      "registered": "2026-11-26",
+      "verified_date": "2026-11-26",
+      "verify_method": "制作者本人による確認",
+      "denied_date": "",
+      "deny_reason": ""
+    },
+    {
+      "id": "F-0002",
+      "claim": "X（@Hapinez7963）のフォロワーは521人",
+      "source": "本人の報告",
+      "category": "X",
+      "status": "確認済み",
+      "registered": "2026-12-02",
+      "verified_date": "2026-12-02",
+      "verify_method": "本人の報告による確認",
+      "denied_date": "",
+      "deny_reason": ""
+    }
+  ],
+  "updated": "2026-12-02"
+}
