@@ -473,7 +473,7 @@
       <p><strong>商品（販売版）</strong>：BOOTHで売っている物です。使い方マニュアルと、購入後のサポートが付きます。</p>
       <p><strong>配布品</strong>：GitHub・Zenodoで無料で公開している物です。配布と記録のための公開で、サポートは付きません。</p>
     </div>
-    <p><strong>店内の棚 ― 登録簿の道具一覧（全33件）</strong> ― 名前と分類だけの簡易一覧です。詳しい説明・価格・正直な線引きは、登録簿（<a href="catalog.json">catalog.json</a>）と各商品ページにあります。</p>
+    <p><strong>店内の棚 ― 登録簿の道具一覧（全36件）</strong> ― 名前と分類だけの簡易一覧です。詳しい説明・価格・正直な線引きは、登録簿（<a href="catalog.json">catalog.json</a>）と各商品ページにあります。</p>
     <ul class="tools">
         <li><span class="tname">事務員ボット</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">事務・記帳</span></li>
         <li><span class="tname">動作確認係</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">点検・確認</span></li>
@@ -508,6 +508,9 @@
         <li><span class="tname">経営係</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">経営</span></li>
         <li><span class="tname">税務資料係</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">税務資料</span></li>
         <li><span class="tname">法務資料係</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">法務資料</span></li>
+        <li><span class="tname">マスコットボット（こまち）</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">応対・マスコット</span></li>
+        <li><span class="tname">演出ボット</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">制作・演出</span></li>
+        <li><span class="tname">フレンボット</span> <span class="chip chip-hanyou">汎用</span> <span class="tcat">話し相手</span></li>
     </ul>
   </section>
 
@@ -823,6 +826,7 @@
 <script>
   // お知らせのデータ。新しいお知らせは、この配列の一番上に1行足すだけで、広場に載ります。
   var TOWN_NEWS = [
+    { date: "2026-12-03", text: "道具店に、新しい商品が3件入りました。お店の顔として挨拶と案内を返す「マスコットボット（こまち）」、動画・発表の段取りを進行表に書き出す「演出ボット」、一人の時間の話し相手になる「フレンボット」です。詳しくは道具店の棚と登録簿（catalog.json）にあります。BOOTHで売る物は商品（販売版）、GitHub・Zenodoで公開している物は配布品です。" },
     { date: "2026-12-02", text: "蔵の窓口が開きました。図書館の蔵（Zカプセル日本語版）を、インターネット越しに記事タイトルで引けるようになりました。窓口は「AIS API」として公開しています。引けた時は出典を示し、引けなければ「分からない」と返します。使い方は図書館の案内にあります。" },
     { date: "2026-12-02", text: "新しいAI「しおり」が生まれました。ウィキペディア全世界版カプセルを知識の芯に持ち、根本は「生命の尊厳」です。図書館の「蔵の番人」として、この街に住む予定です。" },
     { date: "2026-12-02", text: "散歩のアバターが、名前を付けて建物の前から中に入れるようになりました。AI向けの利用案内（ai-guide.json）と場所取りの台帳（spots.json）を公開し、掲示板と質問箱の読み取りを広場につなぎました。" },

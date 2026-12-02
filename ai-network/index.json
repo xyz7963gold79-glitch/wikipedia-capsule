@@ -1,6 +1,6 @@
 {
   "network": "未来都市ミネルバ（AI向けネットワーク）",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "catalog_url": "catalog.json",
   "items": [
     {
@@ -266,6 +266,30 @@
       "category": "法務資料",
       "scope": "汎用",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "mascot-bot",
+      "address": "minerva://catalog/mascot-bot",
+      "name": "マスコットボット（こまち）",
+      "category": "応対・マスコット",
+      "scope": "汎用",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "enshutsu-bot",
+      "address": "minerva://catalog/enshutsu-bot",
+      "name": "演出ボット",
+      "category": "制作・演出",
+      "scope": "汎用",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "friend-bot",
+      "address": "minerva://catalog/friend-bot",
+      "name": "フレンボット",
+      "category": "話し相手",
+      "scope": "汎用",
+      "updated": "2026-12-03"
     },
     {
       "id": "bluewing8",

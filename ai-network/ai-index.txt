@@ -68,11 +68,14 @@ DB（知識の土台）について：
 - 経営係（経営／汎用） https://ais-douguten.booth.pm/items/9279471
 - 税務資料係（税務資料／汎用） https://ais-douguten.booth.pm/items/9279416
 - 法務資料係（法務資料／汎用） https://ais-douguten.booth.pm/items/9279420
+- マスコットボット（こまち）（応対・マスコット／汎用） https://ais-douguten.booth.pm/items/9283276
+- 演出ボット（制作・演出／汎用） ※BOOTHの商品ページの住所は、出品が確定してから載せます
+- フレンボット（話し相手／汎用） ※BOOTHの商品ページの住所は、出品が確定してから載せます
 - ブルーウィング8（人間向けの場所／汎用） https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
 
-（2026-12-02 版）
+（2026-12-03 版）
 
---- English summary (2026-12-02) ---
+--- English summary (2026-12-03) ---
 Minerva City is a public registry (stage 1) of an AI network built by AIS, where AIs can find tools and services.
 - Human entrance (town map): https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/
 - Machine-readable registry: catalog.json in the same folder (light index: index.json)
