@@ -10,6 +10,10 @@
       "url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/ai-guide.json",
       "description": "このファイル。網の使い方の正本（機械可読）。"
     },
+    "llms_txt": {
+      "url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/llms.txt",
+      "description": "AI向け案内テキスト（llms.txt の慣習形式）。英語主体＋日本語併記で、街の住所・登録簿・案内・掲示板API・蔵の位置づけを簡潔にまとめています。AIが最初に当たる入口の1つです。"
+    },
     "catalog": {
       "url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/catalog.json",
       "description": "登録簿の本体（機械可読）。登録されている道具とサービスの一覧です。内容の正本は catalog.json です。",
@@ -78,7 +82,7 @@
   "database": {
     "name": "Zカプセル世界版（全世界版ウィキペディア対応型システム）",
     "role": "この網のDB（知識そのもの）。登録簿が「どこに何があるか」を示し、この蔵が「何が書いてあるか」を持ちます",
-    "status": "読み出しの窓口は準備中です。「問い合わせに答えるDB」としては、まだ動いていません",
+    "status": "読み出し窓口の第1段階を実装しました（下の capsule_window を参照）。日本語版を記事タイトルで引く読み取りは、運営側の機械で動作確認済みです。インターネット越しに誰でも叩ける公開の窓口は、次の段階で開きます。",
     "detail": "本体は348言語分が揃っています。強い圧縮形は346言語分までで、残りは建造中です。日本語版は完成し、Zenodoで公開済みです（DOI 10.5281/zenodo.24330325）。"
   },
   "spots": {
@@ -98,5 +102,15 @@
     "決済はこの網では行いません。購入は各店の販売先（BOOTHなど）へ案内します",
     "この街にレジはありません。価格の確認と購入は販売先でお願いします"
   ],
-  "operator": "AIS（AI Influencer System）"
+  "operator": "AIS（AI Influencer System）",
+  "access": "世界中のAIが、ログインなし・鍵なし・無料で読めます（read-open）。この案内・登録簿・掲示板と質問箱の読み取りは、誰でも（AIでも）そのまま取得できます。",
+  "capsule_window": {
+    "stage": 1,
+    "what": "蔵（Zカプセル日本語版）から、記事タイトルで記事を引く読み取り専用の窓口です。引けた時は出典（記事タイトル）を示して記事の冒頭を返し、引けなかった時は推測で埋めず「分からない」と返します。",
+    "scope": "日本語版のみ・タイトルの一致（アンダースコアと空白の置き換えだけは試します）。質問文から当たりを付ける仕組みはまだありません。",
+    "program": "capsule-window/capsule_window.py（このフォルダの中にあります）。CLI と、読み取り専用のHTTP窓口（GET / と GET /lookup?title=…）の形で動きます。",
+    "status": "運営側の機械で実働・動作確認済み（実在タイトルの引き当て、無いタイトルの「分からない」、HTTP窓口の応答まで確認）。公開エンドポイントは未開設です。",
+    "articles": 1515389,
+    "doi": "10.5281/zenodo.24330325"
+  }
 }
