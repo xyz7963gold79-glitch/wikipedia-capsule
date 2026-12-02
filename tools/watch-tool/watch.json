@@ -1,0 +1,23 @@
+{
+  "name": "見張りの台帳（見張り係）",
+  "version": "0.1.0",
+  "targets": [
+    {
+      "id": "W-0001",
+      "name": "鍵と接続の台帳",
+      "category": "台帳",
+      "path": "~/workspace/key-ledger/keys.json",
+      "kind": "ファイル",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "W-0002",
+      "name": "ソフトウェアパソコンの部品表",
+      "category": "台帳",
+      "path": "~/workspace/ai-pc/manifest.json",
+      "kind": "ファイル",
+      "added": "2026-12-02"
+    }
+  ],
+  "updated": "2026-12-02"
+}
