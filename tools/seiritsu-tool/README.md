@@ -61,6 +61,7 @@ python3 seiritsu.py chain
 
 ## 販売先と登録
 
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9277270
 - 学術登録：Zenodo DOI 10.5281/zenodo.24738673（https://doi.org/10.5281/zenodo.24738673）
 - 配布品の置き場所：GitHub https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/seiritsu-tool
 
