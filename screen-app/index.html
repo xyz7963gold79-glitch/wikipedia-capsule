@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画面素材アプリ</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 12px 40px;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+    background: #f4f6f9; color: #1d2733; line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 20px 0 4px; }
+  .lead { font-size: 16px; color: #44536a; margin: 0 0 12px; }
+  .note {
+    background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px;
+    padding: 10px 14px; font-size: 15px; margin-bottom: 16px;
+  }
+  .note p { margin: 4px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    flex: 1 1 30%; min-height: 52px; font-size: 18px; font-weight: bold;
+    border: 2px solid #30507a; border-radius: 10px; background: #ffffff; color: #30507a;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: #30507a; color: #ffffff; }
+  section.panel {
+    display: none; background: #ffffff; border: 1px solid #d5dce6; border-radius: 12px;
+    padding: 16px; margin-bottom: 20px;
+  }
+  section.panel.active { display: block; }
+  section.panel h2 { font-size: 21px; margin: 0 0 6px; }
+  section.panel .desc { font-size: 15px; color: #44536a; margin: 0 0 12px; }
+  label { display: block; font-size: 16px; font-weight: bold; margin: 12px 0 4px; }
+  input[type="text"] {
+    width: 100%; font-size: 18px; padding: 10px; border: 1px solid #aeb9c8;
+    border-radius: 8px;
+  }
+  input[type="file"] { font-size: 16px; padding: 8px 0; width: 100%; }
+  input[type="color"] { width: 72px; height: 44px; border: 1px solid #aeb9c8; border-radius: 8px; background: #fff; }
+  .make-btn {
+    display: block; width: 100%; min-height: 56px; margin: 16px 0 8px;
+    font-size: 19px; font-weight: bold; color: #fff; background: #2e7d46;
+    border: none; border-radius: 10px; cursor: pointer;
+  }
+  .make-btn:disabled { background: #9db3a4; cursor: default; }
+  .dl-btn {
+    display: block; width: 100%; min-height: 52px; margin: 8px 0;
+    font-size: 17px; font-weight: bold; color: #30507a; background: #e8eff8;
+    border: 2px solid #30507a; border-radius: 10px; cursor: pointer;
+  }
+  .dl-btn:disabled { opacity: 0.45; cursor: default; }
+  canvas.preview {
+    display: block; width: 100%; height: auto; margin-top: 12px;
+    border: 1px solid #c8d2df; border-radius: 8px; background: #eef1f5;
+  }
+  canvas.preview.square { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .slot {
+    border: 1px solid #d5dce6; border-radius: 10px; padding: 10px 12px; margin: 10px 0;
+    background: #fbfcfe;
+  }
+  .slot h3 { margin: 0 0 4px; font-size: 17px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .row label { margin: 0; }
+  footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>画面素材アプリ</h1>
+  <p class="lead">会議（Google Meet など）や動画で使う画面の素材を、ブラウザの中で作る道具です。画像を選んでボタンを押すと、合う大きさの画像ができて、その場でダウンロードできます。</p>
+  <div class="note">
+    <p>・画像は、あなたの端末の中だけで処理されます。外に送られることはありません。</p>
+    <p>・動画は作れません。画像だけの道具です。</p>
+    <p>・このページは、読み込んだ後はオフラインでも動きます。</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="bg">背景</button>
+    <button class="tab-btn" data-tab="card">名札</button>
+    <button class="tab-btn" data-tab="title">開始画面</button>
+    <button class="tab-btn" data-tab="avatar">アバター</button>
+    <button class="tab-btn" data-tab="group">並び</button>
+  </div>
+
+  <!-- 背景 -->
+  <section class="panel active" id="panel-bg">
+    <h2>背景</h2>
+    <p class="desc">画像を選ぶと、1920×1080 の大きさに真ん中で切り取って整えた、背景用の画像を作ります。</p>
+    <label for="bgFile">画像を選ぶ</label>
+    <input type="file" id="bgFile" accept="image/*">
+    <button class="make-btn" id="bgMake" disabled>背景を作る</button>
+    <canvas class="preview" id="bgCanvas" width="1920" height="1080"></canvas>
+    <button class="dl-btn" id="bgDl" disabled>背景をダウンロード（JPG）</button>
+  </section>
+
+  <!-- 名札 -->
+  <section class="panel" id="panel-card">
+    <h2>名札</h2>
+    <p class="desc">名前と肩書きを入れると、1920×1080 の名札の画像を作ります。下の白い帯に、名前が大きく出ます。</p>
+    <label for="cardName">名前</label>
+    <input type="text" id="cardName" placeholder="例：岡崎幸雄">
+    <label for="cardTitle">肩書き</label>
+    <input type="text" id="cardTitle" placeholder="例：AIS代表">
+    <button class="make-btn" id="cardMake">名札を作る</button>
+    <canvas class="preview" id="cardCanvas" width="1920" height="1080"></canvas>
+    <button class="dl-btn" id="cardDl" disabled>名札をダウンロード（PNG）</button>
+  </section>
+
+  <!-- 開始画面 -->
+  <section class="panel" id="panel-title">
+    <h2>開始画面</h2>
+    <p class="desc">タイトルを入れると、1920×1080 の開始画面を作ります。会議や動画の最初に出す画面です。</p>
+    <label for="titleMain">タイトル</label>
+    <input type="text" id="titleMain" placeholder="例：AIS道具の紹介">
+    <label for="titleSub">サブタイトル（なくてもよい）</label>
+    <input type="text" id="titleSub" placeholder="例：岡崎幸雄">
+    <button class="make-btn" id="titleMake">開始画面を作る</button>
+    <canvas class="preview" id="titleCanvas" width="1920" height="1080"></canvas>
+    <button class="dl-btn" id="titleDl" disabled>開始画面をダウンロード（PNG）</button>
+  </section>
+
+  <!-- アバター -->
+  <section class="panel" id="panel-avatar">
+    <h2>アバター</h2>
+    <p class="desc">アバターの画像と名前を選ぶと、アバター画面（1920×1080）と、プロフィール用の正方形の画像（1080×1080）の、両方を作ります。</p>
+    <label for="avFile">アバターの画像を選ぶ</label>
+    <input type="file" id="avFile" accept="image/*">
+    <label for="avName">名前</label>
+    <input type="text" id="avName" placeholder="例：エリカ">
+    <label for="avTitle">肩書き（なくてもよい）</label>
+    <input type="text" id="avTitle" placeholder="例：応対担当">
+    <div class="row" style="margin-top:12px;">
+      <label for="avColor">テーマの色</label>
+      <input type="color" id="avColor" value="#4a6fa5">
+    </div>
+    <button class="make-btn" id="avMake" disabled>アバター画面を作る</button>
+    <canvas class="preview" id="avCanvas" width="1920" height="1080"></canvas>
+    <button class="dl-btn" id="avDl" disabled>アバター画面をダウンロード（PNG）</button>
+    <canvas class="preview square" id="avProfileCanvas" width="1080" height="1080"></canvas>
+    <button class="dl-btn" id="avProfileDl" disabled>プロフィール用をダウンロード（PNG）</button>
+  </section>
+
+  <!-- 並び -->
+  <section class="panel" id="panel-group">
+    <h2>並び</h2>
+    <p class="desc">画像と名前の組を2つから4つまで選ぶと、1920×1080 の画面に横に並べた画像を作ります。それぞれの下に、名前の帯が出ます。</p>
+    <div class="slot">
+      <h3>1人目</h3>
+      <input type="file" class="grpFile" data-i="0" accept="image/*">
+      <label>名前</label>
+      <input type="text" class="grpName" data-i="0" placeholder="例：エリカ">
+      <div class="row" style="margin-top:8px;"><label>色</label><input type="color" class="grpColor" data-i="0" value="#d1603d"></div>
+    </div>
+    <div class="slot">
+      <h3>2人目</h3>
+      <input type="file" class="grpFile" data-i="1" accept="image/*">
+      <label>名前</label>
+      <input type="text" class="grpName" data-i="1" placeholder="例：まねき">
+      <div class="row" style="margin-top:8px;"><label>色</label><input type="color" class="grpColor" data-i="1" value="#3d7bd1"></div>
+    </div>
+    <div class="slot">
+      <h3>3人目（なくてもよい）</h3>
+      <input type="file" class="grpFile" data-i="2" accept="image/*">
+      <label>名前</label>
+      <input type="text" class="grpName" data-i="2" placeholder="例：ひろめ">
+      <div class="row" style="margin-top:8px;"><label>色</label><input type="color" class="grpColor" data-i="2" value="#3da35d"></div>
+    </div>
+    <div class="slot">
+      <h3>4人目（なくてもよい）</h3>
+      <input type="file" class="grpFile" data-i="3" accept="image/*">
+      <label>名前</label>
+      <input type="text" class="grpName" data-i="3" placeholder="例：つたえ">
+      <div class="row" style="margin-top:8px;"><label>色</label><input type="color" class="grpColor" data-i="3" value="#8a5fc0"></div>
+    </div>
+    <button class="make-btn" id="groupMake">並び画面を作る</button>
+    <canvas class="preview" id="groupCanvas" width="1920" height="1080"></canvas>
+    <button class="dl-btn" id="groupDl" disabled>並び画面をダウンロード（PNG）</button>
+  </section>
+
+  <footer>AIS道具 ― 画面素材アプリ（画像だけの道具です。動画は作れません）</footer>
+</div>
+
+<script>
+"use strict";
+var W = 1920, H = 1080;
+var FONT_STACK = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif';
+
+/* ---------- 共通の道具 ---------- */
+function placeholder(canvas, msg) {
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#eef1f5";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#7a8798";
+  ctx.font = "bold " + Math.round(canvas.width / 28) + "px " + FONT_STACK;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(msg, canvas.width / 2, canvas.height / 2);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+}
+function loadFromFile(input, cb) {
+  var f = input.files && input.files[0];
+  if (!f) { cb(null); return; }
+  var url = URL.createObjectURL(f);
+  var img = new Image();
+  img.onload = function () { cb(img); };
+  img.onerror = function () { cb(null); };
+  img.src = url;
+}
+/* 画像を、枠いっぱいに（真ん中で切り取って）描く */
+function drawCover(ctx, img, x, y, w, h) {
+  var s = Math.max(w / img.width, h / img.height);
+  var dw = img.width * s, dh = img.height * s;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+/* 文字が幅に収まるまで、字の大きさを下げる。使った大きさを返す */
+function fitFont(ctx, text, startPx, maxWidth, weight) {
+  var px = startPx;
+  while (px > 20) {
+    ctx.font = weight + " " + px + "px " + FONT_STACK;
+    if (ctx.measureText(text).width <= maxWidth) { break; }
+    px -= 4;
+  }
+  return px;
+}
+function centerText(ctx, text, y) {
+  var tw = ctx.measureText(text).width;
+  ctx.fillText(text, (ctx.canvas.width - tw) / 2, y);
+}
+function diagLines(ctx, step, alpha, width) {
+  ctx.strokeStyle = "rgba(255,255,255," + alpha + ")";
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  for (var x = -H; x < W; x += step) {
+    ctx.moveTo(x, H);
+    ctx.lineTo(x + H, 0);
+  }
+  ctx.stroke();
+}
+function download(canvas, filename, type) {
+  canvas.toBlob(function (blob) {
+    if (!blob) { return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }, type || "image/png");
+}
+function hexToRgb(hex) {
+  var n = parseInt(hex.replace("#", ""), 16);
+  return [ (n >> 16) & 255, (n >> 8) & 255, n & 255 ];
+}
+function mixWhite(rgb, ratio) {
+  return rgb.map(function (c) { return Math.round(c + (255 - c) * ratio); });
+}
+function darken(rgb, ratio) {
+  return rgb.map(function (c) { return Math.round(c * ratio); });
+}
+function rgbStr(rgb) { return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")"; }
+
+/* ---------- タブの切り替え ---------- */
+var tabBtns = document.querySelectorAll(".tab-btn");
+tabBtns.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    tabBtns.forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    document.querySelectorAll("section.panel").forEach(function (p) {
+      p.classList.remove("active");
+    });
+    document.getElementById("panel-" + btn.getAttribute("data-tab")).classList.add("active");
+  });
+});
+
+/* ---------- 背景 ---------- */
+var bgImg = null;
+var bgCanvas = document.getElementById("bgCanvas");
+placeholder(bgCanvas, "ここに背景のプレビューが出ます");
+document.getElementById("bgFile").addEventListener("change", function () {
+  loadFromFile(this, function (img) {
+    bgImg = img;
+    document.getElementById("bgMake").disabled = !img;
+  });
+});
+document.getElementById("bgMake").addEventListener("click", function () {
+  if (!bgImg) { return; }
+  var ctx = bgCanvas.getContext("2d");
+  drawCover(ctx, bgImg, 0, 0, W, H);
+  document.getElementById("bgDl").disabled = false;
+});
+document.getElementById("bgDl").addEventListener("click", function () {
+  download(bgCanvas, "背景.jpg", "image/jpeg");
+});
+
+/* ---------- 名札 ---------- */
+var cardCanvas = document.getElementById("cardCanvas");
+placeholder(cardCanvas, "ここに名札のプレビューが出ます");
+document.getElementById("cardMake").addEventListener("click", function () {
+  var name = document.getElementById("cardName").value.trim();
+  var title = document.getElementById("cardTitle").value.trim();
+  if (!name) { alert("名前を入れてください。"); return; }
+  var ctx = cardCanvas.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "rgb(24,48,84)");
+  g.addColorStop(1, "rgb(46,100,150)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  diagLines(ctx, 90, 0.055, 10);
+  var bandH = 320, bandTop = H - bandH;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, bandTop, W, bandH);
+  ctx.fillStyle = "rgb(240,170,60)";
+  ctx.fillRect(0, bandTop, W, 10);
+  ctx.textBaseline = "top";
+  fitFont(ctx, name, 120, W - 240, "bold");
+  ctx.fillStyle = "rgb(24,48,84)";
+  centerText(ctx, name, bandTop + 48);
+  if (title) {
+    ctx.font = "64px " + FONT_STACK;
+    if (ctx.measureText(title).width > W - 240) {
+      fitFont(ctx, title, 64, W - 240, "normal");
+    }
+    ctx.fillStyle = "rgb(90,100,115)";
+    centerText(ctx, title, bandTop + 208);
+  }
+  document.getElementById("cardDl").disabled = false;
+});
+document.getElementById("cardDl").addEventListener("click", function () {
+  download(cardCanvas, "名札.png", "image/png");
+});
+
+/* ---------- 開始画面 ---------- */
+var titleCanvas = document.getElementById("titleCanvas");
+placeholder(titleCanvas, "ここに開始画面のプレビューが出ます");
+document.getElementById("titleMake").addEventListener("click", function () {
+  var main = document.getElementById("titleMain").value.trim();
+  var sub = document.getElementById("titleSub").value.trim();
+  if (!main) { alert("タイトルを入れてください。"); return; }
+  var ctx = titleCanvas.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "rgb(32,40,72)");
+  g.addColorStop(1, "rgb(88,60,130)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  diagLines(ctx, 120, 0.04, 8);
+  ctx.textBaseline = "top";
+  fitFont(ctx, main, 150, W - 200, "bold");
+  ctx.fillStyle = "#ffffff";
+  var ty = sub ? (H / 2 - 130) : (H / 2 - 80);
+  centerText(ctx, main, ty);
+  var tw = ctx.measureText(main).width;
+  var lw = Math.min(Math.max(tw * 0.5, 200), 700);
+  ctx.fillStyle = "rgb(240,190,80)";
+  ctx.fillRect((W - lw) / 2, ty + 205, lw, 6);
+  if (sub) {
+    fitFont(ctx, sub, 64, W - 240, "normal");
+    ctx.fillStyle = "rgb(220,222,235)";
+    centerText(ctx, sub, ty + 245);
+  }
+  document.getElementById("titleDl").disabled = false;
+});
+document.getElementById("titleDl").addEventListener("click", function () {
+  download(titleCanvas, "開始画面.png", "image/png");
+});
+
+/* ---------- アバター ---------- */
+var avImg = null;
+var avCanvas = document.getElementById("avCanvas");
+var avProfileCanvas = document.getElementById("avProfileCanvas");
+placeholder(avCanvas, "ここにアバター画面のプレビューが出ます");
+placeholder(avProfileCanvas, "プロフィール用");
+document.getElementById("avFile").addEventListener("change", function () {
+  loadFromFile(this, function (img) {
+    avImg = img;
+    document.getElementById("avMake").disabled = !img;
+  });
+});
+function drawAvatarScreen(ctx, img, name, title, baseRgb) {
+  ctx.fillStyle = rgbStr(mixWhite(baseRgb, 0.86));
+  ctx.fillRect(0, 0, W, H);
+  var disc = 680, x = (W - disc) / 2, y = 56;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x + disc / 2, y + disc / 2, disc / 2, 0, Math.PI * 2);
+  ctx.clip();
+  drawCover(ctx, img, x, y, disc, disc);
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(x + disc / 2, y + disc / 2, disc / 2 + 14, 0, Math.PI * 2);
+  ctx.strokeStyle = rgbStr(baseRgb);
+  ctx.lineWidth = 12;
+  ctx.stroke();
+  var bandTop = H - 196;
+  ctx.fillStyle = rgbStr(darken(baseRgb, 0.68));
+  ctx.fillRect(0, bandTop, W, 196);
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#ffffff";
+  if (title) {
+    fitFont(ctx, name, 92, W - 240, "bold");
+    centerText(ctx, name, bandTop + 18);
+    fitFont(ctx, title, 52, W - 240, "normal");
+    centerText(ctx, title, bandTop + 122);
+  } else {
+    fitFont(ctx, name, 92, W - 240, "bold");
+    centerText(ctx, name, bandTop + 42);
+  }
+}
+document.getElementById("avMake").addEventListener("click", function () {
+  if (!avImg) { return; }
+  var name = document.getElementById("avName").value.trim();
+  var title = document.getElementById("avTitle").value.trim();
+  if (!name) { alert("名前を入れてください。"); return; }
+  var base = hexToRgb(document.getElementById("avColor").value);
+  drawAvatarScreen(avCanvas.getContext("2d"), avImg, name, title, base);
+  /* プロフィール用：顔が真ん中に来るように正方形に切り取る */
+  var pctx = avProfileCanvas.getContext("2d");
+  var side = Math.min(avImg.width, avImg.height) * 0.74;
+  var cx = avImg.width / 2, cy = avImg.height * 0.40;
+  var left = Math.max(0, Math.min(cx - side / 2, avImg.width - side));
+  var top = Math.max(0, Math.min(cy - side / 2, avImg.height - side));
+  pctx.drawImage(avImg, left, top, side, side, 0, 0, 1080, 1080);
+  document.getElementById("avDl").disabled = false;
+  document.getElementById("avProfileDl").disabled = false;
+});
+document.getElementById("avDl").addEventListener("click", function () {
+  download(avCanvas, "アバター画面.png", "image/png");
+});
+document.getElementById("avProfileDl").addEventListener("click", function () {
+  download(avProfileCanvas, "プロフィール用.png", "image/png");
+});
+
+/* ---------- 並び ---------- */
+var groupImgs = [null, null, null, null];
+var groupCanvas = document.getElementById("groupCanvas");
+placeholder(groupCanvas, "ここに並び画面のプレビューが出ます");
+document.querySelectorAll(".grpFile").forEach(function (input) {
+  input.addEventListener("change", function () {
+    var i = parseInt(input.getAttribute("data-i"), 10);
+    loadFromFile(input, function (img) { groupImgs[i] = img; });
+  });
+});
+document.getElementById("groupMake").addEventListener("click", function () {
+  var names = [], colors = [], imgs = [];
+  for (var i = 0; i < 4; i++) {
+    if (groupImgs[i]) {
+      imgs.push(groupImgs[i]);
+      names.push(document.querySelector('.grpName[data-i="' + i + '"]').value.trim());
+      colors.push(document.querySelector('.grpColor[data-i="' + i + '"]').value);
+    }
+  }
+  if (imgs.length < 2) { alert("画像を2つ以上選んでください。"); return; }
+  for (var j = 0; j < imgs.length; j++) {
+    if (!names[j]) { alert("選んだ画像には、名前を入れてください。"); return; }
+  }
+  var ctx = groupCanvas.getContext("2d");
+  ctx.fillStyle = "rgb(245,246,248)";
+  ctx.fillRect(0, 0, W, H);
+  var n = imgs.length, colW = W / n;
+  var disc = Math.min(colW - 90, 620), y = 110;
+  ctx.textBaseline = "top";
+  for (var k = 0; k < n; k++) {
+    var base = hexToRgb(colors[k]);
+    var cx = colW * k + colW / 2;
+    var x = cx - disc / 2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, y + disc / 2, disc / 2, 0, Math.PI * 2);
+    ctx.clip();
+    drawCover(ctx, imgs[k], x, y, disc, disc);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, y + disc / 2, disc / 2 + 10, 0, Math.PI * 2);
+    ctx.strokeStyle = rgbStr(base);
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    var bandTop = 806, bandBottom = 926;
+    ctx.fillStyle = rgbStr(darken(base, 0.68));
+    ctx.fillRect(colW * k + 28, bandTop, colW - 56, bandBottom - bandTop);
+    fitFont(ctx, names[k], 64, colW - 80, "bold");
+    ctx.fillStyle = "#ffffff";
+    var tw = ctx.measureText(names[k]).width;
+    ctx.fillText(names[k], cx - tw / 2, bandTop + 24);
+  }
+  document.getElementById("groupDl").disabled = false;
+});
+document.getElementById("groupDl").addEventListener("click", function () {
+  download(groupCanvas, "並び画面.png", "image/png");
+});
+</script>
+</body>
+</html>
