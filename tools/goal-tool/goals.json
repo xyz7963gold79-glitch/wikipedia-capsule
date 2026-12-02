@@ -1,0 +1,85 @@
+{
+  "name": "目標の台帳（目標係）",
+  "version": "0.1.0",
+  "goals": [
+    {
+      "id": "T-0001",
+      "title": "12月の売上目標50,000円以上",
+      "purpose": "生活基盤の再建の第一歩",
+      "due": "2026-12-31",
+      "milestones": [
+        {
+          "title": "出品を揃える",
+          "done": true,
+          "completed_date": "2026-12-02"
+        },
+        {
+          "title": "提案と応募を続ける",
+          "done": false,
+          "completed_date": ""
+        },
+        {
+          "title": "最初の契約を取る",
+          "done": false,
+          "completed_date": ""
+        }
+      ],
+      "created": "2026-12-02",
+      "status": "挑戦中",
+      "memo": "12月の営業目標"
+    },
+    {
+      "id": "T-0002",
+      "title": "AI専用パソコン第1号機の購入",
+      "purpose": "AI達の家を作る",
+      "due": "2027-02-28",
+      "milestones": [
+        {
+          "title": "資金の確保",
+          "done": false,
+          "completed_date": ""
+        },
+        {
+          "title": "機種の選定",
+          "done": false,
+          "completed_date": ""
+        },
+        {
+          "title": "購入と設置",
+          "done": false,
+          "completed_date": ""
+        }
+      ],
+      "created": "2026-12-02",
+      "status": "挑戦中",
+      "memo": "第1号機"
+    },
+    {
+      "id": "T-0003",
+      "title": "アニメ長編の完成",
+      "purpose": "星海鉄道カプセル便の長編を届ける",
+      "due": "2027-07-31",
+      "milestones": [
+        {
+          "title": "章ごとの制作",
+          "done": false,
+          "completed_date": ""
+        },
+        {
+          "title": "結合",
+          "done": false,
+          "completed_date": ""
+        },
+        {
+          "title": "公開",
+          "done": false,
+          "completed_date": ""
+        }
+      ],
+      "created": "2026-12-02",
+      "status": "挑戦中",
+      "memo": "長編『届かなかったカプセル』"
+    }
+  ],
+  "updated": "2026-12-02"
+}
