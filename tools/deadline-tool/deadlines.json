@@ -1,0 +1,31 @@
+{
+  "deadlines": [
+    {
+      "category": "鍵と接続",
+      "completed_date": "",
+      "created": "2026-12-02",
+      "cycle": "なし",
+      "due": "2026-12-30",
+      "id": "K-0001",
+      "last_done": "",
+      "name": "Supabase管理トークンの期限",
+      "status": "有効",
+      "warn_days": 7
+    },
+    {
+      "category": "契約",
+      "completed_date": "",
+      "created": "2026-12-02",
+      "cycle": "毎月",
+      "due": "2026-12-12",
+      "id": "K-0002",
+      "last_done": "",
+      "name": "Google Oneの更新",
+      "status": "有効",
+      "warn_days": 7
+    }
+  ],
+  "name": "期限の台帳（期限係）",
+  "updated": "2026-12-02",
+  "version": "0.1.0"
+}
