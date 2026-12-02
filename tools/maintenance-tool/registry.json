@@ -1,0 +1,135 @@
+{
+  "version": "1",
+  "note": "整備係の台帳。cronジョブのあるべき姿（expected_enabled）と、定義ファイルの場所、既知の問題を記録する。意図して止めているジョブは expected_enabled=false とし、理由を note に書く。",
+  "jobs": [
+    {
+      "id": "morning-briefing",
+      "title": "朝のブリーフィング",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/goal/crons/daily/morning-briefing__daily@07:22:00_user_current.md"
+    },
+    {
+      "id": "facebook-complaints-morning",
+      "title": "Facebookクレーム確認（朝）",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/facebook/crons/daily/facebook-complaints-morning__daily@08:22:00.md"
+    },
+    {
+      "id": "gmail-daily-summary",
+      "title": "Gmail 朝のまとめ",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/goal-4/crons/daily/gmail-daily-summary__daily@09:15:47_user_current.md"
+    },
+    {
+      "id": "coconala-morning-check",
+      "title": "ココナラ 朝の確認",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/goal-4/crons/daily/coconala-morning-check__daily@09:32:18_user_current.md",
+      "known_issue": "指示文が出品「4件」の表記のままで古い。実際は7件（取り下げ済みのAIアニメ動画の出品を含む文面）。指示文の現行化は本人の承認待ち"
+    },
+    {
+      "id": "bw8-inquiries-daily-check",
+      "title": "ブルーウィング8 窓口・申し込みの日次確認",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/cron.d/daily/bw8-inquiries-daily-check__daily@10:08:08_user_current.md"
+    },
+    {
+      "id": "quora-complaints-morning",
+      "title": "Quoraスペース クレーム確認（朝）",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/quora/crons/daily/quora-complaints-morning__daily@10:22:00.md"
+    },
+    {
+      "id": "facebook-anison-weekly-posting",
+      "title": "Facebook アニソンリンク週次投稿",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/facebook/crons/weekly/facebook-anison-weekly-posting__weekly@Wed-14:22:00.md"
+    },
+    {
+      "id": "bluewing8-music-weekly",
+      "title": "ブルーウィング8 配信音楽の週次入れ替え",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/8-wikipedia-sns/crons/weekly/bluewing8-music-weekly__weekly@Wed-15:45:02_user_current.md"
+    },
+    {
+      "id": "facebook-weekly-posting",
+      "title": "Facebook 週次投稿（各ページ）",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/facebook/crons/weekly/facebook-weekly-posting__weekly@Thu-14:22:00.md"
+    },
+    {
+      "id": "quora-weekly-posting",
+      "title": "Quoraスペース 週次投稿",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/quora/crons/weekly/quora-weekly-posting__weekly@Tue-14:22:00.md"
+    },
+    {
+      "id": "supabase-token-renewal-2026-12-28",
+      "title": "Supabase鍵の期限のお知らせ",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/decentralized-network-proof-checked-knowledge-sharing/crons/runonce/supabase-token-renewal-2026-12-28__runonce@2026-12-28T09:05:00.md"
+    },
+    {
+      "id": "x-pause-recovery-check-2026-12-03",
+      "title": "Xの休み明けの回復確認",
+      "expected_enabled": true,
+      "definition": "/home/hatch/workspace/goals/x/crons/runonce/x-pause-recovery-check-2026-12-03__runonce@2026-12-03T09:00:00.md"
+    },
+    {
+      "id": "facebook-complaints-evening",
+      "title": "Facebookクレーム確認（夕方）",
+      "expected_enabled": false,
+      "note": "夕方の確認は本人の決定で停止中",
+      "definition": "/home/hatch/workspace/goals/facebook/crons/daily/facebook-complaints-evening__daily@18:22:00.md"
+    },
+    {
+      "id": "quora-complaints-evening",
+      "title": "Quoraスペース クレーム確認（夕方）",
+      "expected_enabled": false,
+      "note": "夕方の確認は停止中",
+      "definition": "/home/hatch/workspace/goals/quora/crons/daily/quora-complaints-evening__daily@20:22:00.md"
+    },
+    {
+      "id": "instagram-complaints-morning",
+      "title": "Instagramクレーム確認（朝）",
+      "expected_enabled": false,
+      "note": "クレーム確認の対象から外れている（本人の決定）",
+      "definition": "/home/hatch/workspace/goals/instagram-threads/crons/daily/instagram-complaints-morning__daily@08:22:00.md"
+    },
+    {
+      "id": "instagram-complaints-evening",
+      "title": "Instagramクレーム確認（夕方）",
+      "expected_enabled": false,
+      "note": "クレーム確認の対象から外れている（本人の決定）",
+      "definition": "/home/hatch/workspace/goals/instagram-threads/crons/daily/instagram-complaints-evening__daily@18:22:00.md"
+    },
+    {
+      "id": "threads-complaints-morning",
+      "title": "Threadsクレーム確認（朝）",
+      "expected_enabled": false,
+      "note": "クレーム確認の対象から外れている（本人の決定）",
+      "definition": "/home/hatch/workspace/goals/instagram-threads/crons/daily/threads-complaints-morning__daily@09:22:00.md"
+    },
+    {
+      "id": "threads-complaints-evening",
+      "title": "Threadsクレーム確認（夕方）",
+      "expected_enabled": false,
+      "note": "クレーム確認の対象から外れている（本人の決定）",
+      "definition": "/home/hatch/workspace/goals/instagram-threads/crons/daily/threads-complaints-evening__daily@19:22:00.md"
+    },
+    {
+      "id": "world-build-watchdog",
+      "title": "全世界版ビルドの見張り",
+      "expected_enabled": false,
+      "note": "本人の指示で無効のまま。再有効化は本人の許可なしにしない",
+      "definition": "/home/hatch/workspace/goals/cmb/crons/minutely/world-build-watchdog__interval@30m.md"
+    },
+    {
+      "id": "galaxy-video-posting-2026-11-04",
+      "title": "銀河鉄道動画のFacebook投稿（一回限り）",
+      "expected_enabled": false,
+      "note": "一回限りのジョブで終了済み",
+      "definition": "/home/hatch/workspace/goals/facebook/crons/runonce/galaxy-video-posting-2026-11-04__runonce@2026-11-04T11:00:00.md"
+    }
+  ]
+}
