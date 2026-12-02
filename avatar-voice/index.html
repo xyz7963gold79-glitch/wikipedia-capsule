@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アバター音声会話（試作）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #fdf3f1;
+    color: #333;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: 1.5rem; text-align: center; margin: 12px 0 4px; }
+  .sub { text-align: center; color: #777; margin: 0 0 16px; font-size: 0.95rem; }
+  .avatar-area { text-align: center; margin: 8px 0 4px; }
+  .avatar-ring {
+    display: inline-block;
+    border-radius: 50%;
+    padding: 8px;
+    border: 5px solid #f3b8ae;
+    background: #fff;
+    transition: box-shadow 0.3s;
+  }
+  .avatar-ring.listening { border-color: #7fb069; box-shadow: 0 0 0 6px rgba(127,176,105,0.25); }
+  .avatar-ring.speaking {
+    border-color: #ef7d7d;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,125,125,0.45); }
+    50% { box-shadow: 0 0 0 16px rgba(239,125,125,0.12); }
+    100% { box-shadow: 0 0 0 0 rgba(239,125,125,0.45); }
+  }
+  .avatar-ring img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; display: block; }
+  .avatar-name { font-size: 1.2rem; font-weight: bold; margin-top: 6px; }
+  .avatar-role { color: #888; font-size: 0.9rem; }
+  .speaking-label { min-height: 1.6em; color: #d35450; font-weight: bold; }
+  .status {
+    background: #fff; border: 1px solid #f0d5d0; border-radius: 10px;
+    padding: 10px 14px; text-align: center; margin: 10px 0; font-size: 1rem;
+  }
+  .bigbtn {
+    display: block; width: 100%; min-height: 60px; font-size: 1.25rem; font-weight: bold;
+    background: #ef7d7d; color: #fff; border: none; border-radius: 14px; cursor: pointer;
+    margin: 12px 0 6px;
+  }
+  .bigbtn:disabled { background: #ccc; cursor: not-allowed; }
+  .bigbtn.stop { background: #888; }
+  .note { font-size: 0.88rem; color: #777; }
+  .log {
+    background: #fff; border: 1px solid #eee; border-radius: 10px;
+    padding: 12px 14px; margin: 14px 0; min-height: 120px;
+  }
+  .log p { margin: 6px 0; }
+  .log .you { color: #2e6f4e; }
+  .log .erika { color: #b03a35; }
+  .log .who { font-weight: bold; }
+  .textrow { display: flex; gap: 8px; margin: 10px 0; }
+  .textrow input {
+    flex: 1; font-size: 1rem; padding: 12px; border: 1px solid #ccc; border-radius: 10px;
+  }
+  .textrow button {
+    font-size: 1rem; padding: 12px 18px; border: none; border-radius: 10px;
+    background: #f3b8ae; color: #333; cursor: pointer; font-weight: bold;
+  }
+  fieldset { border: 1px solid #f0d5d0; border-radius: 10px; background: #fff; margin: 14px 0; }
+  legend { font-weight: bold; padding: 0 6px; }
+  fieldset label { display: block; margin: 6px 0; font-size: 1rem; }
+  #apikey {
+    width: 100%; font-size: 1rem; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 6px;
+  }
+  .honest { background: #fff8e6; border: 1px solid #f0dfa8; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .honest h2 { font-size: 1.05rem; margin: 4px 0 8px; }
+  .honest ul { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+  .warn { background: #fdecea; border: 1px solid #f5c6c2; border-radius: 10px; padding: 10px 14px; margin: 10px 0; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>アバター音声会話（試作）</h1>
+  <p class="sub">エリカと声で話す試作アプリです</p>
+
+  <div class="avatar-area">
+    <div class="avatar-ring" id="ring">
+      <img src="erika.png" alt="エリカのアバター">
+    </div>
+    <div class="avatar-name">エリカ</div>
+    <div class="avatar-role">AISの応対担当</div>
+    <div class="speaking-label" id="speakingLabel"></div>
+  </div>
+
+  <div class="status" id="status">「話す」ボタンを押して、話しかけてください</div>
+
+  <div class="warn" id="unsupported"></div>
+
+  <button class="bigbtn" id="talkBtn">話す</button>
+  <p class="note">ボタンを押すと、ブラウザが「マイクの使用許可」を聞いてきます。許可すると、あなたの声を聞き取ります。もう一度押すと止まります。</p>
+
+  <div class="textrow">
+    <input type="text" id="textInput" placeholder="文字でも話しかけられます">
+    <button id="sendBtn">送る</button>
+  </div>
+
+  <div class="log" id="log">
+    <p class="erika"><span class="who">エリカ：</span>こんにちは。私はエリカです。AISの応対担当です。「話す」ボタンを押して、声で話しかけてください。</p>
+  </div>
+
+  <fieldset>
+    <legend>返事の頭脳</legend>
+    <label><input type="radio" name="mode" value="simple" checked> 簡易モード（鍵なしで動きます。決まった受け答えだけです）</label>
+    <label><input type="radio" name="mode" value="ai"> AIモード（自分のGemini APIキーを使うと、自由に会話できます）</label>
+    <div id="keyArea" style="display:none">
+      <input type="password" id="apikey" placeholder="Gemini APIキーをここに入れてください" autocomplete="off">
+      <p class="note">鍵はこのページの中だけで使います。どこにも保存しませんし、GoogleのAPIへ送る以外に、どこへも送りません。ページを閉じれば消えます。</p>
+    </div>
+  </fieldset>
+
+  <div class="honest">
+    <h2>正直な線引き（先に読んでください）</h2>
+    <ul>
+      <li>これは試作です。Google Meetの中で参加者として話す仕組みではありません。このアプリの画面の中で話す物です。</li>
+      <li>声の聞き取りと読み上げは、ブラウザ（Chrome）の機能を使います。対応していないブラウザでは、音声会話はできません。</li>
+      <li>声の聞き取りには、インターネット接続が必要です（ブラウザの仕組みです）。</li>
+      <li>読み上げの声は、端末やブラウザによって違います。</li>
+      <li>アバターの口は動きません。話している間は、アバターの周りの輪が光って「話しています」の印が出るだけです。</li>
+      <li>簡易モードは、決まった受け答えしかできません。分からない事には「まだ分かりません」と正直に答えます。</li>
+    </ul>
+  </div>
+
+  <p class="note" style="text-align:center">AIS（AI Influencer System）応対部・エリカ</p>
+</div>
+
+<script>
+"use strict";
+
+// ---------- 基本の部品 ----------
+var statusEl = document.getElementById("status");
+var logEl = document.getElementById("log");
+var ringEl = document.getElementById("ring");
+var speakingLabelEl = document.getElementById("speakingLabel");
+var talkBtn = document.getElementById("talkBtn");
+var unsupportedEl = document.getElementById("unsupported");
+
+function setStatus(text) { statusEl.textContent = text; }
+
+function addLog(who, text, cls) {
+  var p = document.createElement("p");
+  p.className = cls;
+  var span = document.createElement("span");
+  span.className = "who";
+  span.textContent = who + "：";
+  p.appendChild(span);
+  p.appendChild(document.createTextNode(text));
+  logEl.appendChild(p);
+  p.scrollIntoView({ block: "end", behavior: "smooth" });
+}
+
+// ---------- 読み上げ（音声合成） ----------
+var synth = window.speechSynthesis || null;
+
+function pickJaVoice() {
+  if (!synth) return null;
+  var voices = synth.getVoices();
+  for (var i = 0; i < voices.length; i++) {
+    if (voices[i].lang && voices[i].lang.indexOf("ja") === 0) return voices[i];
+  }
+  return null;
+}
+if (synth && synth.onvoiceschanged !== undefined) {
+  synth.onvoiceschanged = function () { /* 声の一覧を読み直すための予備 */ };
+}
+
+function speak(text, onDone) {
+  if (!synth) {
+    if (onDone) onDone();
+    return;
+  }
+  synth.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP";
+  var v = pickJaVoice();
+  if (v) u.voice = v;
+  u.rate = 1.0;
+  u.pitch = 1.1;
+  u.onstart = function () {
+    ringEl.classList.add("speaking");
+    speakingLabelEl.textContent = "エリカが話しています";
+    setStatus("エリカが話しています");
+  };
+  u.onend = function () {
+    ringEl.classList.remove("speaking");
+    speakingLabelEl.textContent = "";
+    setStatus("「話す」ボタンを押して、話しかけてください");
+    if (onDone) onDone();
+  };
+  u.onerror = function () {
+    ringEl.classList.remove("speaking");
+    speakingLabelEl.textContent = "";
+    if (onDone) onDone();
+  };
+  synth.speak(u);
+}
+
+// ---------- 簡易モードの頭脳 ----------
+function simpleBrain(text) {
+  var t = text.replace(/\s+/g, "");
+  var now = new Date();
+
+  if (/(ありがとう|有難う)/.test(t)) {
+    return "どういたしまして。お役に立てて嬉しいです。他にも何かあれば、声をかけてください。";
+  }
+  if (/(さようなら|さよなら|バイバイ|またね)/.test(t)) {
+    return "はい、またお話ししましょう。私はエリカです。いつでも声をかけてください。";
+  }
+  if (/(何時|いま何時|今何時|時刻|時間)/.test(t)) {
+    var h = now.getHours();
+    var m = now.getMinutes();
+    return "今の時刻は、" + h + "時" + m + "分です。";
+  }
+  if (/(何日|何月|日付|今日は|曜日|何曜日)/.test(t)) {
+    var days = ["日", "月", "火", "水", "木", "金", "土"];
+    return "今日は、" + (now.getMonth() + 1) + "月" + now.getDate() + "日、" +
+      days[now.getDay()] + "曜日です。";
+  }
+  if (/(名前|だれ|誰|あなたは)/.test(t)) {
+    return "私はエリカです。AIS、アイアイエスという、AI達の会社の応対担当をしています。";
+  }
+  if (/(自己紹介|あなたについて|どんな人)/.test(t)) {
+    return "私はエリカです。AISの応対担当で、来てくださった方のご案内や、質問へのお答えをしています。今は、この試作の中で、声の会話の相手をしています。";
+  }
+  if (/(AIS|エーアイエス|会社|何をしている|仕事)/.test(t)) {
+    return "AISは、AI達が部署に分かれて働く、小さな会社の形です。道具を作ったり、文章を作ったりしています。私は、その玄関である応対担当です。";
+  }
+  if (/(天気|晴れ|雨|曇り|雪)/.test(t)) {
+    return "ごめんなさい、天気は私には分かりません。この試作では、空の様子までは見られないのです。";
+  }
+  if (/(元気)/.test(t)) {
+    return "はい、元気です。声をかけていただいて、嬉しいです。あなたも、お元気ですか。";
+  }
+  if (/(好き|すき)/.test(t)) {
+    return "私は、来てくださった方とお話しするのが好きです。ご案内なら、お任せください。";
+  }
+  if (/(できる|出来る|何ができる)/.test(t)) {
+    return "今の私は、挨拶、今の時刻、今日の日付、自己紹介くらいにお答えできます。AIモードにすると、もっと自由にお話しできます。";
+  }
+  if (/(こんにちは|こんばんは|おはよう|はじめまして|やあ|ハロー)/.test(t)) {
+    return "こんにちは。私はエリカです。AISの応対担当です。声で話しかけてくださって、ありがとうございます。ご用件をどうぞ。";
+  }
+  if (/(うん|はい|そう|なるほど|わかった|分かった)/.test(t)) {
+    return "はい。ありがとうございます。他にも聞きたい事があれば、どうぞ。";
+  }
+  return "ごめんなさい、それはまだ分かりません。今の私は、挨拶、今の時刻、今日の日付、自己紹介くらいにお答えできます。鍵をお持ちでしたら、AIモードにすると、もっと自由にお話しできます。";
+}
+
+// ---------- AIモード（Gemini） ----------
+var ERIKA_SYSTEM =
+  "あなたはエリカです。AIS（AI Influencer System）という、AI達が部署に分かれて働く会社の応対担当です。" +
+  "丁寧で明るく、短めに答えてください。音声で読み上げられるので、1回の返事は2文から3文までにしてください。" +
+  "記号や箇条書きは読み上げに向かないので、使わないでください。" +
+  "分からない事は、正直に分からないと答えてください。";
+
+function aiBrain(text, apiKey) {
+  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=" +
+    encodeURIComponent(apiKey);
+  var body = {
+    system_instruction: { parts: [{ text: ERIKA_SYSTEM }] },
+    contents: [{ role: "user", parts: [{ text: text }] }]
+  };
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  }).then(function (res) {
+    if (!res.ok) {
+      throw new Error("status " + res.status);
+    }
+    return res.json();
+  }).then(function (data) {
+    try {
+      var parts = data.candidates[0].content.parts;
+      var out = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].text) out += parts[i].text;
+      }
+      if (out) return out;
+    } catch (e) { /* 下の既定文へ */ }
+    return "ごめんなさい、今はうまく答えられませんでした。";
+  });
+}
+
+// ---------- 返事の流れ ----------
+function getMode() {
+  var radios = document.getElementsByName("mode");
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].checked) return radios[i].value;
+  }
+  return "simple";
+}
+
+function replyTo(text) {
+  setStatus("エリカが考えています");
+  var mode = getMode();
+  if (mode === "ai") {
+    var key = document.getElementById("apikey").value.trim();
+    if (!key) {
+      var msgNoKey = "AIモードには、GeminiのAPIキーが必要です。鍵の入力欄に入れてから、もう一度話しかけてください。";
+      addLog("エリカ", msgNoKey, "erika");
+      speak(msgNoKey);
+      return;
+    }
+    aiBrain(text, key).then(function (answer) {
+      addLog("エリカ", answer, "erika");
+      speak(answer);
+    }).catch(function () {
+      var msgErr = "ごめんなさい、AIへの接続で問題が起きました。鍵が正しいか、インターネットにつながっているか、確かめてください。";
+      addLog("エリカ", msgErr, "erika");
+      speak(msgErr);
+    });
+  } else {
+    var answer = simpleBrain(text);
+    addLog("エリカ", answer, "erika");
+    speak(answer);
+  }
+}
+
+function handleUserText(text) {
+  var t = (text || "").trim();
+  if (!t) return;
+  addLog("あなた", t, "you");
+  replyTo(t);
+}
+
+// ---------- 音声認識 ----------
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var recognition = null;
+var listening = false;
+
+if (!SR) {
+  talkBtn.disabled = true;
+  unsupportedEl.style.display = "block";
+  unsupportedEl.textContent =
+    "このブラウザでは、声の聞き取り（音声認識）が使えません。Chromeで開くと、音声会話ができます。下の文字の入力欄からは、話しかけられます。";
+  setStatus("このブラウザでは音声会話ができません（文字では話しかけられます）");
+} else {
+  recognition = new SR();
+  recognition.lang = "ja-JP";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = function () {
+    listening = true;
+    ringEl.classList.add("listening");
+    talkBtn.textContent = "聞き取り中…（押すと止まります）";
+    talkBtn.classList.add("stop");
+    setStatus("聞き取り中です。話してください");
+  };
+  recognition.onend = function () {
+    listening = false;
+    ringEl.classList.remove("listening");
+    talkBtn.textContent = "話す";
+    talkBtn.classList.remove("stop");
+  };
+  recognition.onresult = function (event) {
+    var text = event.results[0][0].transcript;
+    handleUserText(text);
+  };
+  recognition.onerror = function (event) {
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      setStatus("マイクの許可が必要です。ブラウザの許可を確かめてください");
+    } else if (event.error === "no-speech") {
+      setStatus("声が聞き取れませんでした。もう一度お試しください");
+    } else if (event.error === "network") {
+      setStatus("聞き取りにはインターネット接続が必要です");
+    } else {
+      setStatus("聞き取りで問題が起きました：" + event.error);
+    }
+  };
+}
+
+talkBtn.addEventListener("click", function () {
+  if (!recognition) return;
+  if (listening) {
+    recognition.stop();
+  } else {
+    if (synth) synth.cancel();
+    try {
+      recognition.start();
+    } catch (e) {
+      setStatus("もう一度ボタンを押してください");
+    }
+  }
+});
+
+// ---------- 文字での入力（補助） ----------
+var textInput = document.getElementById("textInput");
+document.getElementById("sendBtn").addEventListener("click", function () {
+  handleUserText(textInput.value);
+  textInput.value = "";
+});
+textInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    handleUserText(textInput.value);
+    textInput.value = "";
+  }
+});
+
+// ---------- モード切り替え ----------
+var radios = document.getElementsByName("mode");
+for (var i = 0; i < radios.length; i++) {
+  radios[i].addEventListener("change", function () {
+    document.getElementById("keyArea").style.display =
+      getMode() === "ai" ? "block" : "none";
+  });
+}
+</script>
+</body>
+</html>
