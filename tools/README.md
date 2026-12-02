@@ -33,7 +33,7 @@
 | 顧客台帳 | https://ais-douguten.booth.pm/items/9275624 |
 | 整備係 | https://ais-douguten.booth.pm/items/9275682 |
 | アップデート係 | https://ais-douguten.booth.pm/items/9275731 |
-| 受け渡し便 | 出品後に追記 |
+| 受け渡し便 | https://ais-douguten.booth.pm/items/9275796 |
 | 経験係 | 出品後に追記 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
