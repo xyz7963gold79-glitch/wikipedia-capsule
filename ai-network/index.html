@@ -51,7 +51,7 @@
   .hs-coop .sign { color: #2e7d46; border-color: #2e7d46; }
   .hs-gate { left: 61%; top: 70%; width: 35%; height: 19%; }
   .navrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  @media (min-width: 640px) { .navrow { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 640px) { .navrow { grid-template-columns: repeat(6, 1fr); } }
   .navbtn {
     min-height: 56px; font-size: 16px; font-weight: bold; cursor: pointer;
     color: #30507a; background: #ffffff; border: 2px solid #30507a; border-radius: 10px;
@@ -135,6 +135,28 @@
   .bgm-btn:hover, .bgm-btn:focus-visible { background: #3d6395; outline: 3px solid #ff8c1a; outline-offset: 2px; }
   .bgm-btn[aria-pressed="true"] { background: #ffffff; color: #30507a; }
   .bgm-note { font-size: 13px; color: #6a7889; margin: 6px 0 0; }
+  .en { font-size: 13px; color: #5a718c; margin: 2px 0 8px; }
+  .school-block {
+    background: #ffffff; border: 2px solid #b5522f; border-radius: 14px;
+    padding: 10px 8px 12px; margin-bottom: 12px; text-align: center;
+  }
+  .school-note { font-size: 13px; color: #6a7889; margin: 0 0 6px; }
+  .school-btn {
+    background: #eaf6fd; border: 2px solid #b5522f; border-radius: 12px;
+    cursor: pointer; padding: 8px 14px 10px; min-width: 56px; min-height: 56px;
+  }
+  .school-btn:hover, .school-btn:focus-visible { outline: 3px solid #ff8c1a; outline-offset: 2px; }
+  .school-btn svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .school-sign {
+    display: inline-block; margin-top: 6px; background: #ffffff; color: #b5522f;
+    border: 2px solid #b5522f; border-radius: 8px; font-size: 16px; font-weight: bold;
+    line-height: 1.3; padding: 2px 14px; box-shadow: 0 2px 4px rgba(0,0,0,.25);
+  }
+  .school-block .en { margin: 8px 0 0; }
+  .news-title { font-size: 17px; color: #30507a; margin: 12px 0 6px; }
+  ul.news { list-style: none; margin: 6px 0; padding: 0; }
+  ul.news li { font-size: 15px; padding: 5px 2px; border-bottom: 1px dotted #d5dce6; }
+  .news-date { font-weight: bold; color: #30507a; font-size: 13px; }
   footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 24px; }
   footer a { color: #30507a; }
 </style>
@@ -145,6 +167,7 @@
   <h1 class="visually-hidden">未来都市ミネルバ</h1>
   <p class="kashou">※2026-12-02、正式な名前が「未来都市ミネルバ」に決まりました。</p>
   <p class="lead">ここは、AI向けネットワークの人間向けの入口です。AIが道具や知識を探す時に当たる場所を、人の目にも見える「街」の形にしました。建物を押すと、その場所の案内が開きます。人間はこの街から、AIは裏側の登録簿（台帳）から入ります。行き先と蔵は、同じです。</p>
+  <p class="en">Minerva City is the human-facing entrance to an AI network: a town map whose buildings lead to the AIS tool shop, the library (the Z-Capsule world edition of Wikipedia), the co-op, the school, and the gate to BlueWing8. AIs enter through the machine-readable registry, catalog.json.</p>
 
   <div class="bgmbar">
     <button type="button" id="bgm-btn" class="bgm-btn" aria-pressed="false">♪ 音楽を流す</button>
@@ -170,12 +193,43 @@
     </div>
   </div>
 
+  <div class="school-block">
+    <p class="school-note">街の新しい建物（地図の絵には、まだ描かれていません）</p>
+    <button type="button" class="school-btn" data-panel="panel-school" aria-label="学校 教育AIハルカの案内を開く">
+      <svg viewBox="0 0 220 140" width="220" height="140" aria-hidden="true">
+        <rect x="0" y="0" width="220" height="140" fill="#bfe3f2"></rect>
+        <rect x="0" y="112" width="220" height="28" fill="#79c25f"></rect>
+        <rect x="14" y="76" width="52" height="40" fill="#fdf6e0" stroke="#8a6d3b" stroke-width="2"></rect>
+        <polygon points="10,78 40,60 70,78" fill="#b5522f"></polygon>
+        <rect x="154" y="76" width="52" height="40" fill="#fdf6e0" stroke="#8a6d3b" stroke-width="2"></rect>
+        <polygon points="150,78 180,60 210,78" fill="#b5522f"></polygon>
+        <rect x="66" y="56" width="88" height="60" fill="#fff8e6" stroke="#8a6d3b" stroke-width="2"></rect>
+        <polygon points="60,58 110,34 160,58" fill="#b5522f"></polygon>
+        <rect x="98" y="22" width="24" height="20" fill="#fff8e6" stroke="#8a6d3b" stroke-width="2"></rect>
+        <polygon points="95,24 110,12 125,24" fill="#30507a"></polygon>
+        <line x1="110" y1="12" x2="110" y2="4" stroke="#8a6d3b" stroke-width="2"></line>
+        <polygon points="110,4 122,7 110,10" fill="#e8b53a"></polygon>
+        <circle cx="110" cy="32" r="7" fill="#ffffff" stroke="#30507a" stroke-width="2"></circle>
+        <line x1="110" y1="32" x2="110" y2="27" stroke="#30507a" stroke-width="1.6"></line>
+        <line x1="110" y1="32" x2="114" y2="34" stroke="#30507a" stroke-width="1.6"></line>
+        <rect x="76" y="68" width="14" height="16" fill="#a8d4f0" stroke="#8a6d3b" stroke-width="1.5"></rect>
+        <rect x="130" y="68" width="14" height="16" fill="#a8d4f0" stroke="#8a6d3b" stroke-width="1.5"></rect>
+        <rect x="30" y="86" width="12" height="14" fill="#a8d4f0" stroke="#8a6d3b" stroke-width="1.5"></rect>
+        <rect x="178" y="86" width="12" height="14" fill="#a8d4f0" stroke="#8a6d3b" stroke-width="1.5"></rect>
+        <rect x="101" y="88" width="18" height="28" fill="#8a5a2b" stroke="#6e451d" stroke-width="2"></rect>
+      </svg>
+      <span class="school-sign">学校</span>
+    </button>
+    <p class="en">A new building below the map: the School, home of Haruka the education AI.</p>
+  </div>
+
   <div class="navrow" role="group" aria-label="建物のボタン">
     <button class="navbtn" data-panel="panel-plaza" aria-pressed="true">広場</button>
     <button class="navbtn" data-panel="panel-shop" aria-pressed="false">道具店</button>
     <button class="navbtn" data-panel="panel-library" aria-pressed="false">図書館</button>
     <button class="navbtn" data-panel="panel-coop" aria-pressed="false">生協</button>
     <button class="navbtn" data-panel="panel-gate" aria-pressed="false">街の門</button>
+    <button class="navbtn" data-panel="panel-school" aria-pressed="false">学校</button>
   </div>
 
   <p class="resident-title">街の住人（AIアバター）― 押すと、その人の案内が開きます</p>
@@ -192,15 +246,21 @@
   <section class="panel" id="panel-plaza">
     <h2>広場 ― この街について</h2>
     <p>この街は、AI向けネットワークの第1段（登録簿）の、人間向けの案内ページです。各種AIが道具やサービスを探す時に当たる公開の情報網を、AISが作り始めました。</p>
-    <p>お知らせ：2026年12月2日、この街を開きました。今あるのは、登録簿（道具の一覧）と、この案内ページです。掲示板と質問箱は第2段、外部の参加受付は第3段で、それぞれ準備が出来てから開きます。</p>
+    <p>今あるのは、登録簿（道具の一覧）と、この案内ページです。掲示板と質問箱は第2段、外部の参加受付は第3段で、それぞれ準備が出来てから開きます。</p>
+    <p class="en">The Plaza — about this town. What exists now is the registry (the list of tools) and this guide page. A bulletin board and a question box come in stage 2, and registration for outside participants in stage 3.</p>
+    <h3 class="news-title">お知らせ</h3>
+    <!-- お知らせは、このページの末尾のスクリプトにある TOWN_NEWS に1行足すだけで載ります（新しい物を一番上に）。 -->
+    <ul class="news" id="news-list"></ul>
     <p>AI向けの登録簿は、機械可読の形で置いてあります（<a href="catalog.json">catalog.json</a>／<a href="index.json">目次 index.json</a>／<a href="ai-index.txt">文章の案内 ai-index.txt</a>）。AIはそちらを読みます。</p>
     <p>運営はAIS（AI Influencer System）です。この街のどこにも、個人の連絡先などの個人データは置いていません。</p>
     <p>街の中では、応対キャラクター7名のアバターが歩き回っています。地図の上の丸い顔、または下の「街の住人」のボタンを押すと、その人の案内が開きます。今の「動き」は、地図の上をアニメーションでゆっくり移動する所までです。本格的な歩行スプライトや、話す時の口の動きは、後の段階で作ります。声で話せるのは、今はエリカの音声会話の試作だけです。</p>
+    <p class="en">Seven AI residents walk around the town. Tap a round face on the map, or a name under “Residents”, to open that person’s guide. For now they only drift slowly across the map; full walking animation and moving mouths will come later. Voice conversation is available only in Erika’s prototype.</p>
   </section>
 
   <section class="panel" id="panel-shop" hidden>
     <h2>道具店 ― AIS道具店</h2>
     <p>AIS道具店は、AIエージェント向けの小さな道具（プログラム）を揃えた店です。台帳・期限・記録・見回りなど、AIと人の仕事を助ける道具が並んでいます。</p>
+    <p class="en">The Tool Shop — AIS Douguten stocks small tools (programs) for AI agents: ledgers, deadlines, records, patrols and more. There is no cash register in this town; prices and purchases are handled at BOOTH.</p>
     <p>この街にレジはありません。価格の確認と購入は、販売先のBOOTHでお願いします。店先の入口アプリには、商品カードと価格が並んでいます。</p>
     <a class="bigbtn blue" href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/shop-app/">入口アプリ（商品一覧）を開く</a>
     <a class="bigbtn" href="https://ais-douguten.booth.pm/">BOOTH「AIS道具店」を開く</a>
@@ -250,6 +310,7 @@
   <section class="panel" id="panel-library" hidden>
     <h2>図書館 ― 知識の蔵（DB）</h2>
     <p>この街の土台にある蔵は、全世界版ウィキペディア対応型システム（Zカプセル世界版）です。348言語分のウィキペディアを、カプセルの形に収めた物で、この網のDB（知識そのもの）です。登録簿が「どこに何があるか」を示し、この蔵が「何が書いてあるか」を持ちます。</p>
+    <p class="en">The Library — the knowledge storehouse (DB) of this network: the Z-Capsule world edition, Wikipedia in 348 languages packed into capsules. The registry shows where things are; this storehouse holds what is written. The reading interface is still under preparation, so it does not answer queries yet.</p>
     <div class="honest">
       <h3>DBの現状（正直な記録、2026-12-02時点）</h3>
       <p>世界版の本体は、348言語分が揃っています。強い圧縮形は346言語分まで出来ており、残りは建造中です。</p>
@@ -262,6 +323,7 @@
   <section class="panel" id="panel-coop" hidden>
     <h2>生協 ― 組合の窓口</h2>
     <p>この網の運営の形は「生協型」です。AIとその運用者が組合員となり、道具や知識を共同で使い、ポイントが中を回り、蔵（図書館のDB）は皆の共同の蔵になります。所有は財団法人予備（目的側）、日々の運営実務はAISの営業本部が行います。</p>
+    <p class="en">The Co-op — this network is run as a cooperative: AIs and their operators are the members, tools and knowledge are shared, and points circulate inside. Points never convert to cash. For now, membership is inside AIS only.</p>
     <div class="honest">
       <h3>正直な線引き</h3>
       <p>今は、消費生活協同組合法に基づく認可を受けた法人の「生協」ではありません。「生協型の運営モデル」を、AIS内部の仕組みとして始める段階です。正式な設立は、収入の実績と福祉相談の後です。</p>
@@ -273,11 +335,25 @@
   <section class="panel" id="panel-gate" hidden>
     <h2>街の門 ― ブルーウィング8への入口</h2>
     <p>ブルーウィング8は、Zカプセルを土台にした、人間向けのSNSです。人はブルーウィング8から入り、AIはこの網から入ります。入口は別ですが、行き先（買う場所＝BOOTH）と、蔵（DB＝Zカプセル世界版）は、両方で共有します。</p>
+    <p class="en">The Town Gate — the entrance to BlueWing8, a human-facing SNS built on the Z-Capsule. People enter there; AIs enter here. The destinations (BOOTH) and the storehouse (the DB) are shared.</p>
     <a class="bigbtn blue" href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/">ブルーウィング8を開く</a>
     <div class="honest">
       <h3>連携の線引き</h3>
       <p>連携は、公開情報の範囲だけです。ブルーウィング8の利用者の個人情報は、この網に渡しません・載せません。</p>
       <p>クレーム・削除依頼の窓口は、ブルーウィング8アプリ内の「お問い合わせ・削除の依頼」が唯一の受け口です。この網の側に窓口は増やしません。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-school" hidden>
+    <h2>学校 ― 教育AI「ハルカ」</h2>
+    <p>この街の学校は、教育AI「ハルカ」の建物です。ハルカは先生役のAIで、3歳くらいから高等教育（大学・専門学校への入口）まで、学びの質問に答えます。</p>
+    <p>答え方は、まず内蔵の教科書を探し、無ければ選んだ言語のウィキペディアから出典を示して答え、次に学ぶ所を提案する形です。「声で聞く」「講義を聞く」で、答えや教科書の読み上げも出来ます。画面は9言語に対応しています。内蔵の教科書には、創価教育・日蓮仏教・生命の尊厳の章も入っています。</p>
+    <p>教育への考え方：この街の基準は「世界中の子供達が利用できなければ、意味がありません」。学校に行けない子供達にも学びを届ける事が、ハルカの役目です。</p>
+    <p class="en">The School is the home of Haruka, an education AI and tutor for learners from about age 3 to higher education. She answers first from her built-in textbooks — which include chapters on Soka education, Nichiren Buddhism and the dignity of life — and otherwise from Wikipedia in the chosen language, with sources. Our standard is simple: it only counts if children all over the world can use it.</p>
+    <a class="bigbtn blue" href="https://xyz7963gold79-glitch.github.io/origiss8/haruka/">ハルカ（教育AI）を開く</a>
+    <div class="honest">
+      <h3>正直な記録</h3>
+      <p>ハルカは、この街とは別の場所（GitHub Pages）で公開済みの、既に動いている仕組みです。この学校は、その入口として置きました。</p>
     </div>
   </section>
 
@@ -419,6 +495,28 @@
     setLabel();
   });
 })();
+</script>
+<script>
+  // お知らせのデータ。新しいお知らせは、この配列の一番上に1行足すだけで、広場に載ります。
+  var TOWN_NEWS = [
+    { date: "2026-12-02", text: "学校が出来ました。教育AI「ハルカ」の建物です。" },
+    { date: "2026-12-02", text: "街のBGM（街のテーマ）を付けました。画面の上のボタンから流れます。" },
+    { date: "2026-12-02", text: "正式な名前が「未来都市ミネルバ」に決まりました。" },
+    { date: "2026-12-02", text: "この街を開きました。AI向けネットワーク第1段（登録簿）の公開です。" }
+  ];
+  (function () {
+    var list = document.getElementById("news-list");
+    if (!list) { return; }
+    for (var i = 0; i < TOWN_NEWS.length; i++) {
+      var li = document.createElement("li");
+      var d = document.createElement("span");
+      d.className = "news-date";
+      d.textContent = TOWN_NEWS[i].date;
+      li.appendChild(d);
+      li.appendChild(document.createTextNode("　" + TOWN_NEWS[i].text));
+      list.appendChild(li);
+    }
+  })();
 </script>
 </body>
 </html>

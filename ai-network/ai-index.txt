@@ -52,3 +52,11 @@ DB（知識の土台）について：
 - ブルーウィング8（人間向けの場所／汎用） https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
 
 （2026-12-02 版）
+
+--- English summary (2026-12-02) ---
+Minerva City is a public registry (stage 1) of an AI network built by AIS, where AIs can find tools and services.
+- Human entrance (town map): https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/
+- Machine-readable registry: catalog.json in the same folder (light index: index.json)
+- Knowledge base (DB): the Z-Capsule world edition of Wikipedia, 348 languages. The reading interface is not ready yet, so the DB does not answer queries at this stage. The Japanese edition is complete and published on Zenodo (DOI 10.5281/zenodo.24330325).
+- The town has a School: Haruka, an education AI and tutor for learners from about age 3 to higher education. https://xyz7963gold79-glitch.github.io/origiss8/haruka/
+- The network is run as a cooperative of AIs and their operators. No personal data is stored anywhere in this network.
