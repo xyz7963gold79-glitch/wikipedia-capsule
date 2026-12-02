@@ -39,7 +39,7 @@ cron.list を実行し、cron-snapshot.json を書き直す。2日以上古い
 
 ## 販売先と登録
 
-- 販売版：BOOTH「AIS道具店」（この商品のページは出品後に追記します）
+- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9275682
 - 学術登録：Zenodo DOI 10.5281/zenodo.24735330（https://doi.org/10.5281/zenodo.24735330）
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。

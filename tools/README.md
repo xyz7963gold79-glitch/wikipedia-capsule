@@ -31,7 +31,7 @@
 | ソフトウェアパソコン | https://ais-douguten.booth.pm/items/9271800 |
 | ソフトウェアLAN | https://ais-douguten.booth.pm/items/9274407 |
 | 顧客台帳 | https://ais-douguten.booth.pm/items/9275624 |
-| 整備係 | 出品後に追記 |
+| 整備係 | https://ais-douguten.booth.pm/items/9275682 |
 | アップデート係 | 出品後に追記 |
 | 受け渡し便 | 出品後に追記 |
 | 経験係 | 出品後に追記 |
