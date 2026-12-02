@@ -60,5 +60,11 @@
 | 目標係 | https://ais-douguten.booth.pm/items/9276607 |
 | 会議係 | https://ais-douguten.booth.pm/items/9276665 |
 | 成立点認証 | https://ais-douguten.booth.pm/items/9277270 |
+| 要約係 | https://ais-douguten.booth.pm/items/9278502 |
+| 予算係 | https://ais-douguten.booth.pm/items/9278540 |
+| 復旧係 | https://ais-douguten.booth.pm/items/9278587 |
+| 約束係 | https://ais-douguten.booth.pm/items/9278614 |
+| 裏取り係 | https://ais-douguten.booth.pm/items/9278643 |
+| 決定係 | https://ais-douguten.booth.pm/items/9278689 |
 
 なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。
