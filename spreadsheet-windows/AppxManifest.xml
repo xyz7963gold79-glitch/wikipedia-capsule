@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  表計算作成AI — MSIX パッケージマニフェスト（試作用）
+
+  注意:
+  - Publisher の値（CN=AIS-Trial）は試作用の自己署名証明書に合わせた仮の値です。
+    実際に Microsoft Store へ提出する時は、Partner Center のアカウントに
+    割り当てられた Publisher ID と Identity Name に差し替えます
+    （手順書「MicrosoftStore登録・手順書」を参照）。
+  - 署名その物は、提出時に Microsoft Store 側で行われます。
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity Name="AIS.SpreadsheetAI"
+            Publisher="CN=AIS-Trial"
+            Version="1.0.0.0"
+            ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>表計算作成AI</DisplayName>
+    <PublisherDisplayName>AIS</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop"
+                        MinVersion="10.0.17763.0"
+                        MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="ja-JP" />
+  </Resources>
+
+  <Applications>
+    <Application Id="SpreadsheetAI"
+                 Executable="SpreadsheetAI.exe"
+                 EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="表計算作成AI"
+        Description="項目と数値から、請求書・見積書・台帳・集計表の表計算ファイルを作る道具"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>
