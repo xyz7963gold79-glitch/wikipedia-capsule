@@ -948,14 +948,60 @@ function bwRefreshAuthBtn(){
 }
 function bwAuthClick(){
   if(bwToken()){
-    if(confirm(lang==='ja'?'ログアウトしますか？':'Log out?')){
-      bwSetSession('',''); bwRefreshAuthBtn(); loadServerPosts(); bwCheckAdmin();
-      alert(lang==='ja'?'ログアウトしました。':'Logged out.');
-    }
+    bwShowLogoutConfirm();
     return;
   }
   show('login');
 }
+/* ログアウトの確認は、ブラウザ標準の confirm() ではなく画面内のダイアログで出す。
+   標準ダイアログは環境によって自動で閉じられ（＝キャンセル扱いになり）、
+   ログアウトが実行されない事があったため、DOMのダイアログに変えた。 */
+function bwShowLogoutConfirm(){
+  let ov=document.getElementById('bw-logout-overlay');
+  if(!ov){
+    ov=document.createElement('div');
+    ov.id='bw-logout-overlay';
+    ov.setAttribute('style','position:fixed;inset:0;background:rgba(10,20,60,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px');
+    ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
+      +'<p id="bw-logout-msg" style="margin:0 0 16px;font-weight:700;color:#0f172a"></p>'
+      +'<div style="display:flex;gap:10px;justify-content:center">'
+      +'<button type="button" id="bw-logout-yes" style="border:none;background:#102fbf;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer"></button>'
+      +'<button type="button" id="bw-logout-no" style="border:1px solid #c9d8ff;background:#fff;color:#102fbf;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer"></button>'
+      +'</div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',e=>{ if(e.target===ov) ov.style.display='none'; });
+    ov.querySelector('#bw-logout-no').addEventListener('click',()=>{ ov.style.display='none'; });
+    ov.querySelector('#bw-logout-yes').addEventListener('click',()=>{ ov.style.display='none'; bwDoLogout(); });
+  }
+  ov.querySelector('#bw-logout-msg').textContent=(lang==='ja'?'ログアウトしますか？':'Log out?');
+  ov.querySelector('#bw-logout-yes').textContent=(lang==='ja'?'ログアウトする':'Log out');
+  ov.querySelector('#bw-logout-no').textContent=(lang==='ja'?'やめる':'Cancel');
+  ov.style.display='flex';
+}
+function bwToast(msg){
+  let t=document.getElementById('bw-toast');
+  if(!t){
+    t=document.createElement('div');
+    t.id='bw-toast';
+    t.setAttribute('style','position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#102fbf;color:#fff;padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:700;z-index:10000;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)');
+    document.body.appendChild(t);
+  }
+  t.textContent=msg; t.style.display='block';
+  clearTimeout(t._bwTimer);
+  t._bwTimer=setTimeout(()=>{ t.style.display='none'; },2600);
+}
+function bwDoLogout(){
+  bwSetSession('','');
+  try{ sessionStorage.removeItem('bw8_token'); sessionStorage.removeItem('bw8_name'); }catch(e){}
+  window.bwIsAdmin=false;
+  bwRefreshAuthBtn();
+  if(typeof renderProfilePosts==='function') renderProfilePosts();
+  if(typeof renderCorners==='function') renderCorners();
+  loadServerPosts(); bwCheckAdmin();
+  show('list');
+  bwToast(lang==='ja'?'ログアウトしました。':'Logged out.');
+}
+window.bwDoLogout=bwDoLogout;
 function bwJoinClick(){
   if(bwToken()){ show('timeline'); return; }
   show('login');
@@ -2347,8 +2393,8 @@ async function loadRealNews(){
     }catch(e){}
     if(items.length&&myLang===newsLang){
       articles.splice(0,articles.length,...items);
-      const tag=document.querySelector('#view-list .section-head .tag');
-      if(tag){ tag.textContent='ウィキメディアから自動配信'; tag.setAttribute('data-ja','ウィキメディアから自動配信'); tag.setAttribute('data-en','Live from Wikimedia'); }
+      /* 見出しのタグは「運営からのお知らせ」で固定する。この一覧は運営のお知らせ
+         （specialItems）を含む実態に合わせ、外部ニュース取得のたびに書き換えない。 */
       renderList();
     }
   }catch(e){}
