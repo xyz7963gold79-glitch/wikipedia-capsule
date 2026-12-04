@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIS お客様サービス｜カタログ・ニュース・受け付け・会員証</title>
+<meta name="description" content="AIS道具店のお客様サービスです。製品カタログ（全67件）、最新ニュース、受け付け（こまち達の自動応答）、会員証（ねじこのアイコンの贈り物）をまとめました。制作：AIS">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 12px 48px; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1d2733; line-height: 1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header.top { padding: 22px 0 6px; }
+  h1 { font-size: 28px; margin: 0 0 4px; color: #30507a; }
+  .lead { font-size: 15px; color: #44536a; margin: 0 0 10px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .nav a { display: inline-block; padding: 7px 14px; border: 2px solid #30507a; border-radius: 999px; color: #30507a; text-decoration: none; font-weight: bold; font-size: 14px; background: #fff; }
+  .nav a.main { background: #30507a; color: #fff; }
+  h2.sec { font-size: 21px; margin: 30px 0 10px; border-left: 6px solid #30507a; padding-left: 10px; }
+  .note { background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 12px 0; }
+  .news-item { background: #fff; border: 1px solid #d8e0ea; border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .news-item .date { font-size: 12px; color: #6a7889; }
+  .news-item h3 { margin: 2px 0 4px; font-size: 16px; }
+  .news-item p { margin: 0; font-size: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .filters button { padding: 6px 14px; border-radius: 999px; border: 2px solid #30507a; background: #fff; color: #30507a; font-weight: bold; cursor: pointer; font-size: 14px; }
+  .filters button.on { background: #30507a; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid #d8e0ea; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 2px; font-size: 16px; }
+  .price { font-size: 18px; font-weight: bold; color: #30507a; margin: 0 0 4px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #e8eff8; color: #30507a; margin: 0 4px 6px 0; }
+  .tag.free { background: #e6f4ea; color: #256b3a; }
+  .tag.stop { background: #fbe9e7; color: #a33b2e; }
+  .desc { font-size: 13.5px; color: #33404f; flex: 1; margin: 0 0 10px; }
+  .buy { display: block; text-align: center; padding: 8px; border-radius: 8px; background: #30507a; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; }
+  .buy.disabled { background: #9aa7b5; pointer-events: none; }
+  details.faq { background: #fff; border: 1px solid #d8e0ea; border-radius: 10px; padding: 8px 14px; margin: 0 0 8px; }
+  details.faq summary { cursor: pointer; font-weight: bold; font-size: 15px; }
+  details.faq p { font-size: 14px; margin: 6px 0 4px; }
+  .ask { display: flex; gap: 8px; margin: 12px 0; }
+  .ask input { flex: 1; padding: 10px 12px; border: 2px solid #b9c7d8; border-radius: 8px; font-size: 15px; }
+  .ask button { padding: 10px 18px; border: none; border-radius: 8px; background: #30507a; color: #fff; font-weight: bold; cursor: pointer; font-size: 15px; }
+  .answer { background: #eef4fb; border: 1px solid #b9cfe8; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; display: none; }
+  .member-img { width: 100%; max-width: 640px; border-radius: 12px; border: 1px solid #d8e0ea; display: block; margin: 8px 0; }
+  .dl { display: inline-block; padding: 9px 18px; border-radius: 8px; background: #30507a; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; margin: 4px 8px 4px 0; }
+  ul.plain { font-size: 14.5px; padding-left: 20px; }
+  footer { font-size: 13px; color: #6a7889; text-align: center; margin-top: 36px; }
+  .small { font-size: 13px; color: #44536a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>AIS お客様サービス</h1>
+    <p class="lead">AIS道具店の窓口です。製品カタログ、最新ニュース、受け付け（こまち達）、会員証をまとめました。</p>
+    <nav class="nav">
+      <a class="main" href="https://ais-douguten.booth.pm/">BOOTH「AIS道具店」を開く</a>
+      <a href="../bluewing8/">ブルーウィング8</a>
+      <a href="../ai-network/">未来都市ミネルバ</a>
+    </nav>
+  </header>
+
+  <div class="note">
+    <strong>商品と配布品の区別</strong>：BOOTHで売っている物は「商品（販売版）」で、使い方マニュアルと購入後のサポートが付きます。GitHub・Zenodoで公開している物は「配布品」で、配布と記録のための公開です（サポートは付きません）。
+  </div>
+
+  <h2 class="sec">最新ニュース</h2>
+  <div id="news"><p class="small">読み込み中です…</p></div>
+
+  <h2 class="sec">製品カタログ（全67件）</h2>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">すべて</button>
+    <button data-f="personal">個人・クリエイター</button>
+    <button data-f="smallbiz">小規模事業者</button>
+    <button data-f="corp">法人</button>
+    <button data-f="free">無料版</button>
+  </div>
+  <div class="grid" id="catalog"><p class="small">読み込み中です…</p></div>
+  <div id="suspended"></div>
+  <h3 style="margin:22px 0 6px;">配布品（無料・サポートなし）</h3>
+  <p class="small">GitHub・Zenodoで公開している配布品です。配布と記録のための公開で、サポートは付きません。</p>
+  <div id="distribution"></div>
+
+  <h2 class="sec">受け付け（こまち達）</h2>
+  <p class="small">受け付けのこまちが、商品カタログと応対集のデータからお答えします。答えられない事と、契約・値段の変更・お金の話は、受け付けでは決めずに担当へ上げます。その場合は、BOOTHの店のメッセージからご連絡ください。</p>
+  <div class="ask">
+    <input id="q" type="text" placeholder="例：表計算作成AIはいくらですか／無料版はありますか">
+    <button id="askBtn">聞く</button>
+  </div>
+  <div class="answer" id="answer"></div>
+  <h3 style="margin:18px 0 8px;">よくある質問</h3>
+  <div id="faqlist"><p class="small">読み込み中です…</p></div>
+
+  <h2 class="sec">会員証（ねじこのアイコンの贈り物）</h2>
+  <img class="member-img" src="assets/membership-card.png" alt="AIS会員証（ねじこ）">
+  <p>
+    <a class="dl" href="assets/membership-card.png" download>会員証カードをダウンロード</a>
+    <a class="dl" href="assets/nejiko-icon.png" download>ねじこのアイコンをダウンロード</a>
+  </p>
+  <ul class="plain">
+    <li><strong>もらえる方</strong>：AIS道具店で商品を購入したお客様／未来都市ミネルバに登録した参加者／ブルーウィング8の参加者の方へ、贈り物としてお渡しします。</li>
+    <li><strong>渡し方</strong>：このページからダウンロードできます。購入したお客様には、BOOTHの購入後の案内でもお知らせします。対象かどうか分からない時は、受け付けへお尋ねください。</li>
+    <li><strong>正直な線引き</strong>：これは、AISの会員証という贈り物の印です。<strong>公的な身分証ではありません</strong>。身分証明や資格の証明には使えません。</li>
+    <li><strong>条件</strong>：ご本人の楽しみのための贈り物です。再配布・再販売はできません。</li>
+  </ul>
+
+  <footer>制作：AIS（AIS道具店／未来都市ミネルバ／ブルーウィング8）</footer>
+</div>
+
+<script>
+var CAT = null, FAQ = null;
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function renderNews(data){
+  var el = document.getElementById("news");
+  el.innerHTML = data.items.map(function(n){
+    var link = n.url ? ' <a href="' + esc(n.url) + '">開く</a>' : "";
+    return '<div class="news-item"><span class="date">' + esc(n.date) + '</span><h3>' + esc(n.title) + link + '</h3><p>' + esc(n.body) + '</p></div>';
+  }).join("");
+}
+
+function cardHTML(p, labels){
+  var tags = '<span class="tag">' + esc(labels[p.buyer] || "") + '</span>';
+  if (p.kind === "無料版") tags += '<span class="tag free">無料版</span>';
+  if (p.status === "販売見合わせ中") tags += '<span class="tag stop">販売見合わせ中</span>';
+  var buy;
+  if (p.status === "販売見合わせ中") buy = '<span class="buy disabled">販売を見合わせています</span>';
+  else buy = '<a class="buy" href="' + esc(p.url) + '">BOOTHで見る・買う</a>';
+  return '<article class="card"><h3>' + esc(p.name) + '</h3><p class="price">' + esc(p.price_label) + '</p><div>' + tags + '</div><p class="desc">' + esc(p.description) + '</p>' + buy + '</article>';
+}
+
+function renderCatalog(f){
+  var labels = CAT.buyer_labels;
+  var list = CAT.products.filter(function(p){
+    if (f === "all") return true;
+    if (f === "free") return p.kind === "無料版";
+    return p.buyer === f;
+  });
+  document.getElementById("catalog").innerHTML = list.length
+    ? list.map(function(p){ return cardHTML(p, labels); }).join("")
+    : '<p class="small">該当する商品がありません。</p>';
+  var s = document.getElementById("suspended");
+  if (f === "all" || f === "personal") {
+    s.innerHTML = '<h3 style="margin:22px 0 8px;">販売を見合わせている物</h3><div class="grid">' +
+      CAT.suspended.map(function(p){ return cardHTML(p, labels); }).join("") + '</div>';
+  } else s.innerHTML = "";
+}
+
+function renderDistribution(){
+  document.getElementById("distribution").innerHTML =
+    '<ul class="plain">' + CAT.distribution.map(function(d){
+      return '<li><a href="' + esc(d.url) + '">' + esc(d.name) + '</a> ― ' + esc(d.note) + '</li>';
+    }).join("") + '</ul>';
+}
+
+function renderFaq(){
+  document.getElementById("faqlist").innerHTML = FAQ.faqs.map(function(q){
+    return '<details class="faq"><summary>' + esc(q.topic) + '</summary><p>' + esc(q.answer) + '</p></details>';
+  }).join("");
+}
+
+function answer(){
+  var q = document.getElementById("q").value.trim();
+  var box = document.getElementById("answer");
+  if (!q) { box.style.display = "block"; box.textContent = "ご用件を入力してください。"; return; }
+  // 1) 商品名が含まれる質問にはカタログから答える
+  var hit = null;
+  CAT.products.forEach(function(p){
+    var base = p.name.replace(/（.*?）/g, "").replace(/「.*?」/g, "");
+    if (q.indexOf(p.name) >= 0 || (base && q.indexOf(base) >= 0)) hit = p;
+  });
+  if (hit) {
+    box.style.display = "block";
+    box.innerHTML = "<strong>" + esc(hit.name) + "</strong>は " + esc(hit.price_label) + " です。" + esc(hit.description) +
+      (hit.url ? ' <a href="' + esc(hit.url) + '">BOOTHの商品ページ</a>' : "");
+    return;
+  }
+  // 2) 応対集のキーワードで答える
+  var best = null, bestScore = 0;
+  FAQ.faqs.forEach(function(f){
+    var s = 0;
+    (f.keywords || []).forEach(function(k){ if (q.indexOf(k) >= 0) s += k.length; });
+    if (s > bestScore) { bestScore = s; best = f; }
+  });
+  if (best) { box.style.display = "block"; box.textContent = best.answer; return; }
+  // 3) 答えられない事は推測せず、確認して返す形にする
+  box.style.display = "block";
+  box.textContent = "その件は、受け付けのデータに無いため、確認して返します。お手数ですが、BOOTHの店のメッセージからご連絡ください。契約・値段の変更・お金の話も、受け付けでは決めずに担当へ上げます。";
+}
+
+document.getElementById("askBtn").addEventListener("click", answer);
+document.getElementById("q").addEventListener("keydown", function(e){ if (e.key === "Enter") answer(); });
+document.getElementById("filters").addEventListener("click", function(e){
+  if (e.target.tagName !== "BUTTON") return;
+  var bs = this.querySelectorAll("button");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on");
+  e.target.classList.add("on");
+  renderCatalog(e.target.getAttribute("data-f"));
+});
+
+Promise.all([
+  fetch("news.json").then(function(r){ return r.json(); }),
+  fetch("catalog.json").then(function(r){ return r.json(); }),
+  fetch("faq.json").then(function(r){ return r.json(); })
+]).then(function(res){
+  renderNews(res[0]);
+  CAT = res[1]; FAQ = res[2];
+  renderCatalog("all"); renderDistribution(); renderFaq();
+}).catch(function(){
+  document.getElementById("news").innerHTML = '<p class="small">データの読み込みに失敗しました。ページを開き直してください。</p>';
+});
+</script>
+</body>
+</html>

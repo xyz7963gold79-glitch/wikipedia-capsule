@@ -1,0 +1,725 @@
+{
+ "shop": {
+  "name": "AIS道具店",
+  "url": "https://ais-douguten.booth.pm/",
+  "count": 67,
+  "updated": "2026-12-05"
+ },
+ "note": "BOOTHで売っている物は「商品（販売版）」で、使い方マニュアルと購入後のサポートが付きます。GitHub・Zenodoで公開している物は「配布品」で、配布と記録のための公開です（サポートは付きません）。",
+ "buyer_labels": {
+  "personal": "個人・クリエイター",
+  "smallbiz": "小規模事業者",
+  "corp": "法人"
+ },
+ "products": [
+  {
+   "name": "事務員ボット",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9271631",
+   "description": "領収書の発行と記帳をする事務員ボット",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "動作確認係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9271714",
+   "description": "動画・ページの公開前確認をする係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "応対手帳",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9271747",
+   "description": "応対の記録と約束の手帳",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ソフトウェアパソコン",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9271800",
+   "description": "AI専用システムパソコンのソフトウェア試作。AI達の部署と道具を台帳で見渡す土台",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ソフトウェアLAN",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9274407",
+   "description": "端末とAI達を「家の中の線」で見渡す、台帳と確認係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "整備係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9275682",
+   "description": "仕組みの内側を点検し、報告書に取り込む係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アップデート係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9275731",
+   "description": "版の台帳の保持、版のずれの検出、更新手順書の生成をする係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "受け渡し便",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9275796",
+   "description": "受け渡しの記録の台帳。個人データは扱いません",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "経験係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9275847",
+   "description": "経験の記録と、経験則の候補出し・点検・採用をする係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "進行係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9276312",
+   "description": "仕事ごとの期限と手順の台帳。進み具合と遅れを見張るペースメーカー",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アプリ作成スタートアップ",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9276388",
+   "description": "アプリ作りの最初の揃え（企画書・注文書ひな形・点検リスト・台帳）を用意する起動キット",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ビジネス化スタートアップ",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9276437",
+   "description": "組織の作り方のひな形一式（組織設計書・権限表・会計の分け方・組織論の要点）を用意する起動キット",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "マネージャー",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9276493",
+   "description": "各係の台帳を読み取り専門で横断し、全体の要約と注意が要る物を集める見張り役",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "案内係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9276555",
+   "description": "手順・文書の場所・決め事・窓口の案内を台帳に持ち、キーワードで探して出すガイダンス係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "目標係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9276607",
+   "description": "大きな目標と節目（マイルストーン）を見張る管理係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "会議係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9276665",
+   "description": "打ち合わせの決まった事と宿題を台帳に残し、宿題の残りと期限切れを見張る記録係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AI連携会議係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9291763",
+   "description": "複数のAIが道具として呼び合い、会議を行う仕組みの係です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "成立点認証",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9277270",
+   "description": "ワンタイム証明の発給・検証と改ざん検出のできるハッシュチェーン台帳で、「成立した」事実を記録し後から確かめる認証の核",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "承認係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9286592",
+   "description": "承認や判断が要る事項を1つの台帳に集め、期限の近い順に並べ、決めた内容と委任の記録を残す係です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "要約係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9278502",
+   "description": "AIの記憶が圧縮されても大事な所を失わないよう、チェックポイントを台帳に残す保存係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "予算係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9278540",
+   "description": "予算の総量・使用済み・残りを台帳に持ち、警告の線で危ない所を先に知らせる管理係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "復旧係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9278587",
+   "description": "仕事の目的と手順の状態と再開メモを台帳に持ち、止まった所から再開するための記録係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "約束係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278614",
+   "description": "AIが人にした約束を台帳に残し、果たした・果たせなかったを記録して、未達の約束を忘れないようにする台帳係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "裏取り係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278643",
+   "description": "AIが口にする数字や事実について、出典・確かめたか・確認日と方法を台帳に残す記録係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "決定係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278689",
+   "description": "誰が・いつ・何を決めたかとその理由を台帳に残し、決定を覆す時も上書きで消さずに残す台帳係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "期限係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278738",
+   "description": "期限日と周期を1冊の台帳で持ち、あと何日かを近い順に出し、周期つきは次回期限を計算して進める管理係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ミート映像係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9278793",
+   "description": "オンライン会議で使う背景・名札・開始画面などの画面素材を、1920×1080の形に整える素材係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アバター係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9278822",
+   "description": "AIアバターの画像から、アバター画面・短い動画・プロフィール画像・並び画面を作る素材係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "見回り係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278862",
+   "description": "登録した台帳類を一巡して点検し、参照切れ・登録漏れ・近い期限を拾う、読み取り専門の見回り係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "見張り係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9278914",
+   "description": "決めた相手を前回の記録と比べて、変わった所だけを拾う見張り係（常駐監視ではなく、動かした時点での比較）",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アンケート係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9279384",
+   "description": "質問の組（アンケート）と聞く相手を登録し、得た答えをそのままの文で記録して、質問ごとに並べて件数を数える調査係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "経営係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9279471",
+   "description": "売上・目標・期限・予算の台帳を読み取り専門で横断し、「今月の経営報告」を1枚にまとめる係",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "税務資料係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9279416",
+   "description": "領収書や支払いの記録を台帳に残し、月ごと・分類ごとに集計して「税理士へ渡す材料」の形にまとめる整理係（税務の助言はしません）",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "法務資料係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9279420",
+   "description": "契約の名前・相手・期限・文書の置き場所を台帳に残し、近い期限を拾い、文書の所在を1枚にまとめる資料係（法務の助言はしません）",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "広告代理人業務係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9283662",
+   "description": "仕事を助ける小さなプログラム（係）です。使い方マニュアルと購入後のサポートが付いた販売版です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アニメ制作エンジン",
+   "price_label": "30,000円",
+   "price": 30000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9283637",
+   "description": "アニメ制作の中核エンジンです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アニメ制作ボット",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9283542",
+   "description": "アニメ制作を手伝うボットです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "動画生成エンジン",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9283568",
+   "description": "動画生成の中核エンジンです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "動画生成ボット",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9283556",
+   "description": "動画生成を手伝うボットです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "演出ボット",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/",
+   "description": "アニメや動画の演出を手伝うボットです。（商品ページはBOOTHの店先からお探しください）",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AI量産キット",
+   "price_label": "30,000円",
+   "price": 30000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/",
+   "description": "小さなAIを量産するためのキットです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "顧客台帳",
+   "price_label": "5,000円",
+   "price": 5000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9275624",
+   "description": "個人データを記録しない、注文と保守期限の台帳。入口の商品です",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "フレンボット",
+   "price_label": "5,000円",
+   "price": 5000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/",
+   "description": "一人でいる時間の話し相手になる、小さなボット。挨拶と決まった話題（天気・季節／食事／趣味／思い出）への受け答え、話を聞く相づちを返します（自由に会話できるAIではなく、会話の記録は残しません）",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "マスコットボット（こまち）",
+   "price_label": "10,000円",
+   "price": 10000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9283276",
+   "description": "お店の「顔」になる、挨拶と案内のマスコット係です。初期設定のキャラクターは「こまち」。名前・性格・口調・案内は設定ファイルで差し替えられます。受け付けのこまちの土台になった商品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "システムネットワークAPI連携キー",
+   "price_label": "30,000円",
+   "price": 30000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9291868",
+   "description": "システムネットワークAPIの開く範囲を足すためのキーです。無料の範囲は狭めません。法人向けは150,000円（確定）です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "システムネットワークAPI連携キー・法人向け",
+   "price_label": "150,000円",
+   "price": 150000,
+   "buyer": "corp",
+   "url": "https://ais-douguten.booth.pm/items/9291920",
+   "description": "法人向けの連携キーです。複数のキーの発行（最大10本）と組織単位の利用、請求書払い対応が付きます。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AI向け3係セット（要約係・予算係・復旧係）",
+   "price_label": "48,000円",
+   "price": 48000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9284653",
+   "description": "要約係・予算係・復旧係の3点セットです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "アニメ制作セット",
+   "price_label": "72,000円",
+   "price": 72000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9284721",
+   "description": "アニメ制作の道具のセットです。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "保守プラン",
+   "price_label": "月額5,000円",
+   "price": 5000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9284538",
+   "description": "月額5,000円の保守の仕組みです。自動更新・自動課金はありません。対応範囲と回数の拡大は個別相談です。",
+   "kind": "サービス",
+   "status": "販売中"
+  },
+  {
+   "name": "要約係・無料版",
+   "price_label": "0円",
+   "price": 0,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9284460",
+   "description": "販売版と同じ土台を試せる無料版です。記録10件までの制限つきです。",
+   "kind": "無料版",
+   "status": "販売中"
+  },
+  {
+   "name": "予算係・無料版",
+   "price_label": "0円",
+   "price": 0,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9284479",
+   "description": "販売版と同じ土台を試せる無料版です。記録10件までの制限つきです。",
+   "kind": "無料版",
+   "status": "販売中"
+  },
+  {
+   "name": "復旧係・無料版",
+   "price_label": "0円",
+   "price": 0,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9284494",
+   "description": "販売版と同じ土台を試せる無料版です。記録10件までの制限つきです。",
+   "kind": "無料版",
+   "status": "販売中"
+  },
+  {
+   "name": "AISインサイト",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9300308",
+   "description": "売上・営業・発信などの日々の記録を集めて、目標との差が分かる成績表を出す道具です。記録に無い数字は作りません。法人向けは60,000円（確定）です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AISインサイト・法人向け",
+   "price_label": "60,000円",
+   "price": 60000,
+   "buyer": "corp",
+   "url": "https://ais-douguten.booth.pm/items/9300313",
+   "description": "AISインサイトの法人向けです。組織内での複数名利用と請求書払い対応、優先サポートが付きます。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "成立点認証システム・法人向け",
+   "price_label": "300,000円",
+   "price": 300000,
+   "buyer": "corp",
+   "url": "https://ais-douguten.booth.pm/items/9300322",
+   "description": "完成の記録を確かめられる形で残す、法人向けの仕組みです。年間保守は任意で60,000円／年です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AIアニメVチューバー営業係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300332",
+   "description": "アニメキャラクター2人が対話しながら商品を案内する仕組みです。見本は営業担当「まちこ」と説明担当「ねじこ」。生放送の映像配信ではなく対話チャット（文字）の仕組みで、キャラクターの絵は含まれません。AIを呼ぶ鍵は買った方自身の契約の物を使います。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "営業フレンボット",
+   "price_label": "30,000円",
+   "price": 30000,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300339",
+   "description": "一人で回る営業担当者に張り付いて支える相棒ボットです。担当者1人分の形で販売します。既存のフレンボット（5,000円）とは別商品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "郵便受け管理係",
+   "price_label": "10,000円",
+   "price": 10000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9300344",
+   "description": "自分の郵便の記録と、郵便局留めの保管期限・大事な郵便の対応期限の見張りの道具です。他人の郵便は一切扱いません。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "表計算作成AI",
+   "price_label": "3,000円",
+   "price": 3000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9300348",
+   "description": "項目と数値を書いた指定ファイルを渡すと、請求書・見積書・台帳・集計表などの表計算ファイル（xlsx／csv）を自動で作る道具です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "要約係・普及版",
+   "price_label": "4,500円",
+   "price": 4500,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300353",
+   "description": "海外向けの普及版（英語説明付き・機能を絞った別版）の単品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "予算係・普及版",
+   "price_label": "4,500円",
+   "price": 4500,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300361",
+   "description": "海外向けの普及版（英語説明付き・機能を絞った別版）の単品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "復旧係・普及版",
+   "price_label": "4,500円",
+   "price": 4500,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300372",
+   "description": "海外向けの普及版（英語説明付き・機能を絞った別版）の単品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AI向け3係・普及版セット",
+   "price_label": "10,800円",
+   "price": 10800,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300380",
+   "description": "普及版3係（要約係・予算係・復旧係）のセットです。単品合計13,500円からのセット価格です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ねじこ＆こまち 配信素材セット",
+   "price_label": "1,500円",
+   "price": 1500,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300785",
+   "description": "待機・休憩・終了の3画面、雑談用背景、オーバーレイ3種、プロフィール画像、キャラクター画像2点の全10点（PNG形式、1920×1080）の配信画面素材セットです。収益化を含む商用利用も可能です。絵は既存の公式マスコットの絵を整形した物で、表情差分や描き下ろしは含まれません。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "AIS設定資料集「ロボットたちと仲間たち」",
+   "price_label": "1,500円",
+   "price": 1500,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300791",
+   "description": "公式マスコット11体と応対キャラクター8名、こまちの設定を編んだPDF（A4判・全19ページ）の読み物の資料集です。キャラクターの絵を素材として使う権利は含まれません。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "ねじこキャラクターソング「ねじこの小さな工房」",
+   "price_label": "800円",
+   "price": 800,
+   "buyer": "personal",
+   "url": "https://ais-douguten.booth.pm/items/9300799",
+   "description": "ねじこの毎日を歌った約1分4秒の曲です。本編とオフボーカル（各MP3・WAV）、ジャケット画像、歌詞カードが入っています。配信・動画のBGMにも使えます（クレジット表記をお願いしています）。歌唱はVOICEVOX 波音リツの合成です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  },
+  {
+   "name": "受け付け応対係",
+   "price_label": "20,000円",
+   "price": 20000,
+   "buyer": "smallbiz",
+   "url": "https://ais-douguten.booth.pm/items/9300900",
+   "description": "店や活動の受け付けで、商品カタログと応対集のデータから質問に答え、お客様取材表の聞き取りを行い、答えられない事と契約・値段・お金の話を上げる先へ記録する係です。この受け付けの仕組みその物の商品です。",
+   "kind": "商品（販売版）",
+   "status": "販売中"
+  }
+ ],
+ "suspended": [
+  {
+   "name": "星の工房サウンドパック（BGM素材集）",
+   "price_label": "―",
+   "price": null,
+   "buyer": "personal",
+   "url": "",
+   "kind": "商品（販売版）",
+   "status": "販売見合わせ中",
+   "description": "ゲーム・配信用のBGM素材集です。収録曲の権利の確認が済むまで、販売を見合わせています。"
+  }
+ ],
+ "distribution": [
+  {
+   "name": "Gemini連携ブリッジ",
+   "note": "配布品（無料・サポートなし）",
+   "url": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools"
+  },
+  {
+   "name": "AIS APIブリッジ",
+   "note": "配布品（無料・サポートなし）",
+   "url": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools"
+  },
+  {
+   "name": "相互連携ブリッジ",
+   "note": "配布品（無料・サポートなし）",
+   "url": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools"
+  },
+  {
+   "name": "保険システム",
+   "note": "配布品（無料・サポートなし）",
+   "url": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools"
+  },
+  {
+   "name": "十諦論アーキテクチャ大規模版",
+   "note": "配布品（無料・サポートなし）",
+   "url": "https://huggingface.co/happiness7/jutai-large"
+  }
+ ]
+}
