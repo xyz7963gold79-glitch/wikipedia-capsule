@@ -1,0 +1,90 @@
+name: build-windows-spreadsheet
+
+# 表計算作成AI の Windows アプリ試作ビルド（試作用ブランチ msstore-trial 専用）。
+# windows-latest ランナーで、テスト → exe 化 → exe の実走確認 →
+# MSIX パッケージ化（試作用の自己署名）までを行い、
+# 成果物（exe / msix / 自己点検結果）を Release に添付します。
+
+on:
+  push:
+    branches: [msstore-trial]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: spreadsheet-windows
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pyinstaller openpyxl pillow
+
+      - name: Run core tests
+        run: python run_tests.py
+
+      - name: Selftest (source)
+        run: python spreadsheet_app.py --selftest
+
+      - name: Build exe with PyInstaller
+        run: pyinstaller --noconfirm --onefile --windowed --name SpreadsheetAI --add-data "samples;samples" spreadsheet_app.py
+
+      - name: Smoke test the exe on Windows
+        shell: pwsh
+        run: |
+          $work = Join-Path $PWD "smoke"
+          New-Item -ItemType Directory -Force $work | Out-Null
+          Copy-Item dist\SpreadsheetAI.exe $work\
+          $p = Start-Process (Join-Path $work "SpreadsheetAI.exe") -ArgumentList "--selftest" -WorkingDirectory $work -Wait -PassThru
+          Write-Host "exe exit code: $($p.ExitCode)"
+          Get-Content (Join-Path $work "selftest-result.txt") -Encoding UTF8
+          if ($p.ExitCode -ne 0) { throw "exe selftest failed" }
+          $body = Get-Content (Join-Path $work "selftest-result.txt") -Raw -Encoding UTF8
+          if ($body -notmatch "全件合格") { throw "selftest result is not all-pass" }
+          Copy-Item (Join-Path $work "selftest-result.txt") selftest-result.txt -Force
+
+      - name: Build MSIX package (trial self-signed)
+        shell: pwsh
+        run: |
+          python make_assets.py pkg\Assets
+          Copy-Item dist\SpreadsheetAI.exe pkg\
+          Copy-Item AppxManifest.xml pkg\
+          $sdk = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Directory |
+                 Where-Object { $_.Name -match '^\d' } | Sort-Object Name -Descending |
+                 Select-Object -First 1
+          $makeappx = Join-Path $sdk.FullName "x64\makeappx.exe"
+          $signtool = Join-Path $sdk.FullName "x64\signtool.exe"
+          Write-Host "makeappx: $makeappx"
+          & $makeappx pack /d pkg /p SpreadsheetAI.msix /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx pack failed" }
+          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=AIS-Trial" `
+                    -KeyUsage DigitalSignature -FriendlyName "AIS Trial" `
+                    -CertStoreLocation "Cert:\CurrentUser\My" `
+                    -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pwd = ConvertTo-SecureString -String "trial-password" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath trial.pfx -Password $pwd | Out-Null
+          & $signtool sign /fd SHA256 /f trial.pfx /p trial-password SpreadsheetAI.msix
+          if ($LASTEXITCODE -ne 0) { throw "signtool sign failed" }
+          & $makeappx unpack /p SpreadsheetAI.msix /d unpacked /o
+          Get-ChildItem -Recurse unpacked | Select-Object -ExpandProperty FullName
+
+      - name: Attach artifacts to a release
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "spreadsheet-trial-v${{ github.run_number }}"
+          gh release create $tag spreadsheet-windows/dist/SpreadsheetAI.exe spreadsheet-windows/SpreadsheetAI.msix spreadsheet-windows/selftest-result.txt `
+            --title "SpreadsheetAI trial build ${{ github.run_number }}" `
+            --notes "Windows trial build of SpreadsheetAI (表計算作成AI): core tests, exe smoke test on windows-latest, and MSIX packaging (trial self-signed) ran in GitHub Actions."
