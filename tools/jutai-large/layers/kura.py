@@ -34,10 +34,14 @@ def search_local(question, top=2, path=DEFAULT_KNOWLEDGE, min_shared=3):
     return [p for p in scored[:top] if len(qg & _grams(p)) >= min_shared]
 
 
-def search(ctx, source=None):
-    """文脈に蔵の引き結果を入れる。source を差し替えれば出どころを変えられる。"""
+def search(ctx, source=None, query=None):
+    """文脈に蔵の引き結果を入れる。source を差し替えれば出どころを変えられる。
+
+    query を渡すと、質問文の代わりにその文で引く（五蘊の段の「想」で
+    名付けた主題を手がかりに足す時に使う）。
+    """
     source = source or search_local
-    hits = source(ctx["question"])
+    hits = source(query or ctx["question"])
     ctx["kura"] = hits
     ctx["log"]["蔵（第8識）"] = hits
     return ctx
@@ -78,6 +82,8 @@ def search_with_capsule(ctx, provider=None, model=None, fetch=None,
         if result["status"] == "found":
             summary["title"] = result["title"]
             summary["citation"] = result["citation"]
+        if result.get("diagnosis"):
+            summary["diagnosis"] = result["diagnosis"]
         ctx["log"]["蔵（第8識）・世界カプセル"] = summary
     if not hits:
         ctx["unknown"] = True

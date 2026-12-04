@@ -76,7 +76,7 @@ def load_ledger(path=LEDGER_FILE):
 def save_ledger(ledger, path=LEDGER_FILE):
     data = {
         "name": "十諦論・大規模AIの進化の台帳",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "records": ledger["records"],
         "proposals": ledger["proposals"],
         "updated": today(),
@@ -123,7 +123,8 @@ def record_run(ctx, path=LEDGER_FILE):
             status = "answered"
         log = ctx.get("log", {})
         stages = {}
-        for key, label in (("三諦（第6識）の土台", "reason"),
+        for key, label in (("五蘊の土台", "goun"),
+                           ("三諦（第6識）の土台", "reason"),
                            ("点検（第7識）の土台", "check"),
                            ("清浄（第9識）の土台", "purify"),
                            ("根本（第10識）の土台", "root")):
@@ -251,6 +252,14 @@ def make_proposals(ledger):
             "basis": ids,
             "proposal": "土台モデルが上限に達した時は、時間を置いて再試行するか、別の無料モデルへ切り替える運用手順を決める案。",
             "reason": f"無料枠の上限で止まった記録が{len(a['rate_limited'])}件ある（{ids}）。",
+        })
+    if a["errors"]:
+        ids = "、".join(r["id"] for r in a["errors"])
+        drafts.append({
+            "kind": "エラーの切り分け",
+            "basis": ids,
+            "proposal": "エラーで止まった実行の記録を読み返し、土台側の問題か、接続の問題か、プログラム側の問題かを切り分けて、再発を防ぐ直し方を決める案。",
+            "reason": f"エラーで止まった記録が{len(a['errors'])}件ある（{ids}）。",
         })
     made = []
     for d in drafts:

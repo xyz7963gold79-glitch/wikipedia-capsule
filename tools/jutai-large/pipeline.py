@@ -14,21 +14,31 @@
 - どちらの蔵からも材料が引けない質問には、モデルに推測させず
   プログラム側で「分からない」と返す（しおりの形）
 - カプセルから引けた材料の出典は、プログラム側で回答の末尾に必ず付ける
+
+第3段：
+- 五蘊の段（色・受・想・行・識）を、設定で有効にすると入力層の直後、
+  蔵層の前に置く（"goun": {"enabled": true}）。
+  入力が「経験」として立ち上がる過程を明示する段で、
+  「想」で名付けた主題は内の蔵を引く手がかりになり、
+  「識」で束ねた「受け取られた問い」は三諦（第6識）へ渡る。
+  無効の時は、従来の段の並びと振る舞いは変わらない。
 """
 import json
 import os
 
 from providers import get_provider
-from layers import input_layer, kura, reason, check, purify, root
+from layers import input_layer, goun, kura, reason, check, purify, root
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-STAGES = ("kura", "reason", "check", "purify", "root")
+STAGES = ("goun", "kura", "reason", "check", "purify", "root")
 DEFAULT_CONFIG = {
     "default_provider": "gemini",
     "stages": {},  # 例: {"check": {"provider": "groq", "model": "..."}}
     # 第2段: 世界カプセルの併用。"enabled": true で有効になる。
     "capsule": {"enabled": False},
+    # 第3段: 五蘊の段。"enabled": true で有効になる。
+    "goun": {"enabled": False},
 }
 
 UNKNOWN_ANSWER = "分からない"
@@ -57,6 +67,11 @@ def run(question, config=None, provider_factory=get_provider, kura_source=None,
     """質問を一巡させ、文脈（回答と層の記録を含む）を返す。"""
     cfg = config or json.loads(json.dumps(DEFAULT_CONFIG))
     ctx = input_layer.receive(question)
+    goun_cfg = cfg.get("goun") or {}
+    if goun_cfg.get("enabled"):
+        # 五蘊の段：入力層の直後、蔵層の前に置く
+        goun_provider, goun_model = _stage_provider(cfg, "goun", provider_factory)
+        ctx = goun.perceive(ctx, goun_provider, model=goun_model)
     cap_cfg = cfg.get("capsule") or {}
     if kura_source is not None:
         # 第1段の差し替え口（テスト等）は従来どおり優先する
@@ -68,6 +83,10 @@ def run(question, config=None, provider_factory=get_provider, kura_source=None,
             fetch=capsule_fetch,
             api_base=cap_cfg.get("api_base", "https://ais-api.xyz7963gold79.workers.dev"),
             use_local=cap_cfg.get("use_local", True))
+    elif ctx.get("goun_topic"):
+        # 五蘊の「想」で名付けた主題を、内の蔵を引く手がかりに足す
+        ctx["log"]["蔵引きの手がかり（五蘊・想）"] = ctx["goun_topic"]
+        ctx = kura.search(ctx, query=ctx["question"] + " " + ctx["goun_topic"])
     else:
         ctx = kura.search(ctx)
     if ctx.get("unknown"):

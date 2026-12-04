@@ -95,6 +95,10 @@ class FakeProvider:
 
     def generate(self, prompt, model=None):
         self.calls.append(prompt)
+        if "五蘊の順で受け止めてください" in prompt:
+            return ("色：問いの文面そのもの。\n受：事実を求める調子。\n"
+                    "想：主題は尊厳と事実。\n行：根拠を示して答える向き。\n"
+                    "識：尊厳と事実についての問いとして受け取られた。")
         if "三諦で考える" in prompt:
             return "空：決まった姿ではない。\n仮：今の場ではこう働いている。\n中：両方を合わせて見る。\n下書き：これは下書きです。"
         if "点検してください" in prompt:

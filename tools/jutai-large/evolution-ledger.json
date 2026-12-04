@@ -1,6 +1,6 @@
 {
   "name": "十諦論・大規模AIの進化の台帳",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "records": [
     {
       "id": "run-001",
@@ -42,6 +42,22 @@
       ],
       "capsule_title": "",
       "citation": ""
+    },
+    {
+      "id": "run-004",
+      "datetime": "2026-12-04T19:46:27",
+      "question": "石や道具にも尊厳はありますか",
+      "status": "answered",
+      "stages": {
+        "goun": "gemini",
+        "reason": "gemini",
+        "check": "groq",
+        "purify": "gemini",
+        "root": "gemini"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "",
+      "citation": ""
     }
   ],
   "proposals": [
@@ -75,7 +91,7 @@
       "basis": "run-002、run-003",
       "proposal": "引けなかった候補タイトルがカプセル（日本語版）に実在する記事かどうかを点検し、実在しない場合は「知識の不足」として記録に残す案。",
       "reason": "引き方の問題か知識の不足かで、改良の行き先が違うため。",
-      "status": "点検待ち",
+      "status": "採用",
       "check": {
         "passed": true,
         "details": [
@@ -86,10 +102,80 @@
         "checked_by": "evolution.check（規則点検）",
         "date": "2026-12-04"
       },
-      "decided_by": "",
-      "decision_note": "",
-      "applied": ""
+      "decided_by": "軍師",
+      "decision_note": "第3段の全体改良として採用（点検合格済み）。カプセルで引けなかった時の切り分け（知識の不足／取得エラー）を記録する形で適用する",
+      "applied": "適用済み（2026-12-05）：layers/capsule.py の search_capsule が、引けなかった時に切り分け（知識の不足／取得エラーを含む／切り分け不能）を返すようにし、layers/kura.py の記録にも残すようにした。",
+      "decided_date": "2026-12-04"
+    },
+    {
+      "id": "prop-003",
+      "date": "2026-12-04",
+      "kind": "記録の改良（五蘊の段）",
+      "basis": "run-001",
+      "proposal": "進化の台帳の実行記録に、五蘊の段の土台（どの土台モデルが五蘊の段を担ったか）も記録する。evolution.py の record_run の段の対応へ「五蘊の土台」を加え、五蘊が有効な実行も振り返りの対象にできるようにする案。",
+      "reason": "第3段で五蘊の段を足したが、台帳の段の記録は三諦・点検・清浄・根本の4段だけで、五蘊の段の土台が残らないため。",
+      "status": "採用",
+      "check": {
+        "passed": true,
+        "details": [
+          "根拠の記録 1件が台帳に実在します",
+          "改良案の内容は 114字あります",
+          "自己書き換えを示す言葉は含まれていません"
+        ],
+        "checked_by": "evolution.check（規則点検）",
+        "date": "2026-12-04"
+      },
+      "decided_by": "軍師",
+      "decision_note": "第3段の全体改良として採用",
+      "applied": "適用済み（2026-12-05）：evolution.py の record_run の段の対応へ「五蘊の土台」を追加。五蘊が有効な実行の土台が台帳に残るようになった。",
+      "decided_date": "2026-12-04"
+    },
+    {
+      "id": "prop-004",
+      "date": "2026-12-04",
+      "kind": "点検の実効性の改良",
+      "basis": "run-001",
+      "proposal": "点検層（第7識）の応答から「指摘」の有無と内容をプログラム側で取り出して層の記録に残し、清浄層へは指摘の有無を明示して渡す。点検が効いたかどうか（指摘があったか、清浄で反映されたか）を、後から記録で確かめられるようにする案。",
+      "reason": "現状は点検の全文が次の段へ渡るだけで、指摘の有無が記録の上で区別できず、点検の実効性を振り返れないため。",
+      "status": "採用",
+      "check": {
+        "passed": true,
+        "details": [
+          "根拠の記録 1件が台帳に実在します",
+          "改良案の内容は 112字あります",
+          "自己書き換えを示す言葉は含まれていません"
+        ],
+        "checked_by": "evolution.check（規則点検）",
+        "date": "2026-12-04"
+      },
+      "decided_by": "軍師",
+      "decision_note": "第3段の全体改良として採用",
+      "applied": "適用済み（2026-12-05）：layers/check.py に parse_issues を追加し、指摘の有無を層の記録（点検（第7識）の結果）へ残すようにした。layers/purify.py は指摘の有無を明示して受け取る。",
+      "decided_date": "2026-12-04"
+    },
+    {
+      "id": "prop-005",
+      "date": "2026-12-04",
+      "kind": "振り返りの改良（エラーの候補化）",
+      "basis": "run-001、run-002、run-003",
+      "proposal": "エラーで止まった実行（status=error）の記録がある時も、振り返り（review）から改良案の候補（エラーの切り分け）が出るようにする。現状は材料不足と上限だけが候補化の対象で、エラーは弱点の一覧に出るだけで候補にならない案。",
+      "reason": "台帳の記録全般の振り返りから見つかった不整合。review_text はエラーを弱点として数えるのに、make_proposals はエラーを候補化しないため。",
+      "status": "採用",
+      "check": {
+        "passed": true,
+        "details": [
+          "根拠の記録 3件が台帳に実在します",
+          "改良案の内容は 117字あります",
+          "自己書き換えを示す言葉は含まれていません"
+        ],
+        "checked_by": "evolution.check（規則点検）",
+        "date": "2026-12-04"
+      },
+      "decided_by": "軍師",
+      "decision_note": "第3段の全体改良として採用",
+      "applied": "適用済み（2026-12-05）：evolution.py の make_proposals に、エラー記録からの改良案（エラーの切り分け）の候補化を追加した。",
+      "decided_date": "2026-12-04"
     }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-04"
 }

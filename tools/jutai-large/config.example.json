@@ -1,1 +1,1 @@
-{"capsule":{"enabled":true},"default_provider":"gemini","stages":{"check":{"provider":"groq"},"kura":{"provider":"gemini"},"purify":{"provider":"gemini"},"reason":{"provider":"gemini"},"root":{"provider":"gemini"}}}
+{"capsule":{"enabled":true},"default_provider":"gemini","goun":{"enabled":true},"stages":{"check":{"provider":"groq"},"goun":{"provider":"gemini"},"kura":{"provider":"gemini"},"purify":{"provider":"gemini"},"reason":{"provider":"gemini"},"root":{"provider":"gemini"}}}

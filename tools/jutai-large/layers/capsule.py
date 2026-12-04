@@ -22,7 +22,7 @@ DB_FALLBACK = "Zカプセル日本語版（jawiki）"
 def default_fetch(title, api_base=API_BASE, timeout=30):
     """AIS API の /capsule/lookup を実際に引く。応答 dict を返す。"""
     url = api_base.rstrip("/") + "/capsule/lookup?title=" + urllib.parse.quote(title)
-    req = urllib.request.Request(url, headers={"User-Agent": "jutai-large/0.2"})
+    req = urllib.request.Request(url, headers={"User-Agent": "jutai-large/0.3"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -65,6 +65,7 @@ def search_capsule(question, provider, model=None, fetch=None, api_base=API_BASE
       candidates: 出したタイトル候補の一覧
       tried: [{title, status}] の記録
       found の時: title / excerpt / source / citation
+      not_found の時: diagnosis（知識の不足か、取得エラーを含むかの切り分け）
     """
     fetch = fetch or (lambda t: default_fetch(t, api_base=api_base))
     candidates = extract_titles(question, provider, model=model)
@@ -87,7 +88,17 @@ def search_capsule(question, provider, model=None, fetch=None, api_base=API_BASE
                 "source": source,
                 "citation": make_citation(source),
             }
-    return {"status": "not_found", "candidates": candidates, "tried": tried}
+    # 引けなかった時の切り分け（進化の台帳 prop-002 の適用）：
+    # 候補が全て「記事なし」で返ったなら、カプセル側に該当の記事が無い
+    # 「知識の不足」。取得エラーが混ざるなら、引き方や接続の問題の可能性が残る。
+    if tried and all(t["status"] == "not_found" for t in tried):
+        diagnosis = "知識の不足（試した候補は全て、カプセルに該当の記事がありませんでした）"
+    elif any(t["status"] == "error" for t in tried):
+        diagnosis = "取得エラーを含む（引き方・接続の問題の可能性があります）"
+    else:
+        diagnosis = "切り分け不能（候補が出ませんでした）"
+    return {"status": "not_found", "candidates": candidates, "tried": tried,
+            "diagnosis": diagnosis}
 
 
 def format_hit(result):

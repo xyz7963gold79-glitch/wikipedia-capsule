@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""十諦論・大規模AI（第2段）実行入口。
+"""十諦論・大規模AI（第3段）実行入口。
 
 使い方:
-  python3 jutai_large.py "質問" [--config config.json] [--provider gemini] [--capsule]
+  python3 jutai_large.py "質問" [--config config.json] [--provider gemini] [--capsule] [--goun]
 
 --capsule を付けると、蔵層が世界カプセル（AIS API）を併用して引く。
 材料が引けない質問には「分からない」と返る。
+--goun を付けると、五蘊の段（色・受・想・行・識）を入力層の直後に置く。
 実行の記録は、進化の台帳（evolution-ledger.json）へ自動で残る。
 
 出力: JSON（回答／層の記録／使った土台の設定）。
@@ -49,6 +50,7 @@ def main(argv):
     config_path = None
     cfg_provider = None
     use_capsule = False
+    use_goun = False
     i = 0
     while i < len(rest):
         a = rest[i]
@@ -60,6 +62,9 @@ def main(argv):
             i += 2
         elif a == "--capsule":
             use_capsule = True
+            i += 1
+        elif a == "--goun":
+            use_goun = True
             i += 1
         elif a.startswith("--"):
             i += 1
@@ -76,6 +81,10 @@ def main(argv):
         cap = dict(cfg.get("capsule") or {})
         cap["enabled"] = True
         cfg["capsule"] = cap
+    if use_goun:
+        gn = dict(cfg.get("goun") or {})
+        gn["enabled"] = True
+        cfg["goun"] = gn
     try:
         ctx = pipeline.run(args[0], config=cfg)
     except RateLimited as e:
