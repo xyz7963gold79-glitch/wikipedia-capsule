@@ -126,6 +126,7 @@ def main():
             "vtuber-sales": 20000,
             "network-key": 30000,
             "set-3keepers": 48000,
+            "reception-tool": 20000,
         }
         ok = all(by_id[k]["price"] == v for k, v in expected.items())
         check("カタログの値段が価格表と一致", ok)
