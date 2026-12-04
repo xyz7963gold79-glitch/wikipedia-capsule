@@ -59,6 +59,10 @@
     border: 1px solid #30507a; color: #30507a; background: #eef4ea;
   }
   .foot { font-size: 13px; color: #6a7889; }
+  .secret-zone { text-align: right; margin-top: 28px; }
+  #secret-mark-star { color: #dde7d2; font-size: 20px; cursor: pointer; padding: 6px; }
+  #secret-mark-star.found { color: #b8860b; }
+  #secret-mark-note { font-size: 13px; color: #7a4a21; margin-left: 8px; }
   code { background: #eef4ea; padding: 0 4px; border-radius: 4px; }
 </style>
 </head>
@@ -130,7 +134,14 @@
   <section class="panel">
     <h2>モンスターと友人になる</h2>
     <p>道中の出会いの候補地（門から広場への道、映画館のそば、城の丘）でモンスターと出会ったら、戦う以外の方法で近づいてみてください。話しかける、困り事を手伝う、贈り物をする――友人になれたら、下の巡りカードに「友人の印」を付けます。</p>
+    <p>町のモンスターは3人います。名前・性格・困り事と、挨拶の定型や話題の種は、<a href="../monsters/">町のモンスター紹介</a>に用意しました。何を話せばいいか分からない時は、先にそちらをご覧ください。</p>
     <p>設計では、モンスターと友人になること、町の中で確かめられる良い行い（案内・手伝い・寄贈・掃除など）をすることに、ポイントを付ける決めになっています。ただしポイントの発行はまだ始まっていないため、今は印と記録までです（上の「正直な線引き」をご覧ください）。</p>
+  </section>
+
+  <section class="panel">
+    <h2>秘密のマークと、時間の扉</h2>
+    <p>町には、探索の仕掛けもあります。秘密のマーク（紋章）は、町の各所のページに小さく隠されています。見つけると、見つけた記録が自分の端末に残ります。第1号の「星の紋章」は、この巡りのページの奥に隠してあります。目を凝らして探してみてください。</p>
+    <p>「時間が来ないと開かないカギ」の見本として、<a href="../door/">夕方の扉</a>を置きました。毎日17時から19時（日本時間）だけ開く扉です。紋章を揃えて開く謎めいた扉や、条件が揃うと出現する通路は、設計にはありますが、まだ置いていません。</p>
   </section>
 
   <section class="panel">
@@ -156,6 +167,7 @@
   </section>
 
   <p class="foot"><a href="../">未来都市ミネルバ（町のトップ）へ戻る</a>／<a href="../member/">参加者一覧</a></p>
+  <p class="foot secret-zone"><span id="secret-mark-note"></span><span id="secret-mark-star" role="button" tabindex="0" aria-label="小さな何か">✶</span></p>
 </div>
 <script>
 (function () {
@@ -230,6 +242,39 @@
     });
   }
   refresh(data);
+})();
+</script>
+<script>
+(function () {
+  var KEY = "minerva-secret-marks-v1";
+  var star = document.getElementById("secret-mark-star");
+  var note = document.getElementById("secret-mark-note");
+  if (!star || !note) { return; }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function show() {
+    var d = load();
+    if (d.star) {
+      star.classList.add("found");
+      note.textContent = "秘密のマーク「星の紋章」を見つけました（" + (d.star_date || "") + "）。記録はこの端末に残っています。";
+    }
+  }
+  function find() {
+    var d = load();
+    if (!d.star) {
+      var now = new Date();
+      d.star = true;
+      d.star_date = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    }
+    show();
+  }
+  star.addEventListener("click", find);
+  star.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); find(); }
+  });
+  show();
 })();
 </script>
 </body>

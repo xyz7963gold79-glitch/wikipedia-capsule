@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夕方の扉（時間のカギの見本） ― 未来都市ミネルバ</title>
+<meta name="description" content="未来都市ミネルバの「時間が来ないと開かないカギ」の見本ページです。夕方の扉は、毎日17時から19時（日本時間）だけ開きます。">
+<link rel="canonical" href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/door/">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 12px 40px;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+    background: #eef4ea; color: #1d2733; line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .crumbs { font-size: 13px; color: #6a7889; margin: 14px 0 8px; }
+  .crumbs a { color: #30507a; }
+  .panel {
+    background: #ffffff; border: 1px solid #c9d4c0; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .panel h1 { font-size: 24px; margin: 0 0 6px; color: #30507a; }
+  .panel h2 { font-size: 19px; margin: 0 0 8px; color: #30507a; }
+  .panel p { font-size: 15px; margin: 6px 0; }
+  .door {
+    border: 3px solid #7a4a21; border-radius: 12px; background: #fdf6ec;
+    padding: 18px 16px; text-align: center; margin: 12px 0;
+  }
+  .door .mark { font-size: 40px; line-height: 1.2; }
+  .door .state { font-size: 20px; font-weight: bold; color: #7a4a21; margin: 6px 0; }
+  .bigbtn {
+    display: block; text-align: center; min-height: 54px; line-height: 54px;
+    font-size: 17px; font-weight: bold; color: #fff; background: #2e7d46;
+    border-radius: 10px; text-decoration: none; margin: 10px 0;
+  }
+  .bigbtn.blue { background: #30507a; }
+  .honest {
+    background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px;
+    padding: 10px 14px; font-size: 15px; margin: 10px 0;
+  }
+  .honest h2 { font-size: 16px; margin: 0 0 4px; color: #1d2733; }
+  .room {
+    border: 2px dashed #2e7d46; border-radius: 12px; background: #f2f9f1;
+    padding: 14px 16px; margin: 12px 0;
+  }
+  .foot { font-size: 13px; color: #6a7889; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="../">未来都市ミネルバ（町のトップ）</a> ＞ <a href="../rally/">チェックポイント巡り</a> ＞ 夕方の扉</p>
+
+  <section class="panel">
+    <h1>夕方の扉（時間のカギの見本）</h1>
+    <p>町の仕掛けの一つ、「時間が来ないと開かないカギ」の見本です。この扉は、毎日17時から19時（日本時間）の間だけ開きます。それ以外の時間は、開く時刻の予告だけが出ます。</p>
+    <div class="door">
+      <div class="mark" aria-hidden="true">🚪</div>
+      <div class="state" id="door-state">扉の様子を見ています…</div>
+      <p id="door-note">日本時間の時計で確かめています。</p>
+    </div>
+    <div class="room" id="door-room" hidden>
+      <h2>扉の向こう ― 夕方の小部屋</h2>
+      <p>ようこそ。夕方の光の小部屋です。この時間だけ、町のモンスター達が集まって、のんびり過ごしています。</p>
+      <p>かげろうは映画の明かりの話を、いわおは丘から見た夕日の話を、もふりんは草むらの上で小さくなって聞いています。</p>
+      <p>モンスター達の紹介は、<a href="../monsters/">町のモンスター紹介</a>にあります。挨拶の定型も、そちらに用意しました。</p>
+    </div>
+    <div class="honest">
+      <h2>正直な線引き</h2>
+      <p>この扉は「見本」の段階です。開くかどうかの判定は、見ている人の端末で日本時間に直して行っています。町の側の記録で厳密に確かめる仕組みは、これから作ります。</p>
+      <p>扉の向こうの小部屋は、文章だけの小さな部屋です。紋章を揃えて開く「謎めいた扉」や、条件が揃うと出現する「通路」は、設計にはありますが、まだ置いていません。</p>
+    </div>
+    <a class="bigbtn" href="../monsters/">町のモンスター紹介を見る</a>
+    <a class="bigbtn blue" href="../rally/">チェックポイント巡りへ戻る</a>
+  </section>
+
+  <p class="foot"><a href="../">未来都市ミネルバ（町のトップ）へ戻る</a>／<a href="../rally/">チェックポイント巡り</a>／<a href="../member/">参加者一覧</a></p>
+</div>
+<script>
+(function () {
+  var OPEN_START = 17; // 17時から
+  var OPEN_END = 19;   // 19時まで（19時台は閉まる）
+  function jstNow() {
+    try {
+      var s = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Tokyo", hour12: false,
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date());
+      var parts = s.split(":");
+      return { h: parseInt(parts[0], 10) % 24, m: parseInt(parts[1], 10) };
+    } catch (e) {
+      var d = new Date();
+      return { h: d.getHours(), m: d.getMinutes() };
+    }
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function refresh() {
+    var t = jstNow();
+    var open = (t.h >= OPEN_START && t.h < OPEN_END);
+    var state = document.getElementById("door-state");
+    var note = document.getElementById("door-note");
+    var room = document.getElementById("door-room");
+    if (!state || !note || !room) { return; }
+    if (open) {
+      state.textContent = "扉は開いています";
+      note.textContent = "今は日本時間 " + pad(t.h) + ":" + pad(t.m) + "。19時まで開いています。下に、扉の向こうの小部屋が出ています。";
+      room.hidden = false;
+    } else {
+      state.textContent = "扉は閉まっています";
+      if (t.h < OPEN_START) {
+        note.textContent = "今は日本時間 " + pad(t.h) + ":" + pad(t.m) + "。今日の17時に開きます。";
+      } else {
+        note.textContent = "今は日本時間 " + pad(t.h) + ":" + pad(t.m) + "。今日の開く時間は終わりました。明日の17時に開きます。";
+      }
+      room.hidden = true;
+    }
+  }
+  refresh();
+  setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>
