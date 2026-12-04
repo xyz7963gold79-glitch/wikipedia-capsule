@@ -118,6 +118,7 @@ DB（知識の土台）について：
 - Gemini: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-gemini/
 - Groq: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-groq/
 - Cloudflare Workers AI: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-cloudflare/
+- 十諦論アーキテクチャ（大規模版）: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/jutai-large/
 
 （2026-12-04 版）
 
