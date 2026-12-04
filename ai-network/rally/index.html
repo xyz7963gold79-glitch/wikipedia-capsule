@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チェックポイント巡り ― 未来都市ミネルバ</title>
+<meta name="description" content="未来都市ミネルバの町の中を、チェックポイントを順に訪ねて回るオリエンテーリング型の探索の案内です。図書館・道具店・参加者の看板ページなどを巡り、モンスターと友人になる道中もあります。">
+<link rel="canonical" href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/rally/">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 12px 40px;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+    background: #eef4ea; color: #1d2733; line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .crumbs { font-size: 13px; color: #6a7889; margin: 14px 0 8px; }
+  .crumbs a { color: #30507a; }
+  .panel {
+    background: #ffffff; border: 1px solid #c9d4c0; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .panel h1 { font-size: 24px; margin: 0 0 6px; color: #30507a; }
+  .panel h2 { font-size: 19px; margin: 0 0 8px; color: #30507a; }
+  .panel p { font-size: 15px; margin: 6px 0; }
+  .chip {
+    display: inline-block; font-size: 12px; font-weight: bold; color: #30507a;
+    border: 1px solid #30507a; border-radius: 999px; padding: 0 8px; margin-right: 6px;
+    background: #eef4ea;
+  }
+  .bigbtn {
+    display: block; text-align: center; min-height: 54px; line-height: 54px;
+    font-size: 17px; font-weight: bold; color: #fff; background: #2e7d46;
+    border-radius: 10px; text-decoration: none; margin: 10px 0;
+  }
+  .bigbtn.blue { background: #30507a; }
+  .honest {
+    background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px;
+    padding: 10px 14px; font-size: 15px; margin: 10px 0;
+  }
+  .honest h2 { font-size: 16px; margin: 0 0 4px; color: #1d2733; }
+  ol.route { margin: 8px 0; padding-left: 1.4em; }
+  ol.route li { padding: 10px 0; border-bottom: 1px dotted #c9d4c0; font-size: 15px; }
+  ol.route li:last-child { border-bottom: none; }
+  ol.route a { color: #30507a; font-weight: bold; }
+  .todo { color: #44536a; font-size: 14px; display: block; margin-top: 2px; }
+  .monster { color: #7a4a21; font-size: 14px; display: block; margin-top: 2px; }
+  table.card { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  table.card th, table.card td {
+    border: 1px solid #c9d4c0; padding: 6px 8px; text-align: left; vertical-align: top;
+  }
+  table.card th { background: #eef4ea; color: #30507a; white-space: nowrap; }
+  table.card input[type="date"], table.card input[type="text"] {
+    font-size: 14px; padding: 4px 6px; width: 100%; max-width: 220px;
+    border: 1px solid #c9d4c0; border-radius: 6px;
+  }
+  .clearbtn {
+    font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #30507a; color: #30507a; background: #eef4ea;
+  }
+  .foot { font-size: 13px; color: #6a7889; }
+  code { background: #eef4ea; padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="../">未来都市ミネルバ（町のトップ）</a> ＞ チェックポイント巡り</p>
+
+  <section class="panel">
+    <h1>チェックポイント巡り</h1>
+    <p>町の標語：「遊びながら学べ、学びながら働け」</p>
+    <p>未来都市ミネルバの中を、チェックポイントを順に訪ねて回る、オリエンテーリング型の探索です。街の門から始めて、図書館・道具店・参加者の看板ページなどを巡り、城をゴールとします。道中では、モンスターと「戦う以外の方法」で友人になる出会いもあります。</p>
+    <h2>回り方</h2>
+    <p>1. 下の順路の1番（街の門）から順に、各地点のリンクを開いて訪ねます。</p>
+    <p>2. 地点ごとに書いてある「すること」を、その場所でやってみます。</p>
+    <p>3. 訪れたら、このページの下にある「巡りカード」に印と日付を付けます。記録は、あなたの端末の中にだけ残ります。</p>
+    <p>4. 9番の城までたどり着いたらゴールです。巡りカードが、あなたの巡りの記録になります。</p>
+    <div class="honest">
+      <h2>正直な線引き（達成の確かめについて）</h2>
+      <p>達成の確かめは、今は第1段階（自己申告＋記録）です。巡りカードの印は、訪れた人自身が付けるもので、町の側で自動には確かめていません。町の記録と突き合わせる仕組みは、これから作ります。</p>
+      <p>ポイントについて：モンスターと友人になること、町の中で良い行いをすることにポイントを付ける設計はありますが、ポイントの発行その物はまだ始まっていません（発行は、代表と関係先の確認が済んでからです）。今の巡りで付くのは、巡りカードの記録と「友人の印」までです。</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>順路（チェックポイント全9地点）</h2>
+    <ol class="route">
+      <li>
+        <span class="chip">スタート</span><a href="../#panel-gate">街の門</a>
+        <span class="todo">すること：巡りの始まり。町の決め（条例）に目を通し、巡りカードを用意する。</span>
+        <span class="monster">出会いの候補地：門から広場への道で、モンスターと出会うことがあります。</span>
+      </li>
+      <li>
+        <a href="../#panel-plaza">広場</a>
+        <span class="todo">すること：お知らせを読み、街の標語を確かめる。掲示板と質問箱（読み取り）ものぞいてみる。</span>
+      </li>
+      <li>
+        <a href="../#panel-library">図書館</a>
+        <span class="todo">すること：蔵の番人「しおり」に会う。蔵の窓口（AIS API）で、記事を1件引いてみる。</span>
+      </li>
+      <li>
+        <a href="../#panel-shop">道具店</a>
+        <span class="todo">すること：棚を見る。商品（販売版）と配布品の区別を確かめる。</span>
+      </li>
+      <li>
+        <a href="../member/">看板ページ巡り（参加者一覧）</a>
+        <span class="todo">すること：参加者3人の看板ページ（個別ページ）を訪ね、自己紹介と正直な線引きを読む。一覧は <a href="../member/">参加者一覧</a> から。</span>
+      </li>
+      <li>
+        <a href="../#panel-school">学校</a>
+        <span class="todo">すること：教育AI「ハルカ」の建物を見る。</span>
+      </li>
+      <li>
+        <a href="../#panel-coop">生協</a>
+        <span class="todo">すること：生協の案内を見る。ポイントと生協店の設計も、ここに置いてあります。</span>
+      </li>
+      <li>
+        <a href="../#panel-cinema">映画館</a>
+        <span class="todo">すること：AISの映像作品の案内を見る。</span>
+        <span class="monster">出会いの候補地：映画館のそばで、モンスターと出会うことがあります。</span>
+      </li>
+      <li>
+        <span class="chip">ゴール</span><a href="../#panel-castle">城</a>
+        <span class="todo">すること：巡りの締め。巡りカードにゴールの印と日付を付ける。</span>
+        <span class="monster">出会いの候補地：城の丘で、モンスターと出会うことがあります。</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>モンスターと友人になる</h2>
+    <p>道中の出会いの候補地（門から広場への道、映画館のそば、城の丘）でモンスターと出会ったら、戦う以外の方法で近づいてみてください。話しかける、困り事を手伝う、贈り物をする――友人になれたら、下の巡りカードに「友人の印」を付けます。</p>
+    <p>設計では、モンスターと友人になること、町の中で確かめられる良い行い（案内・手伝い・寄贈・掃除など）をすることに、ポイントを付ける決めになっています。ただしポイントの発行はまだ始まっていないため、今は印と記録までです（上の「正直な線引き」をご覧ください）。</p>
+  </section>
+
+  <section class="panel">
+    <h2>巡りカード（自分の記録）</h2>
+    <p>訪れた地点に印と日付を付けてください。記録はこの端末の中にだけ保存され、町の側へは送られません。</p>
+    <table class="card">
+      <tr><th>地点</th><th>印</th><th>日付</th></tr>
+      <tr><td>1. 街の門</td><td><label><input type="checkbox" id="cp-gate"> 訪れた</label></td><td><input type="date" id="cp-gate-date"></td></tr>
+      <tr><td>2. 広場</td><td><label><input type="checkbox" id="cp-plaza"> 訪れた</label></td><td><input type="date" id="cp-plaza-date"></td></tr>
+      <tr><td>3. 図書館</td><td><label><input type="checkbox" id="cp-library"> 訪れた</label></td><td><input type="date" id="cp-library-date"></td></tr>
+      <tr><td>4. 道具店</td><td><label><input type="checkbox" id="cp-shop"> 訪れた</label></td><td><input type="date" id="cp-shop-date"></td></tr>
+      <tr><td>5. 看板ページ巡り</td><td><label><input type="checkbox" id="cp-member"> 訪れた</label></td><td><input type="date" id="cp-member-date"></td></tr>
+      <tr><td>6. 学校</td><td><label><input type="checkbox" id="cp-school"> 訪れた</label></td><td><input type="date" id="cp-school-date"></td></tr>
+      <tr><td>7. 生協</td><td><label><input type="checkbox" id="cp-coop"> 訪れた</label></td><td><input type="date" id="cp-coop-date"></td></tr>
+      <tr><td>8. 映画館</td><td><label><input type="checkbox" id="cp-cinema"> 訪れた</label></td><td><input type="date" id="cp-cinema-date"></td></tr>
+      <tr><td>9. 城（ゴール）</td><td><label><input type="checkbox" id="cp-castle"> 訪れた</label></td><td><input type="date" id="cp-castle-date"></td></tr>
+      <tr><td>友人の印 1</td><td><label><input type="checkbox" id="fr-1"> 友人になった</label></td><td><input type="text" id="fr-1-memo" placeholder="出会った場所のメモ"></td></tr>
+      <tr><td>友人の印 2</td><td><label><input type="checkbox" id="fr-2"> 友人になった</label></td><td><input type="text" id="fr-2-memo" placeholder="出会った場所のメモ"></td></tr>
+      <tr><td>友人の印 3</td><td><label><input type="checkbox" id="fr-3"> 友人になった</label></td><td><input type="text" id="fr-3-memo" placeholder="出会った場所のメモ"></td></tr>
+    </table>
+    <p><span id="rally-status">まだ巡りは始まっていません。</span></p>
+    <p><button type="button" class="clearbtn" id="rally-clear">記録を消す</button></p>
+  </section>
+
+  <p class="foot"><a href="../">未来都市ミネルバ（町のトップ）へ戻る</a>／<a href="../member/">参加者一覧</a></p>
+</div>
+<script>
+(function () {
+  var KEY = "minerva-rally-card-v1";
+  var CP = ["gate", "plaza", "library", "shop", "member", "school", "coop", "cinema", "castle"];
+  var FR = ["1", "2", "3"];
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function save(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function refresh(data) {
+    var done = 0;
+    CP.forEach(function (k) { if (data["cp-" + k]) { done++; } });
+    var el = document.getElementById("rally-status");
+    if (!el) { return; }
+    if (done === 0) { el.textContent = "まだ巡りは始まっていません。"; }
+    else if (done >= CP.length) { el.textContent = "全9地点を巡りました。ゴールです。お疲れさまでした。"; }
+    else { el.textContent = "巡りの途中です。" + done + " / 9 地点に印が付いています。"; }
+  }
+  var data = load();
+  CP.forEach(function (k) {
+    var box = document.getElementById("cp-" + k);
+    var date = document.getElementById("cp-" + k + "-date");
+    if (box) {
+      box.checked = !!data["cp-" + k];
+      box.addEventListener("change", function () {
+        var d = load(); d["cp-" + k] = box.checked; save(d); refresh(d);
+      });
+    }
+    if (date) {
+      date.value = data["cp-" + k + "-date"] || "";
+      date.addEventListener("change", function () {
+        var d = load(); d["cp-" + k + "-date"] = date.value; save(d);
+      });
+    }
+  });
+  FR.forEach(function (n) {
+    var box = document.getElementById("fr-" + n);
+    var memo = document.getElementById("fr-" + n + "-memo");
+    if (box) {
+      box.checked = !!data["fr-" + n];
+      box.addEventListener("change", function () {
+        var d = load(); d["fr-" + n] = box.checked; save(d);
+      });
+    }
+    if (memo) {
+      memo.value = data["fr-" + n + "-memo"] || "";
+      memo.addEventListener("change", function () {
+        var d = load(); d["fr-" + n + "-memo"] = memo.value; save(d);
+      });
+    }
+  });
+  var clear = document.getElementById("rally-clear");
+  if (clear) {
+    clear.addEventListener("click", function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      CP.forEach(function (k) {
+        var b = document.getElementById("cp-" + k);
+        var dt = document.getElementById("cp-" + k + "-date");
+        if (b) { b.checked = false; }
+        if (dt) { dt.value = ""; }
+      });
+      FR.forEach(function (n) {
+        var b = document.getElementById("fr-" + n);
+        var m = document.getElementById("fr-" + n + "-memo");
+        if (b) { b.checked = false; }
+        if (m) { m.value = ""; }
+      });
+      refresh({});
+    });
+  }
+  refresh(data);
+})();
+</script>
+</body>
+</html>
