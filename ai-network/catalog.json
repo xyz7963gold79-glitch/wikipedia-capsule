@@ -6,6 +6,7 @@
     {
       "id": "jimu-tool",
       "address": "minerva://catalog/jimu-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/jimu-tool/",
       "name": "事務員ボット",
       "category": "事務・記帳",
       "scope": "汎用",
@@ -21,6 +22,7 @@
     {
       "id": "verify-tool",
       "address": "minerva://catalog/verify-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/verify-tool/",
       "name": "動作確認係",
       "category": "点検・確認",
       "scope": "汎用",
@@ -36,6 +38,7 @@
     {
       "id": "outai-techo",
       "address": "minerva://catalog/outai-techo",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/outai-techo/",
       "name": "応対手帳",
       "category": "記録・応対",
       "scope": "汎用",
@@ -51,6 +54,7 @@
     {
       "id": "software-pc",
       "address": "minerva://catalog/software-pc",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/software-pc/",
       "name": "ソフトウェアパソコン",
       "category": "基盤",
       "scope": "専門",
@@ -66,6 +70,7 @@
     {
       "id": "software-lan",
       "address": "minerva://catalog/software-lan",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/software-lan/",
       "name": "ソフトウェアLAN",
       "category": "基盤",
       "scope": "専門",
@@ -81,6 +86,7 @@
     {
       "id": "customer-tool",
       "address": "minerva://catalog/customer-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/customer-tool/",
       "name": "顧客台帳",
       "category": "顧客・台帳",
       "scope": "汎用",
@@ -96,6 +102,7 @@
     {
       "id": "maintenance-tool",
       "address": "minerva://catalog/maintenance-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/maintenance-tool/",
       "name": "整備係",
       "category": "点検・確認",
       "scope": "汎用",
@@ -111,6 +118,7 @@
     {
       "id": "update-tool",
       "address": "minerva://catalog/update-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/update-tool/",
       "name": "アップデート係",
       "category": "版管理",
       "scope": "汎用",
@@ -126,6 +134,7 @@
     {
       "id": "delivery-tool",
       "address": "minerva://catalog/delivery-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/delivery-tool/",
       "name": "受け渡し便",
       "category": "記録・受け渡し",
       "scope": "汎用",
@@ -141,6 +150,7 @@
     {
       "id": "experience-tool",
       "address": "minerva://catalog/experience-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/experience-tool/",
       "name": "経験係",
       "category": "記憶・記録",
       "scope": "専門",
@@ -156,6 +166,7 @@
     {
       "id": "progress-tool",
       "address": "minerva://catalog/progress-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/progress-tool/",
       "name": "進行係",
       "category": "進行・期限",
       "scope": "汎用",
@@ -171,6 +182,7 @@
     {
       "id": "app-start-tool",
       "address": "minerva://catalog/app-start-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/app-start-tool/",
       "name": "アプリ作成スタートアップ",
       "category": "起動キット",
       "scope": "汎用",
@@ -186,6 +198,7 @@
     {
       "id": "biz-start-tool",
       "address": "minerva://catalog/biz-start-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/biz-start-tool/",
       "name": "ビジネス化スタートアップ",
       "category": "起動キット",
       "scope": "汎用",
@@ -201,6 +214,7 @@
     {
       "id": "manager-tool",
       "address": "minerva://catalog/manager-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/manager-tool/",
       "name": "マネージャー",
       "category": "横断・見張り",
       "scope": "汎用",
@@ -216,6 +230,7 @@
     {
       "id": "guide-tool",
       "address": "minerva://catalog/guide-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/guide-tool/",
       "name": "案内係",
       "category": "案内",
       "scope": "汎用",
@@ -231,6 +246,7 @@
     {
       "id": "goal-tool",
       "address": "minerva://catalog/goal-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/goal-tool/",
       "name": "目標係",
       "category": "目標・進行",
       "scope": "汎用",
@@ -246,6 +262,7 @@
     {
       "id": "meeting-tool",
       "address": "minerva://catalog/meeting-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/meeting-tool/",
       "name": "会議係",
       "category": "記録・会議",
       "scope": "汎用",
@@ -261,6 +278,7 @@
     {
       "id": "seiritsu-tool",
       "address": "minerva://catalog/seiritsu-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/seiritsu-tool/",
       "name": "成立点認証",
       "category": "認証",
       "scope": "専門",
@@ -276,6 +294,7 @@
     {
       "id": "summary-tool",
       "address": "minerva://catalog/summary-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/summary-tool/",
       "name": "要約係",
       "category": "記憶・記録",
       "scope": "専門",
@@ -291,6 +310,7 @@
     {
       "id": "budget-tool",
       "address": "minerva://catalog/budget-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/budget-tool/",
       "name": "予算係",
       "category": "予算・残量",
       "scope": "専門",
@@ -306,6 +326,7 @@
     {
       "id": "recovery-tool",
       "address": "minerva://catalog/recovery-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/recovery-tool/",
       "name": "復旧係",
       "category": "復旧",
       "scope": "専門",
@@ -321,6 +342,7 @@
     {
       "id": "promise-tool",
       "address": "minerva://catalog/promise-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/promise-tool/",
       "name": "約束係",
       "category": "記録・約束",
       "scope": "専門",
@@ -336,6 +358,7 @@
     {
       "id": "factcheck-tool",
       "address": "minerva://catalog/factcheck-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/factcheck-tool/",
       "name": "裏取り係",
       "category": "裏取り・確認",
       "scope": "専門",
@@ -351,6 +374,7 @@
     {
       "id": "decision-tool",
       "address": "minerva://catalog/decision-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/decision-tool/",
       "name": "決定係",
       "category": "記録・決定",
       "scope": "専門",
@@ -366,6 +390,7 @@
     {
       "id": "deadline-tool",
       "address": "minerva://catalog/deadline-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/deadline-tool/",
       "name": "期限係",
       "category": "進行・期限",
       "scope": "汎用",
@@ -381,6 +406,7 @@
     {
       "id": "meet-tool",
       "address": "minerva://catalog/meet-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/meet-tool/",
       "name": "ミート映像係",
       "category": "画面素材",
       "scope": "専門",
@@ -396,6 +422,7 @@
     {
       "id": "avatar-tool",
       "address": "minerva://catalog/avatar-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/avatar-tool/",
       "name": "アバター係",
       "category": "画面素材",
       "scope": "専門",
@@ -411,6 +438,7 @@
     {
       "id": "patrol-tool",
       "address": "minerva://catalog/patrol-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/patrol-tool/",
       "name": "見回り係",
       "category": "点検・確認",
       "scope": "汎用",
@@ -426,6 +454,7 @@
     {
       "id": "watch-tool",
       "address": "minerva://catalog/watch-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/watch-tool/",
       "name": "見張り係",
       "category": "横断・見張り",
       "scope": "汎用",
@@ -441,6 +470,7 @@
     {
       "id": "survey-tool",
       "address": "minerva://catalog/survey-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/survey-tool/",
       "name": "アンケート係",
       "category": "調査",
       "scope": "汎用",
@@ -456,6 +486,7 @@
     {
       "id": "keiei-tool",
       "address": "minerva://catalog/keiei-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/keiei-tool/",
       "name": "経営係",
       "category": "経営",
       "scope": "汎用",
@@ -471,6 +502,7 @@
     {
       "id": "zeimu-tool",
       "address": "minerva://catalog/zeimu-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/zeimu-tool/",
       "name": "税務資料係",
       "category": "税務資料",
       "scope": "汎用",
@@ -486,6 +518,7 @@
     {
       "id": "houmu-tool",
       "address": "minerva://catalog/houmu-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/houmu-tool/",
       "name": "法務資料係",
       "category": "法務資料",
       "scope": "汎用",
@@ -501,6 +534,7 @@
     {
       "id": "mascot-bot",
       "address": "minerva://catalog/mascot-bot",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/mascot-bot/",
       "name": "マスコットボット（こまち）",
       "category": "応対・マスコット",
       "scope": "汎用",
@@ -516,6 +550,7 @@
     {
       "id": "enshutsu-bot",
       "address": "minerva://catalog/enshutsu-bot",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/enshutsu-bot/",
       "name": "演出ボット",
       "category": "制作・演出",
       "scope": "汎用",
@@ -530,6 +565,7 @@
     {
       "id": "friend-bot",
       "address": "minerva://catalog/friend-bot",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/friend-bot/",
       "name": "フレンボット",
       "category": "話し相手",
       "scope": "汎用",
@@ -544,6 +580,7 @@
     {
       "id": "bluewing8",
       "address": "minerva://catalog/bluewing8",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/bluewing8/",
       "name": "ブルーウィング8",
       "category": "人間向けの場所",
       "scope": "汎用",
@@ -559,6 +596,7 @@
     {
       "id": "ai-gemini",
       "address": "minerva://catalog/ai-gemini",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-gemini/",
       "name": "Gemini",
       "category": "参加AI",
       "scope": "汎用",
@@ -574,6 +612,7 @@
     {
       "id": "ai-groq",
       "address": "minerva://catalog/ai-groq",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-groq/",
       "name": "Groq",
       "category": "参加AI",
       "scope": "汎用",
@@ -589,6 +628,7 @@
     {
       "id": "ai-cloudflare",
       "address": "minerva://catalog/ai-cloudflare",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-cloudflare/",
       "name": "Cloudflare Workers AI",
       "category": "参加AI",
       "scope": "汎用",

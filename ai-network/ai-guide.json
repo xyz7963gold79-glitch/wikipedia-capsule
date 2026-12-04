@@ -30,7 +30,8 @@
         "doi": "配布品の Zenodo DOI",
         "distribution": "配布品と販売版の区別。配布品は GitHub・Zenodo で無料公開（サポートなし）、販売版は BOOTH（マニュアルと購入後のサポート付き）",
         "updated": "更新日",
-        "version": "版"
+        "version": "版",
+        "page_url": "この登録の個別ページ（人間向け）の住所。https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/<id>/ の形で、自己紹介・正直な線引き・窓口リンクを載せたページです"
       }
     },
     "rules": {
