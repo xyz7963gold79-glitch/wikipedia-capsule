@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "kind": "seiritsu-corp-certificate",
+  "cert_no": "CERT-2026-0002",
+  "org": "サンプル商事株式会社",
+  "product_id": "PRD-0001",
+  "product_name": "在庫管理システム",
+  "version": "2.0.0",
+  "artifact": {
+    "file_count": 1,
+    "manifest_sha256": "1c790be011a598bb3e5e53dd77fce2bfdbc09b8ba0d17e4592fb0ab1967987f5",
+    "files": [
+      {
+        "path": "main.txt",
+        "size": 18,
+        "sha256": "ef7d90007daabe1fe8428915ab5541068fb94d603b77152bd5f95c53f3765cba"
+      }
+    ]
+  },
+  "issued_at": "2026-12-04T09:26:14+09:00",
+  "issuer_unit": "DEV",
+  "issuer_handler": "H-01",
+  "note": "改訂版の完成",
+  "ledger_seq": 3,
+  "cert_hash": "c8a1830931517d6e38e5647812b8f96d254972a9ff8189fc01acd41996763366",
+  "verify_code": "CERT-2026-0002-C8A183093151",
+  "sig": "1b17f11cda83d86df4c977c8e25db5def10b6b55a5629e3b6c95a6a08651725f"
+}

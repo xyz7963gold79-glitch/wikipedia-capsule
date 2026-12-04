@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "kind": "seiritsu-corp-public-bundle",
+  "org": "サンプル商事株式会社",
+  "exported_at": "2026-12-04T09:26:14+09:00",
+  "root": "bfca3b4b43bbe66fabc69853e253dce3b40b17d123d032175dc61d0b91c65b8c",
+  "records": [
+    {
+      "seq": 0,
+      "ts": "2026-12-04T09:26:13+09:00",
+      "event": "org_init",
+      "cert_no": "",
+      "product_id": "",
+      "cert_hash": "",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7c907cd8e5c4e913978de96c241524f72df95e29cb866d3bbaf03c2a5bda4581"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-12-04T09:26:14+09:00",
+      "event": "product_register",
+      "cert_no": "",
+      "product_id": "PRD-0001",
+      "cert_hash": "",
+      "prev": "7c907cd8e5c4e913978de96c241524f72df95e29cb866d3bbaf03c2a5bda4581",
+      "hash": "bf15a17fbed934bfed5cef14dbb913e51bd4cb993f1bf4d850c50e2891f072f8"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-04T09:26:14+09:00",
+      "event": "certify",
+      "cert_no": "CERT-2026-0001",
+      "product_id": "PRD-0001",
+      "cert_hash": "10c9bea4862e089dd4525cbff68648f10e5db23c49a973f51d8028336117c1b4",
+      "prev": "bf15a17fbed934bfed5cef14dbb913e51bd4cb993f1bf4d850c50e2891f072f8",
+      "hash": "42f99089c5e402eef4e9cfd55f5797a5f38ecbc6c69eb0e7c4e520a89c4893a9"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-04T09:26:14+09:00",
+      "event": "certify",
+      "cert_no": "CERT-2026-0002",
+      "product_id": "PRD-0001",
+      "cert_hash": "c8a1830931517d6e38e5647812b8f96d254972a9ff8189fc01acd41996763366",
+      "prev": "42f99089c5e402eef4e9cfd55f5797a5f38ecbc6c69eb0e7c4e520a89c4893a9",
+      "hash": "bfca3b4b43bbe66fabc69853e253dce3b40b17d123d032175dc61d0b91c65b8c"
+    }
+  ],
+  "cert_index": [
+    {
+      "cert_no": "CERT-2026-0001",
+      "product_id": "PRD-0001",
+      "cert_hash": "10c9bea4862e089dd4525cbff68648f10e5db23c49a973f51d8028336117c1b4",
+      "ledger_seq": 2,
+      "status": "有効",
+      "product_name": "在庫管理システム",
+      "version": "1.0.0",
+      "manifest_sha256": "3bd033211aed0b6ffd776498ed1495689c1a9e4f2e352c6c5f774be0b067b0e1",
+      "issued_at": "2026-12-04T09:26:14+09:00",
+      "verify_code": "CERT-2026-0001-10C9BEA4862E"
+    },
+    {
+      "cert_no": "CERT-2026-0002",
+      "product_id": "PRD-0001",
+      "cert_hash": "c8a1830931517d6e38e5647812b8f96d254972a9ff8189fc01acd41996763366",
+      "ledger_seq": 3,
+      "status": "有効",
+      "product_name": "在庫管理システム",
+      "version": "2.0.0",
+      "manifest_sha256": "1c790be011a598bb3e5e53dd77fce2bfdbc09b8ba0d17e4592fb0ab1967987f5",
+      "issued_at": "2026-12-04T09:26:14+09:00",
+      "verify_code": "CERT-2026-0002-C8A183093151"
+    }
+  ]
+}
