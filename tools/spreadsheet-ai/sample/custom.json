@@ -1,0 +1,1 @@
+{"columns":[{"name":"品名","type":"text"},{"name":"数量","type":"number"},{"name":"単価","type":"money"},{"name":"金額","of":[1,2],"type":"product"}],"rows":[["りんご",3,100],["みかん",5,80]],"title":"売上表（見本）","total_row":true}
