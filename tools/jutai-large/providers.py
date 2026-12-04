@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""土台モデルの差し替え窓口（プロバイダ）。
+
+十諦論の各層は、土台のモデルを直接呼ばず、この窓口を通して呼ぶ。
+設定で Gemini・Groq・OpenRouter・NVIDIA の無料APIを切り替えられる。
+Cloudflare は生成用ヘルパーが無いため、窓口の形だけを用意し、
+呼ぶと「未接続」を正直に返す（第1段の状態）。
+
+各社のヘルパーは ~/workspace/custom-connectors/ 配下の既存の物を使う。
+鍵その物はここでは扱わない（ヘルパー側の仕組みに任せる）。
+"""
+import json
+import os
+import subprocess
+import sys
+
+HOME = os.path.expanduser("~")
+CONNECTORS = os.path.join(HOME, "workspace", "custom-connectors")
+
+
+class ProviderError(Exception):
+    """土台モデルの呼び出し全般の失敗。"""
+
+
+class ProviderUnavailable(ProviderError):
+    """その土台は、まだ接続されていない。"""
+
+
+class RateLimited(ProviderError):
+    """無料枠の制限（429等）にかかった。"""
+
+
+def _parse_gemini(stdout):
+    data = json.loads(stdout)
+    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+
+def _parse_openai(stdout):
+    data = json.loads(stdout)
+    return data["choices"][0]["message"]["content"].strip()
+
+
+class HelperProvider:
+    """既存の接続ヘルパーを subprocess で呼ぶ土台。"""
+
+    def __init__(self, name, helper_relpath, subcommand, parse, default_model, timeout=120):
+        self.name = name
+        self.helper = os.path.join(CONNECTORS, helper_relpath)
+        self.subcommand = subcommand
+        self._parse = parse
+        self.default_model = default_model
+        self.timeout = timeout
+
+    def generate(self, prompt, model=None, attempts=3):
+        model = model or self.default_model
+        last_out = ""
+        for _ in range(attempts):
+            r = subprocess.run(
+                [sys.executable, self.helper, self.subcommand, model, prompt],
+                capture_output=True, text=True, timeout=self.timeout,
+            )
+            out = (r.stdout or "") + (r.stderr or "")
+            if "429" in out or "RESOURCE_EXHAUSTED" in out:
+                # 制限にかかったら、再試行せず止まる（正直な線引き）
+                raise RateLimited(f"{self.name}: 無料枠の制限にかかりました: {out[:300]}")
+            if r.returncode == 0:
+                try:
+                    return self._parse(r.stdout)
+                except Exception as e:
+                    raise ProviderError(f"{self.name}: 応答の読み取りに失敗しました: {e}")
+            last_out = out
+        raise ProviderError(
+            f"{self.name}: ヘルパーが{attempts}回とも失敗しました: {last_out[-500:]}")
+
+
+class UnavailableProvider:
+    """形だけ用意した未接続の土台。呼ぶと理由を返して止まる。"""
+
+    def __init__(self, name, reason):
+        self.name = name
+        self.default_model = None
+        self.reason = reason
+
+    def generate(self, prompt, model=None):
+        raise ProviderUnavailable(f"{self.name}: {self.reason}")
+
+
+class FakeProvider:
+    """テスト用の疑似の土台。ネットワークを使わず、目印で応答を返す。"""
+
+    def __init__(self, name="fake"):
+        self.name = name
+        self.default_model = "fake-model"
+        self.calls = []
+
+    def generate(self, prompt, model=None):
+        self.calls.append(prompt)
+        if "三諦で考える" in prompt:
+            return "空：決まった姿ではない。\n仮：今の場ではこう働いている。\n中：両方を合わせて見る。\n下書き：これは下書きです。"
+        if "点検してください" in prompt:
+            return "指摘：なし"
+        if "尊厳の物差しで確かめ" in prompt:
+            return "清浄済みの下書き：すべての存在を尊いものとして扱う下書きです。"
+        if "最終の答えを作ってください" in prompt:
+            return "最終の答えです。すべての存在は、事実としてある一点で同じです。"
+        return "（疑似の応答）"
+
+
+_REGISTRY = {
+    "gemini": lambda: HelperProvider(
+        "gemini", "custom.gemini/bin/gemini_api.py", "generate",
+        _parse_gemini, "gemini-3.5-flash-lite"),
+    "groq": lambda: HelperProvider(
+        "groq", "custom.groq/bin/groq_api.py", "chat",
+        _parse_openai, "openai/gpt-oss-20b"),
+    "openrouter": lambda: HelperProvider(
+        "openrouter", "custom.openrouter/bin/openrouter_api.py", "chat",
+        _parse_openai, "google/gemma-4-31b-it:free"),
+    "nvidia": lambda: HelperProvider(
+        "nvidia", "custom.nvidia/bin/nvidia_api.py", "chat",
+        _parse_openai, "google/gemma-3-12b-it"),
+    "cloudflare": lambda: UnavailableProvider(
+        "cloudflare",
+        "生成用の接続ヘルパーが無いため、第1段では未接続です。窓口の形だけを用意しています。"),
+    "fake": lambda: FakeProvider(),
+}
+
+KNOWN_PROVIDERS = tuple(_REGISTRY.keys())
+
+
+def get_provider(name):
+    """名前から土台を取り出す。知らない名前は ProviderError。"""
+    if name not in _REGISTRY:
+        raise ProviderError(f"知らない土台です: {name}（使えるのは {', '.join(KNOWN_PROVIDERS)}）")
+    return _REGISTRY[name]()

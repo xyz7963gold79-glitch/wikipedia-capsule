@@ -1,0 +1,95 @@
+{
+  "name": "十諦論・大規模AIの進化の台帳",
+  "version": "0.2.0",
+  "records": [
+    {
+      "id": "run-001",
+      "datetime": "2026-12-04T17:46:53",
+      "question": "富士山の高さはどのくらいですか",
+      "status": "found",
+      "stages": {
+        "reason": "gemini",
+        "check": "groq",
+        "purify": "gemini",
+        "root": "gemini"
+      },
+      "capsule_candidates": [
+        "富士山"
+      ],
+      "capsule_title": "富士山",
+      "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+    },
+    {
+      "id": "run-002",
+      "datetime": "2026-12-04T17:46:59",
+      "question": "星海鉄道カプセル便の第13話の題名は何ですか",
+      "status": "not_found",
+      "stages": {},
+      "capsule_candidates": [
+        "星海鉄道カプセル便"
+      ],
+      "capsule_title": "",
+      "citation": ""
+    },
+    {
+      "id": "run-003",
+      "datetime": "2026-12-04T17:47:16",
+      "question": "星海鉄道カプセル便の第13話の題名は何ですか",
+      "status": "not_found",
+      "stages": {},
+      "capsule_candidates": [
+        "星海鉄道カプセル便"
+      ],
+      "capsule_title": "",
+      "citation": ""
+    }
+  ],
+  "proposals": [
+    {
+      "id": "prop-001",
+      "date": "2026-12-04",
+      "kind": "引き方の改良",
+      "basis": "run-002、run-003",
+      "proposal": "タイトル候補の出し方を改良する： 質問の言い換え（別名・正式名称・旧称）を候補に含める手順を、タイトル抽出の指示へ追加する案。",
+      "reason": "材料が引けなかった記録が2件ある（run-002、run-003）。",
+      "status": "採用",
+      "check": {
+        "passed": true,
+        "details": [
+          "根拠の記録 2件が台帳に実在します",
+          "改良案の内容は 63字あります",
+          "自己書き換えを示す言葉は含まれていません"
+        ],
+        "checked_by": "evolution.check（規則点検）",
+        "date": "2026-12-04"
+      },
+      "decided_by": "軍師（下請け点検）",
+      "decision_note": "第2段の実地確認で生まれた改良案。規則点検に合格したため採用と記録する。適用は別途。",
+      "applied": "適用済み（2026-12-05）：layers/capsule.py の extract_titles の指示へ、主題そのものの言い換え（別名・正式名称・旧称）を候補に含める一文を追加。自動テスト全28件合格を確認してから公開。",
+      "decided_date": "2026-12-04"
+    },
+    {
+      "id": "prop-002",
+      "date": "2026-12-04",
+      "kind": "知識の不足の切り分け",
+      "basis": "run-002、run-003",
+      "proposal": "引けなかった候補タイトルがカプセル（日本語版）に実在する記事かどうかを点検し、実在しない場合は「知識の不足」として記録に残す案。",
+      "reason": "引き方の問題か知識の不足かで、改良の行き先が違うため。",
+      "status": "点検待ち",
+      "check": {
+        "passed": true,
+        "details": [
+          "根拠の記録 2件が台帳に実在します",
+          "改良案の内容は 64字あります",
+          "自己書き換えを示す言葉は含まれていません"
+        ],
+        "checked_by": "evolution.check（規則点検）",
+        "date": "2026-12-04"
+      },
+      "decided_by": "",
+      "decision_note": "",
+      "applied": ""
+    }
+  ],
+  "updated": "2026-12-05"
+}

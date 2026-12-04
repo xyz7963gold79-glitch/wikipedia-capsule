@@ -1,0 +1,1 @@
+{"capsule":{"enabled":true},"default_provider":"gemini","stages":{"check":{"provider":"groq"},"kura":{"provider":"gemini"},"purify":{"provider":"gemini"},"reason":{"provider":"gemini"},"root":{"provider":"gemini"}}}
