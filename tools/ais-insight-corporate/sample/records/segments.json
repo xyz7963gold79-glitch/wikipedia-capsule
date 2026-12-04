@@ -1,0 +1,6 @@
+{
+  "segments": [
+    {"id": "honten", "name": "本店"},
+    {"id": "shiten", "name": "支店"}
+  ]
+}

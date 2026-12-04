@@ -1,0 +1,6 @@
+{"at": "2026-12-03T10:00:00+09:00", "api": "/system/sales", "provider": "gemini"}
+{"at": "2026-12-03T11:30:00+09:00", "api": "/system/meetings", "provider": "gemini"}
+{"at": "2026-12-03T15:00:00+09:00", "api": "/system/sales", "provider": "groq"}
+{"at": "2026-12-04T09:00:00+09:00", "api": "/capsule/lookup", "provider": "gemini"}
+{"at": "2026-12-04T09:05:00+09:00", "api": "/system/sales", "provider": "nvidia"}
+{"at": "2026-12-04T09:10:00+09:00", "api": "/network", "provider": "groq"}

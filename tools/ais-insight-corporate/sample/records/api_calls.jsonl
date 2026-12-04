@@ -1,0 +1,8 @@
+{"at": "2026-12-03T10:00:00+09:00", "api": "/system/sales", "provider": "gemini", "segment": "honten"}
+{"at": "2026-12-03T11:00:00+09:00", "api": "/system/sales", "provider": "groq", "segment": "honten"}
+{"at": "2026-12-03T12:00:00+09:00", "api": "/system/meetings", "provider": "gemini", "segment": "honten"}
+{"at": "2026-12-04T09:00:00+09:00", "api": "/network", "provider": "gemini", "segment": "honten"}
+{"at": "2026-12-03T13:00:00+09:00", "api": "/system/sales", "provider": "nvidia", "segment": "shiten"}
+{"at": "2026-12-04T09:30:00+09:00", "api": "/capsule/lookup", "provider": "gemini", "segment": "shiten"}
+{"at": "2026-12-04T09:40:00+09:00", "api": "/system/sales", "provider": "groq", "segment": "shiten"}
+{"at": "2026-12-04T10:00:00+09:00", "api": "/system/sales", "provider": "gemini"}

@@ -1,0 +1,7 @@
+{
+  "meetings": [
+    {"date": "2026-12-03T19:00:00+09:00", "participants": ["gemini", "groq"], "rounds": 2, "decisions": 3, "segment": "honten"},
+    {"date": "2026-12-04T08:00:00+09:00", "participants": ["gemini", "nvidia"], "rounds": 1, "decisions": 2, "segment": "shiten"},
+    {"date": "2026-12-04T09:00:00+09:00", "participants": ["gemini"], "rounds": 1, "decisions": 1}
+  ]
+}
