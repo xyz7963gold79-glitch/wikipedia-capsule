@@ -159,6 +159,10 @@ def run_gui():
     root.title("{} v{}".format(APP_NAME, APP_VERSION))
     root.geometry("820x720")
     root.minsize(720, 620)
+    # 動作確認の撮影で大きな画面に広げられるよう、最大サイズだけ広げておく
+    # （Tk の既定の最大サイズは画面サイズのため、小さな画面では窓が
+    # 画面サイズに丸められてしまう）。通常の利用では初期サイズのまま変わらない。
+    root.maxsize(2560, 1440)
 
     template_var = tk.StringVar(value="invoice")
     blank_var = tk.BooleanVar(value=False)

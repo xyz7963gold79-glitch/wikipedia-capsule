@@ -3,10 +3,16 @@
 # ビルド済み exe を起動して撮影します（Microsoft Store 提出用スクリーンショット）。
 #
 # 手順:
-#   1. 画面解像度を 1920x1080 へ上げる（できなければそのまま進む）
+#   1. 対応している画面モードを列挙し、1920x1080（無ければそれ以上の大きさ）が
+#      あれば ChangeDisplaySettingsEx で切り替え、戻り値と切り替え後の
+#      解像度を必ず確認する（効かなくても次へ進む）
 #   2. exe を起動し、メインウィンドウを探す
 #      （PyInstaller の onefile 形式では、窓は子プロセス側に出ます）
-#   3. ウィンドウを 1920x1080 に広げて前面に出す
+#   3. SetWindowPos / MoveWindow でウィンドウを目標サイズへ強制リサイズし、
+#      GetWindowRect で実サイズを確認する（目標に届くまで数回試す）。
+#      アプリ側は最大サイズを 2560x1440 まで広げてあるため、画面より大きな
+#      ウィンドウでも画面サイズに丸められずに済む。1600x950 でも届かなければ
+#      エラーにして止める（小さい画像を成功としない）
 #   4. PrintWindow でウィンドウ全体を描画して PNG 保存
 #      （単調な絵になった場合は CopyFromScreen で撮り直す）
 # 撮影対象はアプリのウィンドウだけです。デスクトップ全体は撮りません。
@@ -58,7 +64,11 @@ public static class Native {
   [DllImport("user32.dll", CharSet = CharSet.Ansi)]
   public static extern int ChangeDisplaySettingsEx(string deviceName, ref DEVMODE devMode, IntPtr hwnd, int flags, IntPtr lParam);
   [DllImport("user32.dll")]
+  public static extern bool SetProcessDPIAware();
+  [DllImport("user32.dll")]
   public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+  [DllImport("user32.dll")]
+  public static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);
   [DllImport("user32.dll")]
   public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
   [DllImport("user32.dll")]
@@ -72,6 +82,9 @@ public static class Native {
 "@
 Add-Type -TypeDefinition $native
 
+# DPI の仮想化で座標がずれないよう、プロセスを DPI 対応にする（ベストエフォート）
+try { [Native]::SetProcessDPIAware() | Out-Null } catch {}
+
 function Get-ScreenSize {
   $dm = New-Object Native+DEVMODE
   $dm.dmSize = 156  # sizeof(DEVMODEA)
@@ -79,6 +92,62 @@ function Get-ScreenSize {
     return @($dm.dmPelsWidth, $dm.dmPelsHeight)
   }
   return @(0, 0)
+}
+
+function Set-ScreenResolution([int]$W, [int]$H) {
+  # 対応モードを列挙し、希望ちょうどのモード（無ければ希望以上で最小の物）を選ぶ
+  $exact = $null
+  $fit = $null
+  for ($i = 0; ; $i++) {
+    $m = New-Object Native+DEVMODE
+    $m.dmSize = 156
+    if (-not [Native]::EnumDisplaySettings($null, $i, [ref]$m)) { break }
+    if ($m.dmPelsWidth -eq $W -and $m.dmPelsHeight -eq $H) {
+      if ($null -eq $exact -or $m.dmBitsPerPel -gt $exact.dmBitsPerPel) { $exact = $m }
+    } elseif ($m.dmPelsWidth -ge $W -and $m.dmPelsHeight -ge $H) {
+      if ($null -eq $fit -or
+          ($m.dmPelsWidth * $m.dmPelsHeight) -lt ($fit.dmPelsWidth * $fit.dmPelsHeight)) { $fit = $m }
+    }
+  }
+  $mode = $exact
+  if ($null -eq $mode) { $mode = $fit }
+  if ($null -eq $mode) {
+    Write-Host "no supported display mode >= ${W}x${H}; keeping the current resolution"
+    return $false
+  }
+  # DM_PELSWIDTH | DM_PELSHEIGHT | DM_BITSPERPEL | DM_DISPLAYFREQUENCY
+  $mode.dmFields = 0x80000 -bor 0x100000 -bor 0x40000 -bor 0x400000
+  # CDS_UPDATEREGISTRY = 1
+  $rc = [Native]::ChangeDisplaySettingsEx($null, [ref]$mode, [IntPtr]::Zero, 1, [IntPtr]::Zero)
+  Write-Host "ChangeDisplaySettingsEx($($mode.dmPelsWidth)x$($mode.dmPelsHeight)) -> $rc (0 = DISP_CHANGE_SUCCESSFUL)"
+  if ($rc -ne 0) { return $false }
+  Start-Sleep -Seconds 2
+  $now = Get-ScreenSize
+  Write-Host "screen now: $($now[0])x$($now[1])"
+  return ($now[0] -ge $W -and $now[1] -ge $H)
+}
+
+function Set-WindowSize([IntPtr]$Hwnd, [int]$W, [int]$H) {
+  # 通常表示に戻し、SetWindowPos と MoveWindow の両方で目標サイズを試し、
+  # その都度 GetWindowRect で実サイズを確認する
+  [Native]::ShowWindow($Hwnd, 9) | Out-Null  # SW_RESTORE
+  $r = New-Object Native+RECT
+  $cw = 0; $ch = 0
+  for ($i = 0; $i -lt 5; $i++) {
+    [Native]::SetWindowPos($Hwnd, [IntPtr]::Zero, 0, 0, $W, $H, 0x0040) | Out-Null  # SWP_SHOWWINDOW
+    Start-Sleep -Milliseconds 700
+    [Native]::GetWindowRect($Hwnd, [ref]$r) | Out-Null
+    $cw = $r.Right - $r.Left; $ch = $r.Bottom - $r.Top
+    Write-Host "resize try $($i + 1) SetWindowPos ${W}x${H}: got ${cw}x${ch}"
+    if ($cw -ge $W -and $ch -ge $H) { return @($cw, $ch) }
+    [Native]::MoveWindow($Hwnd, 0, 0, $W, $H, $true) | Out-Null
+    Start-Sleep -Milliseconds 700
+    [Native]::GetWindowRect($Hwnd, [ref]$r) | Out-Null
+    $cw = $r.Right - $r.Left; $ch = $r.Bottom - $r.Top
+    Write-Host "resize try $($i + 1) MoveWindow ${W}x${H}: got ${cw}x${ch}"
+    if ($cw -ge $W -and $ch -ge $H) { return @($cw, $ch) }
+  }
+  return @($cw, $ch)
 }
 
 function Test-BitmapNotBlank($bitmap) {
@@ -93,21 +162,11 @@ function Test-BitmapNotBlank($bitmap) {
   return $colors.Count -gt 12
 }
 
-# --- 1. 画面解像度を 1920x1080 へ上げる（ベストエフォート） ---
+# --- 1. 画面解像度を目標まで上げる（確認つき・ベストエフォート） ---
 $before = Get-ScreenSize
 Write-Host "screen before: $($before[0])x$($before[1])"
 if ($before[0] -lt $TargetW -or $before[1] -lt $TargetH) {
-  $dm = New-Object Native+DEVMODE
-  $dm.dmSize = 156
-  [Native]::EnumDisplaySettings($null, -1, [ref]$dm) | Out-Null
-  $dm.dmPelsWidth = $TargetW
-  $dm.dmPelsHeight = $TargetH
-  $dm.dmFields = 0x80000 -bor 0x100000  # DM_PELSWIDTH | DM_PELSHEIGHT
-  $rc = [Native]::ChangeDisplaySettingsEx($null, [ref]$dm, [IntPtr]::Zero, 0, [IntPtr]::Zero)
-  Write-Host "ChangeDisplaySettingsEx -> $rc (0 = success)"
-  Start-Sleep -Seconds 2
-  $after = Get-ScreenSize
-  Write-Host "screen after: $($after[0])x$($after[1])"
+  $null = Set-ScreenResolution $TargetW $TargetH
 }
 
 # --- 2. exe を起動し、メインウィンドウを探す ---
@@ -131,17 +190,27 @@ for ($i = 0; $i -lt 90; $i++) {
 if ($hwnd -eq [IntPtr]::Zero) { throw "SpreadsheetAI main window not found" }
 Write-Host "window title: $title"
 
-# --- 3. ウィンドウを 1920x1080 に広げて前面へ ---
-[Native]::ShowWindow($hwnd, 9) | Out-Null  # SW_RESTORE
-[Native]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, $TargetW, $TargetH, 0x0040) | Out-Null  # SWP_SHOWWINDOW
+# --- 3. ウィンドウを目標サイズへ強制リサイズし、実サイズを確認する ---
+$size = Set-WindowSize $hwnd $TargetW $TargetH
+$w = $size[0]; $h = $size[1]
+Write-Host "window size: ${w}x${h}"
+if ($w -lt 1366 -or $h -lt 768) {
+  # 目標が無理なら、画面に収まる大きめのサイズ（1600x950）でもう一度試す
+  $size = Set-WindowSize $hwnd 1600 950
+  $w = $size[0]; $h = $size[1]
+  Write-Host "window size (retry 1600x950): ${w}x${h}"
+}
+if ($w -lt 1366 -or $h -lt 768) {
+  throw "window could not be enlarged to at least 1366x768 (got ${w}x${h})"
+}
 [Native]::SetForegroundWindow($hwnd) | Out-Null
-Start-Sleep -Seconds 3
+Start-Sleep -Seconds 2
 
 $rect = New-Object Native+RECT
 [Native]::GetWindowRect($hwnd, [ref]$rect) | Out-Null
 $w = $rect.Right - $rect.Left
 $h = $rect.Bottom - $rect.Top
-Write-Host "window size: ${w}x${h}"
+Write-Host "final window size: ${w}x${h}"
 
 # --- 4. PrintWindow でウィンドウ全体を描画 ---
 $bmp = New-Object System.Drawing.Bitmap($w, $h)
@@ -158,8 +227,8 @@ if (-not (Test-BitmapNotBlank $bmp)) {
   $bmp.Dispose()
   $bmp = New-Object System.Drawing.Bitmap($w, $h)
   $gfx = [System.Drawing.Graphics]::FromImage($bmp)
-  $size = New-Object System.Drawing.Size($w, $h)
-  $gfx.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $size)
+  $size2 = New-Object System.Drawing.Size($w, $h)
+  $gfx.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $size2)
   $gfx.Dispose()
 }
 
