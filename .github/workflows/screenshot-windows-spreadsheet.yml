@@ -1,0 +1,55 @@
+name: screenshot-windows-spreadsheet
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [msstore-trial]
+    paths:
+      - ".github/workflows/screenshot-windows-spreadsheet.yml"
+      - "spreadsheet-windows/**"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: spreadsheet-windows
+
+jobs:
+  screenshot:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pyinstaller openpyxl pillow
+
+      - name: Build exe with PyInstaller
+        run: pyinstaller --noconfirm --onefile --windowed --name SpreadsheetAI --add-data "samples;samples" spreadsheet_app.py
+
+      - name: Capture main window at 1920x1080
+        shell: pwsh
+        run: .\capture_screenshot.ps1
+
+      - name: Verify screenshot (size and not blank)
+        run: |
+          python -c "from PIL import Image; import statistics; im = Image.open('screen-main-1920x1080.png'); print('size:', im.size); px = list(im.convert('L').resize((80, 80)).getdata()); print('stdev:', round(statistics.pstdev(px), 2)); assert im.size[0] >= 1366 and im.size[1] >= 768, 'screenshot too small'; assert statistics.pstdev(px) > 5, 'screenshot looks blank'"
+
+      - name: Upload screenshot as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spreadsheet-screenshot
+          path: spreadsheet-windows/screen-main-1920x1080.png
+
+      - name: Attach screenshot to a release
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "spreadsheet-screenshot-v${{ github.run_number }}"
+          gh release create $tag spreadsheet-windows/screen-main-1920x1080.png --title "SpreadsheetAI store screenshot ${{ github.run_number }}" --notes "Main-window screenshot of SpreadsheetAI (表計算作成AI) captured on windows-latest at 1920x1080 for the Microsoft Store listing."
