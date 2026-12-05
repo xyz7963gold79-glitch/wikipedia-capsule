@@ -3,11 +3,10 @@
   表計算作成AI — MSIX パッケージマニフェスト（試作用）
 
   注意:
-  - Publisher の値（CN=AIS-Trial）は試作用の自己署名証明書に合わせた仮の値です。
-    実際に Microsoft Store へ提出する時は、Partner Center のアカウントに
-    割り当てられた Publisher ID と Identity Name に差し替えます
-    （手順書「MicrosoftStore登録・手順書」を参照）。
-  - 署名その物は、提出時に Microsoft Store 側で行われます。
+  - Identity Name と Publisher は、Partner Center の検証で示された
+    期待値（このアカウントに割り当てられた値）に差し替え済みです（第3版）。
+  - ビルド時の署名は、サブジェクトが Publisher と一致する自己署名証明書で
+    行います。最終の署名は、提出時に Microsoft Store 側で行われます。
 -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -15,8 +14,8 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
-  <Identity Name="AIS.SpreadsheetAI"
-            Publisher="CN=AIS-Trial"
+  <Identity Name="AISDoguten.AI"
+            Publisher="CN=10E4FE4F-BADC-4D8A-9C75-D8BC61DB1A06"
             Version="1.0.0.0"
             ProcessorArchitecture="x64" />
 
