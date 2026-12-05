@@ -25,6 +25,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import spreadsheet_ai as core
 
+# Windows のコンソール（cp1252 等）でも日本語を表示できるよう、
+# 標準出力と標準エラーを UTF-8 に切り替える。画面なし exe 等で
+# 出力先が無い場合は何もしない。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream is not None:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 APP_NAME = "表計算作成AI"
 APP_VERSION = core.VERSION + "-win1"
 
@@ -130,7 +140,10 @@ def run_selftest():
     result_path = os.path.join(os.getcwd(), "selftest-result.txt")
     with open(result_path, "w", encoding="utf-8") as fh:
         fh.write(body)
-    print(body)
+    try:
+        print(body)
+    except Exception:
+        pass
     return 0 if ok_all else 1
 
 

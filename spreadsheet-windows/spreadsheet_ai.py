@@ -28,6 +28,15 @@ import math
 import os
 import sys
 
+# Windows のコンソール（cp1252 等）でも日本語を表示できるよう、
+# 標準出力と標準エラーを UTF-8 に切り替える。出力先が無い場合は何もしない。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream is not None:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 VERSION = "0.1.0"
 
 try:

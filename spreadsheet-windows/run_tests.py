@@ -19,6 +19,15 @@ sys.path.insert(0, HERE)
 
 import spreadsheet_ai as sa
 
+# Windows のコンソール（cp1252 等）でも日本語を表示できるよう、
+# 標準出力と標準エラーを UTF-8 に切り替える。出力先が無い場合は何もしない。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream is not None:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 RESULTS = []
 
 
@@ -30,7 +39,7 @@ def check(name, cond, detail=""):
 def run_cli(args):
     return subprocess.run(
         [sys.executable, os.path.join(HERE, "spreadsheet_ai.py")] + args,
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def read_csv(path):
