@@ -1,0 +1,717 @@
+{
+ "criterion": "remote_records.json body_bytes < 10000000 (10MB)",
+ "count": 142,
+ "total_body_bytes": 524640768,
+ "languages": [
+  {
+   "db": "chywiki",
+   "body_bytes": 122532,
+   "articles": 525
+  },
+  {
+   "db": "sgwiki",
+   "body_bytes": 154716,
+   "articles": 328
+  },
+  {
+   "db": "ikwiki",
+   "body_bytes": 216660,
+   "articles": 626
+  },
+  {
+   "db": "bdrwiki",
+   "body_bytes": 234450,
+   "articles": 604
+  },
+  {
+   "db": "chwiki",
+   "body_bytes": 243580,
+   "articles": 631
+  },
+  {
+   "db": "tywiki",
+   "body_bytes": 339903,
+   "articles": 856
+  },
+  {
+   "db": "biwiki",
+   "body_bytes": 386500,
+   "articles": 1485
+  },
+  {
+   "db": "iuwiki",
+   "body_bytes": 517278,
+   "articles": 493
+  },
+  {
+   "db": "tpiwiki",
+   "body_bytes": 519678,
+   "articles": 1123
+  },
+  {
+   "db": "chrwiki",
+   "body_bytes": 536957,
+   "articles": 718
+  },
+  {
+   "db": "dinwiki",
+   "body_bytes": 563307,
+   "articles": 347
+  },
+  {
+   "db": "bmwiki",
+   "body_bytes": 572364,
+   "articles": 823
+  },
+  {
+   "db": "annwiki",
+   "body_bytes": 598364,
+   "articles": 495
+  },
+  {
+   "db": "lbewiki",
+   "body_bytes": 653371,
+   "articles": 909
+  },
+  {
+   "db": "piwiki",
+   "body_bytes": 668710,
+   "articles": 161
+  },
+  {
+   "db": "srnwiki",
+   "body_bytes": 710207,
+   "articles": 1209
+  },
+  {
+   "db": "kaiwiki",
+   "body_bytes": 727447,
+   "articles": 3280
+  },
+  {
+   "db": "rmywiki",
+   "body_bytes": 768583,
+   "articles": 837
+  },
+  {
+   "db": "pntwiki",
+   "body_bytes": 803489,
+   "articles": 721
+  },
+  {
+   "db": "nupwiki",
+   "body_bytes": 807707,
+   "articles": 1685
+  },
+  {
+   "db": "arcwiki",
+   "body_bytes": 831349,
+   "articles": 1685
+  },
+  {
+   "db": "kajwiki",
+   "body_bytes": 920312,
+   "articles": 991
+  },
+  {
+   "db": "xalwiki",
+   "body_bytes": 946030,
+   "articles": 1580
+  },
+  {
+   "db": "bolwiki",
+   "body_bytes": 947058,
+   "articles": 641
+  },
+  {
+   "db": "nahwiki",
+   "body_bytes": 978483,
+   "articles": 1432
+  },
+  {
+   "db": "atjwiki",
+   "body_bytes": 980132,
+   "articles": 2088
+  },
+  {
+   "db": "towiki",
+   "body_bytes": 1016229,
+   "articles": 1690
+  },
+  {
+   "db": "fjwiki",
+   "body_bytes": 1041401,
+   "articles": 1478
+  },
+  {
+   "db": "jamwiki",
+   "body_bytes": 1042203,
+   "articles": 1648
+  },
+  {
+   "db": "vewiki",
+   "body_bytes": 1124652,
+   "articles": 1295
+  },
+  {
+   "db": "tiwiki",
+   "body_bytes": 1134088,
+   "articles": 463
+  },
+  {
+   "db": "pwnwiki",
+   "body_bytes": 1147109,
+   "articles": 439
+  },
+  {
+   "db": "zawiki",
+   "body_bytes": 1171503,
+   "articles": 2610
+  },
+  {
+   "db": "ltgwiki",
+   "body_bytes": 1212147,
+   "articles": 1160
+  },
+  {
+   "db": "smwiki",
+   "body_bytes": 1226239,
+   "articles": 1165
+  },
+  {
+   "db": "gucwiki",
+   "body_bytes": 1251473,
+   "articles": 940
+  },
+  {
+   "db": "rnwiki",
+   "body_bytes": 1256497,
+   "articles": 937
+  },
+  {
+   "db": "nrwiki",
+   "body_bytes": 1258828,
+   "articles": 613
+  },
+  {
+   "db": "btmwiki",
+   "body_bytes": 1280738,
+   "articles": 1398
+  },
+  {
+   "db": "tddwiki",
+   "body_bytes": 1366933,
+   "articles": 558
+  },
+  {
+   "db": "pdcwiki",
+   "body_bytes": 1399190,
+   "articles": 2275
+  },
+  {
+   "db": "cuwiki",
+   "body_bytes": 1406956,
+   "articles": 1533
+  },
+  {
+   "db": "kgwiki",
+   "body_bytes": 1417391,
+   "articles": 1985
+  },
+  {
+   "db": "adywiki",
+   "body_bytes": 1490809,
+   "articles": 746
+  },
+  {
+   "db": "pagwiki",
+   "body_bytes": 1512273,
+   "articles": 2759
+  },
+  {
+   "db": "sylwiki",
+   "body_bytes": 1525604,
+   "articles": 814
+  },
+  {
+   "db": "gotwiki",
+   "body_bytes": 1632503,
+   "articles": 1142
+  },
+  {
+   "db": "sswiki",
+   "body_bytes": 1761799,
+   "articles": 1445
+  },
+  {
+   "db": "bbcwiki",
+   "body_bytes": 1773340,
+   "articles": 1484
+  },
+  {
+   "db": "emlwiki",
+   "body_bytes": 1840328,
+   "articles": 4345
+  },
+  {
+   "db": "kiwiki",
+   "body_bytes": 1847258,
+   "articles": 2662
+  },
+  {
+   "db": "kgewiki",
+   "body_bytes": 1864209,
+   "articles": 3018
+  },
+  {
+   "db": "pplwiki",
+   "body_bytes": 1890434,
+   "articles": 981
+  },
+  {
+   "db": "eewiki",
+   "body_bytes": 1892725,
+   "articles": 1324
+  },
+  {
+   "db": "nywiki",
+   "body_bytes": 1982220,
+   "articles": 1226
+  },
+  {
+   "db": "roa_rupwiki",
+   "body_bytes": 2011214,
+   "articles": 1466
+  },
+  {
+   "db": "novwiki",
+   "body_bytes": 2125652,
+   "articles": 1993
+  },
+  {
+   "db": "kcgwiki",
+   "body_bytes": 2284936,
+   "articles": 2222
+  },
+  {
+   "db": "gcrwiki",
+   "body_bytes": 2296775,
+   "articles": 2402
+  },
+  {
+   "db": "tetwiki",
+   "body_bytes": 2314388,
+   "articles": 2130
+  },
+  {
+   "db": "tswiki",
+   "body_bytes": 2495555,
+   "articles": 1531
+  },
+  {
+   "db": "niawiki",
+   "body_bytes": 2578212,
+   "articles": 1919
+  },
+  {
+   "db": "bewwiki",
+   "body_bytes": 2610067,
+   "articles": 3594
+  },
+  {
+   "db": "jbowiki",
+   "body_bytes": 2640004,
+   "articles": 1729
+  },
+  {
+   "db": "ganwiki",
+   "body_bytes": 2720495,
+   "articles": 3300
+  },
+  {
+   "db": "hawwiki",
+   "body_bytes": 2731981,
+   "articles": 2988
+  },
+  {
+   "db": "guwwiki",
+   "body_bytes": 2842020,
+   "articles": 1840
+  },
+  {
+   "db": "cbk_zamwiki",
+   "body_bytes": 2981839,
+   "articles": 2907
+  },
+  {
+   "db": "tlywiki",
+   "body_bytes": 3254464,
+   "articles": 11986
+  },
+  {
+   "db": "kshwiki",
+   "body_bytes": 3264295,
+   "articles": 2923
+  },
+  {
+   "db": "kbdwiki",
+   "body_bytes": 3360755,
+   "articles": 1699
+  },
+  {
+   "db": "bugwiki",
+   "body_bytes": 3374952,
+   "articles": 15947
+  },
+  {
+   "db": "wowiki",
+   "body_bytes": 3387907,
+   "articles": 1719
+  },
+  {
+   "db": "pcmwiki",
+   "body_bytes": 3389569,
+   "articles": 1943
+  },
+  {
+   "db": "kbpwiki",
+   "body_bytes": 3463556,
+   "articles": 1971
+  },
+  {
+   "db": "gagwiki",
+   "body_bytes": 3507760,
+   "articles": 2920
+  },
+  {
+   "db": "fonwiki",
+   "body_bytes": 3676206,
+   "articles": 6164
+  },
+  {
+   "db": "cdowiki",
+   "body_bytes": 3721870,
+   "articles": 10100
+  },
+  {
+   "db": "nrmwiki",
+   "body_bytes": 3798031,
+   "articles": 5045
+  },
+  {
+   "db": "fatwiki",
+   "body_bytes": 3804808,
+   "articles": 2166
+  },
+  {
+   "db": "gurwiki",
+   "body_bytes": 3916921,
+   "articles": 1738
+  },
+  {
+   "db": "angwiki",
+   "body_bytes": 3943473,
+   "articles": 5349
+  },
+  {
+   "db": "sewiki",
+   "body_bytes": 4070299,
+   "articles": 7752
+  },
+  {
+   "db": "frpwiki",
+   "body_bytes": 4077098,
+   "articles": 5825
+  },
+  {
+   "db": "iglwiki",
+   "body_bytes": 4088410,
+   "articles": 2042
+  },
+  {
+   "db": "dsbwiki",
+   "body_bytes": 4094197,
+   "articles": 3477
+  },
+  {
+   "db": "nsowiki",
+   "body_bytes": 4105609,
+   "articles": 9484
+  },
+  {
+   "db": "miwiki",
+   "body_bytes": 4128965,
+   "articles": 8038
+  },
+  {
+   "db": "acewiki",
+   "body_bytes": 4135351,
+   "articles": 13171
+  },
+  {
+   "db": "hakwiki",
+   "body_bytes": 4182297,
+   "articles": 9883
+  },
+  {
+   "db": "stwiki",
+   "body_bytes": 4234448,
+   "articles": 2755
+  },
+  {
+   "db": "pflwiki",
+   "body_bytes": 4246393,
+   "articles": 2880
+  },
+  {
+   "db": "inhwiki",
+   "body_bytes": 4345668,
+   "articles": 2205
+  },
+  {
+   "db": "lnwiki",
+   "body_bytes": 4373397,
+   "articles": 5319
+  },
+  {
+   "db": "map_bmswiki",
+   "body_bytes": 4398400,
+   "articles": 12053
+  },
+  {
+   "db": "ibawiki",
+   "body_bytes": 4525362,
+   "articles": 2706
+  },
+  {
+   "db": "olowiki",
+   "body_bytes": 4548619,
+   "articles": 5403
+  },
+  {
+   "db": "isvwiki",
+   "body_bytes": 4680889,
+   "articles": 1787
+  },
+  {
+   "db": "csbwiki",
+   "body_bytes": 4783618,
+   "articles": 5844
+  },
+  {
+   "db": "fiu_vrowiki",
+   "body_bytes": 5010112,
+   "articles": 6942
+  },
+  {
+   "db": "kncwiki",
+   "body_bytes": 5113187,
+   "articles": 2755
+  },
+  {
+   "db": "koiwiki",
+   "body_bytes": 5320197,
+   "articles": 3381
+  },
+  {
+   "db": "omwiki",
+   "body_bytes": 5370600,
+   "articles": 2293
+  },
+  {
+   "db": "trvwiki",
+   "body_bytes": 5387805,
+   "articles": 1959
+  },
+  {
+   "db": "moswiki",
+   "body_bytes": 5635370,
+   "articles": 1717
+  },
+  {
+   "db": "tigwiki",
+   "body_bytes": 5674011,
+   "articles": 465
+  },
+  {
+   "db": "stqwiki",
+   "body_bytes": 5681999,
+   "articles": 4235
+  },
+  {
+   "db": "taywiki",
+   "body_bytes": 5706965,
+   "articles": 3008
+  },
+  {
+   "db": "kuswiki",
+   "body_bytes": 5811359,
+   "articles": 1686
+  },
+  {
+   "db": "tokwiki",
+   "body_bytes": 5813955,
+   "articles": 4587
+  },
+  {
+   "db": "ladwiki",
+   "body_bytes": 5878702,
+   "articles": 4107
+  },
+  {
+   "db": "xhwiki",
+   "body_bytes": 5931614,
+   "articles": 2961
+  },
+  {
+   "db": "napwiki",
+   "body_bytes": 6123744,
+   "articles": 12369
+  },
+  {
+   "db": "dtpwiki",
+   "body_bytes": 6278491,
+   "articles": 2267
+  },
+  {
+   "db": "kabwiki",
+   "body_bytes": 6400678,
+   "articles": 6144
+  },
+  {
+   "db": "gorwiki",
+   "body_bytes": 6587617,
+   "articles": 15919
+  },
+  {
+   "db": "kwwiki",
+   "body_bytes": 6654681,
+   "articles": 7298
+  },
+  {
+   "db": "bat_smgwiki",
+   "body_bytes": 6799206,
+   "articles": 17292
+  },
+  {
+   "db": "altwiki",
+   "body_bytes": 6916705,
+   "articles": 1121
+  },
+  {
+   "db": "amiwiki",
+   "body_bytes": 6954894,
+   "articles": 1914
+  },
+  {
+   "db": "pcdwiki",
+   "body_bytes": 6975759,
+   "articles": 6140
+  },
+  {
+   "db": "aywiki",
+   "body_bytes": 6976491,
+   "articles": 5304
+  },
+  {
+   "db": "avwiki",
+   "body_bytes": 7144629,
+   "articles": 3879
+  },
+  {
+   "db": "roa_tarawiki",
+   "body_bytes": 7269698,
+   "articles": 8458
+  },
+  {
+   "db": "bxrwiki",
+   "body_bytes": 7430128,
+   "articles": 2878
+  },
+  {
+   "db": "krcwiki",
+   "body_bytes": 7827644,
+   "articles": 2601
+  },
+  {
+   "db": "zeawiki",
+   "body_bytes": 7831987,
+   "articles": 7429
+  },
+  {
+   "db": "udmwiki",
+   "body_bytes": 7882573,
+   "articles": 5601
+  },
+  {
+   "db": "awawiki",
+   "body_bytes": 8205970,
+   "articles": 3573
+  },
+  {
+   "db": "gnwiki",
+   "body_bytes": 8357504,
+   "articles": 6025
+  },
+  {
+   "db": "mrjwiki",
+   "body_bytes": 8491561,
+   "articles": 10535
+  },
+  {
+   "db": "dgawiki",
+   "body_bytes": 8584724,
+   "articles": 4471
+  },
+  {
+   "db": "bjnwiki",
+   "body_bytes": 8612006,
+   "articles": 12568
+  },
+  {
+   "db": "nqowiki",
+   "body_bytes": 8820369,
+   "articles": 1679
+  },
+  {
+   "db": "iewiki",
+   "body_bytes": 9044936,
+   "articles": 13883
+  },
+  {
+   "db": "hifwiki",
+   "body_bytes": 9166505,
+   "articles": 12660
+  },
+  {
+   "db": "crhwiki",
+   "body_bytes": 9236925,
+   "articles": 29651
+  },
+  {
+   "db": "papwiki",
+   "body_bytes": 9508989,
+   "articles": 5782
+  },
+  {
+   "db": "gvwiki",
+   "body_bytes": 9744312,
+   "articles": 7133
+  },
+  {
+   "db": "snwiki",
+   "body_bytes": 9748845,
+   "articles": 11752
+  },
+  {
+   "db": "lfnwiki",
+   "body_bytes": 9833075,
+   "articles": 5218
+  },
+  {
+   "db": "furwiki",
+   "body_bytes": 9861275,
+   "articles": 6201
+  }
+ ]
+}

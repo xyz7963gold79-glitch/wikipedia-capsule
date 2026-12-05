@@ -1,0 +1,1 @@
+{"lanes":2,"limits":"Free tier (approx.): ~12h per session, about 2 kernels running at once; script self-limits to a 660-min session budget","notes":"部品の用意まで完了。未接続: Kaggleアカウントでのカーネル作成・インターネット有効化（電話番号認証）は未実施。kernel-metadata.json の id はプレースホルダのまま。建造キットは GitHub の index-build-kit/ から取得する前提。frwiki には触れていない。","resource":"kaggle","role":"rebuild","status":"prepared"}

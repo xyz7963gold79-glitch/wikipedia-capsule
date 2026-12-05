@@ -1,0 +1,95 @@
+# 世界百科事典アプリ 索引づくり（GitHub Actions 遠隔建造）
+#
+# 置き場所: リポジトリ xyz7963gold79-glitch/wikipedia-capsule の
+#           .github/workflows/index-build.yml
+#           （.github/workflows/ は GitHub App の権限では追加できないため、
+#             ウェブ画面から置く事）
+# 前提: リポジトリ内に index-build-kit/ として remote-kit の中身
+#       （zdot.py / world_build.py / build_index_remote.py /
+#         remote_build_one.py / remote_records.json）が置いてある事。
+#
+# 形: 手動実行（workflow_dispatch）で言語リストを渡すと、言語ごとに
+#     1ジョブが立ち、向こうの機械が材料を直接取得→再建造→照合→索引化し、
+#     成果物（索引）を Release の資産として届ける。
+#     公開リポジトリの無料枠では、ジョブは最大20本程度まで同時に走る。
+#     1回の実行で作れるマトリクスは256ジョブまでなので、
+#     343言語は2回の実行に分ける。
+#
+# 開始条件: frwiki の照合が一致するまでは実行しない（運用ルール）。
+
+name: index-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "言語コード（カンマ区切り。例: ruwiki,eswiki,itwiki）"
+        required: true
+        type: string
+      tag:
+        description: "成果物を届ける Release のタグ（例: index-batch-20261210）"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.mk.outputs.matrix }}
+    steps:
+      - id: mk
+        run: |
+          python3 - <<'PY'
+          import json, os
+          langs = [s.strip() for s in "${{ inputs.languages }}".split(",") if s.strip()]
+          matrix = {"include": [{"db": db} for db in langs]}
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps(matrix) + "\n")
+          print(f"{len(langs)} 言語を計画")
+          PY
+      - name: 成果物用の Release を用意する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || \
+          gh release create "${{ inputs.tag }}" \
+            --title "索引バッチ ${{ inputs.tag }}" \
+            --notes "世界百科事典アプリの索引（遠隔建造・照合済み）"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 依存を入れる（zdot が zstandard を使う）
+        run: pip install zstandard
+      - name: ディスクの空きを広げる
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+          df -h /
+      - name: 建造（取得→再建造→照合→索引）
+        working-directory: index-build-kit
+        run: |
+          python3 remote_build_one.py "${{ matrix.db }}" || \
+            echo "終了コード $?（照合不一致などは result ファイルに記録される）"
+      - name: 成果物を Release へ届ける
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: index-build-kit
+        run: |
+          ls -la out/ || true
+          for f in out/*.sqlite out/*.json; do
+            [ -f "$f" ] && gh release upload "${{ inputs.tag }}" "$f" --clobber
+          done

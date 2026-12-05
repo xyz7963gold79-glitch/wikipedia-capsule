@@ -1,0 +1,1 @@
+{"lanes":30,"limits":"1ジョブ最大1時間（公式上限）。並列は最大30本だが、月30,000クレジットの上限あり","notes":"部品一式（.circleci/config.yml／bundle同梱）は用意済み。実サービスへの登録・プロジェクト接続は未実施（アカウント作成は代表の手）。1ジョブ＝言語1件、予算50分で区切り、未完時はキャッシュ（langs/work）で次ジョブへ再開する設計。","resource":"circleci","role":"rebuild","status":"prepared"}

@@ -1,0 +1,1 @@
+{"lanes":1,"limits":"Free tier: disconnects after ~90 min idle, session length unstable, requires a human watching; notebook uses 60-min per-language budgets","notes":"部品の用意まで完了。未接続: Colab でのノートブックのオープンは未実施。位置づけは補助の補助（本命は Kaggle / Codespaces）。キットは GitHub の index-build-kit/ から取得する想定で、Drive 経由は予備方式としてコメント明記。frwiki には触れていない。","resource":"colab","role":"rebuild","status":"prepared"}

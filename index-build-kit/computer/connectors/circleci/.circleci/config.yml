@@ -1,0 +1,93 @@
+# 世界百科事典アプリ 索引づくり（CircleCI 遠隔建造・再建造係）
+#
+# 置き場所: リポジトリのルートに、この .circleci/config.yml と
+#           bundle/（建造キット一式＋chunk_build_one.py）を置く。
+#           この部品フォルダの中身を、そのままリポジトリのルートへ
+#           写す形（.circleci/ と bundle/ がルートに並ぶ形）。
+#
+# 形: パイプライン・パラメータ db で言語を1件受け取り、1ジョブで回す。
+#     CircleCI 無料プランは1ジョブ最大1時間が公式上限のため、
+#     chunk_build_one.py を --budget-min 50（55分以内の設計）で区切る。
+#     未完（終了コード75）の時は、作業状態（bundle/langs と bundle/work）を
+#     キャッシュに保存し、同じ db でジョブを再実行すると続きから再開する。
+#     完了したら bundle/out/ を成果物（artifacts）として保存する。
+#
+# 終了コードの扱い:
+#   0  = 成功 … out/ を成果物にし、ジョブ成功
+#   75 = 未完 … キャッシュに状態を残し、ジョブ成功（再実行で続き）
+#   2/3/4 = 失敗・照合不一致・本体不一致 … result-<db>.json を成果物に残し、
+#           ジョブは失敗として知らせる
+#
+# 開始条件: frwiki の照合が一致するまでは実行しない（運用ルール）。
+#           frwiki が渡されたらジョブは即座に止まる。
+
+version: 2.1
+
+parameters:
+  db:
+    type: string
+    default: ""
+    description: "言語コード（例: kowiki）。workflow 実行時に指定する"
+
+jobs:
+  build-one:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: 対象外の言語を止める
+          command: |
+            if [ -z "<< pipeline.parameters.db >>" ]; then
+              echo "db が指定されていない"
+              exit 1
+            fi
+            if [ "<< pipeline.parameters.db >>" = "frwiki" ]; then
+              echo "frwiki は本元の試行中のため対象外"
+              exit 1
+            fi
+      - restore_cache:
+          keys:
+            - capsule-index-v1-<< pipeline.parameters.db >>-
+      - run:
+          name: 依存を入れる（zdot が zstandard を使う）
+          command: pip install zstandard
+      - run:
+          name: 建造（時間予算50分で区切る）
+          command: |
+            cd bundle
+            set +e
+            python3 chunk_build_one.py "<< pipeline.parameters.db >>" \
+              --budget-min 50
+            echo $? > /tmp/build_rc.txt
+            set -e
+            cat /tmp/build_rc.txt
+      - save_cache:
+          key: capsule-index-v1-<< pipeline.parameters.db >>-{{ epoch }}
+          paths:
+            - bundle/langs
+            - bundle/work
+      - store_artifacts:
+          path: bundle/out
+          destination: out
+      - run:
+          name: 結果に応じてジョブの成否を決める
+          command: |
+            rc=$(cat /tmp/build_rc.txt)
+            echo "chunk_build_one 終了コード: $rc"
+            if [ "$rc" = "0" ]; then
+              echo "完了。成果物は artifacts の out/ にある"
+              exit 0
+            fi
+            if [ "$rc" = "75" ]; then
+              echo "未完。状態はキャッシュに保存した。同じ db で再実行すると続きから再開する"
+              exit 0
+            fi
+            echo "失敗または照合不一致（コード $rc）。out/result-<< pipeline.parameters.db >>.json を確認する事"
+            exit 1
+
+workflows:
+  build-index:
+    jobs:
+      - build-one
