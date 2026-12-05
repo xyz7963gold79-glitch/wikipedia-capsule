@@ -3,19 +3,36 @@
 # ビルド済み exe を起動して撮影します（Microsoft Store 提出用スクリーンショット）。
 #
 # 手順:
-#   1. 対応している画面モードを列挙し、1920x1080（無ければそれ以上の大きさ）が
-#      あれば ChangeDisplaySettingsEx で切り替え、戻り値と切り替え後の
-#      解像度を必ず確認する（効かなくても次へ進む）
-#   2. exe を起動し、メインウィンドウを探す
-#      （PyInstaller の onefile 形式では、窓は子プロセス側に出ます）
-#   3. SetWindowPos / MoveWindow でウィンドウを目標サイズへ強制リサイズし、
-#      GetWindowRect で実サイズを確認する（目標に届くまで数回試す）。
-#      アプリ側は最大サイズを 2560x1440 まで広げてあるため、画面より大きな
-#      ウィンドウでも画面サイズに丸められずに済む。1600x950 でも届かなければ
-#      エラーにして止める（小さい画像を成功としない）
-#   4. PrintWindow でウィンドウ全体を描画して PNG 保存
-#      （単調な絵になった場合は CopyFromScreen で撮り直す）
+#   1. 画面解像度の切り替えを試す（ベストエフォート）。ただし切り替えの
+#      確認は EnumDisplaySettings ではなく GetSystemMetrics
+#      （実際の画面の大きさ）で行う
+#   2. exe を --shot-size 付きで起動し、メインウィンドウを探す
+#      （PyInstaller の onefile 形式では、窓は子プロセス側に出ます）。
+#      アプリは最初から目標サイズで窓を組み立てるため、外からの
+#      リサイズに頼らずに済む。目標サイズになっていなければ、
+#      SetWindowPos / MoveWindow の強制リサイズを予備として試す
+#   3. PrintWindow でウィンドウ全体を描画して PNG 保存する。
+#      PrintWindow は実際の画面の大きさに関係なく窓の全面を描ける
+#      （画面より大きな窓でも全体が撮れる）。単調な絵になった場合は
+#      フラグを変えてもう一度 PrintWindow を試し、それでも駄目で、
+#      かつ窓が実際の画面に収まる場合だけ CopyFromScreen で撮り直す。
+#      どの方法でも撮れなければ、悪い画像を成功とせずエラーで止める
 # 撮影対象はアプリのウィンドウだけです。デスクトップ全体は撮りません。
+#
+# 第2回の撮影で分かった事（原因の記録）:
+#   - ランナーの仮想ディスプレイでは、ChangeDisplaySettingsEx が成功を
+#     返し EnumDisplaySettings が 1920x1080 を示しても、実際の画面は
+#     1024x768 のままだった（撮れた絵の実物が、タスクバーごと
+#     1024x768 の範囲にだけあり、外側は真っ黒だった事で確認）。
+#     そのため確認は GetSystemMetrics で行う形に変えた。
+#   - 外からのリサイズ自体は窓に効いていた（GetWindowRect は
+#     1920x1080 を示した）が、窓が実際の画面より大きいため、見えるのは
+#     左上の 1024x768 分だけで、下の段（出力・結果・ボタン）は
+#     画面の外にはみ出していた。
+#   - PrintWindow の絵は「単調」判定で捨てられ、CopyFromScreen が
+#     1920x1080 の範囲を 1024x768 の画面から写したため、外側が
+#     真っ黒な絵が成果物になった。単調判定も粗かった（61px 間隔・
+#     色の種類だけ）ため、判定方法も細かくした。
 #
 # 使い方: pwsh -File capture_screenshot.ps1 [-ExePath <path>] [-OutPath <path>]
 
@@ -77,6 +94,10 @@ public static class Native {
   public static extern bool SetForegroundWindow(IntPtr hWnd);
   [DllImport("user32.dll")]
   public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+  [DllImport("user32.dll")]
+  public static extern int GetSystemMetrics(int nIndex);
+  [DllImport("user32.dll")]
+  public static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
   public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
 }
 "@
@@ -86,12 +107,12 @@ Add-Type -TypeDefinition $native
 try { [Native]::SetProcessDPIAware() | Out-Null } catch {}
 
 function Get-ScreenSize {
-  $dm = New-Object Native+DEVMODE
-  $dm.dmSize = 156  # sizeof(DEVMODEA)
-  if ([Native]::EnumDisplaySettings($null, -1, [ref]$dm)) {
-    return @($dm.dmPelsWidth, $dm.dmPelsHeight)
-  }
-  return @(0, 0)
+  # 実際の画面の大きさ（ピクセル）を返す。EnumDisplaySettings は
+  # 「設定したつもりの値」を返す事があるため（第2回の撮影で確認）、
+  # GetSystemMetrics で実際のデスクトップの大きさを取る。
+  $w = [Native]::GetSystemMetrics(0)  # SM_CXSCREEN
+  $h = [Native]::GetSystemMetrics(1)  # SM_CYSCREEN
+  return @($w, $h)
 }
 
 function Set-ScreenResolution([int]$W, [int]$H) {
@@ -151,18 +172,40 @@ function Set-WindowSize([IntPtr]$Hwnd, [int]$W, [int]$H) {
 }
 
 function Test-BitmapNotBlank($bitmap) {
-  # 格子状に画素を拾い、色の種類が少なすぎる（真っ白・真っ黒）絵でないか確かめる
+  # 細かめの格子で画素を拾い、色の種類と真っ黒の割合から
+  # 「真っ白・真っ黒な失敗絵」でないか確かめる。このアプリの画面は
+  # 白っぽい部分が多いため、色の種類だけで判定すると正常な絵を
+  # 捨ててしまう（第2回の撮影で発生）。真っ黒の割合も併せて見る。
   $colors = @{}
-  for ($x = 0; $x -lt $bitmap.Width; $x += 61) {
-    for ($y = 0; $y -lt $bitmap.Height; $y += 61) {
+  $total = 0
+  $black = 0
+  for ($x = 0; $x -lt $bitmap.Width; $x += 25) {
+    for ($y = 0; $y -lt $bitmap.Height; $y += 25) {
       $c = $bitmap.GetPixel($x, $y)
       $colors["$($c.R),$($c.G),$($c.B)"] = $true
+      $total++
+      if ($c.R -lt 8 -and $c.G -lt 8 -and $c.B -lt 8) { $black++ }
     }
   }
-  return $colors.Count -gt 12
+  if ($total -eq 0) { return $false }
+  $blackRatio = $black / $total
+  Write-Host "blank check: colors=$($colors.Count) blackRatio=$([math]::Round($blackRatio, 3))"
+  return ($colors.Count -gt 8 -and $blackRatio -lt 0.98)
 }
 
-# --- 1. 画面解像度を目標まで上げる（確認つき・ベストエフォート） ---
+function Capture-PrintWindow([IntPtr]$Hwnd, [int]$W, [int]$H, [int]$Flags) {
+  # PrintWindow で窓の全面を描いて取り出す（画面より大きな窓でも全体が撮れる）
+  $bmp = New-Object System.Drawing.Bitmap($W, $H)
+  $gfx = [System.Drawing.Graphics]::FromImage($bmp)
+  $hdc = $gfx.GetHdc()
+  $ok = [Native]::PrintWindow($Hwnd, $hdc, $Flags)
+  $gfx.ReleaseHdc($hdc)
+  $gfx.Dispose()
+  Write-Host "PrintWindow(flags=$Flags): $ok"
+  return $bmp
+}
+
+# --- 1. 画面解像度の切り替えを試す（実際の画面で確認・ベストエフォート） ---
 $before = Get-ScreenSize
 Write-Host "screen before: $($before[0])x$($before[1])"
 if ($before[0] -lt $TargetW -or $before[1] -lt $TargetH) {
@@ -171,8 +214,8 @@ if ($before[0] -lt $TargetW -or $before[1] -lt $TargetH) {
 
 # --- 2. exe を起動し、メインウィンドウを探す ---
 $exeFull = (Resolve-Path $ExePath).Path
-$proc = Start-Process -FilePath $exeFull -PassThru
-Write-Host "launched pid $($proc.Id): $exeFull"
+$proc = Start-Process -FilePath $exeFull -ArgumentList "--shot-size", "${TargetW}x${TargetH}" -PassThru
+Write-Host "launched pid $($proc.Id): $exeFull --shot-size ${TargetW}x${TargetH}"
 $hwnd = [IntPtr]::Zero
 $title = ""
 for ($i = 0; $i -lt 90; $i++) {
@@ -190,12 +233,22 @@ for ($i = 0; $i -lt 90; $i++) {
 if ($hwnd -eq [IntPtr]::Zero) { throw "SpreadsheetAI main window not found" }
 Write-Host "window title: $title"
 
-# --- 3. ウィンドウを目標サイズへ強制リサイズし、実サイズを確認する ---
-$size = Set-WindowSize $hwnd $TargetW $TargetH
-$w = $size[0]; $h = $size[1]
+# --- 3. ウィンドウの大きさを確認する ---
+# アプリは --shot-size で指定した大きさで起動しているため、通常は
+# 外から触らなくても目標サイズになっている。なっていない場合
+# （古い exe 等）だけ、従来の強制リサイズを予備として試す。
+$rect = New-Object Native+RECT
+[Native]::GetWindowRect($hwnd, [ref]$rect) | Out-Null
+$w = $rect.Right - $rect.Left
+$h = $rect.Bottom - $rect.Top
 Write-Host "window size: ${w}x${h}"
+if ($w -lt $TargetW -or $h -lt $TargetH) {
+  $size = Set-WindowSize $hwnd $TargetW $TargetH
+  $w = $size[0]; $h = $size[1]
+  Write-Host "window size (after external resize): ${w}x${h}"
+}
 if ($w -lt 1366 -or $h -lt 768) {
-  # 目標が無理なら、画面に収まる大きめのサイズ（1600x950）でもう一度試す
+  # 目標が無理なら、大きめのサイズ（1600x950）でもう一度試す
   $size = Set-WindowSize $hwnd 1600 950
   $w = $size[0]; $h = $size[1]
   Write-Host "window size (retry 1600x950): ${w}x${h}"
@@ -205,6 +258,11 @@ if ($w -lt 1366 -or $h -lt 768) {
 }
 [Native]::SetForegroundWindow($hwnd) | Out-Null
 Start-Sleep -Seconds 2
+# 撮影の前に、窓の再描画を同期的に促しておく
+try {
+  [Native]::RedrawWindow($hwnd, [IntPtr]::Zero, [IntPtr]::Zero, 0x0181) | Out-Null
+} catch {}
+Start-Sleep -Milliseconds 500
 
 $rect = New-Object Native+RECT
 [Native]::GetWindowRect($hwnd, [ref]$rect) | Out-Null
@@ -213,23 +271,41 @@ $h = $rect.Bottom - $rect.Top
 Write-Host "final window size: ${w}x${h}"
 
 # --- 4. PrintWindow でウィンドウ全体を描画 ---
-$bmp = New-Object System.Drawing.Bitmap($w, $h)
-$gfx = [System.Drawing.Graphics]::FromImage($bmp)
-$hdc = $gfx.GetHdc()
-$okPrint = [Native]::PrintWindow($hwnd, $hdc, 2)  # PW_RENDERFULLCONTENT
-$gfx.ReleaseHdc($hdc)
-$gfx.Dispose()
-Write-Host "PrintWindow: $okPrint"
-
-# --- 5. 単調な絵なら CopyFromScreen で撮り直す ---
+# PrintWindow は実際の画面の大きさに関係なく、窓の全面を描いて
+# 取り出せる（画面より大きな窓でも全体が撮れる）。まず
+# PW_RENDERFULLCONTENT で撮り、単調な絵ならフラグなしでもう一度試す。
+$bmp = Capture-PrintWindow $hwnd $w $h 2
 if (-not (Test-BitmapNotBlank $bmp)) {
-  Write-Host "PrintWindow result looks blank; retrying with CopyFromScreen"
+  Write-Host "PrintWindow (PW_RENDERFULLCONTENT) looks blank; retrying with flags=0"
   $bmp.Dispose()
-  $bmp = New-Object System.Drawing.Bitmap($w, $h)
-  $gfx = [System.Drawing.Graphics]::FromImage($bmp)
-  $size2 = New-Object System.Drawing.Size($w, $h)
-  $gfx.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $size2)
-  $gfx.Dispose()
+  $bmp = Capture-PrintWindow $hwnd $w $h 0
+}
+
+# --- 5. それでも単調な絵なら、窓が実際の画面に収まる場合だけ CopyFromScreen ---
+# 窓が実際の画面より大きい時に CopyFromScreen を使うと、画面の外側が
+# 真っ黒な絵になってしまう（第2回の失敗）。その場合は撮り直さず、
+# 下の検査でエラーにして止める。
+if (-not (Test-BitmapNotBlank $bmp)) {
+  $real = Get-ScreenSize
+  $fits = ($rect.Left -ge 0 -and $rect.Top -ge 0 -and
+           $rect.Right -le $real[0] -and $rect.Bottom -le $real[1])
+  if ($fits) {
+    Write-Host "PrintWindow result looks blank; retrying with CopyFromScreen"
+    $bmp.Dispose()
+    $bmp = New-Object System.Drawing.Bitmap($w, $h)
+    $gfx = [System.Drawing.Graphics]::FromImage($bmp)
+    $size2 = New-Object System.Drawing.Size($w, $h)
+    $gfx.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $size2)
+    $gfx.Dispose()
+  } else {
+    Write-Host "window (${w}x${h}) exceeds the real screen ($($real[0])x$($real[1])); skipping CopyFromScreen"
+  }
+}
+if (-not (Test-BitmapNotBlank $bmp)) {
+  throw "captured image looks blank"
+}
+if ($bmp.Width -lt 1366 -or $bmp.Height -lt 768) {
+  throw "captured image too small: $($bmp.Width)x$($bmp.Height)"
 }
 
 $fullOut = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutPath)

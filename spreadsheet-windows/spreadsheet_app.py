@@ -13,6 +13,13 @@ spreadsheet_ai.py（本体）の画面版です。コマンドラインではな
   spreadsheet_app.py --selftest
   画面を開かずに、見本データで全テンプレートの生成と点検を行い、
   結果を selftest-result.txt に書いて終了します（自動検証用）。
+
+撮影用オプション:
+  spreadsheet_app.py --shot-size 1920x1080
+  ストア提出用スクリーンショットの撮影専用です。窓を最初から
+  指定した大きさで組み立てます（画面より大きな窓でも、アプリ側で
+  その大きさに組み立てるので、撮影係は窓の全面を取り出せます）。
+  通常の利用では使いません。
 """
 
 import json
@@ -151,13 +158,42 @@ def run_selftest():
 # 画面
 # ----------------------------------------------------------------------------
 
-def run_gui():
+def parse_shot_size(argv):
+    """撮影用オプション --shot-size WxH を解釈する。
+
+    対応する書き方: --shot-size 1600x1000 / --shot-size=1600x1000
+    解釈できない・範囲外の指定は None（通常サイズ）として扱います。
+    """
+    value = None
+    args = list(argv)
+    for i, token in enumerate(args):
+        if token == "--shot-size" and i + 1 < len(args):
+            value = args[i + 1]
+        elif token.startswith("--shot-size="):
+            value = token.split("=", 1)[1]
+    if not value:
+        return None
+    try:
+        w_text, h_text = value.lower().split("x", 1)
+        w, h = int(w_text), int(h_text)
+    except (ValueError, AttributeError):
+        return None
+    if 800 <= w <= 2560 and 600 <= h <= 1440:
+        return (w, h)
+    return None
+
+
+def run_gui(shot_size=None):
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
     root = tk.Tk()
     root.title("{} v{}".format(APP_NAME, APP_VERSION))
-    root.geometry("820x720")
+    if shot_size:
+        # 撮影用: 最初から指定の大きさで組み立てる（外から広げるより確実）
+        root.geometry("{}x{}".format(shot_size[0], shot_size[1]))
+    else:
+        root.geometry("820x720")
     root.minsize(720, 620)
     # 動作確認の撮影で大きな画面に広げられるよう、最大サイズだけ広げておく
     # （Tk の既定の最大サイズは画面サイズのため、小さな画面では窓が
@@ -292,7 +328,7 @@ def run_gui():
 def main(argv):
     if "--selftest" in argv:
         return run_selftest()
-    return run_gui()
+    return run_gui(parse_shot_size(argv))
 
 
 if __name__ == "__main__":
