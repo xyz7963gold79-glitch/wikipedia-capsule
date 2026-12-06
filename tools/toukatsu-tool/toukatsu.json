@@ -1,0 +1,70 @@
+{
+ "name": "統括係（全体管理コントロール）",
+ "version": "0.1.0",
+ "created": "2026-12-07",
+ "author_idea": "岡崎幸雄",
+ "note": "読み取り中心。実物ファイルは変更しない。例外はブースター本体ワーカーの開始・停止（標準手順のコマンド実行）と、自フォルダ内の reports/ への記録だけ。",
+ "stale_minutes": 30,
+ "computer_dir": "world-capsule-app/computer",
+ "heartbeats": [
+  {
+   "id": "local-1",
+   "name": "本体監督（local-1）",
+   "file": "world-capsule-app/computer/rollout_status.json",
+   "log": "world-capsule-app/computer/rollout.log"
+  }
+ ],
+ "booster_status_file": "world-capsule-app/computer/booster_status.json",
+ "booster_log_pattern": "world-capsule-app/computer/booster-{worker}.log",
+ "pipeline_state": "world-capsule-app/computer/pipeline_state.json",
+ "pipeline_final_stages": [
+  "collected",
+  "indexed",
+  "verified",
+  "done"
+ ],
+ "ledgers": [
+  {
+   "id": "ai-pc-manifest",
+   "name": "ソフトウェアパソコン部品台帳",
+   "file": "ai-pc/manifest.json",
+   "kind": "manifest"
+  },
+  {
+   "id": "ai-lan-nodes",
+   "name": "ソフトウェアLAN台帳",
+   "file": "ai-lan/nodes.json",
+   "kind": "nodes"
+  },
+  {
+   "id": "update-versions",
+   "name": "アップデート係の台帳",
+   "file": "update-tool/versions.json",
+   "kind": "versions"
+  },
+  {
+   "id": "progress-jobs",
+   "name": "進行係の台帳",
+   "file": "progress-tool/jobs.json",
+   "kind": "jobs"
+  },
+  {
+   "id": "deadline-ledger",
+   "name": "期限係の台帳",
+   "file": "deadline-tool/deadlines.json",
+   "kind": "deadlines"
+  },
+  {
+   "id": "booster-ledger",
+   "name": "ブースター台帳",
+   "file": "booster-tool/booster.json",
+   "kind": "plain"
+  }
+ ],
+ "shogo_ledger": "shogo-tool/shogo.json",
+ "booster_api": {
+  "url": "https://booster-queue-api.xyz7963gold79.workers.dev",
+  "key_file": "~/.booster-queue/key.txt",
+  "timeout_seconds": 10
+ }
+}
