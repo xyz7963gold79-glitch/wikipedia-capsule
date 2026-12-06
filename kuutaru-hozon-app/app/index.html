@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クウタル保存アプリ</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    margin: 0; padding: 16px; background: #f4f6f8; color: #222;
+    font-size: 18px; line-height: 1.6;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 26px; text-align: center; margin: 8px 0 4px; }
+  .sub { text-align: center; color: #555; font-size: 15px; margin-bottom: 20px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 18px;
+    margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  .card h2 { font-size: 20px; margin: 0 0 12px; }
+  button, .bigbtn {
+    display: block; width: 100%; min-height: 60px;
+    font-size: 20px; font-weight: bold; border: none; border-radius: 12px;
+    background: #1f6f43; color: #fff; cursor: pointer; padding: 12px;
+    text-align: center; text-decoration: none;
+  }
+  button:active, .bigbtn:active { opacity: .8; }
+  button.sub2 { background: #33527a; min-height: 52px; font-size: 17px; }
+  button.sub3 { background: #6b5b2a; min-height: 52px; font-size: 17px; }
+  input[type="text"] {
+    width: 100%; font-size: 18px; padding: 12px; border: 2px solid #bbb;
+    border-radius: 10px; margin: 8px 0 12px;
+  }
+  .fileitem {
+    border-top: 1px solid #e3e6e9; padding: 14px 0;
+  }
+  .fileitem:first-of-type { border-top: none; }
+  .fname { font-size: 19px; font-weight: bold; word-break: break-all; }
+  .fsize { color: #555; font-size: 15px; margin-bottom: 8px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  #msg {
+    display: none; border-radius: 12px; padding: 14px; margin-bottom: 18px;
+    font-size: 17px; white-space: pre-wrap; word-break: break-all;
+  }
+  #msg.ok  { display: block; background: #e2f3e7; border: 2px solid #1f6f43; }
+  #msg.ng  { display: block; background: #fbe7e7; border: 2px solid #a33; }
+  .empty { color: #666; text-align: center; padding: 10px 0; }
+  pre.cert {
+    background: #f0f0f0; border-radius: 10px; padding: 10px;
+    font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>クウタル保存アプリ</h1>
+  <div class="sub">大切なファイルを、壊れていないか確かめながら保存します。</div>
+
+  <div id="msg"></div>
+
+  <!-- 保存する -->
+  <div class="card">
+    <h2>① ファイルを保存する</h2>
+    <input type="file" id="file" style="font-size:17px; width:100%;">
+    <input type="text" id="source" placeholder="出典・メモ（任意）例：2026年の写真">
+    <button id="btn-put">保存する</button>
+  </div>
+
+  <!-- 保存した物の一覧 -->
+  <div class="card">
+    <h2>② 保存した物</h2>
+    <div id="list"><div class="empty">読み込んでいます…</div></div>
+  </div>
+
+  <div class="card">
+    <h2>証明書</h2>
+    <div style="font-size:15px; color:#555;">
+      「証明書を見る」を押すと、そのファイルの出典と、壊れていない事の記録が出ます。
+    </div>
+    <div id="cert"></div>
+  </div>
+</div>
+
+<script>
+const msg = document.getElementById('msg');
+function show(text, ok) {
+  msg.textContent = text;
+  msg.className = ok ? 'ok' : 'ng';
+  msg.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function hideMsg() { msg.className = ''; msg.style.display = 'none'; }
+
+async function loadList() {
+  const list = document.getElementById('list');
+  try {
+    const r = await fetch('/api/list');
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.message || '読み込めませんでした');
+    if (j.items.length === 0) {
+      list.innerHTML = '<div class="empty">まだ何も保存されていません。</div>';
+      return;
+    }
+    list.innerHTML = '';
+    for (const it of j.items) {
+      const div = document.createElement('div');
+      div.className = 'fileitem';
+      div.innerHTML =
+        '<div class="fname"></div>' +
+        '<div class="fsize"></div>' +
+        '<div class="row">' +
+          '<button class="sub2">取り出す</button>' +
+          '<button class="sub3">確かめる</button>' +
+        '</div>' +
+        '<div style="margin-top:8px;"><button class="sub2" style="background:#777;">証明書を見る</button></div>';
+      div.querySelector('.fname').textContent = it.name;
+      div.querySelector('.fsize').textContent = '大きさ: ' + it.size_text;
+      const btns = div.querySelectorAll('button');
+      btns[0].onclick = () => {
+        window.location.href = '/api/get?name=' + encodeURIComponent(it.name);
+      };
+      btns[1].onclick = () => verify(it.name);
+      btns[2].onclick = () => prove(it.name);
+      list.appendChild(div);
+    }
+  } catch (e) {
+    list.innerHTML = '<div class="empty">一覧を読み込めませんでした。</div>';
+  }
+}
+
+document.getElementById('btn-put').onclick = async () => {
+  const f = document.getElementById('file').files[0];
+  if (!f) { show('まず、保存したいファイルを選んでください。', false); return; }
+  const source = document.getElementById('source').value;
+  show('保存しています…', true);
+  try {
+    const url = '/api/put?name=' + encodeURIComponent(f.name) +
+                '&source=' + encodeURIComponent(source);
+    const r = await fetch(url, { method: 'POST', body: f });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.message || '保存できませんでした');
+    show('保存しました。\n名前: ' + j.name + '\n大きさ: ' + j.size_text, true);
+    loadList();
+  } catch (e) {
+    show('保存できませんでした。\n' + e.message, false);
+  }
+};
+
+async function verify(name) {
+  show('「' + name + '」を確かめています…', true);
+  try {
+    const r = await fetch('/api/verify?name=' + encodeURIComponent(name));
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.message || '確かめられませんでした');
+    show('「' + name + '」\n' + j.message, j.all_ok);
+  } catch (e) {
+    show('確かめられませんでした。\n' + e.message, false);
+  }
+}
+
+async function prove(name) {
+  const cert = document.getElementById('cert');
+  cert.innerHTML = '読み込んでいます…';
+  try {
+    const r = await fetch('/api/prove?name=' + encodeURIComponent(name));
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.message || '証明書を出せませんでした');
+    const c = j.certificate;
+    const head = document.createElement('div');
+    head.style.fontSize = '16px';
+    head.textContent = '名前: ' + c.name + '／出典: ' + (c.source || '（記録なし）') +
+      '／保存した日時: ' + c.created_at +
+      '／照合: ' + (c.verification.all_replicas_ok ? '全部正常' : '異常あり');
+    const pre = document.createElement('pre');
+    pre.className = 'cert';
+    pre.textContent = JSON.stringify(c, null, 2);
+    cert.innerHTML = '';
+    cert.appendChild(head);
+    cert.appendChild(pre);
+  } catch (e) {
+    cert.textContent = '証明書を出せませんでした。' + e.message;
+  }
+}
+
+loadList();
+</script>
+</body>
+</html>
