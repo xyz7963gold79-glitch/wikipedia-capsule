@@ -3,10 +3,19 @@
 # 設計書: ~/workspace/your_files/アップデートシステム・設計書.md
 # 使い方:
 #   python3 update_check.py            全対象の点検
-#   python3 update_check.py --plan <id> 対象の更新手順書を生成する
+#   python3 update_check.py --plan <id> [--files <file> ...]
+#                                      対象の更新手順書を生成する。
+#                                      --files で更新ファイルを指定すると、その内容証明
+#                                      （件数・合計バイト数・Merkleルート）を手順書に記録する
+#   python3 update_check.py --apply <手順書>
+#                                      適用の段：手順書の内容証明と現在の更新ファイルを照合する。
+#                                      一致しなければ適用せずに止め、記録する。
+#                                      証明のない手順書は従来どおり（照合なし）として扱う
 # 終了コード: 台帳と実物の不一致（異常）があれば 1、なければ 0。
+#             --apply で照合に失敗した時も 1。
 import json
 import os
+import re
 import sys
 import zipfile
 from datetime import date, datetime
@@ -23,6 +32,14 @@ for _s in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(HERE)
 BOOK_PATH = os.path.join(HERE, "versions.json")
+
+VERSION = "0.2.0"
+
+# 共通基盤（同梱コピー）：内容証明 content_proof / verify_proof を使う。
+# 合否は「件数／合計バイト数／Merkleルート」だけで決める。
+# ファイルごとのハッシュは参考記録に留め、合否には使わない（基盤側の決め）。
+sys.path.insert(0, HERE)
+from ais_pipeline import content_proof, verify_proof  # noqa: E402
 
 OK, WARN, BAD = "正常", "注意", "異常"
 RANK = {OK: 0, WARN: 1, BAD: 2}
@@ -166,7 +183,7 @@ def check_target(t):
     return status, lines
 
 
-def make_plan(book, target_id):
+def make_plan(book, target_id, files=None):
     t = next((x for x in book["targets"] if x["id"] == target_id), None)
     if t is None:
         print("対象が見当たりません: %s" % target_id)
@@ -205,7 +222,30 @@ def make_plan(book, target_id):
         lines.append("- [ ] %d. BOOTH の商品ファイルを差し替える（※ブラウザでの手作業。商品ページ: %s）" % (n, t["booth"].get("item_url")))
         n += 1
     lines.append("- [ ] %d. 整備係（maintenance-tool/maint.py）を回し、台帳と実物のずれが無いことを確かめる" % n)
+    n += 1
+    lines.append("- [ ] %d. 適用の段：`python3 update_check.py --apply <この手順書>` で内容証明と照合し、合格してから適用する（証明を記録した手順書のみ。一致しない更新は適用しない）" % n)
     lines.append("")
+    if files:
+        abs_files = [ws_path(rel) for rel in files]
+        missing = [rel for rel, ap in zip(files, abs_files) if not os.path.exists(ap)]
+        if missing:
+            print("内容証明を作れません。ファイルが見当たりません: %s" % "、".join(missing))
+            return 1
+        proof = content_proof(abs_files)
+        lines.append("## 更新ファイルの内容証明")
+        lines.append("")
+        lines.append("適用の段では、この証明と現在の更新ファイルを照合します。一致しない更新は適用しません。")
+        lines.append("合否の物差しは「件数／合計バイト数／Merkleルート」です。ファイルごとのハッシュは参考記録で、合否には使いません。")
+        lines.append("")
+        lines.append("- 件数：%d" % proof["count"])
+        lines.append("- 合計バイト数：%d" % proof["total_bytes"])
+        lines.append("- Merkleルート：%s" % proof["merkle_root"])
+        lines.append("")
+        lines.append("```proof-json")
+        lines.append(json.dumps({"files": list(files), "proof": proof},
+                                ensure_ascii=False, indent=1))
+        lines.append("```")
+        lines.append("")
     text = "\n".join(lines)
     out_rel = os.path.join("plans", "plan-%s-%s.md" % (target_id, today))
     with open(os.path.join(HERE, out_rel), "w", encoding="utf-8") as f:
@@ -215,13 +255,102 @@ def make_plan(book, target_id):
     return 0
 
 
+PROOF_BLOCK_RE = re.compile(r"```proof-json\n(.*?)\n```", re.S)
+
+
+def _record_apply(plan_path, target_name, result, diffs):
+    """適用の段の結果を、手順書の末尾と plans/apply-log.json の両方へ記録する。"""
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    entry = {"at": now, "plan": os.path.basename(plan_path),
+             "target": target_name, "result": result, "diffs": diffs}
+    log_path = os.path.join(HERE, "plans", "apply-log.json")
+    log = []
+    if os.path.exists(log_path):
+        try:
+            with open(log_path, encoding="utf-8") as f:
+                log = json.load(f)
+        except Exception:
+            log = []
+    log.append(entry)
+    tmp = log_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(log, f, ensure_ascii=False, indent=1)
+    os.rename(tmp, log_path)
+    with open(plan_path, "a", encoding="utf-8") as f:
+        f.write("\n## 適用の記録\n\n- %s：%s\n" % (now, result))
+        for d in diffs:
+            f.write("  - %s\n" % d)
+    return entry
+
+
+def apply_plan(plan_path):
+    """適用の段。手順書の内容証明と現在の更新ファイルを先に照合する。
+
+    一致すれば「照合合格（適用可）」を記録して 0 を返す。
+    一致しなければ適用せずに止め、理由を記録して 1 を返す。
+    証明のない手順書は従来どおり扱い、照合なしで 0 を返す（後方互換）。
+    """
+    if not os.path.exists(plan_path):
+        print("手順書が見当たりません: %s" % plan_path)
+        return 1
+    with open(plan_path, encoding="utf-8") as f:
+        text = f.read()
+    m = PROOF_BLOCK_RE.search(text)
+    if m is None:
+        print("この手順書には内容証明が記録されていません。従来どおり、手作業の段取りとして扱います（照合は行いません）。")
+        return 0
+    try:
+        data = json.loads(m.group(1))
+        files = data["files"]
+        proof = data["proof"]
+    except Exception as e:
+        print("手順書の内容証明が読めません: %s" % e)
+        return 1
+    title = re.search(r"^# 更新手順書：(.+)$", text, re.M)
+    target_name = title.group(1) if title else os.path.basename(plan_path)
+    abs_files = [ws_path(rel) for rel in files]
+    missing = [rel for rel, ap in zip(files, abs_files) if not os.path.exists(ap)]
+    if missing:
+        diffs = ["ファイルが見当たりません: %s" % rel for rel in missing]
+        _record_apply(plan_path, target_name, "適用せず停止（照合失敗）", diffs)
+        print("照合失敗のため、適用しませんでした。")
+        for d in diffs:
+            print("  - %s" % d)
+        print("記録しました: 手順書の末尾と plans/apply-log.json")
+        return 1
+    ok, diffs = verify_proof(abs_files, proof)
+    if not ok:
+        _record_apply(plan_path, target_name, "適用せず停止（照合失敗）", diffs)
+        print("内容証明と一致しないため、適用しませんでした。")
+        for d in diffs:
+            print("  - %s" % d)
+        print("記録しました: 手順書の末尾と plans/apply-log.json")
+        return 1
+    _record_apply(plan_path, target_name, "照合合格（適用可）", [])
+    print("内容証明と一致しました。適用の段へ進めます。")
+    print("記録しました: 手順書の末尾と plans/apply-log.json")
+    return 0
+
+
 def main(argv):
     with open(BOOK_PATH, encoding="utf-8") as f:
         book = json.load(f)
     if len(argv) >= 3 and argv[1] == "--plan":
-        return make_plan(book, argv[2])
+        files = None
+        if "--files" in argv:
+            i = argv.index("--files")
+            files = argv[i + 1:]
+            if not files:
+                print("--files の後に、更新ファイル（作業場起点の相対パス）を1つ以上指定してください")
+                return 1
+        return make_plan(book, argv[2], files=files)
+    if len(argv) >= 3 and argv[1] == "--apply":
+        plan_path = argv[2]
+        if not os.path.isabs(plan_path):
+            plan_path = os.path.join(HERE, plan_path)
+        return apply_plan(plan_path)
     print("=" * 60)
-    print("アップデート係（版のずれ・台帳と実物のずれの点検）")
+    print("アップデート係（版のずれ・台帳と実物のずれの点検）本体の版 %s" % VERSION)
     print("台帳の版：%s　対象：%d件　%s" % (book.get("version"), len(book["targets"]), datetime.now().strftime("%Y-%m-%d %H:%M")))
     print("=" * 60)
     counts = {OK: 0, WARN: 0, BAD: 0}

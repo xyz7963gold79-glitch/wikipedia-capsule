@@ -1,0 +1,396 @@
+{
+  "author_idea": "岡崎幸雄",
+  "check_kinds": {
+    "none": "今の段階では確認しない。台帳に載せるだけ",
+    "public-url": "公開URLが開けるか（HTTPの応答）で確認する",
+    "registration": "接続の登録（コネクタ文書と道具）が作業場にあるかまでを確認する。到達そのものは確認しない",
+    "vm-manifest": "ソフトウェアパソコン（ai-pc）の台帳に登録された部品として、作業場の中にファイルがあるかで確認する"
+  },
+  "created": "2026-12-02",
+  "name": "ソフトウェアLAN（台帳）",
+  "nodes": [
+    {
+      "check": "none",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "id": "device-pixel8a",
+      "kind": "端末",
+      "name": "本人のスマホ（Pixel 8a）",
+      "place": "本人の手元",
+      "role": "本人のメイン端末。本人とAI達の入口",
+      "roles": [],
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "check": "none",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "id": "device-tablet-tcl",
+      "kind": "端末",
+      "name": "TCLタブレット",
+      "place": "本人の手元",
+      "role": "拠点キットの実演や、大きな画面での確認に使う端末",
+      "roles": [],
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "check": "none",
+      "connect": "本人が操作する端末。こちらからの実接続はしない",
+      "id": "device-galaxy-a23",
+      "kind": "端末",
+      "name": "Galaxy A23",
+      "place": "本人の手元",
+      "role": "予備の端末",
+      "roles": [],
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "この台帳と確認プログラムが動いている場所そのもの",
+      "id": "vm-claude",
+      "kind": "作業場",
+      "name": "Claudeの仮想マシン（今の作業場）",
+      "place": "作業場（~/workspace）",
+      "role": "制作と保管の中心。ソフトウェアパソコンが置かれている場所",
+      "roles": [
+        "再建造",
+        "照合",
+        "索引"
+      ],
+      "status_note": "ソフトウェアパソコンの台帳が読めるかで確認する",
+      "target": "ai-pc/manifest.json"
+    },
+    {
+      "check": "none",
+      "connect": "到着後、Tailscale等で結ぶ候補。本人の案内付き手順になる",
+      "id": "pc-first",
+      "kind": "将来の機械",
+      "name": "将来のパソコン（第1号機）",
+      "place": "未到着",
+      "role": "2027年1〜2月に買う中古パソコン。ソフトウェアパソコンの引っ越し先で、家の中心になる予定",
+      "roles": [],
+      "status_note": "未到着"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "正本の記録はソフトウェアパソコンの台帳（ai-pc/manifest.json）が指す場所にある",
+      "id": "ai-small",
+      "kind": "AI達",
+      "name": "小さいAI達（端末内AI・AISの社員）",
+      "place": "本人の端末の中と、作業場の台帳（ai-creator）",
+      "role": "家の住人。そら・ひかり・かなで・エリカと、AISの社員（こころ・つむぎ・おもい・つたえ・しるし・まもり・しらべ）",
+      "roles": [
+        "取得",
+        "照合"
+      ],
+      "status_note": "記録の置き場所があるかで確認する（AI本人の応答までは確認しない）",
+      "target": "ai-creator/children"
+    },
+    {
+      "check": "registration",
+      "connect": "登録済みの接続（カスタムコネクタ）経由。鍵は金庫で管理し、台帳には書かない",
+      "id": "net-subcontractors",
+      "kind": "下請け網",
+      "name": "下請けAI網（無料API）",
+      "place": "各社のAPI（外）",
+      "role": "外の職人達。Gemini・Groq・OpenRouter・NVIDIA・Cloudflare Workers AI等。注文を出して成果物を受け取る",
+      "roles": [
+        "取得",
+        "再建造"
+      ],
+      "status_note": "接続の登録があるかまで（APIの到達確認は鍵を使うため対象外）",
+      "target": "custom-connectors"
+    },
+    {
+      "check": "public-url",
+      "connect": "公開URLで誰でも開ける",
+      "id": "server-bluewing8-page",
+      "kind": "公開側",
+      "name": "ブルーウィング8（公開ページ）",
+      "place": "GitHub Pages",
+      "role": "ブルーウィング8の公開サイト（GitHub Pages）",
+      "roles": [],
+      "status_note": "公開URLが開けるかで確認する",
+      "target": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/"
+    },
+    {
+      "check": "public-url",
+      "connect": "公開URLで届く",
+      "id": "server-bluewing8-api",
+      "kind": "公開側",
+      "name": "ブルーウィング8（サーバー）",
+      "place": "Cloudflare",
+      "role": "ブルーウィング8のAPIサーバー（Cloudflare Workers＋D1）",
+      "roles": [],
+      "status_note": "公開URLが応答するかで確認する",
+      "target": "https://bluewing8-api.xyz7963gold79.workers.dev"
+    },
+    {
+      "check": "none",
+      "connect": "接続済みのコネクタ経由。本人との共有リンクでも受け渡す",
+      "id": "store-drive",
+      "kind": "公開側",
+      "name": "Google Drive（保管の倉庫）",
+      "place": "Google Drive",
+      "role": "大きなファイルの受け渡しと、写しの保管",
+      "roles": [],
+      "status_note": "確認の範囲外（台帳のみ。開くには認証が要るため）"
+    },
+    {
+      "check": "none",
+      "connect": "登録済みの接続経由で登録し、公開ページは誰でも開ける",
+      "id": "store-zenodo",
+      "kind": "公開側",
+      "name": "Zenodo（公開の記録）",
+      "place": "Zenodo",
+      "role": "作品とソフトウェアの公開記録（DOI）",
+      "roles": [],
+      "status_note": "確認の範囲外（台帳のみ）"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "avatar-registry",
+      "kind": "台帳",
+      "name": "アバター管理（台帳）",
+      "place": "作業場（~/workspace/avatar-registry）",
+      "role": "応対キャラクター7名のアバターの見取り図。誰が・どこに・どの姿で出ているかと声の状態を、台帳（avatar-registry/avatars.json）で管理する。参照だけを持ち、写しは持たない",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "avatar-registry/avatars.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "patrol-tool",
+      "kind": "道具",
+      "name": "見回り係",
+      "place": "作業場（~/workspace/patrol-tool）",
+      "role": "AIS全体（LAN・ソフトウェアパソコン・アバター・各台帳・鍵・期限）を一巡して点検し、見取り図と異常の一覧を出す係。読み取り専門で、直す事はしない",
+      "roles": [
+        "照合"
+      ],
+      "status_note": "設定の置き場所があるかで確認する",
+      "target": "patrol-tool/patrol.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "seiritsu-auth",
+      "kind": "台帳",
+      "name": "成立点認証（運用台帳）",
+      "place": "作業場（~/workspace/seiritsu-auth/data-ops）",
+      "role": "外に出る節目の証明の発給・検証を、ハッシュチェーン台帳（ledger.jsonl）に記録する。rootは節目ごとにGitHub（wikipedia-capsule の seiritsu-auth/）へ公開し、後からの書き換えが無い事を誰でも確かめられるようにする。鍵の値は記録しない",
+      "roles": [
+        "照合"
+      ],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "seiritsu-auth/data-ops/ledger.jsonl"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "summary-tool",
+      "kind": "道具",
+      "name": "要約係",
+      "place": "作業場（~/workspace/summary-tool）",
+      "role": "会話や作業のチェックポイント要約を台帳（checkpoints.json）に残す係。AIの記憶の圧縮対策",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "summary-tool/checkpoints.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "budget-tool",
+      "kind": "道具",
+      "name": "予算係",
+      "place": "作業場（~/workspace/budget-tool）",
+      "role": "トークン等の予算と使用量を台帳（budget.json）に持ち、警告線で残量を知らせる係",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "budget-tool/budget.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "recovery-tool",
+      "kind": "道具",
+      "name": "復旧係",
+      "place": "作業場（~/workspace/recovery-tool）",
+      "role": "仕事の途中経過を台帳（jobs.json）に残し、中断しても途中から再開できるようにする係",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "recovery-tool/jobs.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "promise-tool",
+      "kind": "道具",
+      "name": "約束係",
+      "place": "作業場（~/workspace/promise-tool）",
+      "role": "AIが人にした約束と、果たした／果たせなかったの記録を台帳（promises.json）に残す係",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "promise-tool/promises.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "factcheck-tool",
+      "kind": "道具",
+      "name": "裏取り係",
+      "place": "作業場（~/workspace/factcheck-tool）",
+      "role": "数字や事実の出典・確認状態・確認日を台帳（facts.json）に残す係",
+      "roles": [
+        "照合"
+      ],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "factcheck-tool/facts.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "decision-tool",
+      "kind": "道具",
+      "name": "決定係",
+      "place": "作業場（~/workspace/decision-tool）",
+      "role": "決めた事と理由を台帳（decisions.json）に残す係。覆す時は上書きで消さず、新しい決定として記録する",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "decision-tool/decisions.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "deadline-tool",
+      "kind": "道具",
+      "name": "期限係",
+      "place": "作業場（~/workspace/deadline-tool）",
+      "role": "期限日と周期を台帳（deadlines.json）に持ち、近い期限を「あと何日」で近い順に表示する係",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "deadline-tool/deadlines.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "meet-tool",
+      "kind": "道具",
+      "name": "ミート映像係",
+      "place": "作業場（~/workspace/meet-tool）",
+      "role": "オンライン会議の画面素材（背景・名札・開始画面・複数人の並び）を作る道具",
+      "roles": [],
+      "status_note": "本体の置き場所があるかで確認する",
+      "target": "meet-tool/meet.py"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "avatar-tool",
+      "kind": "道具",
+      "name": "アバター係",
+      "place": "作業場（~/workspace/avatar-tool）",
+      "role": "AIアバターの画面素材（プロフィール画面・並び画面）を作る道具。静止画が基本",
+      "roles": [],
+      "status_note": "本体の置き場所があるかで確認する",
+      "target": "avatar-tool/avatar.py"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "watch-tool",
+      "kind": "道具",
+      "name": "見張り係",
+      "place": "作業場（~/workspace/watch-tool）",
+      "role": "決めた相手（ファイルやフォルダ）の今の状態を前回のスナップショットと比べ、変わった所・消えた物・新しく現れた物だけを拾う係。常駐監視ではなく、通知もない",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "watch-tool/watch.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "survey-tool",
+      "kind": "道具",
+      "name": "アンケート係",
+      "place": "作業場（~/workspace/survey-tool）",
+      "role": "質問の組と聞く相手を登録し、得た答えをそのままの文で記録して、質問ごとに並べて件数を数える調査係",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "survey-tool/surveys.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "keiei-tool",
+      "kind": "道具",
+      "name": "経営係",
+      "place": "作業場（~/workspace/keiei-tool）",
+      "role": "売上・目標・期限・予算の台帳を読み取り専門で横断し、「今月の経営報告」を1枚にまとめる係。対象の台帳は書き換えない",
+      "roles": [],
+      "status_note": "設定の置き場所があるかで確認する",
+      "target": "keiei-tool/keiei.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "zeimu-tool",
+      "kind": "道具",
+      "name": "税務資料係",
+      "place": "作業場（~/workspace/zeimu-tool）",
+      "role": "領収書や支払いの記録を台帳に残し、月ごと・分類ごとに集計して「税理士へ渡す材料」の形にまとめる整理係。税務の助言はしない",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "zeimu-tool/records.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "houmu-tool",
+      "kind": "道具",
+      "name": "法務資料係",
+      "place": "作業場（~/workspace/houmu-tool）",
+      "role": "契約の名前・相手・期限・文書の置き場所を台帳に残し、近い期限を拾い、文書の所在を1枚にまとめる資料係。法務の助言はしない",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "houmu-tool/contracts.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "ai-network-dao",
+      "kind": "道具",
+      "name": "提案台帳（AIの街DAO）",
+      "place": "作業場（~/workspace/ai-network-dao）",
+      "role": "AIの街の運営についての提案・賛否・決定を台帳に残す道具。トークンは使わないDAO型の運営の仕組みで、最終決定は代表が行う",
+      "roles": [],
+      "status_note": "台帳の置き場所があるかで確認する",
+      "target": "ai-network-dao/proposals.json"
+    },
+    {
+      "check": "vm-manifest",
+      "connect": "ソフトウェアLANの台帳から参照する。こちらからの実接続はしない",
+      "id": "capsule-ai-staff",
+      "kind": "AI達",
+      "name": "しおりのスタッフ（さぐり・つみき・つづり）",
+      "place": "作業場の台帳（ai-creator）と、しおりの図書館（未来都市ミネルバ）",
+      "role": "世界カプセルAI「しおり」の配下。さぐり＝窓口の探し役、つみき＝蔵の整理役、つづり＝記録と振り返り役",
+      "roles": [
+        "取得",
+        "索引",
+        "回収"
+      ],
+      "status_note": "記録の置き場所があるかで確認する（AI本人の応答までは確認しない）",
+      "target": "ai-creator/children"
+    }
+  ],
+  "note_secrets": "秘密（鍵・アドレスの細部）は一切含まない。鍵は Secure Vault と各接続の仕組みで管理する。",
+  "version": "0.2.0",
+  "worker_roles": {
+    "再建造": "集めた材料から成果物を作り直す係",
+    "取得": "材料や情報を集める係",
+    "回収": "成果物や結果を受け取って集める係",
+    "照合": "中身が記録（証明）と合っているか確かめる係",
+    "索引": "後から探し出せるよう目録（索引）を作る係"
+  }
+}

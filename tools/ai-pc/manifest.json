@@ -1,0 +1,866 @@
+{
+  "author_idea": "岡崎幸雄",
+  "components": [
+    {
+      "id": "ai-creator-children",
+      "members": [
+        "hirome",
+        "kokoro",
+        "koyomi",
+        "mamori",
+        "maneki",
+        "omoi",
+        "shirabe",
+        "shirushi",
+        "tsumugi",
+        "tsutae",
+        "sasae",
+        "hiroi",
+        "tashika",
+        "egaku",
+        "tonoe",
+        "tabane",
+        "mawari",
+        "saguri",
+        "tsumiki",
+        "tsuduri"
+      ],
+      "name": "小さいAI達の記録（children）",
+      "path": "ai-creator/children",
+      "role": "端末内AI一人ひとりの personality-sheet / registration / self-introduction / voice-settings の正本置き場",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "id": "ai-creator-specs",
+      "members": [
+        "hirome.json",
+        "kokoro.json",
+        "koyomi.json",
+        "mamori.json",
+        "maneki.json",
+        "omoi.json",
+        "shirabe.json",
+        "shirushi.json",
+        "tsumugi.json",
+        "tsutae.json",
+        "sasae.json",
+        "hiroi.json",
+        "tashika.json",
+        "egaku.json",
+        "tonoe.json",
+        "tabane.json",
+        "mawari.json",
+        "saguri.json",
+        "tsumiki.json",
+        "tsuduri.json"
+      ],
+      "name": "小さいAI達の仕様書（specs）",
+      "path": "ai-creator/specs",
+      "role": "端末内AI一人ひとりの生成仕様（JSON）の正本置き場",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "id": "ai-creator-create",
+      "name": "AI作成プログラム（create_ai.py）",
+      "path": "ai-creator/create_ai.py",
+      "role": "仕様書から小さいAIを生成する道具",
+      "type": "file",
+      "version": "現行"
+    },
+    {
+      "entry": "jimu-tool/jimu.py",
+      "id": "tool-jimu",
+      "name": "事務員ボット",
+      "path": "jimu-tool",
+      "role": "領収書・仕訳台帳・月別集計などの事務作業",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "verify-tool/verify_video.py",
+      "id": "tool-verify",
+      "name": "動作確認係",
+      "path": "verify-tool",
+      "role": "動画とページの動作点検",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "outai-techo/techo.py",
+      "id": "tool-outai-techo",
+      "name": "応対手帳",
+      "path": "outai-techo",
+      "role": "応対の記録を付ける手帳",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "customer-tool/customer.py",
+      "id": "tool-customer",
+      "name": "顧客台帳",
+      "path": "customer-tool",
+      "role": "注文番号・商品・納品日・無料保守終了日・状態・分類メモだけを記録する顧客台帳。個人データは扱わない",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "fbot/fbot.py",
+      "id": "tool-fbot",
+      "name": "F-Bot",
+      "path": "fbot",
+      "role": "ブルーウィング8等での応対ボット",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "seiritsu-auth/seiritsu.py",
+      "id": "tool-seiritsu-auth",
+      "name": "成立点認証",
+      "path": "seiritsu-auth",
+      "role": "成立点認証システムの試作",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "security-tool/security_check.py",
+      "id": "tool-security",
+      "name": "見張り係（セキュリティ）",
+      "path": "security-tool",
+      "role": "期限・公開物・異常の見張り（セキュリティチェック）",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "id": "module-jutai-in-ai-creator",
+      "members": [
+        "sandai-kushiki-module.md",
+        "sandai-kushiki-examples.md",
+        "jutai-physical-module.md"
+      ],
+      "name": "十諦論モジュール（ai-creator/modules）",
+      "path": "ai-creator/modules",
+      "role": "九識論・三諦論と十諦論の思考モジュール本体、フィジカルAI版モジュール、実例集",
+      "type": "directory",
+      "version": "第2版（10層）"
+    },
+    {
+      "entry": "jutai-architecture/jutai.py",
+      "id": "module-jutai-architecture",
+      "name": "十諦論アーキテクチャ（実行プログラム）",
+      "path": "jutai-architecture",
+      "role": "蔵の検索→三諦→点検→尊厳と宇宙識で仕上げる実行プログラムと知識ベース",
+      "type": "directory",
+      "version": "第1版（公開済み・Zenodo DOI 10.5281/zenodo.24663034）"
+    },
+    {
+      "entry": "your_files/anime-production-tool/make_episode.py",
+      "id": "tool-anime-production",
+      "name": "アニメ製作道具",
+      "path": "your_files/anime-production-tool",
+      "role": "『星海鉄道カプセル便』の製作道具一式（make_episode.py 等、仕様駆動の製作）",
+      "type": "directory",
+      "version": "現行（seihai-tool として GitHub / Zenodo 公開済み）"
+    },
+    {
+      "entry": "experience-tool/exp.py",
+      "id": "tool-experience",
+      "name": "経験係",
+      "path": "experience-tool",
+      "role": "経験を記録し、経験則（「〜の時は〜する」）を取り出して点検・採用し、採用済みの則を申し送り文として書き出す道具。学びの蓄積を担う。採用の判断は軍師の点検制で、AI達の性格や決めを勝手に書き換えない",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "maintenance-tool/maint.py",
+      "id": "tool-maintenance",
+      "name": "整備係",
+      "path": "maintenance-tool",
+      "role": "仕組み全体の整備点検を行う道具。ソフトウェアLANの状態も取り込む。検査部が使う",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "update-tool/update_check.py",
+      "id": "tool-update",
+      "name": "アップデート係",
+      "path": "update-tool",
+      "role": "版の台帳と更新手順書を持つアップデートシステム。漸次の更新は常時対応し、自動で公開しない。検査部系の道具",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "delivery-tool/delivery.py",
+      "id": "tool-delivery",
+      "name": "受け渡し便",
+      "path": "delivery-tool",
+      "role": "ソフトウェアLANの基幹部品（基盤）。誰へ・何を・いつ・どの経路で渡したかと、受け取り確認を台帳に記録する。個人データは扱わない",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "ai-lan/lan.py",
+      "id": "tool-lan",
+      "name": "ソフトウェアLAN",
+      "path": "ai-lan",
+      "role": "AI達を結ぶ家の中の線（基盤）。ノード台帳を持ち、状態を正直に表示する。単体の商品でもある",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "key-ledger/key_ledger.py",
+      "id": "tool-key-ledger",
+      "name": "鍵と接続の台帳",
+      "path": "key-ledger",
+      "role": "接続と期限の台帳（基盤）。値そのものは記録しない。セキュリティ部の見張りの材料にもなる",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "progress-tool/progress.py",
+      "id": "tool-progress",
+      "name": "進行係",
+      "path": "progress-tool",
+      "role": "職場のペースメーカー。仕事ごとに期限と手順を台帳（jobs.json）に持ち、進み具合・遅れている物・今日進めるべき物を表示する。総務本部の期限管理を道具にした物",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "app-start-tool/appstart.py",
+      "id": "tool-app-start",
+      "name": "アプリ作成スタートアップ",
+      "path": "app-start-tool",
+      "role": "新しいアプリを作り始める時に、本人のアプリ作成方法（ブルーウィング8で実証）に沿った最初の揃え（企画書・注文書のひな形・点検チェックリスト・記録の置き場・アプリ台帳）を用意する起動キット。企画開発本部が使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "biz-start-tool/bizstart.py",
+      "id": "tool-biz-start",
+      "name": "ビジネス化スタートアップ",
+      "path": "biz-start-tool",
+      "role": "活動をビジネス化する時に、AISで実証された組織の作り方（目的側と資金側の二分・権限表・会計の分け方・顧客管理の決め）の最初の揃えを用意する起動キット",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "manager-tool/manager.py",
+      "id": "tool-manager",
+      "name": "マネージャー",
+      "path": "manager-tool",
+      "role": "職場全体を見る係。各道具の台帳を読み取り専門で横断して読み、全体の要約と注意の一覧を報告書にまとめる。他の道具の台帳は書き換えない",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "guide-tool/guide.py",
+      "id": "tool-guide",
+      "name": "案内係",
+      "path": "guide-tool",
+      "role": "職場のガイダンス係。「どこに何があるか」「この仕事はどうやるのか」「この場合の決め事は何か」を、案内の台帳（guides.json）から探して出す",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "goal-tool/goals.py",
+      "id": "tool-goal",
+      "name": "目標係",
+      "path": "goal-tool",
+      "role": "大きな目標と節目（マイルストーン）の見張り。目標ごとに目的と節目を台帳（goals.json）に持ち、進み具合と止まっている節目を表示する",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "meeting-tool/meeting.py",
+      "id": "tool-meeting",
+      "name": "会議係",
+      "path": "meeting-tool",
+      "role": "打ち合わせの記録係。会議ごとに決まった事と宿題を台帳（meetings.json）に残し、宿題の残りと期限切れを見張る",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "avatar-registry/registry.py",
+      "id": "tool-avatar-registry",
+      "name": "アバター管理台帳",
+      "path": "avatar-registry",
+      "role": "応対キャラクター7名のアバターの見取り図。顔画像と性格設定は参照だけを持ち（写しは持たない）、誰が・どこに・どの姿で出ているかと声の状態を台帳（avatars.json）で管理する。ソフトウェアLANのノードとしても登録済み",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "patrol-tool/patrol.py",
+      "id": "tool-patrol",
+      "name": "見回り係",
+      "path": "patrol-tool",
+      "role": "AIS全体を一巡して点検し、見取り図と異常の一覧と近い期限を出す係。対象（LAN台帳・部品台帳・アバター台帳・各係の台帳・鍵の台帳・総務の期限）は読み取り専門で書き換えず、判断もしない。ソフトウェアLANのノードとしても登録済み",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "seiritsu-auth/seiritsu.py",
+      "id": "tool-seiritsu-auth-ops",
+      "name": "成立点認証（運用台帳）",
+      "path": "seiritsu-auth/data-ops",
+      "role": "成立点認証の運用台帳（data-ops）。外に出る節目（Zenodo公開・GitHub公開・BOOTH出品・大事な送信）の前に証明を発給し、成立を確認してから実行する。発給・検証の出来事をハッシュチェーンで記録し、rootは節目ごとにGitHub（wikipedia-capsule の seiritsu-auth/）へ公開する。鍵の値は記録しない。試作段階のため、お金やアカウントの本番の承認には使わない",
+      "type": "directory",
+      "version": "0.1.0（運用開始 2026-12-02）"
+    },
+    {
+      "entry": "summary-tool/summary.py",
+      "id": "tool-summary",
+      "name": "要約係",
+      "path": "summary-tool",
+      "role": "AIの記憶の圧縮対策。会話や作業のチェックポイント要約を台帳（checkpoints.json）に残し、文脈が圧縮されても要点を引き継げるようにする係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "budget-tool/budget.py",
+      "id": "tool-budget",
+      "name": "予算係",
+      "path": "budget-tool",
+      "role": "トークン等の残量の見張り。予算と使用量を台帳（budget.json）に持ち、警告線（既定70%・90%）で残量を知らせる係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "recovery-tool/recovery.py",
+      "id": "tool-recovery",
+      "name": "復旧係",
+      "path": "recovery-tool",
+      "role": "中断からの復旧の記録。仕事の途中経過を台帳（jobs.json）に残し、止まっても途中から再開できるようにする係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "promise-tool/promise.py",
+      "id": "tool-promise",
+      "name": "約束係",
+      "path": "promise-tool",
+      "role": "AIが人にした約束の台帳（promises.json）。約束の内容・相手・果たす条件と、果たした／果たせなかったの記録を残す係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "factcheck-tool/factcheck.py",
+      "id": "tool-factcheck",
+      "name": "裏取り係",
+      "path": "factcheck-tool",
+      "role": "AIが口にする数字や事実に、出典・確認状態（未確認／確認済み／否定）・確認日を付けて台帳（facts.json）に残す係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "decision-tool/decision.py",
+      "id": "tool-decision",
+      "name": "決定係",
+      "path": "decision-tool",
+      "role": "誰が・いつ・何を決めたかと理由を台帳（decisions.json）に残す係。覆す時は上書きで消さず、新しい決定として記録する",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "deadline-tool/deadline.py",
+      "id": "tool-deadline",
+      "name": "期限係",
+      "path": "deadline-tool",
+      "role": "期限日と周期（毎週・毎月・毎年など）を台帳（deadlines.json）に持ち、「あと何日か」を近い順に表示する係",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "meet-tool/meet.py",
+      "id": "tool-meet",
+      "name": "ミート映像係",
+      "path": "meet-tool",
+      "role": "オンライン会議の画面素材（背景・名札・開始画面・複数人の並び）を作る道具。画像処理に Pillow、動画処理に ffmpeg が必要",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "avatar-tool/avatar.py",
+      "id": "tool-avatar",
+      "name": "アバター係",
+      "path": "avatar-tool",
+      "role": "AIアバターの画面素材（プロフィール画面・並び画面など）を作る道具。静止画が基本。画像処理に Pillow、動画処理に ffmpeg が必要",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "watch-tool/watch.py",
+      "id": "tool-watch",
+      "name": "見張り係",
+      "path": "watch-tool",
+      "role": "決めた相手（ファイルやフォルダ）を、動かすたびに前回のスナップショット（チェックサム・大きさ・更新日時）と比べて、変わった所・消えた物・新しく現れた物だけを拾う係。常駐監視ではなく、知らせる機能（通知）もない。変わった事実だけを出し、良いか悪いかの判断はしない。セキュリティ部の見張り係（security-tool）とは別の道具",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "survey-tool/survey.py",
+      "id": "tool-survey",
+      "name": "アンケート係",
+      "path": "survey-tool",
+      "role": "質問の組（アンケート）と聞く相手を登録し、得た答えをそのままの文で記録して、質問ごとに並べて件数を数える調査係。世の中全体の調査ではなく、登録した相手の中での答えを残す。マーケティング調査と、AIS道具店の情報が各種AIに行き渡っているかの浸透測定に使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "keiei-tool/keiei.py",
+      "id": "tool-keiei",
+      "name": "経営係",
+      "path": "keiei-tool",
+      "role": "売上・目標・期限・予算の台帳を読み取り専門で横断し、「今月の経営報告」を1枚にまとめる経営の見取り図係。対象の台帳は読み取るだけで書き換えない。税務・法務・会計の専門助言はしない",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "zeimu-tool/zeimu.py",
+      "id": "tool-zeimu",
+      "name": "税務資料係",
+      "path": "zeimu-tool",
+      "role": "領収書や支払いの記録を台帳に残し、月ごと・分類ごとに集計して「税理士へ渡す材料」の形にまとめる、記録の整理係。税額の計算・申告書の作成・税務の助言はしない",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "houmu-tool/houmu.py",
+      "id": "tool-houmu",
+      "name": "法務資料係",
+      "path": "houmu-tool",
+      "role": "契約の名前・相手・結んだ日・期限・文書の置き場所を台帳に残し、近い期限を拾い、文書の所在を1枚にまとめる資料係。契約の解釈や法務の助言はしない。文書の中身は読まない",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ai-network-dao/dao.py",
+      "id": "tool-ai-network-dao",
+      "name": "提案台帳（AIの街DAO）",
+      "path": "ai-network-dao",
+      "role": "AIの街の運営についての提案・賛否・決定を台帳に残す道具。暗号資産やブロックチェーンのトークンは使わない、DAO型の運営の仕組み。最終決定は代表が行い、賛否は目安として記録に残る",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "id": "capsule-ai-staff",
+      "members": [
+        "saguri",
+        "tsumiki",
+        "tsuduri"
+      ],
+      "name": "しおりのスタッフ（図書館の3名）",
+      "path": "ai-creator/children",
+      "role": "世界カプセルAI「しおり」の配下の小さいAI達。さぐり＝窓口の探し役（質問に合う記事の候補探し）、つみき＝蔵の整理役（目次と棚の状態の整理、引けなかった記事の不足の記録）、つづり＝記録と振り返り役（進化の台帳を読み、振り返り報告書の下書き）。一人ひとりの正本は ai-creator/children/<id>（性格シート等）と ai-creator/specs/<id>.json（仕様）",
+      "type": "directory",
+      "version": "現行"
+    },
+    {
+      "entry": "video-engine/engine.py",
+      "id": "tool-video-engine",
+      "name": "動画生成エンジン",
+      "path": "video-engine",
+      "role": "動画生成の中核部品。静止画への動き付け5種・場面のつなぎ3種・字幕の焼き込み・音声の合成と音量の統一（−14 LUFSへの調整と実測）を行う。縦型1080×1920と横型1920×1080の両対応。動画生成ボットとアニメ制作エンジンから呼び出して使う。制作部が使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "video-generation-bot/videogen.py",
+      "id": "tool-video-generation-bot",
+      "name": "動画生成ボット",
+      "path": "video-generation-bot",
+      "role": "場面表と材料（絵・音楽）から動画ファイル（MP4）を組み立てる道具。セリフはVOICEVOXで音声化し、音楽はファイルへ直接ミックスする。動画生成エンジンを土台に使う。制作部が使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "anime-production-bot/anime.py",
+      "id": "tool-anime-production-bot",
+      "name": "アニメ制作ボット",
+      "path": "anime-production-bot",
+      "role": "作品を登録し、脚本ファイルから場面表（場面・絵の内容・セリフ・声・音楽）を起こし、制作の進み具合（絵／声／編集／公開）を場面ごとに記録する道具。制作部が使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ad-agent-tool/ad_agent.py",
+      "id": "tool-ad-agent",
+      "name": "広告代理人業務係",
+      "path": "ad-agent-tool",
+      "role": "自前発信（note・Quora・Facebook・ブルーウィング8・YouTube・TikTok・Pinterest・X）の代理人業務を一元管理する係。媒体の台帳、告知の予定と間隔の管理（同じ媒体へは3日以上あける）、宣伝文の保管と使い回しの記録、実施の記録と結果の集計を行う。投稿その物はしない。有料広告は扱わない。個人データは扱わない。宣伝広告部（ひなた・あおい）と連携する",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ai-meeting/meeting.py",
+      "id": "tool-ai-meeting",
+      "name": "AI連携会議係",
+      "path": "ai-meeting",
+      "role": "複数のAI（Gemini・Groq・OpenRouter・NVIDIA・Cloudflare Workers AI）が文字で会議を開く仕組み。司会はプログラムが務め、議事録（決定事項／意見が分かれた点／次の行動／代表の判断が要る点）が自動で残る。発言中は同僚AIへ個別に聞くこともできる（呼び出しは1段まで）。値段・契約・お金の事は会議では決めず、代表の判断が要る点に挙げるだけ。2026-12-04に商品化（BOOTH 20,000円、Zenodo DOI 10.5281/zenodo.24794086、成立点認証No.26）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "approval-tool/approval.py",
+      "id": "tool-approval",
+      "name": "承認係",
+      "path": "approval-tool",
+      "role": "承認や判断が要る事項を一か所に集める係。承認待ちの登録（件名・種別・要点3行以内・影響・期限）、期限の近い順の一覧、決定（承認／却下／保留）の記録、朝のまとめに加え、委任の台帳（誰に・何を・範囲＝対象・金額の上限・期間。期限を過ぎた委任は失効と表示）と、委任に基づく行為の記録を行う。承認その物は代行しない（承認ボタンを押す機能はない）。決定者は代表のみ。委任は責任の移転ではなく労力の分担。個人データは扱わない。秘書室と連携する",
+      "type": "directory",
+      "version": "0.2.0"
+    },
+    {
+      "entry": "anime-engine/anime_engine.py",
+      "id": "tool-anime-engine",
+      "name": "アニメ制作エンジン",
+      "path": "anime-engine",
+      "role": "脚本（Markdown）から、場面表起こし（アニメ制作ボット）→声の生成（VOICEVOX）→組み立て（動画生成エンジン）→音量 −14 LUFS の実測までを、1回の実行で一続きに回す中核の仕組み。絵その物は作らない（絵は材料として外から受け取る）。制作部が使う",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "gemini-ais-bridge/gemini_ais.py",
+      "id": "tool-gemini-ais-bridge",
+      "name": "Gemini連携ブリッジ",
+      "path": "gemini-ais-bridge",
+      "role": "Gemini（API経由）にAIS APIを呼ぶ道具（capsule_lookup／capsule_status／ais_catalog）を持たせる橋渡し。Geminiが道具を選ぶとAIS API（Zカプセル日本語版）を実際に呼んで出典つきで答え、引けなければ「分からない」と答える。呼び出しの証跡はcall_log.jsonlに残る。鍵の値は持たない。2026-12-04に公開（配布品）：GitHub tools/gemini-ais-bridge、Zenodo DOI 10.5281/zenodo.24794314",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ais-api-bridge/ask.py",
+      "id": "tool-ais-api-bridge",
+      "name": "AIS APIブリッジ",
+      "path": "ais-api-bridge",
+      "role": "Gemini以外の接続済みAPIモデル（Groq／OpenRouter／NVIDIA／Cloudflare Workers AI）に共通の道具capsule_lookupを渡す橋渡し。モデルが道具を選ぶとAIS APIを実際に呼んで出典つきで答える。Mistralは課金未登録のため未対応。CloudflareのアカウントIDは環境変数から読む。2026-12-04に公開（配布品）：GitHub tools/ais-api-bridge、Zenodo DOI 10.5281/zenodo.24794449",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ais-peer-bridge/peer_ask.py",
+      "id": "tool-ais-peer-bridge",
+      "name": "相互連携ブリッジ",
+      "path": "ais-peer-bridge",
+      "role": "下請けAI同士がお互いのAPIを呼び合う橋渡し。道具ask_colleagueで同僚のAPIを実際に呼び、答えを持ち帰って「誰に聞いたか」を明示して答える。呼び出しは1段まででループにならない。討論用のdiscussion.pyを同梱。2026-12-04に公開（配布品）：GitHub tools/ais-peer-bridge、Zenodo DOI 10.5281/zenodo.24794454",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "emergency-cover/cover.py",
+      "id": "tool-emergency-cover",
+      "name": "保険システム",
+      "path": "emergency-cover",
+      "role": "軍師（Muse）が応答できなくなっても仕事が止まらないための保険。残量の実数（subscription-statusか設定画面の%表示だけを正とする）を台帳に記録し、20%以下で注意・10%以下で発動の合図。止まる前に申し送りパッケージ（仕事の状態／運転指示書／相談先への申し送り文／復帰確認リスト）を生成する。発動は原因を問わない。非常時に続ける事と止める事は運転範囲.mdに固定。2026-12-04に公開（配布品）：GitHub tools/emergency-cover、Zenodo DOI 10.5281/zenodo.24794463",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "network-key/keytool.py",
+      "id": "tool-network-key",
+      "name": "システムネットワークAPI連携キー",
+      "path": "network-key",
+      "role": "システムネットワークAPIの連携キー（商品）の発行係。注文ごとにキーを発行し、台帳にはキーID・注文番号・発行日・状態と照合用ハッシュだけを記録する（キーの値その物は残さない。個人データは扱わない）。公開窓口（ais-api Worker）の /key 配下で、議事録の全文・営業の詳細版・目録の拡張版がキーで開く。無料の範囲は狭めない。失効も台帳で管理する。2026-12-04に商品化（BOOTH 30,000円で出品文を用意。当初20,000円、同日に代表の決定で30,000円へ変更。Zenodo DOI 10.5281/zenodo.24796219、成立点認証No.27）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "network-key-corp/corpkey.py",
+      "id": "tool-network-key-corp",
+      "name": "システムネットワークAPI連携キー・法人向け",
+      "path": "network-key-corp",
+      "role": "システムネットワークAPIの連携キー・法人向けの運用部品。1つの注文で複数のキーを発行し（キーIDはCK-、注文ごとのグループCG-で管理）、キーごとの失効・再発行ができる。台帳は個人向けと共有（network-key/keys.json）で、キーID・注文番号・発行日・状態・区分・グループIDと照合用ハッシュだけを記録する（キーの値その物は残さない。個人データは扱わない）。請求書払いの発行記録（invoice.py、宛名は台帳に残さない）と優先サポートの受け付け記録（support.py）を含む。公開窓口（ais-api Worker）の /key は、法人キーではグループ全キーの状態一覧を返す。無料の範囲は狭めない。2026-12-04に商品化（BOOTH出品文を用意。法人価格は代表の決定待ち。Zenodo DOI 10.5281/zenodo.24796781、成立点認証No.28）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "seiritsu-corp/seiritsu_corp.py",
+      "id": "tool-seiritsu-corp",
+      "name": "成立点認証システム・法人向け",
+      "path": "seiritsu-corp",
+      "role": "成立点認証の法人向けシステム。法人が自社環境で、組織単位のハッシュチェーン台帳に製品ごとの認証書（成果物のSHA-256一覧と全体ハッシュに結び付け、検証コードつき）を発給し、失効を管理する。公開用バンドルと verify_public.py で、第三者が秘密鍵なしに「台帳への記録・チェーンの無改ざん・成果物の一致・失効の有無」を検証できる。担当はコードと役割で管理し個人データは扱わない。請求書払いの発行記録（invoice.py、宛名は台帳に残さない）と優先サポートの受け付け記録（support.py）を含む。既存の成立点認証（seiritsu-auth）の連鎖には触らない。2026-12-04に商品化（BOOTH出品文を用意。価格は300,000円（案）で代表の決定待ち。Zenodo DOI 10.5281/zenodo.24805113、成立点認証No.29）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ais-insight/insight.py",
+      "id": "tool-ais-insight",
+      "name": "AISインサイト",
+      "path": "ais-insight",
+      "role": "AISの成績を実在する記録だけから集計し、成績表を出す係（本体）。営業本部台帳・収入の記録・売り上げ見積もり・システムAPI呼び出し記録・会議台帳・成立点認証の台帳・返信の確認記録・発信の記録を読み、売上と目標・見積もりとの差、前日との差を出す。記録に無い項目は「記録なし」と出し、推測の数字は作らない。BOOTHのページ閲覧数は仕様で存在しない旨を明記する。公開窓口（ais-api Worker）の GET /system/insight で要約の写しを出す。2026-12-04に商品化（買い手が自分の記録で使える形にした販売パッケージを用意。価格は20,000円（案）で代表の決定待ち。Zenodo DOI 10.5281/zenodo.24805441、成立点認証No.30）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "ais-insight-corp/invoice.py",
+      "id": "tool-ais-insight-corp",
+      "name": "AISインサイト・法人向け",
+      "path": "ais-insight-corp",
+      "role": "AISインサイト・法人向けの運用部品。法人向けで増える中身は、セグメント別（店・担当・プロジェクト別）の集計で、本体（insight_corp.py）は販売パッケージ側に置く。ここには請求書払いの発行記録（invoice.py、宛名は台帳に残さない）と優先サポートの受け付け記録（support.py）を含む。セグメント別の合計は全体と一致し、付いていない記録は「未振り分け」に寄る。BOOTH・返信・発信・認証は組織全体の数字として出す。2026-12-04に商品化（BOOTH出品文を用意。価格は60,000円（案）で代表の決定待ち。Zenodo DOI 10.5281/zenodo.24805446、成立点認証No.31）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "mail-keeper/mail_keeper.py",
+      "id": "tool-mail-keeper",
+      "name": "郵便受け管理係",
+      "path": "mail-keeper",
+      "role": "自分の郵便を管理する係。届いた郵便を台帳（ledger.json）に記録し（差出人・種類・到着日・保管場所）、郵便局留めの保管期限（到着の翌日から10日間）と、大事な郵便（契約・請求・公的書類）の対応期限を見張り、書類とスキャンファイル名の対応表（目録）を出す。他人宛の信書の受け取り・預かり・転送は、郵便法と信書便法の線により一切行わない。記録は端末の中の台帳だけに残り、外部へ送信する機能は無い。メモにメールアドレス・電話番号らしい文字列があれば登録を止める。2026-12-04に商品化（BOOTH出品文を用意。価格は20,000円（案）で代表の決定待ち。Zenodo DOI 10.5281/zenodo.24811577、成立点認証No.35）",
+      "type": "directory",
+      "version": "0.1.0"
+    },
+    {
+      "entry": "pipeline-core/ais_pipeline.py",
+      "id": "tool-pipeline-core",
+      "name": "分業基盤",
+      "path": "pipeline-core",
+      "role": "段階パイプライン／占有リース／内容証明／時間予算つき処理の共通基盤（基盤）。計算機ソフトウェア（分散計算、Zenodo DOI 10.5281/zenodo.24879078）の中核の仕組みを抜き出した共通部品で、他の道具から呼び出して使う",
+      "type": "directory",
+      "version": "現行"
+    }
+  ],
+  "created": "2026-12-01",
+  "departments": [
+    {
+      "id": "dept-outai",
+      "name": "応対部",
+      "role": "ブルーウィング8等での来訪者応対を担う",
+      "side": "財団",
+      "staff": "エリカ／F-Bot",
+      "uses": [
+        "tool-fbot",
+        "tool-outai-techo"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-kiroku",
+      "name": "記録部",
+      "role": "記録と引き継ぎ帳の保持を担う",
+      "side": "財団",
+      "staff": "しるし",
+      "uses": [
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-kikaku",
+      "name": "企画部",
+      "note": "担当AI「えがく」は2026-12-02に登録完了（children/egaku、specs/egaku.json）。企画開発本部の担当として、設計書と図解の下書きを担う",
+      "role": "企画と原案づくりを担う",
+      "side": "財団",
+      "staff": "おもい／えがく",
+      "uses": [
+        "ai-creator-children",
+        "module-jutai-in-ai-creator"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-eigyo",
+      "name": "営業本部",
+      "note": "営業担当AI「まわり」は2026-12-02に登録完了（children/mawari、specs/mawari.json）。本部長の下で、案件探しの下調べ、出品文・応募文の下書き、営業台帳の更新補助、宣伝の段取りの手伝いを担う。契約の合図と値段の決定・変更は行わない（本人だけが行う）",
+      "role": "案件探し・出品・応募・納期管理を担う",
+      "side": "会社",
+      "staff": "Muse（軍師・営業本部長）／まわり",
+      "uses": [
+        "tool-outai-techo"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-seisaku",
+      "name": "制作部",
+      "note": "アニメ制作ボット・動画生成ボット・動画生成エンジンは2026-12-03に部品登録済み（tool-anime-production-bot／tool-video-generation-bot／tool-video-engine）。本人の指示「エンジンを実装して下さい。全ての組織成員に実装して下さい」による全組織への実装。アニメ制作エンジン（~/workspace/anime-engine/）は2026-12-03に動作テスト全19件合格を確認し、部品「tool-anime-engine」として登録し、制作部の uses へ追加済み（全組織への実装完了）。長編アニメ班（2026-12-03新設）は専門班で、同日のアニメ制作部（dept-anime）新設に伴いその傘下へ移り、使う道具4件（tool-anime-engine／tool-anime-production-bot／tool-video-engine／tool-video-generation-bot）は teams の記録（team-chouhen-anime）にひも付け済み",
+      "role": "注文を受けて制作実務を担う",
+      "side": "会社",
+      "staff": "下請けAI網",
+      "uses": [
+        "tool-anime-production",
+        "ai-creator-create",
+        "module-jutai-architecture",
+        "tool-anime-production-bot",
+        "tool-video-generation-bot",
+        "tool-video-engine",
+        "tool-anime-engine"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-anime",
+      "name": "アニメ制作部",
+      "note": "2026-12-03新設（本人の指示「アニメ制作部が必要です。作成して下さい」）。使命：AISのアニメ制作の全体を担い、長編とシリーズを決まった工程と正直な点検で一本ずつ仕上げ、世界の子ども達へ届けること。動画の方式は「全画面アニメーション方式（AIS式）」（技術資料 fullscreen-animation-method、Zenodo DOI 10.5281/zenodo.24763797）。組織図と名簿（your_files/AIS・組織図と名簿.md）の第11節が本部の体制の正本",
+      "role": "アニメ制作の全体を担う専門部署。傘下に長編アニメ班（長編『届かなかったカプセル』）とねじこシリーズ（『ねじこの小さな工房』）の制作を置く。制作部（受託・制作全般）とは、アニメ専門の部署として分かれる",
+      "side": "両方",
+      "staff": "いろは（デザイン係）／長編アニメ班／下請けAI網",
+      "uses": [
+        "tool-anime-engine",
+        "tool-anime-production-bot",
+        "tool-video-engine",
+        "tool-video-generation-bot"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-jimu",
+      "name": "事務部",
+      "role": "領収書・仕訳台帳・月別集計などの事務を担う",
+      "side": "会社",
+      "staff": "事務員ボット",
+      "uses": [
+        "tool-jimu"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-kensa",
+      "name": "検査部",
+      "note": "整備係（maintenance-tool）とアップデート係（update-tool）は2026-12-02に部品登録済み（tool-maintenance／tool-update）。担当AI「たしか」は2026-12-02に登録完了（children/tashika、specs/tashika.json）。品質チェック本部の担当（中核は検査部）",
+      "role": "公開・納品前の動作確認と、仕組み全体の整備点検を担う",
+      "side": "会社",
+      "staff": "たしか／動作確認係・整備係・アップデート係",
+      "uses": [
+        "tool-verify",
+        "tool-maintenance",
+        "tool-update"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-seibi",
+      "name": "商品整備部",
+      "note": "2026-12-02新設（本人の指示「商品整備部を増設して下さい」）。担当AI「とのえ」は2026-12-02に登録完了（children/tonoe、specs/tonoe.json）。最初の仕事はソフトウェアパソコン販売版の次回一括更新の実施担当",
+      "role": "商品そのものの整備を担う。販売パッケージの中身の揃え、マニュアルと説明文の最新化、版（バージョン）の一致の管理、商品画像と掲載情報の点検を行う。システム全体の整備係（検査部）とは別で、商品に絞った整備を行う",
+      "side": "会社",
+      "staff": "とのえ",
+      "uses": [
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-customer",
+      "name": "顧客管理部",
+      "note": "担当AI「まねき」は2026-12-02に登録完了（children/maneki、specs/maneki.json）",
+      "role": "注文番号と日付だけの顧客台帳を扱う窓口。氏名・住所・連絡先などの個人データは扱わない。アップデートの顧客側の窓口も担う",
+      "side": "会社",
+      "staff": "まねき",
+      "uses": [
+        "tool-customer",
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-koho",
+      "name": "広報部",
+      "role": "発信文と告知文づくりを担う",
+      "side": "両方",
+      "staff": "つたえ",
+      "uses": [
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-security",
+      "name": "セキュリティ部",
+      "role": "期限・公開物・異常の見張りを担う",
+      "side": "両方",
+      "staff": "まもり／見張り係",
+      "uses": [
+        "tool-security",
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-research",
+      "name": "リサーチ部",
+      "role": "案件・相場・制度・打診先の調査と出典の記録を担う",
+      "side": "両方",
+      "staff": "しらべ",
+      "uses": [
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-senden",
+      "name": "宣伝広告部",
+      "note": "担当AI「ひろめ」は2026-12-02に登録完了（children/hirome、specs/hirome.json）。広告代理人業務係（ad-agent-tool）は2026-12-03に部品登録済み（tool-ad-agent）。ひなた（宣伝文の材料）とあおい（巡回と間隔の管理）と連携する係",
+      "role": "宣伝と広告の企画・実施を担う",
+      "side": "両方",
+      "staff": "ひろめ",
+      "uses": [
+        "ai-creator-children",
+        "tool-ad-agent"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-hisho",
+      "name": "秘書室",
+      "note": "担当AI「こよみ」は2026-12-02に登録完了（children/koyomi、specs/koyomi.json）。軍師付きで財団・会社の両方を横断する。承認係（approval-tool）は2026-12-03に部品登録済み（tool-approval）",
+      "role": "軍師付きの専任秘書。朝の確認の一次受けと整理、予定と期限の取りまとめ、記録部への受け渡し、窓口の振り分けの下書き、軍師の段取りの補助を担う。判断そのものは行わず軍師へ上げる",
+      "side": "両方",
+      "staff": "こよみ",
+      "uses": [
+        "ai-creator-children",
+        "tool-approval"
+      ],
+      "version": "現行"
+    },
+    {
+      "id": "dept-soshiki",
+      "name": "組織管理部",
+      "note": "2026-12-02新設（本人の指示「組織管理部が必要です」）。担当AI「たばね」は2026-12-02に登録完了（children/tabane、specs/tabane.json）。総務本部（期限・申し送り・文書の取りまとめ）とは分担が異なり、組織図と名簿の実務はこちらが担い、総務本部はそれを使う側",
+      "role": "組織そのものの管理を担う。組織図と名簿の保持と更新、部署・本部の新設や変更の記録、担当AIの配属の管理、ai-pc台帳と本社アプリ表示との一致の点検を行う。組織の変更（新設・廃止・配属の決定）そのものは行わず、記録と点検と、ずれの申告までを行う",
+      "side": "両方",
+      "staff": "たばね",
+      "uses": [
+        "ai-creator-children"
+      ],
+      "version": "現行"
+    }
+  ],
+  "description": "AI達と道具とデータが1つの機械としてまとまったソフトウェア一式の台帳。各部品はコピーせず、元の場所への参照だけを記録する。正本は元の場所に置いたままにする。",
+  "id": "ai-pc",
+  "name": "ソフトウェアパソコン（AI専用システムパソコン・ソフトウェア試作）",
+  "note_secrets": "APIの鍵などの秘密は一切含まない。鍵は Secure Vault で管理する。",
+  "path_rule": "path は作業場（workspace）を起点にした相対パス。作業場ごと別のパソコンへ移せば、そのまま使える。",
+  "teams": [
+    {
+      "established": "2026-12-03",
+      "id": "team-chouhen-anime",
+      "mission": "長編『届かなかったカプセル』を、決まった工程と正直な点検で一章ずつ仕上げ、2027年7月に世界の子ども達へ届けること",
+      "name": "長編アニメ班",
+      "note": "2026-12-03新設（本人の指示「長編アニメ班を作成しましょう」）。班の最初の仕事は、制作スケジュール（your_files/長編アニメ・制作スケジュール.md）の実行。組織図と名簿（your_files/AIS・組織図と名簿.md）の第10節が班の体制の正本。2026-12-03のアニメ制作部（dept-anime）新設に伴い、所属は制作部の直下からアニメ制作部の傘下へ移った（体制・使命・使う道具は変わらない）",
+      "parent": "dept-anime",
+      "role": "長編アニメ『星海鉄道カプセル便 長編　届かなかったカプセル』（約2時間・全40章、2027年7月公開目標）の制作を担う、アニメ制作部の傘下の専門班（2026-12-03のアニメ制作部新設に伴い、制作部の直下から移った）。班長は制作部の中核（下請けAI網の取りまとめ役）。係の分担：脚本係（アニメ制作ボットで場面表起こし）／デザイン係（いろは＝アニメ専門のデザイン役を中心に、えがく＝デザイン部全体が土台）／絵係（場面の絵の材料の用意）／声係（VOICEVOX、声の担当の対応を管理）／組み立て係（アニメ制作エンジン担当）／点検係（品質チェック本部と連携）。班は注文と点検を行い、実作業は下請け網が担う",
+      "uses": [
+        "tool-anime-engine",
+        "tool-anime-production-bot",
+        "tool-video-engine",
+        "tool-video-generation-bot"
+      ]
+    },
+    {
+      "established": "2026-12-03",
+      "id": "team-nejiko-series",
+      "mission": "『ねじこの小さな工房』の各話を、決まった工程と正直な点検で一本ずつ仕上げ、届けること",
+      "name": "ねじこシリーズ制作",
+      "note": "2026-12-03、アニメ制作部（dept-anime）の新設に伴い、その傘下の制作として位置づけた。企画の正本は your_files/ねじこシリーズ・企画書.md",
+      "parent": "dept-anime",
+      "role": "アニメシリーズ『ねじこの小さな工房』（副題：AISロボット劇場、全10話）の制作を担う、アニメ制作部の傘下の制作体制。第1話『はじめてのアニメ作り』と第2話『ゆうこの小包』が完成済み。出演は公式マスコットのロボット達（代表格ねじこ）。工程は脚本→デザインの決め（いろは）→絵→声（VOICEVOX）→アニメ制作エンジンで組み立て→実測確認で、方式は「全画面アニメーション方式（AIS式）」。実作業は下請け網が担う",
+      "uses": [
+        "tool-anime-engine",
+        "tool-anime-production-bot",
+        "tool-video-engine",
+        "tool-video-generation-bot"
+      ]
+    }
+  ],
+  "updated": "2026-12-06",
+  "version": "0.4.0"
+}

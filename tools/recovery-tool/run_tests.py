@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-復旧係 v0.1.0 の自動テスト。
-テストは、recovery.py のコピーとテスト用台帳で実施する。
+復旧係 v0.2.0 の自動テスト。
+テストは、recovery.py と ais_pipeline.py のコピーとテスト用台帳で実施する。
 正本の jobs.json は読み取りも含めて一切触らない（前後で照合する）。
 
   python3 run_tests.py
@@ -40,6 +40,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix="recovery-test-")
     script = os.path.join(tmp, "recovery.py")
     shutil.copy(SCRIPT_SRC, script)
+    # v0.2.0：共通基盤 ais_pipeline.py も同じフォルダに同梱する決め
+    shutil.copy(os.path.join(HERE, "ais_pipeline.py"),
+                os.path.join(tmp, "ais_pipeline.py"))
     data = os.path.join(tmp, "jobs-test.json")
 
     def run_cli(*args, use_data=True):
@@ -166,6 +169,78 @@ def main():
     real_hash_after = file_hash(REAL_DATA) if os.path.exists(REAL_DATA) else None
     check("正本の台帳は不変", real_hash_before == real_hash_after,
           "SHA-256 前後一致" if real_hash_before == real_hash_after else "変化あり")
+
+    # ---- v0.2.0 の新機能（時間予算つき処理と内容証明） ----
+
+    # 対象ファイルを用意する
+    target_dir = os.path.join(tmp, "target")
+    os.makedirs(target_dir)
+    f1 = os.path.join(target_dir, "a.txt")
+    f2 = os.path.join(target_dir, "b.txt")
+    with open(f1, "w", encoding="utf-8") as f:
+        f.write("復旧の対象その1")
+    with open(f2, "wb") as f:
+        f.write(b"\x00\x01\x02" * 50)
+    total_bytes = os.path.getsize(f1) + os.path.getsize(f2)
+
+    # 15. proof：内容証明（件数・合計バイト数・Merkleルート）が台帳に記録される
+    code, out, _ = run_cli("new", "--title", "証明つきの仕事", "--purpose",
+                           "内容証明のテスト", "--steps", "手順X,手順Y,手順Z")
+    code_p, out_p, _ = run_cli("proof", "R-0002", "--target", target_dir)
+    proof = (load()[1].get("proof") or {})
+    check("proof（内容証明の記録）",
+          code == 0 and code_p == 0 and proof.get("count") == 2
+          and proof.get("total_bytes") == total_bytes
+          and len(proof.get("merkle_root", "")) == 64,
+          "exit=%d, 件数=%s, 合計=%s" % (code_p, proof.get("count"), proof.get("total_bytes")))
+
+    # 16. verify：同じ中身は一致する
+    code, out, _ = run_cli("verify", "R-0002")
+    check("verify（同じ中身は一致）",
+          code == 0 and "一致しました" in out and "元どおり" in out,
+          "exit=%d, 出力「%s」" % (code, out.splitlines()[0] if out else ""))
+
+    # 17. verify：中身が変われば不一致（終了コード1、違いが出る）
+    with open(f2, "ab") as f:
+        f.write(b"z")
+    code, out, _ = run_cli("verify", "R-0002")
+    with open(f2, "r+b") as f:  # 元に戻す
+        f.truncate(total_bytes - os.path.getsize(f1))
+    check("verify（中身が変われば不一致）",
+          code == 1 and "一致しませんでした" in out,
+          "exit=%d, 出力「%s」" % (code, out.splitlines()[0] if out else ""))
+
+    # 18. run --budget-min 0：予算切れで終了コード75、手順は1つも進まない
+    code, out, _ = run_cli("run", "R-0002", "--budget-min", "0")
+    states = [s["state"] for s in load()[1]["steps"]]
+    check("run（予算0は終了コード75で止まり、状態が残る）",
+          code == 75 and states == ["未着手", "未着手", "未着手"]
+          and "再実行" in out,
+          "exit=%d, 状態=%s" % (code, states))
+
+    # 19. run（予算あり）＋対象つき：再実行で続きから進み、全完了後に照合が一致する
+    code, out, _ = run_cli("run", "R-0002", "--budget-min", "5",
+                           "--target", target_dir)
+    job2 = load()[1]
+    check("run（全手順の処理と復旧後の照合）",
+          code == 0 and job2["status"] == "完了"
+          and all(s["state"] == "完了" for s in job2["steps"])
+          and "復旧後の照合：一致しました" in out
+          and (job2.get("last_verify") or {}).get("ok") is True,
+          "exit=%d, 状態=%s, 照合=%s" % (code, job2["status"],
+                                        (job2.get("last_verify") or {}).get("ok")))
+
+    # 20. 後方互換：証明の無い旧形式の仕事でも status / resume が読める
+    code_s, out_s, _ = run_cli("status", "R-0001")
+    code_r, out_r, _ = run_cli("resume", "R-0001")
+    check("後方互換（旧形式の仕事の表示）",
+          code_s == 0 and code_r == 0 and "再開の指示書" in out_r,
+          "status exit=%d, resume exit=%d" % (code_s, code_r))
+
+    # 21. 台帳の版が 0.2.0 になっている
+    with open(data, encoding="utf-8") as f:
+        version = json.load(f).get("version")
+    check("台帳の版（0.2.0）", version == "0.2.0", "version=%s" % version)
 
     shutil.rmtree(tmp, ignore_errors=True)
 

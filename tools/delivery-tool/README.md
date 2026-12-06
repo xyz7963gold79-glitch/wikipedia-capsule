@@ -1,5 +1,7 @@
 # 受け渡し便（delivery-tool）
 
+バージョン0.2.0
+
 ソフトウェアLAN（`~/workspace/ai-lan/`）の基幹部品です。LANの設計にある「受け渡しの決め」を実行する係で、**誰（どのノード・どの部署）へ、何を、いつ、どの経路で渡したか**と、**受け取りの確認**を台帳に記録します。
 
 ソフトウェアパソコンが「機械」、ソフトウェアLANが「家の中の線」だとすれば、受け渡し便は、その線の上を物がどう流れたかの**配達記録**です。「渡したはず」が「渡った（確認済み）」になるまでを見張ります。
@@ -33,25 +35,29 @@
 ```
 python3 delivery.py send --to device-tablet-tcl --item ソフトウェアLAN・設計書.md --route Drive
 python3 delivery.py send --to 下請けAI網（無料API） --dept 制作部 --item 第4話・絵コンテ注文書 --route 注文書
+python3 delivery.py send --to device-tablet-tcl --item 設計書一式 --route Drive --files 設計書.md 別紙.md   内容証明つきで記録
+python3 delivery.py verify --id D-0003 --files 設計書.md 別紙.md   届いた物が渡した物と中身が同じか照合
 python3 delivery.py receive --id D-0001        受け取り確認を記録
 python3 delivery.py list                       渡しの一覧（状態つき。未確認で3日以上たった物には印がつく）
 python3 delivery.py pending                    受け取り未確認のまま3日以上過ぎた物の一覧（--days で変更可）
-python3 delivery.py check                      項目の点検
+python3 delivery.py check                      項目の点検（台帳と証明ファイル）
 ```
 
 台帳は初期状態では空です。実在の個人情報は、試験にも使いません（試験は架空の渡しで行います）。
+
+## 内容証明（0.2.0で追加）
+
+`send` の時に `--files` で渡す物（ファイル）を指定すると、その中身の証明（件数・合計バイト数・Merkleルート）を記録します。受け取り側は `verify` で手元のファイルを同じ物差しで照合し、「届いた物が渡した物と中身が同じか」を確かめられます。
+
+- 証明は台帳には混ぜません。別のファイル `proofs.json`（渡しの番号をキー）に分けます。**台帳の9項目ホワイトリストは従来どおり**です
+- 合否は件数・合計バイト数・Merkleルートで決めます。ファイルごとのハッシュは参考記録で、合否には使いません
+- 証明の項目も5つだけ（count／total_bytes／merkle_root／file_hashes／file_names）に決めてあり、`check` で台帳と合わせて点検します（台帳に無い番号の証明、ファイル名への個人データらしい文字列の混入、Merkleルートの形も見ます）
+- 証明の計算は、同梱の `ais_pipeline.py`（分散計算ソフトウェア「計算機ソフトウェア」から抜き出した共通基盤）の `content_proof` / `verify_proof` を使います。`ais_pipeline.py` は delivery.py と同じフォルダに置いてください
+- `--files` を付けない従来の `send` もそのまま使えます（その渡しには証明は付きません）。照合は、渡した時と同じファイルを、同じ並びで指定します
+
+動作テストは `run_tests.py`（全24件）で、いつでも再確認できます。
 
 ---
 
 発案：岡崎幸雄／試作：Muse（2026-12-02）
 関連：`~/workspace/ai-lan/`（ソフトウェアLAN）、`~/workspace/customer-tool/`（顧客台帳。作りの手本）
-
-
----
-
-## 販売先と登録
-
-- 販売版：BOOTH「AIS道具店」 https://ais-douguten.booth.pm/items/9275796
-- 学術登録：Zenodo DOI 10.5281/zenodo.24735336（https://doi.org/10.5281/zenodo.24735336）
-
-なお、GitHubとZenodoで公開している物は「配布品」です（配布と記録のための公開で、サポートは付きません）。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で販売しています。

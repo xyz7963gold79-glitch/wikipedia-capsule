@@ -1,98 +1,98 @@
 {
-  "name": "仕事の台帳（進行係）",
-  "version": "0.1.0",
-  "jobs": [
+ "name": "仕事の台帳（進行係）",
+ "version": "0.2.0",
+ "jobs": [
+  {
+   "assignee": "ウィキペディア対応型本部",
+   "created": "2026-12-02",
+   "due": "2026-12-13",
+   "id": "J-0001",
+   "memo": "世界版カプセルの残工程",
+   "priority": "高",
+   "status": "進行中",
+   "steps": [
     {
-      "assignee": "ウィキペディア対応型本部",
-      "created": "2026-12-02",
-      "due": "2026-12-13",
-      "id": "J-0001",
-      "memo": "世界版カプセルの残工程",
-      "priority": "高",
-      "status": "進行中",
-      "steps": [
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "材料の取得"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "建造"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "点検"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "公開"
-        }
-      ],
-      "title": "ドイツ語版カプセルの再建造"
+     "completed_date": "2026-12-02",
+     "done": true,
+     "title": "材料の取得"
     },
     {
-      "assignee": "営業本部",
-      "created": "2026-12-02",
-      "due": "2026-12-12",
-      "id": "J-0002",
-      "memo": "受託営業の見張り",
-      "priority": "高",
-      "status": "進行中",
-      "steps": [
-        {
-          "completed_date": "2026-12-02",
-          "done": true,
-          "title": "応募"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "返事の確認"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "契約の判断は代表へ"
-        }
-      ],
-      "title": "ココナラ・クラウドワークスの提案と応募の見張り"
+     "completed_date": "2026-12-02",
+     "done": true,
+     "title": "建造"
     },
     {
-      "assignee": "商品整備部",
-      "created": "2026-12-02",
-      "due": "2026-12-31",
-      "id": "J-0003",
-      "memo": "販売版の一括更新",
-      "priority": "中",
-      "status": "進行中",
-      "steps": [
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "部品の反映"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "対応版の同梱"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "マニュアルの更新"
-        },
-        {
-          "completed_date": "",
-          "done": false,
-          "title": "出品の差し替え"
-        }
-      ],
-      "title": "ソフトウェアパソコン販売版の次回一括更新"
+     "completed_date": "2026-12-02",
+     "done": true,
+     "title": "点検"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "公開"
     }
-  ],
-  "updated": "2026-12-02"
+   ],
+   "title": "ドイツ語版カプセルの再建造"
+  },
+  {
+   "assignee": "営業本部",
+   "created": "2026-12-02",
+   "due": "2026-12-12",
+   "id": "J-0002",
+   "memo": "受託営業の見張り",
+   "priority": "高",
+   "status": "進行中",
+   "steps": [
+    {
+     "completed_date": "2026-12-02",
+     "done": true,
+     "title": "応募"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "返事の確認"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "契約の判断は代表へ"
+    }
+   ],
+   "title": "ココナラ・クラウドワークスの提案と応募の見張り"
+  },
+  {
+   "assignee": "商品整備部",
+   "created": "2026-12-02",
+   "due": "2026-12-31",
+   "id": "J-0003",
+   "memo": "販売版の一括更新",
+   "priority": "中",
+   "status": "進行中",
+   "steps": [
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "部品の反映"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "対応版の同梱"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "マニュアルの更新"
+    },
+    {
+     "completed_date": "",
+     "done": false,
+     "title": "出品の差し替え"
+    }
+   ],
+   "title": "ソフトウェアパソコン販売版の次回一括更新"
+  }
+ ],
+ "updated": "2026-12-02"
 }
