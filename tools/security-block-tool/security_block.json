@@ -1,0 +1,50 @@
+{
+  "auto_block": {
+    "expired_key_revoke": true
+  },
+  "fleet_ops": {
+    "holders": "~/workspace/fleet-ops-tool/holders.json",
+    "ledger": "~/workspace/vkey-tool/vkeys.json",
+    "log": "~/workspace/fleet-ops-tool/manage_log.jsonl",
+    "script": "~/workspace/fleet-ops-tool/fleet_ops.py",
+    "skip_fleet": true,
+    "usage": "~/workspace/vkey-tool/usage.jsonl"
+  },
+  "key_ledger": "~/workspace/key-ledger/keys.json",
+  "money_files": [
+    {
+      "kind": "cash",
+      "label": "営業台帳（現金会計）",
+      "path": "~/workspace/sales-hq/registry.json"
+    },
+    {
+      "kind": "cash",
+      "label": "商社の取引台帳（現金会計）",
+      "path": "~/workspace/trading-hq/取引台帳.md"
+    },
+    {
+      "kind": "point",
+      "label": "ポイント台帳（ポイント会計）",
+      "optional": true,
+      "path": "~/workspace/point-ledger/points.json"
+    }
+  ],
+  "pages": [
+    {
+      "allow_contacts": [
+        "xyz7963gold79@gmail.com"
+      ],
+      "allow_note": "ページのフッターにAISの公式連絡先として掲載されている物（2026-12-07に確認）。窓口一本化を厳密にする場合は掲載自体の見直しが要る",
+      "marker": "ブルーウィング8",
+      "name": "ブルーウィング8",
+      "url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/",
+      "window_marker": "お問い合わせ"
+    },
+    {
+      "marker": "ミネルバ",
+      "name": "未来都市ミネルバ",
+      "url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/"
+    }
+  ],
+  "watchlist": "~/workspace/security-tool/watchlist.json"
+}
