@@ -120,6 +120,11 @@ DB（知識の土台）について：
 - Cloudflare Workers AI: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-cloudflare/
 - さはら: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-sahara/
 - そる: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-soru/
+- めこん: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-mekon/
+- やすみん: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-yasumin/
+- おーろら: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-orora/
+- もあな: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-moana/
+- しえら: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-sierra/
 - 十諦論アーキテクチャ（大規模版）: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/jutai-large/
 - 世界百科事典アプリ（完成版）: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/world-encyclopedia-app/
 - ダウンロード係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/download-tool/
