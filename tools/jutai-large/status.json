@@ -85,9 +85,9 @@
   "insider": {
     "shiori": "世界カプセルAI「しおり」の心として実装済み（2026-12-05）。蔵はしおり自身の窓口、回答は三諦→点検→清浄→根本を通す"
   },
-  "zenodo_doi": "10.5281/zenodo.24844042",
+  "zenodo_doi": "10.5281/zenodo.24915575",
   "github": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jutai-large",
   "creator": "AIS",
-  "generated_at": "2026-12-07T13:46:37+09:00",
+  "generated_at": "2026-12-07T13:48:06+09:00",
   "note": "数字は実在する記録からの実数です。テスト結果は status.json 生成時に実際に走らせた結果です"
 }

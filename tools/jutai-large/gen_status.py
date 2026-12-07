@@ -19,7 +19,7 @@ OUT = os.path.join(HERE, "status.json")
 JST = timezone(timedelta(hours=9))
 
 VERSION = "0.4.0"
-ZENODO_DOI = "10.5281/zenodo.24844042"
+ZENODO_DOI = "10.5281/zenodo.24915575"
 GITHUB = "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jutai-large"
 
 LAYERS = [
