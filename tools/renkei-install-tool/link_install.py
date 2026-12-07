@@ -19,10 +19,22 @@ TCLタブレット／Galaxy A23）へ一括で導入・連携設定するため�
 使い方:
   python3 link_install.py build [--json]
   python3 link_install.py deliver [--json]
-  python3 link_install.py dispatch [--kind link_status|link_install]
+  python3 link_install.py dispatch [--kind link_status|link_install|
+                                   engine_status|engine_install]
                                    [--device pixel8a|tablet|a23] [--json]
   python3 link_install.py status [--json]
   python3 link_install.py verify-local [--json]
+  python3 link_install.py module-register [--json]
+  python3 link_install.py module-list [--json]
+
+DB内蔵モジュール（v0.2.0で追加）:
+  パッケージ一式（十諦論メガモジュールエンジン）を、ドライブ便で
+  配る形とは別に、device-control-api の DB（D1）へも内蔵します
+  （module-register）。端末の受け手は engine_install の指示で
+  DB から取得し、SHA-256 で照合して ~/ais-link へ組み込みます。
+  実物の置き場は D1 本体です（R2 は現在の接続トークンに権限が
+  無いため使いません）。鍵その物はモジュールにも DB にも
+  入れません。
 
 正直な線引き:
   - 受け手が一度も開始されていない端末では、軍師側から導入を
@@ -46,7 +58,15 @@ import time
 import types
 import zipfile
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+MODULE_NAME = "jutai-mega-engine"
+MODULE_DESC = (
+    "十諦論メガモジュールエンジン一式（十諦論演算エンジン＋"
+    "クウタル・メガクラウドの多連装＋橋渡し fleet_pass＋仕事まわし "
+    "device_jobs＋管理の受け手＋連携インストーラ）。端末は "
+    "device-control-api の DB から取得し、SHA-256 照合の上で "
+    "~/ais-link へ組み込む。端末版の土台は fake。鍵は含まない。")
+MODULE_CHUNK_BYTES = 16384  # 大きい応答が途中で切れる回線でも拾えるよう小さめに分割
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(HERE)
 DEVPKG = os.path.join(WORKSPACE, "megacloud-device-pkg", "megacloud-device")
@@ -316,9 +336,11 @@ def deliver_package(zip_path):
 def _console_module():
     sys.path.insert(0, os.path.join(WORKSPACE, "device-control-tool"))
     import device_console
-    if "link_status" not in device_console.KINDS:
-        device_console.KINDS = list(device_console.KINDS) + [
-            "link_status", "link_install"]
+    extra = [k for k in ("link_status", "link_install",
+                         "engine_install", "engine_status")
+             if k not in device_console.KINDS]
+    if extra:
+        device_console.KINDS = list(device_console.KINDS) + extra
     return device_console
 
 
@@ -328,7 +350,8 @@ def dispatch(kind, devices):
     for dev in devices:
         args = types.SimpleNamespace(
             kind=kind, device=dev, question=None, capsule=False,
-            goun=False, job_id=None, api_url=None, json=True)
+            goun=False, job_id=None, module_name=None,
+            module_version=None, api_url=None, json=True)
         import io
         from contextlib import redirect_stdout
         buf = io.StringIO()
@@ -355,6 +378,83 @@ def api_status():
     link_results = [r for r in items
                     if str(r.get("kind", "")).startswith("link_")]
     return {"queue": st, "link_results": link_results}
+
+
+# ---------------- DB内蔵モジュール（module-register / module-list） ----------------
+
+def _make_api():
+    dc = _console_module()
+    return dc.make_api(types.SimpleNamespace(api_url=None, json=True))
+
+
+def _api_retry(fn, attempts=6):
+    """API 呼び出しを、回線の揺れ（応答の途中切断等）に備えて
+    最大 attempts 回までやり直す。HTTP のエラー応答はやり直さない。"""
+    last = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as ex:
+            if "api_http_error" in str(type(ex)) or \
+                    getattr(ex, "code", None) == "api_http_error":
+                raise
+            last = ex
+            time.sleep(2)
+    raise last
+
+
+def register_module(zip_path):
+    """パッケージ zip を DB（device-control-api の D1）へ内蔵する。
+    登録後に DB から読み戻して結合し、SHA-256 の一致まで確認する。"""
+    import base64
+    with open(zip_path, "rb") as f:
+        data = f.read()
+    sha = hashlib.sha256(data).hexdigest()
+    chunks = [base64.b64encode(data[i:i + MODULE_CHUNK_BYTES]).decode("ascii")
+              for i in range(0, len(data), MODULE_CHUNK_BYTES)]
+    api = _make_api()
+    body = {"name": MODULE_NAME, "version": VERSION,
+            "description": MODULE_DESC, "sha256": sha,
+            "size_bytes": len(data), "chunk_bytes": MODULE_CHUNK_BYTES,
+            "chunks": chunks}
+    # 同名・同版が既にある場合は置き換えとして登録し直す
+    try:
+        meta = _api_retry(lambda: api.get(
+            "/module", params={"name": MODULE_NAME, "version": VERSION}))
+        if (meta.get("module") or {}).get("version") == VERSION:
+            body["replace"] = True
+    except Exception:
+        pass
+    try:
+        resp = _api_retry(lambda: api.post("/modules", body))
+    except Exception as ex:
+        # 応答が切れた回の登録が実は届いていた場合、再送は 409 になる。
+        # その時は置き換えで登録し直して同じ結果にそろえる。
+        if "module_already_exists" not in str(ex):
+            raise
+        body["replace"] = True
+        resp = _api_retry(lambda: api.post("/modules", body))
+    # 読み戻し照合: 目録→分割を全部取り直して結合し直す
+    meta = _api_retry(lambda: api.get(
+        "/module", params={"name": MODULE_NAME,
+                           "version": VERSION})).get("module") or {}
+    blob = bytearray()
+    for idx in range(int(meta.get("chunk_count", 0))):
+        r = _api_retry(lambda idx=idx: api.get("/module/chunk", params={
+            "name": MODULE_NAME, "version": VERSION, "idx": idx}))
+        blob += base64.b64decode(r["data_b64"])
+    roundtrip_sha = hashlib.sha256(bytes(blob)).hexdigest()
+    ok = (len(blob) == len(data) and roundtrip_sha == sha
+          and meta.get("sha256") == sha)
+    return {"registered": resp, "name": MODULE_NAME, "version": VERSION,
+            "size_bytes": len(data), "sha256": sha,
+            "chunk_count": len(chunks), "roundtrip_ok": ok}
+
+
+def list_modules():
+    api = _make_api()
+    resp = api.get("/modules")
+    return resp.get("modules", [])
 
 
 # ---------------- verify-local ----------------
@@ -397,12 +497,14 @@ def emit(args, obj, lines=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="連携導入係（軍師側コンソール）")
     sub = ap.add_subparsers(dest="command", required=True)
-    for name in ("build", "deliver", "status", "verify-local"):
+    for name in ("build", "deliver", "status", "verify-local",
+                 "module-register", "module-list"):
         sp = sub.add_parser(name)
         sp.add_argument("--json", action="store_true")
     sp = sub.add_parser("dispatch")
     sp.add_argument("--kind", default="link_status",
-                    choices=("link_status", "link_install"))
+                    choices=("link_status", "link_install",
+                             "engine_status", "engine_install"))
     sp.add_argument("--device", default=None,
                     choices=DEVICES, help="略すと3台全て")
     sp.add_argument("--json", action="store_true")
@@ -452,6 +554,36 @@ def main(argv=None):
                          f"{p['n']} 件")
         lines.append(f"連携の結果（最近）: {len(out['link_results'])} 件")
         emit(args, {"status": "ok", **out}, lines)
+        return 0
+    if args.command == "module-register":
+        try:
+            info = build_package()
+        except BuildError as ex:
+            print(json.dumps({"status": "ng", "reason": str(ex)},
+                             ensure_ascii=False))
+            return 1
+        try:
+            out = register_module(info["zip"])
+        except Exception as ex:
+            print(json.dumps({"status": "ng",
+                              "reason": f"DB登録に失敗: {ex}"},
+                             ensure_ascii=False))
+            return 1
+        status = "ok" if out["roundtrip_ok"] else "ng"
+        emit(args, {"status": status, **out},
+             [f"モジュール {out['name']} v{out['version']} を DB へ内蔵"
+              f"しました（{out['size_bytes']} バイト／分割 "
+              f"{out['chunk_count']} 件／SHA-256 {out['sha256'][:16]}…）",
+              f"読み戻し照合: {'一致' if out['roundtrip_ok'] else '不一致'}"])
+        return 0 if out["roundtrip_ok"] else 1
+    if args.command == "module-list":
+        mods = list_modules()
+        lines = [f"DB内蔵モジュールは {len(mods)} 件です"]
+        for m in mods:
+            lines.append(f"- {m.get('name')} v{m.get('version')}"
+                         f"{'（最新）' if m.get('latest') else ''}: "
+                         f"{m.get('size_bytes')} バイト")
+        emit(args, {"status": "ok", "modules": mods}, lines)
         return 0
     if args.command == "verify-local":
         stage = os.path.join(DIST, PKG_NAME)

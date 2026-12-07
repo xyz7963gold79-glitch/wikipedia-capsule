@@ -45,7 +45,8 @@ import time
 import zipfile
 
 VERSION = "0.1.0"
-DEVICES = ("pixel8a", "tablet", "a23")
+# vm-sim は、この機械の上に立てる端末役（動作確認用）の名前。
+DEVICES = ("pixel8a", "tablet", "a23", "vm-sim")
 
 # パッケージから配置先へ写す物（フォルダは再帰、ファイルは単体）。
 # 実行時の生成物（jobs.jsonl 等）は含めません。
@@ -198,15 +199,20 @@ def smoke_fleet(home):
 
 def smoke_receiver(home):
     """管理の受け手（device_control.py）の読み込み確認と、連携の
-    指示（link_status）が知られている事の確認。"""
+    指示（link_status）と DB内蔵モジュールの指示（engine_install）
+    が知られている事の確認。"""
     import ast
     path = os.path.join(home, "device_control.py")
     src = open(path, encoding="utf-8").read()
     ast.parse(src)
-    if "link_status" in src and "link_install" in src:
-        return {"status": "ok", "detail": "受け手は連携の指示に対応"}
+    if "link_status" in src and "link_install" in src \
+            and "engine_install" in src and "engine_status" in src:
+        return {"status": "ok",
+                "detail": "受け手は連携とDB内蔵モジュールの指示に対応"}
     return {"status": "ng",
-            "detail": "受け手が連携の指示（link_status/link_install）に未対応"}
+            "detail": "受け手が連携（link_status/link_install）または"
+                      "DB内蔵モジュール（engine_install/engine_status）"
+                      "の指示に未対応"}
 
 
 def run_install(src_dir, home, device):

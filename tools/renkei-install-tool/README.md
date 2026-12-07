@@ -1,6 +1,6 @@
 # 連携導入係（renkei-install-tool）
 
-バージョン 0.1.0／制作：AIS
+バージョン 0.2.0／制作：AIS
 
 AISのソフトウェア群（十諦論演算エンジン／クウタル・メガクラウド／
 橋渡し／仕事まわし／管理の受け手）を、端末3台（Pixel 8a／
@@ -22,6 +22,24 @@ TCLタブレット／Galaxy A23）へ一括で導入・連携設定するため�
    link_status／link_install の指示を入れる。受け手が動いている
    端末が拾って実行し、結果を返す。API 側の指示の種類にも
    link_status／link_install を追加済み（2026-12-07 再配置）。
+
+## DB内蔵モジュール（v0.2.0で追加）
+
+パッケージ一式（十諦論メガモジュールエンジン）は、ドライブ便で
+配る形とは別に、device-control-api の DB（D1）へも内蔵できます。
+
+4. **module-register**（軍師側）: build したパッケージ zip を、
+   モジュール名 `jutai-mega-engine`・版＝この道具の版で DB へ
+   登録する。実物は 16KB ごとに分割して base64 で持ち、台帳に
+   目録・版・SHA-256 を持つ。登録後は DB から読み戻して結合し、
+   SHA-256 の一致まで確認する。module-list で目録を見られる。
+5. **dispatch --kind engine_install**（軍師側）: 端末の受け手が
+   DB からモジュールを取得し、照合して ~/ais-link へ組み込む。
+   engine_status で組み込み状態を確認する。
+
+実物の置き場は D1 本体です。R2 は現在の接続トークンに権限が
+無い（403 を確認済み）ため使いません。鍵その物はモジュールにも
+DB にも入れません。
 
 端末側のインストーラ（device_link_install.py）は冪等です。状態を
 link_install_state.json に残し、同じ版の再実行では配置を省いて
@@ -49,7 +67,7 @@ link_install_state.json に残し、同じ版の再実行では配置を省い�
 ## ファイル
 
 - link_install.py … 軍師側コンソール（build／deliver／dispatch／
-  status／verify-local）
+  status／verify-local／module-register／module-list）
 - device/device_link_install.py … 端末側インストーラ（パッケージ同梱）
 - device/install_on_device.sh … 端末の初回開始（パッケージ同梱）
 - device/README-端末導入.md … 端末側の手順と線引き（パッケージ同梱）
