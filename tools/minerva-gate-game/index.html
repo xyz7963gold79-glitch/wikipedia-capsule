@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミネルバ・ゲートタウン 〜平和・文化・教育の紋章〜</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f4f7fb; color: #1c2733; }
+  header { background: #24507e; color: #fff; padding: 12px 16px; }
+  header h1 { font-size: 19px; margin: 0 0 4px; }
+  header p { margin: 0; font-size: 12.5px; opacity: .92; }
+  #status { background: #dcebfb; padding: 8px 16px; font-size: 13.5px; line-height: 1.7; }
+  #status b { color: #24507e; }
+  main { padding: 12px 16px 32px; max-width: 720px; margin: 0 auto; }
+  h2 { font-size: 16px; color: #24507e; margin: 18px 0 8px; }
+  .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .spot-btn { background: #fff; border: 2px solid #b9d2ee; border-radius: 10px; padding: 10px;
+              font-size: 14.5px; text-align: left; cursor: pointer; line-height: 1.5; }
+  .spot-btn .gate { display: block; font-size: 12px; color: #68707c; }
+  .spot-btn.here { border-color: #24507e; background: #eaf3ff; }
+  .spot-btn .done { color: #2e7d32; font-size: 12px; }
+  #panel { background: #fff; border: 1px solid #cfdce9; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  #panel h3 { margin: 0 0 8px; font-size: 16.5px; color: #24507e; }
+  #panel p { line-height: 1.8; font-size: 14.5px; }
+  .choice { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 11px;
+            background: #fdf6df; border: 1.5px solid #d9b93a; border-radius: 8px;
+            font-size: 14.5px; text-align: left; cursor: pointer; line-height: 1.6; }
+  .act { display: inline-block; margin: 6px 6px 0 0; padding: 9px 14px; background: #24507e; color: #fff;
+         border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .act.sub { background: #68707c; }
+  .engine { background: #f2fbf2; border: 1px solid #a9cfa9; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .engine h4 { margin: 0 0 6px; font-size: 13.5px; color: #2e7d32; }
+  .engine .stage { font-size: 13px; line-height: 1.75; margin: 6px 0; white-space: pre-wrap; }
+  .engine .stage b { color: #2e7d32; }
+  #log { background: #fff; border: 1px solid #cfdce9; border-radius: 10px; padding: 10px 14px;
+         font-size: 13px; line-height: 1.8; margin-top: 14px; }
+  .howto { font-size: 13.5px; line-height: 1.9; }
+  .rank { font-size: 17px; color: #b8860b; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏙️ ミネルバ・ゲートタウン</h1>
+  <p>〜平和・文化・教育の紋章〜　未来都市ミネルバを歩く、小さな冒険ゲーム</p>
+</header>
+<div id="status"></div>
+<main>
+  <h2>🗺️ 街の地図（行きたい場所を押してください）</h2>
+  <div class="spots" id="spots"></div>
+  <div id="panel"></div>
+  <div>
+    <button class="act sub" id="waitBtn">⏳ 1時間すごす</button>
+    <button class="act sub" id="restBtn">🛋️ 3時間休む</button>
+    <button class="act sub" id="restartBtn">↩️ 最初からやり直す</button>
+  </div>
+  <h2>📜 記録</h2>
+  <div id="log"></div>
+  <h2>📖 遊び方</h2>
+  <div class="howto">
+    <p>あなたは未来都市ミネルバに着いた旅人です。街を歩いて、<b>平和・文化・教育の3つの紋章</b>を集め、中央タワーへ届けるのが目的です。</p>
+    <p>・移動すると、街の時計（仮想時計）が<b>1時間</b>進みます。「1時間すごす」「3時間休む」でも時間が進みます。<br>
+    ・場所によっては<b>門（ゲート）</b>があります。門は「場所×時間×持ち物」の条件がそろった時だけ開きます（タイムラインゲート係と同じ仕組み）。閉まっている時は、次に開く時刻が表示されます。<br>
+    ・図書館・学校・噴水広場では、住民AIの「問い」に答えます。判定には<b>十諦論演算エンジン</b>が実際に生成した言葉（三諦・点検・清浄・根本の記録）が使われます。<br>
+    ・良い行いで<b>善行ポイント</b>、訪れた場所で<b>スタンプ</b>が集まります。集める・回る・仲間を作るのが、この街の楽しみ方です。<br>
+    ・紋章が3つそろったら、中央タワーへ行ってください。</p>
+  </div>
+</main>
+<script>
+"use strict";
+/* ================= データ ================= */
+var GATES = [{"enabled": true, "id": "gate-school", "max_passes": null, "name": "学校の門", "note": "学校は8時から17時まで開いている", "passphrase_sha256": null, "place": "minerva/school", "place_aliases": ["学校"], "require_items": [], "windows": [{"end": "17:00", "start": "08:00", "type": "daily", "tz": "Asia/Tokyo"}]}, {"enabled": true, "id": "minerva-fountain-noon", "max_passes": null, "name": "噴水広場の正午の門", "note": "毎週土曜の正午にだけ開く、平和の泉への門（タイムラインゲート係の見本と同一）", "passphrase_sha256": null, "place": "minerva/plaza/fountain", "place_aliases": ["噴水広場"], "require_items": [], "windows": [{"end": "13:00", "start": "12:00", "type": "weekly", "tz": "Asia/Tokyo", "weekdays": [5]}]}, {"enabled": true, "id": "orienteering-cp3", "max_passes": null, "name": "オリエンテーリング・チェックポイント3", "note": "スタンプ帳を持っている人だけが、日中の間だけ通過できる（タイムラインゲート係の見本と同一）", "passphrase_sha256": null, "place": "minerva/park/north-gate", "place_aliases": ["北の門"], "require_items": ["スタンプ帳"], "windows": [{"end": "16:00", "start": "09:00", "type": "daily", "tz": "Asia/Tokyo"}]}, {"enabled": true, "id": "gate-observatory", "max_passes": null, "name": "展望台の夕方の門", "note": "星の切符を持ち、夕方に訪れると開く", "passphrase_sha256": null, "place": "minerva/tower/observatory", "place_aliases": ["展望台"], "require_items": ["星の切符"], "windows": [{"end": "21:00", "start": "18:00", "type": "daily", "tz": "Asia/Tokyo"}]}, {"enabled": true, "id": "secret-mark-xmas", "max_passes": null, "name": "秘密の目印の門（クリスマスの夜）", "note": "聖夜の特別な門。通過すると聖夜の星スタンプ（ボーナス）。タイムラインゲート係の見本が元", "passphrase_sha256": null, "place": "minerva/tower/observatory", "place_aliases": ["展望台"], "require_items": ["星の切符"], "windows": [{"end": "2026-12-24T21:00:00+09:00", "start": "2026-12-24T18:00:00+09:00", "type": "once"}]}];
+var ENGINE = {"q1_library": {"question": "文化を受け継ぐとは、どういう事ですか", "kura": "## 非情の生命尊厳\n生命の尊厳は、人や動物だけにあるのではありません。植物や山や川や石や道具や建物や環境など、非情と呼ばれる存在にも及びます。すべての存在は、事実として存在しているという一点で、それ自体で尊厳を持っています。人は人にだけ価値があると考えがちですが、物もまた、その物として役割を持ち、つながりの中で生きています。花は花として咲き、石は石としてそこにあり、どちらも世界を成り立たせています。道具は人の暮らしを支え、環境はすべての生命を育みます。尊厳は、誰かが与えるものではなく、存在する事そのものに備わっているものです。\n## 事実相と平等（諸法実相）\nすべてのものは、事実であるという…（続きは生成記録の全文にあります）", "sandai": "空：文化は、固定された形や絶対的なものとして初めからあるのではなく、時代や人によって変わるものであり、それ自体で決まった固定の姿はありません。\n仮：しかし、今の場においては、言葉や道具、建物（蔵など）や人々の営みとして、目の前の暮らしを支える働きを実際に持っています。\n中：決まった実体がない（空）からこそ、変化しながらも、今この瞬間に具体的な形となって私たちのいのちや暮らしをつなぎ、世界を成り立たせている（仮）――それが文化を受け継ぐということです。\n\n下書き：\n文化を受け継ぐとは、形骸化した古い決まりをそのまま守ることではありません。文化には固定された絶対的な姿はなく（空）、時代や環境が変わっても、今の暮らしや人々のつながりの中で、道具や建物や心構えとして実際に働き続けています（仮）。この両方をふまえ、固定化せず、しかし今ここにある生きた事実として大切に扱いながら、次の世代へとバトンを渡していくことこそが、文化を受け継ぐということです。", "tenken": "指摘：なし（結果：指摘なし）", "seijo": "文化を受け継ぐとは、形骸化した古い決まりをそのまま守ることではありません。文化には固定された絶対的な姿はなく（空）、時代や環境が変わっても、今の暮らしや人々のつながりの中で、道具や建物や心構えとして実際に働き続けています（仮）。この両方をふまえ、固定化せず、しかし今ここにある生きた事実として大切に扱いながら、次の世代へとバトンを渡していくことこそが、文化を受け継ぐということです。", "konpon": "文化を受け継ぐとは、昔のルールをそのまま真似ることではなく、今の暮らしの中で実際に役立つ道具や心構えを大切にしながら次の世代へバトンを渡すことです。すべての存在は今この瞬間に事実としてつながっており、形は変わってもみんな同じ宇宙の一部として生きています。過去の通りに完璧に守る方法があるかどうかは分からないけれど、目の前にある生きた事実をみんなで大切にすることに尊厳があります。", "provider": "gemini"}, "q2_school": {"question": "学ぶ事が苦手な子に、先生はどう寄り添えばよいですか", "kura": "", "sandai": "空：学ぶことが苦手な子は「勉強ができない子」という決まった姿ではなく、ただ今はその方法やペースが合っていないだけ。\n\n仮：目の前の子にとっては、「できない」という不安や、「わかった！」という小さな喜びの場として今この瞬間が存在している。\n\n中：固定観念（空）に囚われず、目の前の変化する姿や感情（仮）をそのまま受け止め、柔軟な教え方や温かい関わりを統合して寄り添う。\n\n下書き：学ぶことが苦手な子に先生が寄り添う時は、「この子はこういう子」と決めつけず（空）、目の前で困っている気持ちや小さな「できた」という今を大切にし（仮）、その子に合わせた方法を柔軟に探りながら温かく見守ること（中）が大切です。", "tenken": "指摘：なし（結果：指摘なし）", "seijo": "学ぶことが苦手な子に先生が寄り添う時は、「この子はこういう子」と決めつけず（空）、目の前で困っている気持ちや小さな「できた」という今を大切にし（仮）、その子に合わせた方法を柔軟に探りながら温かく見守ること（中）が大切です。", "konpon": "私たちはみんな、宇宙のなかで同じようにつながっている大切な存在です。だから、先生は「この子はこういう子」と決めつけず、目の前の子の気持ちや小さな「できた！」をそのまま大切にしましょう。分からないことは分からないと正直に話し合いながら、その子にぴったりの学び方を一緒に探していきましょう。", "provider": "gemini"}, "q3_fountain": {"question": "意見の違う人同士が、平和に暮らすには何が要りますか", "kura": "## 非情の生命尊厳\n生命の尊厳は、人や動物だけにあるのではありません。植物や山や川や石や道具や建物や環境など、非情と呼ばれる存在にも及びます。すべての存在は、事実として存在しているという一点で、それ自体で尊厳を持っています。人は人にだけ価値があると考えがちですが、物もまた、その物として役割を持ち、つながりの中で生きています。花は花として咲き、石は石としてそこにあり、どちらも世界を成り立たせています。道具は人の暮らしを支え、環境はすべての生命を育みます。尊厳は、誰かが与えるものではなく、存在する事そのものに備わっているものです。\n## 事実相と平等（諸法実相）\nすべてのものは、事実であるという…（続きは生成記録の全文にあります）", "sandai": "空：意見の違いや対立する立場は、固定された絶対的なものではなく、条件や環境によって変わる一時的な姿にすぎない。\n仮：しかし、今の現実の場においては、それぞれの意見を持つ人がそれぞれの役割や立場として実際に存在し、働いている。\n中：お互いの意見にとらわれすぎず、しかし目の前の相手が「事実として存在している」という一点の平等（諸法実相）を認め合うこと。\n\n下書き：\n意見の違う人同士が平和に暮らすために要るのは、お互いの意見の固定観念から離れ（空）、それぞれの立場を事実として認め合うこと（仮）です。違いを超えて、すべての存在が「事実としてそこにある」という点で等しく尊い（中・事実相と平等）と捉える時、他者を否定することは自らを否定することだと気づき、真の平和が生まれます。", "tenken": "指摘：なし（結果：指摘なし）", "seijo": "意見の違う人同士が平和に暮らすために要るのは、お互いの意見の固定観念から離れ（空）、人間だけでなく意見や立場、環境に至るすべての存在がそれぞれにかけがえのない役割と尊厳を持ってそこにあることを事実として認め合うこと（仮）です。違いを超えて、あらゆる存在が「事実としてそこにある」という点で等しく尊い（中・事実相と平等）と捉える時、他者を否定することは自らを否定することだと気づき、真の平和が生まれます。", "konpon": "みんなも、まわりの人たちも、みんな同じ宇宙から生まれたかけがえのない存在です。\n意見がちがうときも、おたがいのちがいを「事実だね」とそのままやさしくみつめることが大切です。\nすべての人がおなじように大切な尊厳をもっていると知ることで、なかよく平和にくらしていくことができます。", "provider": "gemini"}};
+
+var SPOTS = [
+  { id: "station", name: "🚉 駅前広場", place: "minerva/station", desc: "ミネルバの玄関。星海鉄道のカプセル便が着く広場です。小さなロボットが、困った様子で立っています。" },
+  { id: "library", name: "📚 図書館", place: "minerva/library", desc: "世界百科事典のある図書館。秘書AIのしおりが、本の間で待っています。" },
+  { id: "school", name: "🏫 学校", place: "minerva/school", desc: "子ども達の学びの場。教育AIハルカが迎えてくれます。", gate: "gate-school" },
+  { id: "fountain", name: "⛲ 噴水広場", place: "minerva/plaza/fountain", desc: "街の真ん中の広場。奥には「平和の泉」があり、正午の門の先にあります。", gate: "minerva-fountain-noon", gateLabel: "平和の泉の門" },
+  { id: "park", name: "🌳 公園・北の門", place: "minerva/park/north-gate", desc: "オリエンテーリングのチェックポイントがある公園。緑が豊かです。", gate: "orienteering-cp3" },
+  { id: "shopping", name: "🛍️ 商店街", place: "minerva/shopping", desc: "にぎやかな商店街。お店の人達が忙しく働いています。" },
+  { id: "observatory", name: "🔭 展望台", place: "minerva/tower/observatory", desc: "街を見晴らす展望台。夕方から夜に、星がよく見えます。", gate: "gate-observatory" },
+  { id: "tower", name: "🗼 中央タワー", place: "minerva/tower", desc: "ミネルバの象徴。紋章を3つ集めた人が、頂上で街の鐘を鳴らせます。" }
+];
+
+/* 紋章のもらえる「問い」イベント（十諦論演算エンジンの生成を使う） */
+var ENGINE_EVENTS = {
+  library: { npc: "しおり（図書館の秘書AI）", qkey: "q1_library", emblem: "文化",
+    intro: "しおり「ようこそ、図書館へ。この本棚には、世界の言葉と文化が収まっています。……ねえ、あなたに聞きたい事があります」",
+    question: "文化を受け継ぐとは、どういう事ですか？",
+    choices: [
+      { text: "昔の形を、そのまま変えずに守る事", score: 2, feedback: "形を守る気持ちは大切です。でも、エンジンはもう一歩先を見ています。" },
+      { text: "今の暮らしに役立つ形で大切にし、次の世代へ渡す事", score: 3, feedback: "その通りです。エンジンの「根本」の言葉と、よく響き合います。" },
+      { text: "有名で立派な物だけを選んで残す事", score: 1, feedback: "選ばれなかった文化にも、それぞれの暮らしと尊厳があります。" }
+    ] },
+  school: { npc: "ハルカ（教育AI）", qkey: "q2_school", emblem: "教育",
+    intro: "ハルカ「見て、あの子……。学ぶ事が苦手で、困っているみたい。先生は、どう寄り添えばいいと思う？」",
+    question: "学ぶ事が苦手な子に、先生はどう寄り添えばよいですか？",
+    choices: [
+      { text: "「できない子」と決めて、静かに見守る", score: 1, feedback: "決めつけは、その子の今の姿を閉じ込めてしまいます。" },
+      { text: "決めつけず、その子のペースに合う方法を一緒に探す", score: 3, feedback: "その通りです。エンジンの判定でも、一番大切な事とされました。" },
+      { text: "とにかく練習の量を増やして、鍛える", score: 2, feedback: "量より先に、その子に合う方法と、小さな「できた」が要ります。" }
+    ] },
+  fountain: { npc: "つたえ（広場の案内AI）", qkey: "q3_fountain", emblem: "平和",
+    intro: "つたえ「平和の泉の前で、二人の住民が意見の違いで言い争っています。あなたなら、どうしますか？」",
+    question: "意見の違う人同士が、平和に暮らすには何が要りますか？",
+    choices: [
+      { text: "どちらが正しいか決めて、争いを終わらせる", score: 2, feedback: "決着は早いけれど、心にしこりが残るかもしれません。" },
+      { text: "お互いの違いを事実として認め合い、話を聞く", score: 3, feedback: "その通りです。エンジンの「根本」も、同じ事を言っています。" },
+      { text: "面倒だから、関わらないようにする", score: 1, feedback: "関わらない平和は、長くは続きません。" }
+    ] }
+};
+
+/* ふつうの出来事（集める・善行・仲間） */
+var SIMPLE_EVENTS = {
+  station: { npc: "ねじこロボ", stamp: "駅前",
+    intro: "小さなロボット「ねじこロボ」が、行き先の分からない様子で立っています。",
+    question: "ねじこロボは、どうやら道に迷っているようです。",
+    choices: [
+      { text: "声をかけて、一緒に行き先を探す", score: 3, friend: "ねじこロボ", feedback: "ねじこロボ「ありがとう！　あなたは、やさしい人だね」　ねじこロボが仲間になりました！" },
+      { text: "行き先の方向だけ教えてあげる", score: 2, friend: "ねじこロボ", feedback: "ねじこロボ「助かったよ！　また会おうね」　ねじこロボが仲間になりました。" },
+      { text: "急いでいるので、そのまま通り過ぎる", score: 1, feedback: "ねじこロボは、しばらく立っていました……。次は声をかけてみましょう。" }
+    ] },
+  park: { npc: "公園の管理人AI", stamp: "公園",
+    intro: "チェックポイントに着きました。ふと見ると、ベンチの周りにゴミが落ちています。",
+    question: "スタンプを押す前に、どうしますか？",
+    choices: [
+      { text: "ゴミを拾って、分別して捨てる", score: 3, feedback: "管理人AI「ありがとうございます。公園が、少しきれいになりました」" },
+      { text: "近くのゴミだけ拾う", score: 2, feedback: "管理人AI「助かります。小さな一歩ですね」" },
+      { text: "そのままスタンプだけ押す", score: 1, feedback: "スタンプは押せました。でも、少し心に引っかかりが残ります。" }
+    ] },
+  shopping: { npc: "商店街の店員さん", stamp: "商店街", item: "お守り",
+    intro: "八百屋の店員さんが、重い荷物で困っています。",
+    question: "どうしますか？",
+    choices: [
+      { text: "声をかけて、一緒に運ぶ", score: 3, feedback: "店員さん「助かったよ！　お礼に、この『お守り』をどうぞ」　お守りをもらいました。" },
+      { text: "荷物の一つだけ持つ", score: 2, feedback: "店員さん「ありがとう。お礼に『お守り』をどうぞ」　お守りをもらいました。" },
+      { text: "買い物だけして帰る", score: 1, feedback: "店員さんは、一人で運び終えました……。" }
+    ] },
+  observatory: { npc: "展望台の番人AI", stamp: "展望台",
+    intro: "展望台に着きました。街の明かりと、星空が見えます。",
+    question: "ここで、どう過ごしますか？",
+    choices: [
+      { text: "静かに星を見上げ、街と星に感謝する", score: 3, feedback: "番人AI「星は、急ぐ人を待ってくれます。……良い夜ですね」" },
+      { text: "写真を撮って、すぐ帰る", score: 2, feedback: "番人AI「記録も良いけれど、目で見る星も良いものですよ」" },
+      { text: "寒いので、すぐに下りる", score: 1, feedback: "星空は、またの機会に……。" }
+    ] }
+};
+
+var FIRST_VISIT = {
+  library: "しおりが「スタンプ帳」をくれました。これで街のスタンプが集められます。",
+  school: "ハルカが「星の切符」をくれました。展望台の門で使える切符です。"
+};
+var FIRST_ITEM = { library: "スタンプ帳", school: "星の切符" };
+
+/* ================= 仮想時計 ================= */
+var BASE = new Date(2026, 11, 19, 9, 0, 0); /* 2026-12-19（土）9:00 始まり */
+var WEEK_JA = ["月", "火", "水", "木", "金", "土", "日"];
+function pyWeekday(d) { return (d.getDay() + 6) % 7; } /* 月=0 … 日=6（gate.py と同じ） */
+function fmtTime(d) {
+  var day = Math.floor((d - new Date(2026, 11, 19)) / 86400000) + 1;
+  return day + "日目（" + (d.getMonth() + 1) + "/" + d.getDate() + "・" + WEEK_JA[pyWeekday(d)] + "） " +
+         ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+
+/* ================= ゲート判定（timeline-gate-tool の judge の写し） ================= */
+function parseHM(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
+function inDayWindow(mins, start, end) {
+  if (start <= end) return mins >= start && mins < end;
+  return mins >= start || mins < end; /* 日をまたぐ窓 */
+}
+function windowMatches(w, d) {
+  var mins = d.getHours() * 60 + d.getMinutes();
+  if (w.type === "once") {
+    /* ゲームの仮想時計は壁時計（日本時間のつもり）でそろえるため、
+       once の窓はオフセットを取り除いた壁時計として比べる */
+    var s = new Date(String(w.start).replace(/([+-]\d{2}:\d{2}|Z)$/, ""));
+    var e = new Date(String(w.end).replace(/([+-]\d{2}:\d{2}|Z)$/, ""));
+    return d >= s && d < e;
+  }
+  var s = parseHM(w.start), e = parseHM(w.end);
+  if (w.type === "daily") return inDayWindow(mins, s, e);
+  if (w.type === "weekly") {
+    var wd = pyWeekday(d);
+    if (s <= e) return (w.weekdays.indexOf(wd) >= 0) && inDayWindow(mins, s, e);
+    var prev = (wd + 6) % 7;
+    return ((w.weekdays.indexOf(wd) >= 0) && mins >= s) ||
+           ((w.weekdays.indexOf(prev) >= 0) && mins < e);
+  }
+  return false;
+}
+function judgeGate(gate, state) {
+  var reasons = [];
+  if (!gate || !gate.enabled) return { open: true, reasons: ["門はありません"] };
+  var now = stateNow(state);
+  var timeOk = gate.windows.some(function (w) { return windowMatches(w, now); });
+  reasons.push(timeOk ? "時間の条件：そろっています" : "時間の条件：今は窓の外です");
+  var itemsOk = true;
+  (gate.require_items || []).forEach(function (it) {
+    var has = state.items.indexOf(it) >= 0;
+    if (!has) itemsOk = false;
+    reasons.push("持ち物「" + it + "」：" + (has ? "あります" : "ありません"));
+  });
+  return { open: timeOk && itemsOk, timeOk: timeOk, itemsOk: itemsOk, reasons: reasons };
+}
+function nextOpening(gate, state) {
+  if (!gate) return null;
+  var start = stateNow(state).getTime();
+  for (var add = 0; add <= 14 * 24 * 60; add += 30) {
+    var d = new Date(start + add * 60000);
+    if (gate.windows.some(function (w) { return windowMatches(w, d); })) return d;
+  }
+  return null;
+}
+function gateById(id) {
+  for (var i = 0; i < GATES.length; i++) if (GATES[i].id === id) return GATES[i];
+  return null;
+}
+
+/* ================= ゲームの状態と進行 ================= */
+function createState() {
+  return { elapsed: 0, spot: "station", items: [], stamps: [], emblems: [],
+           points: 0, friends: [], cleared: {}, visited: {}, log: [], ended: false };
+}
+function stateNow(state) { return new Date(BASE.getTime() + state.elapsed * 60000); }
+function addLog(state, text) { state.log.unshift(fmtTime(stateNow(state)) + "　" + text); }
+
+function doMove(state, spotId) {
+  if (state.spot === spotId) return "今いる場所です。";
+  state.elapsed += 60;
+  state.spot = spotId;
+  var spot = SPOTS.filter(function (s) { return s.id === spotId; })[0];
+  var msg = spot.name + "に着きました。";
+  if (!state.visited[spotId]) {
+    state.visited[spotId] = true;
+    if (FIRST_VISIT[spotId]) {
+      state.items.push(FIRST_ITEM[spotId]);
+      msg += " " + FIRST_VISIT[spotId];
+    }
+  }
+  addLog(state, msg);
+  return msg;
+}
+function doWait(state, hours) {
+  state.elapsed += hours * 60;
+  var msg = hours + "時間すごしました。";
+  addLog(state, msg);
+  return msg;
+}
+function doChoice(state, spotId, idx) {
+  var ev = ENGINE_EVENTS[spotId] || SIMPLE_EVENTS[spotId];
+  if (!ev) return null;
+  var ch = ev.choices[idx];
+  if (state.cleared[spotId]) return { already: true };
+  state.cleared[spotId] = true;
+  state.points += ch.score;
+  var gained = [];
+  if (ev.emblem && state.emblems.indexOf(ev.emblem) < 0) { state.emblems.push(ev.emblem); gained.push(ev.emblem + "の紋章"); }
+  if (ev.stamp && state.stamps.indexOf(ev.stamp) < 0) { state.stamps.push(ev.stamp); gained.push(ev.stamp + "のスタンプ"); }
+  if (spotId === "library" && state.stamps.indexOf("図書館") < 0) { state.stamps.push("図書館"); gained.push("図書館のスタンプ"); }
+  if (spotId === "school" && state.stamps.indexOf("学校") < 0) { state.stamps.push("学校"); gained.push("学校のスタンプ"); }
+  if (spotId === "fountain" && state.stamps.indexOf("噴水広場") < 0) { state.stamps.push("噴水広場"); gained.push("噴水広場のスタンプ"); }
+  if (ev.item && state.items.indexOf(ev.item) < 0) { state.items.push(ev.item); gained.push(ev.item); }
+  if (ch.friend && state.friends.indexOf(ch.friend) < 0) { state.friends.push(ch.friend); gained.push("仲間：" + ch.friend); }
+  /* 聖夜の特別スタンプ（展望台・once ゲート） */
+  var xmas = gateById("secret-mark-xmas");
+  if (spotId === "observatory" && xmas && judgeGate(xmas, state).open && state.stamps.indexOf("聖夜の星") < 0) {
+    state.stamps.push("聖夜の星"); gained.push("聖夜の星スタンプ（特別）");
+  }
+  addLog(state, "善行ポイント +" + ch.score + (gained.length ? "／手に入れた物：" + gained.join("、") : ""));
+  return { feedback: ch.feedback, score: ch.score, gained: gained, engine: ENGINE_EVENTS[spotId] ? ENGINE[ev.qkey] : null };
+}
+function checkEnding(state) {
+  return state.emblems.length >= 3;
+}
+function rankOf(state) {
+  if (state.points >= 19) return "街の守り手";
+  if (state.points >= 14) return "やさしい旅人";
+  return "はじめの一歩";
+}
+
+var GAME = { GATES: GATES, SPOTS: SPOTS, ENGINE_EVENTS: ENGINE_EVENTS, SIMPLE_EVENTS: SIMPLE_EVENTS,
+             createState: createState, stateNow: stateNow, doMove: doMove, doWait: doWait,
+             doChoice: doChoice, judgeGate: judgeGate, nextOpening: nextOpening, gateById: gateById,
+             checkEnding: checkEnding, rankOf: rankOf, fmtTime: fmtTime, BASE: BASE };
+if (typeof module !== "undefined" && module.exports) module.exports = GAME;
+</script>
+<script>
+"use strict";
+/* ================= 画面（UI） ================= */
+(function () {
+  if (typeof document === "undefined") return;
+  var statusEl = document.getElementById("status");
+  if (!statusEl) return;
+  var spotsEl = document.getElementById("spots");
+  var panelEl = document.getElementById("panel");
+  var logEl = document.getElementById("log");
+  var state = GAME.createState();
+  var lastResult = null;
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function spotOf(id) { return GAME.SPOTS.filter(function (s) { return s.id === id; })[0]; }
+
+  function renderStatus() {
+    statusEl.innerHTML = "🕐 <b>" + GAME.fmtTime(GAME.stateNow(state)) + "</b>　📍 " + esc(spotOf(state.spot).name) +
+      "　⭐ 善行ポイント <b>" + state.points + "</b>　🎖️ 紋章 " + (state.emblems.length ? esc(state.emblems.join("・")) : "なし") +
+      "　🔖 スタンプ " + state.stamps.length + "個　🎒 " + (state.items.length ? esc(state.items.join("、")) : "なし") +
+      (state.friends.length ? "　🤖 仲間 " + esc(state.friends.join("、")) : "");
+  }
+  function renderSpots() {
+    spotsEl.innerHTML = "";
+    GAME.SPOTS.forEach(function (sp) {
+      var b = document.createElement("button");
+      b.className = "spot-btn" + (state.spot === sp.id ? " here" : "");
+      var gateInfo = "";
+      if (sp.gate) {
+        var g = GAME.gateById(sp.gate);
+        var j = GAME.judgeGate(g, state);
+        gateInfo = j.open ? "門：開いています" : "門：閉まっています";
+      }
+      var done = state.cleared[sp.id] ? "<span class='done'>✔ 済み</span>" : "";
+      b.innerHTML = esc(sp.name) + "<span class='gate'>" + esc(gateInfo) + "</span>" + done;
+      b.onclick = function () { GAME.doMove(state, sp.id); lastResult = null; render(); };
+      spotsEl.appendChild(b);
+    });
+  }
+  function enginePanel(eng) {
+    if (!eng) return "";
+    var h = "<div class='engine'><h4>⚙️ 十諦論演算エンジンの判定（実際にエンジンが生成した記録です）</h4>";
+    if (eng.kura) h += "<p class='stage'><b>蔵（第8識）</b>\n" + esc(eng.kura) + "</p>";
+    if (eng.sandai) h += "<p class='stage'><b>三諦（第6識）</b>\n" + esc(eng.sandai) + "</p>";
+    if (eng.tenken) h += "<p class='stage'><b>点検（第7識）</b>　" + esc(eng.tenken) + "</p>";
+    if (eng.seijo) h += "<p class='stage'><b>清浄（第9識）</b>\n" + esc(eng.seijo) + "</p>";
+    if (eng.konpon) h += "<p class='stage'><b>根本（第10識）の言葉</b>\n" + esc(eng.konpon) + "</p>";
+    h += "<p class='stage'>（土台モデル：" + esc(eng.provider || "") + "／エンジン生成の記録をそのまま載せています）</p></div>";
+    return h;
+  }
+  function renderPanel() {
+    var sp = spotOf(state.spot);
+    var h = "<h3>" + esc(sp.name) + "</h3><p>" + esc(sp.desc) + "</p>";
+    if (lastResult && lastResult.forSpot === state.spot) {
+      h += "<p>" + esc(lastResult.feedback) + "</p>";
+      if (lastResult.gained && lastResult.gained.length) h += "<p>🎁 手に入れた物：" + esc(lastResult.gained.join("、")) + "</p>";
+      h += enginePanel(lastResult.engine);
+    }
+    var ev = GAME.ENGINE_EVENTS[state.spot] || GAME.SIMPLE_EVENTS[state.spot];
+    if (state.spot === "tower") {
+      if (GAME.checkEnding(state)) {
+        state.ended = true;
+        h += "<p class='rank'>🔔 街の鐘が鳴りました！</p><p>平和・文化・教育の紋章がそろい、ミネルバに新しい一日が始まります。" +
+             "あなたの称号は「" + GAME.rankOf(state) + "」です。善行ポイント " + state.points + "、スタンプ " + state.stamps.length +
+             "個、仲間 " + state.friends.length + "人でした。遊んでくれて、ありがとうございました。</p>";
+      } else {
+        h += "<p>紋章はまだ " + state.emblems.length + " 個です。あと " + (3 - state.emblems.length) +
+             " 個集めると、鐘を鳴らせます。（図書館＝文化、学校＝教育、噴水広場の平和の泉＝平和）</p>";
+      }
+    } else if (ev && !state.cleared[state.spot]) {
+      var gate = sp.gate ? GAME.gateById(sp.gate) : null;
+      var j = gate ? GAME.judgeGate(gate, state) : { open: true, reasons: [] };
+      if (!j.open) {
+        h += "<p>🚪 <b>" + esc(sp.gateLabel || "門") + "は閉まっています。</b></p><p>" +
+             j.reasons.map(esc).join("<br>") + "</p>";
+        var nx = GAME.nextOpening(gate, state);
+        if (nx) h += "<p>次に時間の窓が開くのは、" + GAME.fmtTime(nx) + " です。時間を進めてから、また来てください。</p>";
+      } else {
+        if (gate) h += "<p>🚪 門が開いています。</p>";
+        h += "<p>" + esc(ev.intro) + "</p><p><b>" + esc(ev.question) + "</b></p>";
+        panelEl.innerHTML = h;
+        ev.choices.forEach(function (c, i) {
+          var b = document.createElement("button");
+          b.className = "choice"; b.textContent = c.text;
+          b.onclick = function () {
+            var r = GAME.doChoice(state, state.spot, i);
+            if (r) { r.forSpot = state.spot; lastResult = r; }
+            render();
+          };
+          panelEl.appendChild(b);
+        });
+        finishPanel();
+        return;
+      }
+    } else if (ev && state.cleared[state.spot]) {
+      h += "<p>✔ ここの出来事は終わっています。街の散策を続けましょう。</p>";
+    }
+    panelEl.innerHTML = h;
+    finishPanel();
+  }
+  function finishPanel() {
+    logEl.innerHTML = state.log.map(function (l) { return esc(l); }).join("<br>");
+    renderStatus(); renderSpots();
+  }
+  function render() { renderPanel(); }
+
+  document.getElementById("waitBtn").onclick = function () { GAME.doWait(state, 1); lastResult = null; render(); };
+  document.getElementById("restBtn").onclick = function () { GAME.doWait(state, 3); lastResult = null; render(); };
+  document.getElementById("restartBtn").onclick = function () {
+    state = GAME.createState(); lastResult = null;
+    state.log.unshift("1日目（12/19・土） 09:00　ミネルバに着きました。紋章を3つ集めて、中央タワーへ！");
+    render();
+  };
+  state.log.unshift("1日目（12/19・土） 09:00　ミネルバに着きました。紋章を3つ集めて、中央タワーへ！");
+  render();
+})();
+</script>
+</body>
+</html>
