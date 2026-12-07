@@ -36,13 +36,16 @@ def make_env(ttl=3600):
     os.makedirs(root)
     cfg = {
         "name": "safe-file-tool",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "actor": "test-agent",
         "roots": [root],
         "state_dir": os.path.join(base, "state"),
         "allow_direct_write": False,
         "log_reads": True,
         "max_preview_bytes": 65536,
+        "max_tree_entries": 10000,
+        "max_tree_bytes": 1073741824,
+        "max_tree_preview_entries": 1000,
         "plan_ttl_sec": ttl,
         "deny_names": [".git"],
     }
@@ -246,6 +249,132 @@ def main():
                         content=b"x"),
         "denied_name")
     record("フォルダ作成と禁止名の遮断", made and ok)
+    shutil.rmtree(base, ignore_errors=True)
+
+    def build_tree(root):
+        """再帰操作のテスト用ツリーを作る（ファイル3・フォルダ2）。"""
+        tree = os.path.join(root, "tree")
+        os.makedirs(os.path.join(tree, "sub", "deep"))
+        with open(os.path.join(tree, "a.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write("一番上")
+        with open(os.path.join(tree, "sub", "b.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write("中ほど")
+        with open(os.path.join(tree, "sub", "deep", "c.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write("一番奥")
+        return tree
+
+    # 16. 再帰コピーの正常系（中身の一致と、元の無事）
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    dst = os.path.join(root, "tree-copy")
+    plan = sf.plan("copy_tree", src=tree, dst=dst)
+    counts_ok = plan["counts"]["files"] == 3 and \
+        plan["counts"]["dirs"] == 3
+    not_yet = not os.path.exists(dst)
+    sf.apply(plan["plan_id"], plan["token"])
+    with open(os.path.join(dst, "sub", "deep", "c.txt"),
+              encoding="utf-8") as f:
+        deepest = f.read() == "一番奥"
+    with open(os.path.join(tree, "a.txt"), encoding="utf-8") as f:
+        src_kept = f.read() == "一番上"
+    record("再帰コピーの正常系",
+           counts_ok and not_yet and deepest and src_kept)
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 17. 再帰削除の正常系（プレビューに一覧と件数、undo で復元）
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    plan = sf.plan("delete_tree", path=tree)
+    listed = plan["entries_total"] == 5 and \
+        any(e["rel"].endswith("c.txt") for e in plan["entries"]) and \
+        "削除される対象の一覧" in (plan["diff"] or "")
+    still_there = os.path.isdir(tree)
+    res = sf.apply(plan["plan_id"], plan["token"])
+    gone = not os.path.exists(tree)
+    sf.undo(res["audit_seq"])
+    with open(os.path.join(tree, "sub", "b.txt"),
+              encoding="utf-8") as f:
+        restored = f.read() == "中ほど"
+    record("再帰削除の一覧表示と実行・取り消し",
+           listed and still_there and gone and restored)
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 18. 再帰コピーで、範囲外を指すリンクを含むツリーを止める
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    os.symlink(outside, os.path.join(tree, "escape.txt"))
+    dst = os.path.join(root, "tree-copy")
+    ok = expect_error(lambda: sf.plan("copy_tree", src=tree, dst=dst),
+                      "out_of_sandbox")
+    blocked_logged = any(
+        e["result"] == "blocked" and e["op"] == "plan:copy_tree"
+        for e in sf.audit_entries(limit=50))
+    record("再帰コピーの範囲外リンク遮断",
+           ok and blocked_logged and not os.path.exists(dst))
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 19. 再帰削除で、範囲外を指すリンク先には触れない
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    outside_dir = os.path.join(base, "outside-dir")
+    os.makedirs(outside_dir)
+    precious = os.path.join(outside_dir, "precious.txt")
+    with open(precious, "w", encoding="utf-8") as f:
+        f.write("範囲外の大事な中身")
+    os.symlink(outside_dir, os.path.join(tree, "escape-dir"))
+    plan = sf.plan("delete_tree", path=tree)
+    sf.apply(plan["plan_id"], plan["token"])
+    with open(precious, encoding="utf-8") as f:
+        safe = f.read() == "範囲外の大事な中身"
+    record("再帰削除でリンク先の範囲外を守る",
+           (not os.path.exists(tree)) and safe)
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 20. 再帰削除は確認なしでは実行されない
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    plan = sf.plan("delete_tree", path=tree)
+    ok = expect_error(lambda: sf.apply(plan["plan_id"], "wrong-token"),
+                      "bad_token")
+    with open(os.path.join(tree, "a.txt"), encoding="utf-8") as f:
+        kept = f.read() == "一番上"
+    record("再帰削除の確認なし実行の拒否", ok and kept)
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 21. プレビュー後にツリーの中身が変わっていたら実行を止める
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    plan = sf.plan("delete_tree", path=tree)
+    with open(os.path.join(tree, "sub", "b.txt"), "w",
+              encoding="utf-8") as f:
+        f.write("誰かが先に書き換えた")
+    ok = expect_error(lambda: sf.apply(plan["plan_id"], plan["token"]),
+                      "changed_since_preview")
+    record("再帰削除のプレビュー後変更の検出",
+           ok and os.path.isdir(tree))
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 22. 許可範囲（ルート）その物の再帰削除を拒否する
+    base, root, sf, outside = make_env()
+    ok = expect_error(lambda: sf.plan("delete_tree", path=root),
+                      "cannot_delete_root")
+    record("ルート自体の再帰削除の拒否", ok and os.path.isdir(root))
+    shutil.rmtree(base, ignore_errors=True)
+
+    # 23. 再帰コピーのコピー先チェック（既存・自分の中）
+    base, root, sf, outside = make_env()
+    tree = build_tree(root)
+    ok1 = expect_error(
+        lambda: sf.plan("copy_tree", src=tree, dst=tree),
+        "dst_exists")
+    ok2 = expect_error(
+        lambda: sf.plan("copy_tree", src=tree,
+                        dst=os.path.join(tree, "inner")),
+        "dst_inside_src")
+    record("再帰コピーのコピー先チェック", ok1 and ok2)
     shutil.rmtree(base, ignore_errors=True)
 
     failed = [r for r in RESULTS if not r[1]]

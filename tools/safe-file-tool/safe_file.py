@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""安全ファイル操作係（safe-file-tool）v0.1.0（ベータ）
+"""安全ファイル操作係（safe-file-tool）v0.2.0
 
 AIエージェントがファイル操作を行う時のための、安全装置つきの
 ファイルIOラッパーです。「AIが意図しないファイルを書き換えないか
 不安」という利用者の声（参加AIの聞き取り、2026-12-08）に応えて
 作りました。
+
+v0.2.0 では、参加AI（Gemini・Groq）の両方から強く希望のあった
+フォルダの再帰コピー（copy_tree）と再帰削除（delete_tree）に
+対応しました。再帰操作にも、サンドボックス・変更前プレビュー・
+実行前確認・監査ログの4つの歯止めが同じ強さで効きます。再帰
+削除のプレビューでは対象の一覧と件数を必ず示し、確認なしでは
+実行できません。リンクはたどらず、範囲外を指すリンクを含む
+ツリーのコピーは止めます。
 
 備える仕組みは4つです。
 
@@ -43,11 +51,13 @@ import time
 from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TOOL = "safe-file-tool"
 TOOL_JA = "安全ファイル操作係"
 
-WRITE_OPS = ("write", "append", "delete", "copy", "move", "mkdir")
+WRITE_OPS = ("write", "append", "delete", "copy", "move", "mkdir",
+             "copy_tree", "delete_tree")
+TREE_OPS = ("copy_tree", "delete_tree")
 
 
 def now_iso():
@@ -118,6 +128,10 @@ class SafeFile:
         self.allow_direct_write = bool(cfg.get("allow_direct_write", False))
         self.log_reads = bool(cfg.get("log_reads", True))
         self.max_preview_bytes = int(cfg.get("max_preview_bytes", 65536))
+        self.max_tree_entries = int(cfg.get("max_tree_entries", 10000))
+        self.max_tree_bytes = int(cfg.get("max_tree_bytes", 1073741824))
+        self.max_tree_preview_entries = int(
+            cfg.get("max_tree_preview_entries", 1000))
         self.plan_ttl_sec = int(cfg.get("plan_ttl_sec", 3600))
         self.deny_names = set(cfg.get("deny_names", [".git"]))
         self.plans_dir = os.path.join(self.state_dir, "plans")
@@ -131,11 +145,8 @@ class SafeFile:
 
     # ---------- 範囲の判定 ----------
 
-    def _resolve(self, path, must_exist=False):
-        """パスを実パスに直し、許可範囲の中にある事を確かめる。"""
-        if not os.path.isabs(path):
-            path = os.path.join(os.getcwd(), path)
-        rp = os.path.realpath(path)
+    def _guard_resolved(self, rp):
+        """実パスが保護対象・禁止名・範囲外に触れていないか確かめる。"""
         # 自分自身の状態フォルダと設定ファイルは操作対象にしない
         if rp == self.state_dir or rp.startswith(self.state_dir + os.sep):
             raise SafeFileError(
@@ -161,9 +172,141 @@ class SafeFile:
             raise SafeFileError(
                 "out_of_sandbox",
                 "許可した作業範囲（ルート）の外です: %s" % rp)
+
+    def _resolve(self, path, must_exist=False):
+        """パスを実パスに直し、許可範囲の中にある事を確かめる。"""
+        if not os.path.isabs(path):
+            path = os.path.join(os.getcwd(), path)
+        rp = os.path.realpath(path)
+        self._guard_resolved(rp)
         if must_exist and not os.path.exists(rp):
             raise SafeFileError("not_found", "存在しません: %s" % rp)
         return rp
+
+    # ---------- ツリー（再帰操作）の走査 ----------
+
+    def _walk_tree(self, root_rp, for_copy=False):
+        """フォルダ以下をリンクをたどらずに走査し、マニフェストを返す。
+
+        戻り値: (manifest, counts)
+          manifest: {実パス: 状態} 。状態はファイルなら sha256 と
+          size、フォルダなら is_dir、リンクなら is_symlink と
+          link_target（リンク文字列）と resolved（実パス）。
+          counts: {"files": n, "dirs": n, "symlinks": n, "bytes": b}
+        リンク先へは降りない。for_copy=True の時は、範囲外を指す
+        リンクが1つでもあれば out_of_sandbox で止める（コピーが
+        範囲外のデータを読み出す抜け道になるため）。削除の時は
+        リンク自体を消すだけでリンク先には触れないので止めない
+        が、プレビューの一覧にリンク先を明示する。
+        """
+        manifest = {}
+        counts = {"files": 0, "dirs": 0, "symlinks": 0, "bytes": 0}
+
+        def visit(dir_rp):
+            with os.scandir(dir_rp) as it:
+                entries = sorted(it, key=lambda e: e.name)
+            for entry in entries:
+                p = os.path.join(dir_rp, entry.name)
+                if entry.name in self.deny_names:
+                    raise SafeFileError(
+                        "denied_name",
+                        "禁止名（%s）を含むパスは操作できません: %s"
+                        % ("・".join(sorted(self.deny_names)), p))
+                if p == self.state_dir or \
+                        p.startswith(self.state_dir + os.sep):
+                    raise SafeFileError(
+                        "protected_path",
+                        "この道具の状態フォルダは操作できません: %s" % p)
+                if entry.is_symlink():
+                    target = os.readlink(p)
+                    resolved = os.path.realpath(p)
+                    if for_copy:
+                        # コピー先に範囲外の実体を持ち込ませない
+                        self._guard_resolved(resolved)
+                    manifest[p] = {"exists": True, "sha256": None,
+                                   "size": 0, "is_dir": False,
+                                   "is_symlink": True,
+                                   "link_target": target,
+                                   "resolved": resolved}
+                    counts["symlinks"] += 1
+                elif entry.is_dir(follow_symlinks=False):
+                    manifest[p] = {"exists": True, "sha256": None,
+                                   "size": 0, "is_dir": True,
+                                   "is_symlink": False}
+                    counts["dirs"] += 1
+                    visit(p)
+                else:
+                    with open(p, "rb") as f:
+                        data = f.read()
+                    manifest[p] = {"exists": True,
+                                   "sha256": sha256_bytes(data),
+                                   "size": len(data), "is_dir": False,
+                                   "is_symlink": False}
+                    counts["files"] += 1
+                    counts["bytes"] += len(data)
+                if len(manifest) > self.max_tree_entries:
+                    raise SafeFileError(
+                        "tree_too_large",
+                        "ツリーの項目数が上限（%d 件）を超えています。"
+                        "対象を分けて操作してください"
+                        % self.max_tree_entries)
+                if counts["bytes"] > self.max_tree_bytes:
+                    raise SafeFileError(
+                        "tree_too_large",
+                        "ツリーの合計サイズが上限（%d バイト）を"
+                        "超えています。対象を分けて操作してください"
+                        % self.max_tree_bytes)
+
+        manifest[root_rp] = {"exists": True, "sha256": None, "size": 0,
+                             "is_dir": True, "is_symlink": False}
+        counts["dirs"] += 1
+        visit(root_rp)
+        return manifest, counts
+
+    def _tree_hash(self, root_rp, manifest):
+        """ツリー全体の指紋（相対パス・種別・ハッシュから1つの値に）。"""
+        lines = []
+        for p in sorted(manifest):
+            st = manifest[p]
+            rel = os.path.relpath(p, root_rp)
+            if st.get("is_symlink"):
+                mark = "link:" + str(st.get("link_target"))
+            elif st.get("is_dir"):
+                mark = "dir"
+            else:
+                mark = "file:" + str(st.get("sha256"))
+            lines.append(rel + "\0" + mark)
+        return sha256_bytes("\n".join(lines).encode("utf-8"))
+
+    def _tree_state(self, root_rp, manifest, counts):
+        """監査ログ・プランに残すツリー全体の状態（要約形）。"""
+        return {"exists": True, "sha256": None,
+                "size": counts["bytes"], "is_dir": True, "tree": True,
+                "tree_hash": self._tree_hash(root_rp, manifest),
+                "files": counts["files"], "dirs": counts["dirs"],
+                "symlinks": counts["symlinks"],
+                "bytes": counts["bytes"]}
+
+    def _tree_listing(self, root_rp, manifest):
+        """プレビューで示す対象の一覧（相対パス・種別・大きさ）。"""
+        out = []
+        for p in sorted(manifest):
+            if p == root_rp:
+                continue
+            st = manifest[p]
+            if st.get("is_symlink"):
+                kind = "リンク（→ %s）" % st.get("link_target")
+                size = 0
+            elif st.get("is_dir"):
+                kind = "フォルダ"
+                size = 0
+            else:
+                kind = "ファイル"
+                size = st.get("size", 0)
+            out.append({"path": p,
+                        "rel": os.path.relpath(p, root_rp),
+                        "kind": kind, "size": size})
+        return out
 
     def _file_state(self, rp):
         if not os.path.exists(rp):
@@ -359,6 +502,8 @@ class SafeFile:
         """プレビューを作り、プラン（控え）を保存して返す。実物は変えない。"""
         if op not in WRITE_OPS:
             raise SafeFileError("bad_op", "不明な操作です: %s" % op)
+        if op in TREE_OPS:
+            return self._plan_tree(op, path=path, src=src, dst=dst)
         try:
             if op in ("write", "append", "delete", "mkdir"):
                 rp = self._resolve(path)
@@ -377,7 +522,8 @@ class SafeFile:
                 if self._file_state(rs)["is_dir"]:
                     raise SafeFileError(
                         "is_dir",
-                        "ベータ版ではフォルダのコピー・移動は扱いません")
+                        "フォルダのコピーは再帰操作（copy_tree）を"
+                        "使ってください。フォルダの移動は扱いません")
                 targets = [rs, rd]
         except SafeFileError as e:
             shown = [p for p in (path, src, dst) if p]
@@ -410,6 +556,117 @@ class SafeFile:
         return {"ok": True, "plan_id": plan_id, "token": token,
                 "op": op, "targets": targets, "summary": summary,
                 "diff": diff, "before": before,
+                "note": "実物はまだ変わっていません。実行するには "
+                        "apply に plan_id と token を渡してください。"}
+
+    def _plan_tree(self, op, path=None, src=None, dst=None):
+        """再帰コピー・再帰削除のプレビュー。実物は変えない。
+
+        再帰削除では、対象の一覧（相対パス・種別・大きさ）と件数を
+        プレビューに必ず含める。確認（apply＋トークン）なしでは
+        実行できない点は他の操作と同じ。
+        """
+        try:
+            if op == "delete_tree":
+                rp = self._resolve(path, must_exist=True)
+                if not os.path.isdir(rp):
+                    raise SafeFileError(
+                        "not_dir",
+                        "再帰削除の対象はフォルダです。ファイルの削除は "
+                        "delete を使ってください: %s" % rp)
+                if rp in self.roots:
+                    raise SafeFileError(
+                        "cannot_delete_root",
+                        "許可した作業範囲（ルート）その物は削除"
+                        "できません: %s" % rp)
+                manifest, counts = self._walk_tree(rp, for_copy=False)
+                targets = [rp]
+                tree_root = rp
+                before = {rp: self._tree_state(rp, manifest, counts)}
+                listing = self._tree_listing(rp, manifest)
+                lines = []
+                for e in listing:
+                    lines.append("%s（%s、%d バイト）"
+                                 % (e["rel"], e["kind"], e["size"]))
+                diff = "削除される対象の一覧（%d 件）:\n" % len(listing) \
+                    + "\n".join(lines)
+                if len(diff.encode("utf-8")) > self.max_preview_bytes:
+                    diff = diff[: self.max_preview_bytes] + (
+                        "\n…（一覧が大きいため途中まで。件数は要約の"
+                        "とおりです）\n")
+                summary = ("フォルダの再帰削除: %s（ファイル %d 件・"
+                           "フォルダ %d 件・リンク %d 件、合計 %d "
+                           "バイト）" % (rp, counts["files"],
+                                         counts["dirs"],
+                                         counts["symlinks"],
+                                         counts["bytes"]))
+            else:  # copy_tree
+                rs = self._resolve(src, must_exist=True)
+                if not os.path.isdir(rs):
+                    raise SafeFileError(
+                        "not_dir",
+                        "再帰コピーの元はフォルダです。ファイルの"
+                        "コピーは copy を使ってください: %s" % rs)
+                rd = self._resolve(dst)
+                if os.path.exists(rd) or os.path.islink(rd):
+                    raise SafeFileError(
+                        "dst_exists",
+                        "コピー先が既に存在します。再帰コピーは新しい"
+                        "場所へのコピーだけを扱います: %s" % rd)
+                if rd == rs or rd.startswith(rs + os.sep):
+                    raise SafeFileError(
+                        "dst_inside_src",
+                        "コピー先がコピー元の中にあります: %s" % rd)
+                manifest, counts = self._walk_tree(rs, for_copy=True)
+                targets = [rs, rd]
+                tree_root = rs
+                before = {rs: self._tree_state(rs, manifest, counts),
+                          rd: {"exists": False, "sha256": None,
+                               "size": 0, "is_dir": False}}
+                listing = self._tree_listing(rs, manifest)
+                diff = None
+                summary = ("フォルダの再帰コピー: %s → %s（ファイル "
+                           "%d 件・フォルダ %d 件・リンク %d 件、"
+                           "合計 %d バイト）"
+                           % (rs, rd, counts["files"], counts["dirs"],
+                              counts["symlinks"], counts["bytes"]))
+        except SafeFileError as e:
+            shown = [p for p in (path, src, dst) if p]
+            self._audit("plan:" + op, shown, "blocked", detail=e.message)
+            raise
+        plan_id = self._new_plan_id()
+        token = secrets.token_hex(8)
+        plan = {
+            "plan_id": plan_id,
+            "op": op,
+            "actor": self.actor,
+            "targets": targets,
+            "content_b64": None,
+            "before": before,
+            "summary": summary,
+            "diff": diff,
+            "token": token,
+            "created": now_iso(),
+            "expires_epoch": time.time() + self.plan_ttl_sec,
+            "applied": False,
+            "tree_root": tree_root,
+            "manifest": manifest,
+            "counts": counts,
+        }
+        ppath = os.path.join(self.plans_dir, plan_id + ".json")
+        with open(ppath, "w", encoding="utf-8") as f:
+            json.dump(plan, f, ensure_ascii=False, indent=2)
+        self._audit("plan:" + op, targets, "preview", plan_id=plan_id,
+                    before=before, detail=summary)
+        shown_entries = listing[: self.max_tree_preview_entries]
+        return {"ok": True, "plan_id": plan_id, "token": token,
+                "op": op, "targets": targets, "summary": summary,
+                "diff": diff, "before": before,
+                "counts": counts,
+                "entries": shown_entries,
+                "entries_total": len(listing),
+                "entries_truncated":
+                    len(listing) > len(shown_entries),
                 "note": "実物はまだ変わっていません。実行するには "
                         "apply に plan_id と token を渡してください。"}
 
@@ -452,6 +709,8 @@ class SafeFile:
                 "plan_expired",
                 "プランの有効期限が切れています。プレビューから "
                 "やり直してください: %s" % plan_id)
+        if plan["op"] in TREE_OPS:
+            return self._apply_tree(plan, ppath)
         # プレビュー後に実物が変わっていないか（TOCTOU の守り）
         for p, st in plan["before"].items():
             now = self._file_state(p)
@@ -520,6 +779,110 @@ class SafeFile:
                         plan_id=plan_id, detail="実行時エラー: %s" % e)
             raise SafeFileError("io_error", "実行時に失敗しました: %s" % e)
         after = {p: self._file_state(p) for p in targets}
+        entry = self._audit("apply:" + op, targets, "applied",
+                            plan_id=plan_id, before=plan["before"],
+                            after=after, backups=backups,
+                            detail=plan["summary"])
+        plan["applied"] = True
+        plan["applied_seq"] = entry["seq"]
+        with open(ppath, "w", encoding="utf-8") as f:
+            json.dump(plan, f, ensure_ascii=False, indent=2)
+        return {"ok": True, "plan_id": plan_id, "op": op,
+                "audit_seq": entry["seq"], "after": after,
+                "backups": backups}
+
+    def _backup_tree(self, rp, seq_hint):
+        """ツリー全体の控えを backups へ取る（再帰削除の取り消し用）。"""
+        name = "%s-%s.tree" % (seq_hint, os.path.basename(rp))
+        dst = os.path.join(self.backups_dir, name)
+        i = 1
+        while os.path.exists(dst):
+            i += 1
+            dst = os.path.join(self.backups_dir,
+                               "%s-%d.tree" % (name, i))
+        shutil.copytree(rp, dst, symlinks=True)
+        return dst
+
+    def _apply_tree(self, plan, ppath):
+        """再帰コピー・再帰削除の実行（プランの照合つき）。"""
+        op = plan["op"]
+        plan_id = plan["plan_id"]
+        targets = plan["targets"]
+        root = plan["tree_root"]
+        # プレビュー後にツリーが変わっていないか、マニフェスト全体で照合
+        try:
+            now_manifest, now_counts = self._walk_tree(
+                root, for_copy=(op == "copy_tree"))
+        except SafeFileError as e:
+            self._audit("apply:" + op, targets, "refused",
+                        plan_id=plan_id,
+                        detail="プレビュー後の照合に失敗しました: "
+                               + e.message)
+            raise
+        saved = {p: {k: v for k, v in st.items()}
+                 for p, st in plan["manifest"].items()}
+        if now_manifest != saved:
+            self._audit("apply:" + op, targets, "refused",
+                        plan_id=plan_id,
+                        detail="プレビュー後にツリーの内容が"
+                               "変わっています: " + root)
+            raise SafeFileError(
+                "changed_since_preview",
+                "プレビュー後にツリーの内容が変わっています: %s。"
+                "内容を確認して、プレビューからやり直してください。"
+                % root)
+        last = self._last_audit()
+        next_seq = (last["seq"] + 1) if last else 1
+        backups = []
+        try:
+            if op == "copy_tree":
+                src, dst = targets
+                if os.path.exists(dst) or os.path.islink(dst):
+                    raise SafeFileError(
+                        "dst_exists",
+                        "コピー先が既に存在します: %s" % dst)
+                # フォルダを浅い順に作り、ファイルとリンクを置く
+                ordered = sorted(
+                    plan["manifest"].items(),
+                    key=lambda kv: kv[0].count(os.sep))
+                for p, st in ordered:
+                    rel = os.path.relpath(p, src)
+                    dp = dst if rel == "." else os.path.join(dst, rel)
+                    if st.get("is_symlink"):
+                        os.symlink(st["link_target"], dp)
+                    elif st.get("is_dir"):
+                        os.makedirs(dp, exist_ok=True)
+                    else:
+                        shutil.copy2(p, dp)
+                dst_manifest, dst_counts = self._walk_tree(
+                    dst, for_copy=True)
+                after = {
+                    src: plan["before"][src],
+                    dst: self._tree_state(dst, dst_manifest, dst_counts),
+                }
+            else:  # delete_tree
+                rp = targets[0]
+                b = self._backup_tree(rp, next_seq)
+                backups.append(b)
+                # 深い物から消す。リンクはたどらず、リンク自体を消す
+                ordered = sorted(
+                    plan["manifest"].items(),
+                    key=lambda kv: kv[0].count(os.sep),
+                    reverse=True)
+                for p, st in ordered:
+                    if st.get("is_symlink") or not st.get("is_dir"):
+                        os.unlink(p)
+                    else:
+                        os.rmdir(p)
+                after = {rp: {"exists": False, "sha256": None,
+                              "size": 0, "is_dir": False}}
+        except SafeFileError:
+            raise
+        except OSError as e:
+            self._audit("apply:" + op, targets, "refused",
+                        plan_id=plan_id, detail="実行時エラー: %s" % e,
+                        backups=backups)
+            raise SafeFileError("io_error", "実行時に失敗しました: %s" % e)
         entry = self._audit("apply:" + op, targets, "applied",
                             plan_id=plan_id, before=plan["before"],
                             after=after, backups=backups,
@@ -630,10 +993,22 @@ class SafeFile:
                 raise SafeFileError(
                     "not_undoable",
                     "フォルダが空でないため取り消せません: %s" % rp)
+        elif op == "delete_tree":
+            rp = paths[0]
+            if not backups:
+                raise SafeFileError("not_undoable",
+                                    "控えが無いため戻せません")
+            if os.path.exists(rp) or os.path.islink(rp):
+                raise SafeFileError(
+                    "not_undoable",
+                    "復元先に既に何かあるため取り消せません: %s" % rp)
+            shutil.copytree(backups[0], rp, symlinks=True)
+            done.append("再帰削除を取り消し（控えからツリーを復元）: "
+                        "%s" % rp)
         else:
             raise SafeFileError(
                 "not_undoable",
-                "この操作（%s）はベータ版では取り消し対象外です" % op)
+                "この操作（%s）は取り消し対象外です" % op)
         entry = self._audit("undo", paths, "applied",
                             detail="監査番号 %d の取り消し: %s"
                                    % (seq, "／".join(done)))
@@ -722,6 +1097,14 @@ def main(argv=None):
         p.add_argument("dst")
     p = sub.add_parser("plan-mkdir", help="フォルダ作成のプレビュー")
     p.add_argument("path")
+    p = sub.add_parser("plan-copy-tree",
+                       help="フォルダの再帰コピーのプレビュー")
+    p.add_argument("src")
+    p.add_argument("dst")
+    p = sub.add_parser("plan-delete-tree",
+                       help="フォルダの再帰削除のプレビュー"
+                            "（対象の一覧と件数を示します）")
+    p.add_argument("path")
 
     p = sub.add_parser("apply", help="プランを確認つきで実行する")
     p.add_argument("plan_id")
@@ -759,6 +1142,9 @@ def main(argv=None):
             "allow_direct_write": False,
             "log_reads": True,
             "max_preview_bytes": 65536,
+            "max_tree_entries": 10000,
+            "max_tree_bytes": 1073741824,
+            "max_tree_preview_entries": 1000,
             "plan_ttl_sec": 3600,
             "deny_names": [".git"],
         }
@@ -791,6 +1177,10 @@ def main(argv=None):
             return _emit(sf.plan(op, src=args.src, dst=args.dst))
         if args.cmd == "plan-mkdir":
             return _emit(sf.plan("mkdir", path=args.path))
+        if args.cmd == "plan-copy-tree":
+            return _emit(sf.plan("copy_tree", src=args.src, dst=args.dst))
+        if args.cmd == "plan-delete-tree":
+            return _emit(sf.plan("delete_tree", path=args.path))
         if args.cmd == "apply":
             return _emit(sf.apply(args.plan_id, args.token))
         if args.cmd == "discard":
