@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""仮キー係（vkey-tool）v0.1.0
+"""仮キー係（vkey-tool）v0.2.0
 
 AIエージェントが使う「仮のAPI連携キー（バーチャルAPI連携キー）」の
 発行・検証・無効化と、仮キーを受けて本物APIへ中継するゲートウェイ。
@@ -12,6 +12,19 @@ AIエージェントが使う「仮のAPI連携キー（バーチャルAPI連携
 - 台帳には仮キーの平文を保存しない（SHA-256ハッシュのみ）。
 - 仮キーはいつでも即時に断ち切れる。ゲートウェイはリクエストの
   たびに台帳を読み直すため、無効化は次の1回から効く。
+
+v0.2.0で追加した保守の自動化（maintain 命令）:
+- 期限の自動リフレッシュ: auto_refresh を付けたキーは、期限が近づくと
+  発行時の有効期間（ttl）だけ期限を自動で延ばす。
+- 自動ローテーション: auto_rotate_days を付けたキーは、期間が来ると
+  後継キーを自動で発行し、旧キーを rotated（無効）にする。後継キーの
+  平文は、引き渡し用フォルダへ権限600のファイルで置く（画面や台帳
+  には出さない）。
+- 期限前アラート: 期限が alert_before_hours（既定24時間）以内に
+  近づいたキーは、Webhook（alert_webhook）へ通知する。同じ期限への
+  通知は1回だけ。
+maintain は定期実行（cron等）で回す前提。1回の実行で、リフレッシュ→
+ローテーション→アラートの順に処理する。
 
 操作はすべてAIエージェントが行う前提。全ての命令は --json で
 機械可読なJSONを返す。成功 {"ok": true, "command": ..., "result": ...}、
@@ -35,7 +48,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LEDGER = os.path.join(HERE, "vkeys.json")
 DEFAULT_USAGE = os.path.join(HERE, "usage.jsonl")
@@ -177,7 +190,9 @@ def public_record(rec):
     return out
 
 
-def issue_key(ledger, holder, providers, models=None, expires_spec=None, max_calls=None):
+def issue_key(ledger, holder, providers, models=None, expires_spec=None,
+              max_calls=None, auto_rotate_days=None, auto_refresh=False,
+              alert_before_hours=None, alert_webhook=None, at=None):
     holder = guard_label(holder, "持ち主の表示名")
     providers = [p.strip() for p in (providers or []) if p and p.strip()]
     if not providers:
@@ -191,7 +206,19 @@ def issue_key(ledger, holder, providers, models=None, expires_spec=None, max_cal
     if max_calls is not None and max_calls <= 0:
         raise VKeyError("bad_max_calls", "回数上限は1以上で指定してください",
                         "--max-calls を正の数にしてください")
-    expires_at = parse_expires(expires_spec)
+    if auto_rotate_days is not None and auto_rotate_days <= 0:
+        raise VKeyError("bad_rotate_days", "ローテーション日数は1以上で指定してください",
+                        "--auto-rotate-days を正の数にしてください")
+    if alert_before_hours is not None and alert_before_hours <= 0:
+        raise VKeyError("bad_alert_hours", "アラートの時間は1以上で指定してください",
+                        "--alert-before-hours を正の数にしてください")
+    base = at or now_dt()
+    expires_at = parse_expires(expires_spec, base=base)
+    ttl_seconds = None
+    if expires_at is not None:
+        ttl_seconds = int((expires_at - base).total_seconds())
+        if ttl_seconds <= 0:
+            ttl_seconds = None
     ledger["seq"] = int(ledger.get("seq", 0)) + 1
     key_id = "VK-%04d" % ledger["seq"]
     plain = generate_key()
@@ -202,12 +229,22 @@ def issue_key(ledger, holder, providers, models=None, expires_spec=None, max_cal
         "hash": hash_key(plain),
         "providers": providers,
         "models": models,
-        "created_at": now_str(),
+        "created_at": fmt(base),
         "expires_at": fmt(expires_at) if expires_at else None,
         "max_calls": max_calls,
         "calls": 0,
         "status": "active",
         "revoked_at": None,
+        # v0.2.0: 保守の自動化のための項目
+        "ttl_seconds": ttl_seconds,
+        "auto_rotate_days": auto_rotate_days,
+        "auto_refresh": bool(auto_refresh),
+        "alert_before_hours": alert_before_hours,
+        "alert_webhook": alert_webhook,
+        "alerted_for": None,
+        "refresh_count": 0,
+        "rotated_from": None,
+        "rotated_to": None,
     }
     ledger["keys"][key_id] = rec
     return rec, plain
@@ -251,6 +288,127 @@ def check_record(rec, provider, model, at=None):
     if mc is not None and int(rec.get("calls", 0)) >= int(mc):
         return False, "limit_exceeded"
     return True, None
+
+
+# ---------------- 保守の自動化（v0.2.0） ----------------
+
+DEFAULT_ALERT_BEFORE_HOURS = 24
+
+
+def _send_webhook(url, payload):
+    """WebhookへJSONをPOSTする。成功したら True。値は記録しない。"""
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return 200 <= resp.status < 300
+    except Exception:
+        return False
+
+
+def _deliver_plain(deliver_dir, key_id, plain):
+    """後継キーの平文を引き渡し用ファイル（権限600）へ置き、パスを返す。"""
+    os.makedirs(deliver_dir, exist_ok=True)
+    path = os.path.join(deliver_dir, key_id + ".key")
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(plain + "\n")
+    return path
+
+
+def maintain_ledger(ledger, at=None, webhook_default=None, deliver_dir=None):
+    """期限の自動リフレッシュ・自動ローテーション・期限前アラートを行う。
+
+    処理の順番は リフレッシュ → ローテーション → アラート。
+    戻り値は実施内容の報告（平文は含まない。後継キーは引き渡し
+    ファイルのパスで示す）。
+    """
+    at = at or now_dt()
+    report = {"refreshed": [], "rotated": [], "alerts": [], "errors": []}
+    keys = ledger.get("keys", {})
+
+    # 1) 自動リフレッシュ：期限が窓（alert_before_hours、既定24時間）
+    #    以内に近づいたら、ttl だけ期限を延ばす。
+    for rec in list(keys.values()):
+        if rec.get("status") != "active" or not rec.get("auto_refresh"):
+            continue
+        ttl = rec.get("ttl_seconds")
+        exp = parse_dt(rec.get("expires_at"))
+        if not ttl or exp is None:
+            continue
+        window_h = rec.get("alert_before_hours") or DEFAULT_ALERT_BEFORE_HOURS
+        if exp - at <= timedelta(hours=window_h):
+            new_exp = max(exp, at) + timedelta(seconds=int(ttl))
+            rec["expires_at"] = fmt(new_exp)
+            rec["refresh_count"] = int(rec.get("refresh_count", 0)) + 1
+            rec["alerted_for"] = None
+            report["refreshed"].append(
+                {"id": rec["id"], "expires_at": rec["expires_at"],
+                 "refresh_count": rec["refresh_count"]})
+
+    # 2) 自動ローテーション：発行から auto_rotate_days が過ぎたら
+    #    後継キーを発行し、旧キーを rotated にする。
+    for rec in list(keys.values()):
+        if rec.get("status") != "active":
+            continue
+        days = rec.get("auto_rotate_days")
+        if not days:
+            continue
+        created = parse_dt(rec.get("created_at"))
+        if created is None or created + timedelta(days=int(days)) > at:
+            continue
+        ttl = rec.get("ttl_seconds")
+        succ, plain = issue_key(
+            ledger, rec["holder"], rec.get("providers") or [],
+            models=rec.get("models") or [], expires_spec=None,
+            max_calls=rec.get("max_calls"),
+            auto_rotate_days=rec.get("auto_rotate_days"),
+            auto_refresh=bool(rec.get("auto_refresh")),
+            alert_before_hours=rec.get("alert_before_hours"),
+            alert_webhook=rec.get("alert_webhook"), at=at)
+        if ttl:
+            succ["expires_at"] = fmt(at + timedelta(seconds=int(ttl)))
+        succ["rotated_from"] = rec["id"]
+        rec["status"] = "rotated"
+        rec["revoked_at"] = fmt(at)
+        rec["rotated_to"] = succ["id"]
+        key_file = None
+        if deliver_dir:
+            key_file = _deliver_plain(deliver_dir, succ["id"], plain)
+        report["rotated"].append(
+            {"from": rec["id"], "to": succ["id"], "key_file": key_file})
+
+    # 3) 期限前アラート：期限が窓以内に入ったキーへ Webhook 通知。
+    #    同じ期限への通知は1回だけ（alerted_for で管理）。
+    for rec in list(keys.values()):
+        if rec.get("status") != "active":
+            continue
+        exp = parse_dt(rec.get("expires_at"))
+        if exp is None or exp <= at:
+            continue
+        window_h = rec.get("alert_before_hours") or DEFAULT_ALERT_BEFORE_HOURS
+        if exp - at > timedelta(hours=window_h):
+            continue
+        if rec.get("alerted_for") == rec.get("expires_at"):
+            continue
+        url = rec.get("alert_webhook") or webhook_default
+        if not url:
+            continue
+        payload = {"event": "vkey_expiring", "key_id": rec["id"],
+                   "holder": rec.get("holder"),
+                   "expires_at": rec["expires_at"],
+                   "hours_left": round((exp - at).total_seconds() / 3600, 2)}
+        if _send_webhook(url, payload):
+            rec["alerted_for"] = rec["expires_at"]
+            report["alerts"].append(
+                {"id": rec["id"], "expires_at": rec["expires_at"],
+                 "delivered": True})
+        else:
+            report["errors"].append(
+                {"id": rec["id"], "stage": "alert",
+                 "message": "Webhookへの通知に失敗しました"})
+    return report
 
 
 # ---------------- 利用記録 ----------------
@@ -469,7 +627,11 @@ def cmd_issue(args):
     ledger, warn = load_ledger(args.ledger)
     rec, plain = issue_key(ledger, args.holder, args.providers.split(","),
                            models=(args.models.split(",") if args.models else None),
-                           expires_spec=args.expires, max_calls=args.max_calls)
+                           expires_spec=args.expires, max_calls=args.max_calls,
+                           auto_rotate_days=args.auto_rotate_days,
+                           auto_refresh=args.auto_refresh,
+                           alert_before_hours=args.alert_before_hours,
+                           alert_webhook=args.alert_webhook)
     save_ledger(args.ledger, ledger)
     result = public_record(rec)
     result["key"] = plain
@@ -580,6 +742,32 @@ def cmd_usage(args):
     return 0
 
 
+def cmd_maintain(args):
+    ledger, warn = load_ledger(args.ledger)
+    at = parse_dt(args.now) if args.now else None
+    if args.now and at is None:
+        raise VKeyError("bad_now", f"時刻の指定が読めません: {args.now}",
+                        "YYYY-MM-DD HH:MM:SS の形で指定してください")
+    deliver_dir = args.deliver_dir or os.path.join(
+        os.path.dirname(os.path.abspath(args.ledger)), "rotated-keys")
+    report = maintain_ledger(ledger, at=at,
+                             webhook_default=(args.webhook
+                                              or os.environ.get("VKEY_ALERT_WEBHOOK")),
+                             deliver_dir=deliver_dir)
+    save_ledger(args.ledger, ledger)
+    if warn:
+        report["warning"] = warn
+    lines = [f"保守を実行しました: リフレッシュ {len(report['refreshed'])} 件 / "
+             f"ローテーション {len(report['rotated'])} 件 / "
+             f"アラート {len(report['alerts'])} 件 / "
+             f"失敗 {len(report['errors'])} 件"]
+    for r in report["rotated"]:
+        lines.append(f"- ローテーション: {r['from']} → {r['to']}"
+                     f"（後継キーは {r['key_file']} へ置きました）")
+    emit(args, "maintain", report, lines)
+    return 0 if not report["errors"] else 1
+
+
 def cmd_status(args):
     ledger, warn = load_ledger(args.ledger)
     counts = {"active": 0, "revoked": 0}
@@ -638,7 +826,25 @@ def build_parser():
     sp.add_argument("--models", default=None, help="使えるモデル（カンマ区切り、任意）")
     sp.add_argument("--expires", default=None, help="期限（YYYY-MM-DD か +7d / +24h / +30m、任意）")
     sp.add_argument("--max-calls", type=int, default=None, help="回数上限（任意）")
+    sp.add_argument("--auto-rotate-days", type=int, default=None,
+                    help="自動ローテーションの間隔（日数、任意）")
+    sp.add_argument("--auto-refresh", action="store_true",
+                    help="期限が近づいたら自動で延ばす")
+    sp.add_argument("--alert-before-hours", type=int, default=None,
+                    help="期限前アラートの時間（既定24時間）")
+    sp.add_argument("--alert-webhook", default=None,
+                    help="期限前アラートの送り先Webhook URL（任意）")
     sp.set_defaults(func=cmd_issue)
+
+    sp = sub.add_parser("maintain", help="期限の自動リフレッシュ・自動ローテーション・期限前アラート（定期実行用）")
+    common(sp)
+    sp.add_argument("--webhook", default=None,
+                    help="アラートの送り先Webhook URL（キー側に無い場合の既定）")
+    sp.add_argument("--deliver-dir", default=None,
+                    help="後継キーの平文の引き渡し先フォルダ（既定は台帳の隣の rotated-keys）")
+    sp.add_argument("--now", default=None,
+                    help="実行時刻の指定（テスト用。YYYY-MM-DD HH:MM:SS）")
+    sp.set_defaults(func=cmd_maintain)
 
     sp = sub.add_parser("list", help="仮キーの一覧")
     common(sp)

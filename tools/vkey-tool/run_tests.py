@@ -196,5 +196,113 @@ class TestRevokeAll(LedgerCase):
         self.assertEqual(self.ledger["keys"][r3["id"]]["status"], "active")
 
 
+class TestMaintain(LedgerCase):
+    BASE = vkey.parse_dt("2026-12-08 00:00:00")
+
+    def test_auto_refresh_extends_expiry(self):
+        rec, _ = self.issue(expires_spec="+1d", auto_refresh=True, at=self.BASE)
+        at = vkey.parse_dt("2026-12-08 12:00:00")
+        report = vkey.maintain_ledger(self.ledger, at=at,
+                                      deliver_dir=self.tmp)
+        self.assertEqual(len(report["refreshed"]), 1)
+        new_rec = self.ledger["keys"][rec["id"]]
+        self.assertEqual(new_rec["expires_at"], "2026-12-10 00:00:00")
+        self.assertEqual(new_rec["refresh_count"], 1)
+
+    def test_no_refresh_when_expiry_far(self):
+        rec, _ = self.issue(expires_spec="+7d", auto_refresh=True, at=self.BASE)
+        at = vkey.parse_dt("2026-12-08 01:00:00")
+        report = vkey.maintain_ledger(self.ledger, at=at,
+                                      deliver_dir=self.tmp)
+        self.assertEqual(report["refreshed"], [])
+        self.assertEqual(self.ledger["keys"][rec["id"]]["expires_at"],
+                         "2026-12-15 00:00:00")
+
+    def test_rotation_replaces_key_and_delivers_plain_to_file(self):
+        rec, plain = self.issue(expires_spec="+30d", auto_rotate_days=7,
+                                at=self.BASE)
+        at = vkey.parse_dt("2026-12-16 00:00:00")
+        deliver = os.path.join(self.tmp, "rotated-keys")
+        report = vkey.maintain_ledger(self.ledger, at=at, deliver_dir=deliver)
+        self.assertEqual(len(report["rotated"]), 1)
+        old = self.ledger["keys"][rec["id"]]
+        self.assertEqual(old["status"], "rotated")
+        new_id = old["rotated_to"]
+        self.assertIsNotNone(new_id)
+        new_rec = self.ledger["keys"][new_id]
+        self.assertEqual(new_rec["rotated_from"], rec["id"])
+        self.assertEqual(new_rec["status"], "active")
+        # 後継キーの平文は引き渡しファイルの中だけにある
+        key_file = os.path.join(deliver, new_id + ".key")
+        self.assertTrue(os.path.exists(key_file))
+        self.assertEqual(os.stat(key_file).st_mode & 0o777, 0o600)
+        with open(key_file, encoding="utf-8") as f:
+            new_plain = f.read().strip()
+        ok, _ = vkey.check_record(new_rec, "fake", None, at=at)
+        self.assertTrue(ok)
+        self.assertEqual(vkey.hash_key(new_plain), new_rec["hash"])
+        # 旧キーはもう使えない
+        ok, code = vkey.check_record(old, "fake", None, at=at)
+        self.assertFalse(ok)
+        self.assertEqual(code, "key_revoked")
+        # 台帳に平文は残らない
+        with open(self.ledger_path, encoding="utf-8") as f:
+            self.assertNotIn(new_plain, f.read())
+
+    def test_no_rotation_before_due(self):
+        rec, _ = self.issue(expires_spec="+30d", auto_rotate_days=7,
+                            at=self.BASE)
+        at = vkey.parse_dt("2026-12-10 00:00:00")
+        report = vkey.maintain_ledger(self.ledger, at=at,
+                                      deliver_dir=self.tmp)
+        self.assertEqual(report["rotated"], [])
+        self.assertEqual(self.ledger["keys"][rec["id"]]["status"], "active")
+
+    def test_alert_sent_once_per_expiry(self):
+        import http.server
+        received = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                received.append(json.loads(body.decode("utf-8")))
+                self.send_response(200)
+                self.end_headers()
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        port = server.server_address[1]
+        th = threading.Thread(target=server.serve_forever, daemon=True)
+        th.start()
+        try:
+            url = f"http://127.0.0.1:{port}/hook"
+            rec, _ = self.issue(expires_spec="+12h", alert_webhook=url,
+                                at=self.BASE)
+            at = vkey.parse_dt("2026-12-08 01:00:00")
+            report = vkey.maintain_ledger(self.ledger, at=at,
+                                          deliver_dir=self.tmp)
+            self.assertEqual(len(report["alerts"]), 1)
+            self.assertEqual(len(received), 1)
+            self.assertEqual(received[0]["event"], "vkey_expiring")
+            self.assertEqual(received[0]["key_id"], rec["id"])
+            # 同じ期限へは2回送らない
+            report2 = vkey.maintain_ledger(self.ledger, at=at,
+                                           deliver_dir=self.tmp)
+            self.assertEqual(report2["alerts"], [])
+            self.assertEqual(len(received), 1)
+        finally:
+            server.shutdown()
+
+    def test_no_alert_without_webhook(self):
+        rec, _ = self.issue(expires_spec="+12h", at=self.BASE)
+        at = vkey.parse_dt("2026-12-08 01:00:00")
+        report = vkey.maintain_ledger(self.ledger, at=at,
+                                      deliver_dir=self.tmp)
+        self.assertEqual(report["alerts"], [])
+        self.assertEqual(report["errors"], [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
