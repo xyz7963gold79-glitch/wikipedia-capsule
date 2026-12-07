@@ -6,12 +6,15 @@
 全て合格すると "ALL TESTS PASSED" と出し、終了コード 0 を返す。
 """
 import hashlib
+import http.server
 import json
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -238,6 +241,126 @@ def main():
                   got["status"] == "ok" and "最終の答えです" in got["answer"])
         finally:
             fleet.close()
+
+        # ---------- 10. S3互換ノード接続口・外部ノード・アクセスキー（v0.3.0） ----------
+        print("== 10. S3互換ノード・外部ノード・アクセスキー認証 ==")
+        from kuutaru_megacloud.store import S3Node
+
+        s3_store = {}
+        s3_auth_headers = []
+
+        class FakeS3Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _key(self):
+                # /bucket/<key> の <key> 部分
+                return self.path.lstrip("/").split("/", 1)[1]
+
+            def do_PUT(self):
+                s3_auth_headers.append(self.headers.get("Authorization", ""))
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                s3_store[self._key()] = body
+                self.send_response(200)
+                self.end_headers()
+
+            def do_GET(self):
+                if self._key() in s3_store:
+                    body = s3_store[self._key()]
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+
+            def do_HEAD(self):
+                self.send_response(200 if self._key() in s3_store else 404)
+                self.end_headers()
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0),
+                                                 FakeS3Handler)
+        port = server.server_address[1]
+        th = threading.Thread(target=server.serve_forever, daemon=True)
+        th.start()
+        try:
+            node = S3Node("test-s3", "test-bucket", prefix="mc",
+                          endpoint=f"http://127.0.0.1:{port}",
+                          access_key_id="test-access-key-id",
+                          secret_access_key="test-secret")
+            blob = b"capsule-bytes-" + os.urandom(64)
+            cid = "ab" * 32
+            node.put(cid, blob)
+            check("S3ノードへ put できる", s3_store.get(f"mc/capsules/{cid}.kcap") == blob)
+            check("S3ノードから get で往復できる", node.get(cid) == blob)
+            check("S3ノードの has が真を返す", node.has(cid) is True)
+            check("無い物は get で None・has で偽",
+                  node.get("cd" * 32) is None and node.has("cd" * 32) is False)
+            auth = s3_auth_headers[0] if s3_auth_headers else ""
+            check("SigV4 の署名ヘッダが付いている",
+                  auth.startswith("AWS4-HMAC-SHA256")
+                  and "Credential=test-access-key-id/" in auth,
+                  f"({auth[:60]}...)")
+
+            # 外部ノード（dir と s3）を含むクラウドで往復
+            # （S3 の接続先と認証情報は環境変数で渡す＝仕組みどおり）
+            os.environ["KUUTARU_S3_ENDPOINT"] = f"http://127.0.0.1:{port}"
+            os.environ["KUUTARU_S3_ACCESS_KEY_ID"] = "test-access-key-id"
+            os.environ["KUUTARU_S3_SECRET_ACCESS_KEY"] = "test-secret"
+            base10 = os.path.join(tmp, "extnodes")
+            ext_dir = os.path.join(tmp, "ext-dir")
+            mc10 = MegaCloud(base10, n_nodes=1, replication=3,
+                             node_specs=[f"dir:{ext_dir}",
+                                         "s3://test-bucket/mc"])
+            data10 = b"external nodes roundtrip " * 500
+            mc10.put("ext-test", data10, source="test")
+            back10, _rep10 = mc10.get("ext-test")
+            check("外部ノード併用で put/get が往復する", back10 == data10)
+            v10 = mc10.verify("ext-test")
+            check("外部ノード併用で全複製が照合できる",
+                  v10["all_replicas_ok"] is True)
+        finally:
+            for k in ("KUUTARU_S3_ENDPOINT", "KUUTARU_S3_ACCESS_KEY_ID",
+                      "KUUTARU_S3_SECRET_ACCESS_KEY"):
+                os.environ.pop(k, None)
+            server.shutdown()
+
+        # CLI のアクセスキー認証（keygen → 鍵なし拒否 → 正しい鍵で通過）
+        base11 = os.path.join(tmp, "authcli")
+        pkg_root = os.path.dirname(os.path.abspath(__file__))
+        env11 = dict(os.environ)
+        env11.pop("KUUTARU_MEGACLOUD_KEY", None)
+
+        def run_cli(args, env=None):
+            return subprocess.run(
+                [sys.executable, "-m", "kuutaru_megacloud"] + args,
+                capture_output=True, text=True, cwd=pkg_root,
+                env=env or env11, timeout=60)
+
+        r = run_cli(["--base", base11, "keygen"])
+        key_path = os.path.join(base11, "access.key")
+        check("keygen で鍵ファイルができる", r.returncode == 0
+              and os.path.exists(key_path), f"(rc={r.returncode})")
+        with open(key_path, encoding="utf-8") as f:
+            key_value = f.read().strip()
+        src11 = os.path.join(tmp, "auth-src.txt")
+        with open(src11, "w", encoding="utf-8") as f:
+            f.write("auth test payload")
+        r = run_cli(["--base", base11, "put", "auth-obj", src11])
+        check("鍵なしの put は拒否される（終了コード2）", r.returncode == 2,
+              f"(rc={r.returncode})")
+        r = run_cli(["--base", base11, "--key", "wrong-key",
+                     "put", "auth-obj", src11])
+        check("誤った鍵の put は拒否される", r.returncode == 2,
+              f"(rc={r.returncode})")
+        r = run_cli(["--base", base11, "--key", key_value,
+                     "put", "auth-obj", src11])
+        check("正しい鍵の put は通る", r.returncode == 0,
+              f"(rc={r.returncode})")
+        r = run_cli(["--base", base11, "list"])
+        check("鍵なしの list は拒否される", r.returncode == 2,
+              f"(rc={r.returncode})")
 
         print()
         failed = [r for r in RESULTS if not r[1]]

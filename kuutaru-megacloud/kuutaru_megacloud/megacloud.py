@@ -29,7 +29,7 @@ import uuid
 
 from . import capsule as capsule_mod
 from .codec import iter_blocks, SYMBOLS_PER_BLOCK
-from .store import DirNode, placement
+from .store import DirNode, make_node, placement
 
 BLOCKS_PER_CAPSULE = 64  # 64ブロック × 64KiB = カプセルあたり最大 4MiB
 
@@ -37,7 +37,8 @@ class MegaCloudError(Exception):
     pass
 
 class MegaCloud:
-    def __init__(self, base_dir: str, n_nodes: int = 4, replication: int = 2):
+    def __init__(self, base_dir: str, n_nodes: int = 4, replication: int = 2,
+                 node_specs=None):
         self.base_dir = base_dir
         self.index_dir = os.path.join(base_dir, "index")
         os.makedirs(self.index_dir, exist_ok=True)
@@ -45,6 +46,11 @@ class MegaCloud:
         for i in range(n_nodes):
             nid = f"node-{i:02d}"
             self.nodes.append(DirNode(nid, os.path.join(base_dir, "nodes", nid)))
+        # 外部ノード（v0.3.0で追加）: "dir:/path" や "s3://bucket/prefix"。
+        # マニフェストにはノードIDが記録されるため、取り出し・照合の際は
+        # 格納時と同じノード構成で開く必要がある（手順書に明記）。
+        for j, spec in enumerate(node_specs or []):
+            self.nodes.append(make_node(spec, j))
         self.replication = replication
 
     # ---------- マニフェスト ----------
