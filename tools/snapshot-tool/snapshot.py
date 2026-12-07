@@ -49,8 +49,10 @@
 - 成果物は証明（件数・バイト数・Merkleルート）で参照します。ファイル
   その物の複製は作りません。元ファイルが消えれば、復元できるのは
   「どういう状態だったか」の記録だけです。
-- RESTサーバ（snapshot_server.py）には認証がありません。自分の機械の
-  中（127.0.0.1）で使う前提です。外部へ公開しないでください。
+- RESTサーバ（snapshot_server.py）は、v0.2.0から簡易トークン認証
+  つきです。既定では認証が必須で、鍵が無いと起動しません。認証なし
+  は明示した場合だけです。簡易認証は鍵の照合だけで、通信その物は
+  暗号化されません。
 
 【設計の鉄則：個人データは扱いません】
 題名・目的・現在地・決まった事・手順・メモ・変更の要約・APIの要約・
@@ -99,7 +101,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 from ais_pipeline import content_proof, verify_proof
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 FORMAT = "ais-snapshot"
 CONTEXT_ID = "ais-snapshot/1.0"
 SNAPSHOT_TYPE = "TaskSnapshot"

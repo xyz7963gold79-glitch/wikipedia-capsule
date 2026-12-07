@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-スナップショット係（snapshot-tool）v0.1.0 の自動テスト。
+スナップショット係（snapshot-tool）v0.2.0 の自動テスト。
 テスト用の保存庫と台帳は test-run/ の中にだけ作る（正本とは混ぜない）。
 要約係・復旧係の正本の台帳は、テストの前後で内容が変わっていない事も確かめる。
 
@@ -227,8 +227,9 @@ def main():
     check("改ざんの検出", rc == 1 and rc2 == 1 and "checksum" in (out + out2),
           "書き換えた本体は checksum 不一致で読み込みを止める")
 
-    # 11. REST：保存・一覧・取得・復元・404
-    proc = subprocess.Popen([sys.executable, SERVER, "--store", STORE2, "--port", "0"],
+    # 11. REST（認証なし＝明示許可した従来動作）：保存・一覧・取得・復元・404
+    proc = subprocess.Popen([sys.executable, SERVER, "--store", STORE2, "--port", "0",
+                             "--allow-no-auth"],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         port = None
@@ -279,7 +280,73 @@ def main():
         except Exception:
             proc.kill()
 
-    # 12. 正本の台帳は無事か（テストは test-run/ の中だけで行う約束）
+    # 12. REST認証：正しい鍵で通り、鍵なし・誤った鍵は拒否される
+    import secrets
+    test_token = secrets.token_hex(16)
+    env_auth = dict(os.environ)
+    env_auth["SNAPSHOT_API_TOKEN"] = test_token
+    env_auth.pop("SNAPSHOT_ALLOW_NO_AUTH", None)
+    env_auth.pop("SNAPSHOT_API_TOKEN_FILE", None)
+    proc = subprocess.Popen([sys.executable, SERVER, "--store", STORE2, "--port", "0"],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, env=env_auth)
+    try:
+        port = None
+        for line in proc.stdout:
+            if line.startswith("PORT "):
+                port = int(line.split()[1])
+                break
+        base = f"http://127.0.0.1:{port}"
+
+        def http_auth(method, path_, payload=None, headers_extra=None):
+            data = json.dumps(payload).encode("utf-8") if payload is not None else None
+            headers = {"Content-Type": "application/json"}
+            if headers_extra:
+                headers.update(headers_extra)
+            req = urllib.request.Request(base + path_, data=data, method=method,
+                                         headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    return resp.status, json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                return e.code, json.loads(e.read().decode("utf-8"))
+
+        st_health, _ = http_auth("GET", "/health")
+        st_none, _ = http_auth("GET", "/snapshots")
+        st_wrong, _ = http_auth("GET", "/snapshots",
+                                headers_extra={"X-Snapshot-Token": "wrong-token"})
+        st_post_none, _ = http_auth("POST", "/snapshots",
+                                    {"title": "認証なし保存", "purpose": "拒否されるはず",
+                                     "position": "テスト中", "next": "確認する"})
+        st_ok, listing = http_auth("GET", "/snapshots",
+                                   headers_extra={"X-Snapshot-Token": test_token})
+        st_bearer, created2 = http_auth("POST", "/snapshots",
+                                        {"title": "認証つき保存", "purpose": "Bearerで通るはず",
+                                         "position": "テスト中", "next": "確認する"},
+                                        headers_extra={"Authorization": f"Bearer {test_token}"})
+        ok = (st_health == 200 and st_none == 401 and st_wrong == 401
+              and st_post_none == 401 and st_ok == 200
+              and st_bearer == 201 and bool(created2.get("id")))
+        check("REST認証（簡易トークン）", ok,
+              "鍵なし・誤った鍵は401／正しい鍵は X-Snapshot-Token でも Bearer でも通過／healthは認証なしで200")
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+
+    # 13. 鍵が無く、認証なしの明示許可も無い場合は、サーバは起動を止める
+    env_plain = dict(os.environ)
+    env_plain.pop("SNAPSHOT_API_TOKEN", None)
+    env_plain.pop("SNAPSHOT_ALLOW_NO_AUTH", None)
+    env_plain.pop("SNAPSHOT_API_TOKEN_FILE", None)
+    refused = subprocess.run([sys.executable, SERVER, "--store", STORE2, "--port", "0"],
+                             capture_output=True, text=True, env=env_plain, timeout=15)
+    check("鍵なしでは起動しない", refused.returncode == 2 and "起動を止めます" in refused.stderr,
+          "鍵も明示許可も無い起動は、理由を表示して終了コード2で止まる")
+
+    # 14. 正本の台帳は無事か（テストは test-run/ の中だけで行う約束）
     check("正本の台帳は不変",
           file_hash(REAL_SUMMARY) == real_summary_before
           and file_hash(REAL_RECOVERY) == real_recovery_before,
