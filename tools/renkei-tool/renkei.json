@@ -1,0 +1,269 @@
+{
+  "tools": {
+    "dandori": {
+      "name": "dandori",
+      "title": "段取り係",
+      "command": [
+        "python3",
+        "/home/hatch/workspace/dandori-tool/dandori.py"
+      ],
+      "cwd": "/home/hatch/workspace/dandori-tool",
+      "output": "json",
+      "timeout": 120,
+      "description": "AIエージェント自身の仕事・期限・フォローアップの一元管理（スケジュールマネージャー）",
+      "registered_at": "2026-12-07 01:56:11"
+    },
+    "toukatsu": {
+      "name": "toukatsu",
+      "title": "統括係",
+      "command": [
+        "python3",
+        "/home/hatch/workspace/toukatsu-tool/toukatsu.py"
+      ],
+      "cwd": "/home/hatch/workspace/toukatsu-tool",
+      "output": "text",
+      "timeout": 120,
+      "description": "ソフトウェア群全体の状態を見る司令塔",
+      "registered_at": "2026-12-07 01:56:12"
+    },
+    "shogo": {
+      "name": "shogo",
+      "title": "照合係",
+      "command": [
+        "python3",
+        "/home/hatch/workspace/shogo-tool/shogo.py"
+      ],
+      "cwd": "/home/hatch/workspace/shogo-tool",
+      "output": "text",
+      "timeout": 120,
+      "description": "台帳と実物のファイルの照合",
+      "registered_at": "2026-12-07 01:56:12"
+    }
+  },
+  "workflows": {
+    "morning-check": {
+      "name": "morning-check",
+      "title": "朝の連携点検",
+      "description": "段取り係の点検→期限間近の仕事1件の表示→統括係の状態→照合係の状態、を順に流す。段取り係 check と統括係 status は「要確認あり」で終了コード1を返す道具のため expect=any とし、中身はJSON・出力で判断する。",
+      "steps": [
+        {
+          "args": [
+            "check",
+            "--json"
+          ],
+          "expect": "any",
+          "id": "check",
+          "tool": "dandori",
+          "allow_fail": false
+        },
+        {
+          "args": [
+            "show",
+            "{{steps.check.json.result.due_soon.0.id}}",
+            "--json"
+          ],
+          "id": "show",
+          "tool": "dandori",
+          "expect": "zero",
+          "allow_fail": false
+        },
+        {
+          "args": [
+            "status"
+          ],
+          "expect": "any",
+          "id": "toukatsu",
+          "tool": "toukatsu",
+          "allow_fail": false
+        },
+        {
+          "args": [
+            "status"
+          ],
+          "id": "shogo",
+          "tool": "shogo",
+          "expect": "zero",
+          "allow_fail": false
+        }
+      ],
+      "defined_at": "2026-12-07 01:56:51"
+    },
+    "fail-demo": {
+      "name": "fail-demo",
+      "title": "失敗で止まる実演",
+      "description": "手順2で照合係へ存在しない命令を渡して失敗させ、連鎖が手順2で止まり、手順3（統括係）が実行されない事を示す実演用の連鎖。",
+      "steps": [
+        {
+          "args": [
+            "list",
+            "--json"
+          ],
+          "id": "list",
+          "tool": "dandori",
+          "expect": "zero",
+          "allow_fail": false
+        },
+        {
+          "args": [
+            "no-such-command"
+          ],
+          "id": "bad",
+          "tool": "shogo",
+          "expect": "zero",
+          "allow_fail": false
+        },
+        {
+          "args": [
+            "status"
+          ],
+          "expect": "any",
+          "id": "never",
+          "tool": "toukatsu",
+          "allow_fail": false
+        }
+      ],
+      "defined_at": "2026-12-07 01:56:51"
+    }
+  },
+  "history": [
+    {
+      "id": "H-0001",
+      "at": "2026-12-07 01:56:16",
+      "kind": "call",
+      "target": "dandori",
+      "status": "failed",
+      "detail": {
+        "exit_code": 1,
+        "elapsed_sec": 0.096,
+        "stdout_summary": "{\n  \"ok\": true,\n  \"command\": \"check\",\n  \"result\": {\n    \"date\": \"2026-12-07\",\n    \"overdue\": [],\n    \"due_soon\": [\n      {\n        \"id\": \"D-0001\",\n        \"title\": \"世界百科事典・完成版の公開\",\n        \"status\": \"open\",\n        \"owner\": \"軍師\",\n        \"due\": \"2026-12-08\",\n        \"rule_id\": \"R-0001\",\n        \"parent_id\": null,\n        \"created_at\": \"2026-12-07 01:27:05\",\n        \"updated_at\": \"2026-12-07 01:32:11\",\n        \"completed_at\": null,\n        \"days_open\": 0,\n        \"days_idle\": 0,\n        \"days_lef…"
+      }
+    },
+    {
+      "id": "H-0002",
+      "at": "2026-12-07 01:56:18",
+      "kind": "call",
+      "target": "toukatsu",
+      "status": "failed",
+      "detail": {
+        "exit_code": 1,
+        "elapsed_sec": 1.274,
+        "stdout_summary": "索引パイプライン: 全 344 言語（collected 344）\n本体監督（local-1）: 停止（phase=rest, cycle=79, 最終更新 2026-12-06 22:14:56）\nワーカー local-2: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-3: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-4: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-5: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-6: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-7: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nソフトウェアパソコン…"
+      }
+    },
+    {
+      "id": "H-0003",
+      "at": "2026-12-07 01:56:18",
+      "kind": "call",
+      "target": "shogo",
+      "status": "failed",
+      "detail": {
+        "exit_code": 2,
+        "elapsed_sec": 0.087,
+        "stdout_summary": ""
+      }
+    },
+    {
+      "id": "H-0004",
+      "at": "2026-12-07 01:56:22",
+      "kind": "call",
+      "target": "dandori",
+      "status": "failed",
+      "detail": {
+        "exit_code": 1,
+        "elapsed_sec": 0.065,
+        "stdout_summary": "{\n  \"ok\": true,\n  \"command\": \"check\",\n  \"result\": {\n    \"date\": \"2026-12-07\",\n    \"overdue\": [],\n    \"due_soon\": [\n      {\n        \"id\": \"D-0001\",\n        \"title\": \"世界百科事典・完成版の公開\",\n        \"status\": \"open\",\n        \"owner\": \"軍師\",\n        \"due\": \"2026-12-08\",\n        \"rule_id\": \"R-0001\",\n        \"parent_id\": null,\n        \"created_at\": \"2026-12-07 01:27:05\",\n        \"updated_at\": \"2026-12-07 01:32:11\",\n        \"completed_at\": null,\n        \"days_open\": 0,\n        \"days_idle\": 0,\n        \"days_lef…"
+      }
+    },
+    {
+      "id": "H-0005",
+      "at": "2026-12-07 01:56:23",
+      "kind": "call",
+      "target": "toukatsu",
+      "status": "failed",
+      "detail": {
+        "exit_code": 1,
+        "elapsed_sec": 0.689,
+        "stdout_summary": "索引パイプライン: 全 344 言語（collected 344）\n本体監督（local-1）: 停止（phase=rest, cycle=79, 最終更新 2026-12-06 22:14:56）\nワーカー local-2: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-3: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-4: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-5: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-6: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-7: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nソフトウェアパソコン…"
+      }
+    },
+    {
+      "id": "H-0006",
+      "at": "2026-12-07 01:56:23",
+      "kind": "call",
+      "target": "shogo",
+      "status": "failed",
+      "detail": {
+        "exit_code": 2,
+        "elapsed_sec": 0.073,
+        "stdout_summary": ""
+      }
+    },
+    {
+      "id": "H-0007",
+      "at": "2026-12-07 01:56:38",
+      "kind": "call",
+      "target": "dandori",
+      "status": "ok",
+      "detail": {
+        "exit_code": 0,
+        "elapsed_sec": 0.066,
+        "stdout_summary": "{\n  \"ok\": true,\n  \"command\": \"list\",\n  \"result\": {\n    \"tasks\": [\n      {\n        \"id\": \"D-0001\",\n        \"title\": \"世界百科事典・完成版の公開\",\n        \"status\": \"open\",\n        \"owner\": \"軍師\",\n        \"due\": \"2026-12-08\",\n        \"rule_id\": \"R-0001\",\n        \"parent_id\": null,\n        \"created_at\": \"2026-12-07 01:27:05\",\n        \"updated_at\": \"2026-12-07 01:32:11\",\n        \"completed_at\": null,\n        \"days_open\": 0,\n        \"days_idle\": 0\n      },\n      {\n        \"id\": \"D-0002\",\n        \"title\": \"世界百科事典・完…"
+      }
+    },
+    {
+      "id": "H-0008",
+      "at": "2026-12-07 01:56:38",
+      "kind": "call",
+      "target": "toukatsu",
+      "status": "failed",
+      "detail": {
+        "exit_code": 1,
+        "elapsed_sec": 0.515,
+        "stdout_summary": "索引パイプライン: 全 344 言語（collected 344）\n本体監督（local-1）: 停止（phase=rest, cycle=79, 最終更新 2026-12-06 22:14:56）\nワーカー local-2: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-3: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nワーカー local-4: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-5: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-6: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:03）\nワーカー local-7: 休止（phase=rest, cycle=33, 最終更新 2026-12-06 21:54:04）\nソフトウェアパソコン…"
+      }
+    },
+    {
+      "id": "H-0009",
+      "at": "2026-12-07 01:56:39",
+      "kind": "call",
+      "target": "shogo",
+      "status": "ok",
+      "detail": {
+        "exit_code": 0,
+        "elapsed_sec": 0.078,
+        "stdout_summary": "台帳は空です（対象はまだ登録されていません）\n"
+      }
+    },
+    {
+      "id": "H-0010",
+      "at": "2026-12-07 01:56:52",
+      "kind": "chain",
+      "target": "morning-check",
+      "status": "ok",
+      "detail": {
+        "steps": 4,
+        "last_stdout_summary": "台帳は空です（対象はまだ登録されていません）\n"
+      }
+    },
+    {
+      "id": "H-0011",
+      "at": "2026-12-07 01:56:54",
+      "kind": "chain",
+      "target": "fail-demo",
+      "status": "stopped",
+      "detail": {
+        "stopped_at": {
+          "step_index": 2,
+          "step_id": "bad",
+          "tool": "shogo",
+          "code": "CHAIN_STOPPED",
+          "exit_code": 2,
+          "stderr_summary": "usage: shogo.py [-h] [--ledger LEDGER]\n                {add,scan,check,rebuild,report,status} ...\nshogo.py: error: argument cmd: invalid choice: 'no-such-command' (choose from 'add', 'scan', 'check', 'rebuild', 'report', 'status')\n",
+          "message": "道具 shogo が失敗しました（終了コード 2）"
+        },
+        "steps_done": 2
+      }
+    }
+  ],
+  "seq": 11
+}
