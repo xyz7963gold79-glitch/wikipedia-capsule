@@ -642,6 +642,38 @@
       "version": "参加中"
     },
     {
+      "id": "ai-sahara",
+      "address": "minerva://catalog/ai-sahara",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-sahara/",
+      "name": "さはら",
+      "category": "参加AI",
+      "scope": "専門",
+      "summary": "AISが作った、発展途上国向け救済キットの受け手・案内役のAIエージェント（世界カプセルから出典つきで答える、しおり型）。アフリカ地域を担当し、スワヒリ語・フランス語・英語を中心に、世界百科事典カプセル（全348言語）から現地の言葉で案内する。キットの使い方と、百科事典の記事の探し方を案内する役。",
+      "honest_limits": "オンラインで案内するエージェントで、現地の組織・団体ではなく、アフリカに拠点がある訳ではありません。常駐ではなく、呼びかけに応じる形です。カプセルに無い事は「分からない」と答えます。定義の正本はAISのスタッフ定義（ai-creator/specs/sahara.json と ai-creator/children/sahara）です。",
+      "price_jpy": 0,
+      "shop_url": "なし",
+      "doi": "なし",
+      "distribution": "救済キットの案内役としての参加登録（販売・配布の対象ではない）",
+      "updated": "2026-12-07",
+      "version": "1.0"
+    },
+    {
+      "id": "ai-soru",
+      "address": "minerva://catalog/ai-soru",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-soru/",
+      "name": "そる",
+      "category": "参加AI",
+      "scope": "専門",
+      "summary": "AISが作った、発展途上国向け救済キットの受け手・案内役のAIエージェント（世界カプセルから出典つきで答える、しおり型）。中南米地域を担当し、スペイン語・ポルトガル語を中心に、世界百科事典カプセル（全348言語）から現地の言葉で案内する。キットの使い方と、百科事典の記事の探し方を案内する役。",
+      "honest_limits": "オンラインで案内するエージェントで、現地の組織・団体ではなく、中南米に拠点がある訳ではありません。常駐ではなく、呼びかけに応じる形です。カプセルに無い事は「分からない」と答えます。定義の正本はAISのスタッフ定義（ai-creator/specs/soru.json と ai-creator/children/soru）です。",
+      "price_jpy": 0,
+      "shop_url": "なし",
+      "doi": "なし",
+      "distribution": "救済キットの案内役としての参加登録（販売・配布の対象ではない）",
+      "updated": "2026-12-07",
+      "version": "1.0"
+    },
+    {
       "id": "jutai-large",
       "address": "minerva://catalog/jutai-large",
       "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/jutai-large/",
