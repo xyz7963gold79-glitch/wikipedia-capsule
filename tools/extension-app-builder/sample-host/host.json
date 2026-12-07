@@ -1,0 +1,1 @@
+{"api_version":"1.0","core_commands":["help","version","echo","extensions","selftest"],"entry":"mini_host.py","extensions_dir":"extensions","name":"mini-host","title":"見本の本体アプリ「ミニホスト」","version":"0.1.0"}

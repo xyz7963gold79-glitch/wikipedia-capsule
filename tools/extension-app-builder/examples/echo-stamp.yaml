@@ -1,0 +1,12 @@
+# 拡張の仕様の見本2：フック型（依存つき）
+# 本体の echo 出力の後ろに印を付ける拡張。ais-note へ依存する形にして、
+# 依存の持ち方と、依存されている側を取り外せない事の見本にしています。
+id: echo-stamp
+title: エコー印拡張
+version: 0.1.0
+description: 本体の echo 出力の後ろに印を付ける拡張の見本です
+type: hook
+event: transform_echo
+suffix: " [stamped]"
+host_api: ">=1.0,<2.0"
+depends: [ais-note]

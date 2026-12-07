@@ -1,0 +1,11 @@
+# 拡張の仕様の見本1：コマンド追加型
+# 本体の echo とは別に、ais-note というコマンドを足す拡張。
+id: ais-note
+title: 一言メモ拡張
+version: 0.1.0
+description: 本体へ一言メモのコマンドを足す拡張の見本です
+type: command
+command: ais-note
+message: メモを受け取りました
+host_api: ">=1.0,<2.0"
+depends: []
