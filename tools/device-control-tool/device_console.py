@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""端末管理係（device-control-tool）v0.1.0 ― 軍師側の管理コンソール
+"""端末管理係（device-control-tool）v0.2.0 ― 軍師側の管理コンソール
 
 端末（Pixel 8a／TCLタブレット／Galaxy A23）の管理・コントロールを、
 軍師側（この機械）から行うためのコマンドラインの道具です。
@@ -14,7 +14,9 @@
 出来る事:
   devices  端末の一覧（登録済みの3台と、最終応答の時刻）
   send     指示を1件入れる（ping／fleet_start／fleet_stop／
-           fleet_status／compute）
+           fleet_status／compute／link_status／link_install／
+           engine_install／engine_status）
+  modules  DB内蔵モジュールの目録を見る
   status   キュー全体の状態（件数・端末ごとの最終応答・未完了の指示）
   results  結果を見る（detail を含む）
   wait     指示の結果が返るまで待つ（動作確認用）
@@ -46,13 +48,14 @@ import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_API_URL = "https://device-control-api.xyz7963gold79.workers.dev"
 KEY_FILE = os.path.expanduser("~/.booster-queue/key.txt")
 DEVICES_PATH = os.path.join(HERE, "devices.json")
 JST = timezone(timedelta(hours=9))
-KINDS = ("ping", "fleet_start", "fleet_stop", "fleet_status", "compute")
+KINDS = ("ping", "fleet_start", "fleet_stop", "fleet_status", "compute",
+         "link_status", "link_install", "engine_install", "engine_status")
 CLAIM_TTL_SEC = 600
 
 
@@ -209,6 +212,11 @@ def cmd_send(args):
                            f"知らない指示の種類です: {args.kind}",
                            f"種類は {', '.join(KINDS)} のいずれかです")
     payload = {}
+    if args.kind == "engine_install":
+        if getattr(args, "module_name", None):
+            payload["name"] = args.module_name
+        if getattr(args, "module_version", None):
+            payload["version"] = args.module_version
     if args.kind == "compute":
         if not args.question:
             raise ConsoleError("question_required",
@@ -236,6 +244,21 @@ def cmd_send(args):
              "端末が次に見回りした時に実行されます"
              "（端末が止まっている間はキューの中で待ちます）"]
     emit(args, "send", result, lines)
+    return 0
+
+
+def cmd_modules(args):
+    api = make_api(args)
+    resp = api.get("/modules")
+    modules = resp.get("modules", [])
+    lines = [f"DB内蔵モジュールは {len(modules)} 件です"]
+    for m in modules:
+        lines.append(
+            f"- {m.get('name')} v{m.get('version')}"
+            f"{'（最新）' if m.get('latest') else ''}: "
+            f"{m.get('size_bytes')} バイト／分割 {m.get('chunk_count')} 件／"
+            f"SHA-256 {str(m.get('sha256'))[:16]}…")
+    emit(args, "modules", {"modules": modules}, lines)
     return 0
 
 
@@ -384,6 +407,10 @@ def build_parser():
     sp.add_argument("--kind", required=True,
                     help="ping / fleet_start / fleet_stop / fleet_status / compute")
     sp.add_argument("--question", default=None, help="compute の質問・課題")
+    sp.add_argument("--module-name", default=None,
+                    help="engine_install のモジュール名（略すと既定）")
+    sp.add_argument("--module-version", default=None,
+                    help="engine_install の版（略すと最新）")
     sp.add_argument("--capsule", action="store_true", help="compute でカプセル引きを使う")
     sp.add_argument("--goun", action="store_true", help="compute で五蘊の段を使う")
     sp.add_argument("--job-id", default=None, help="compute の仕事ID（略すと指示ID）")
@@ -392,6 +419,10 @@ def build_parser():
     sp = sub.add_parser("status", help="キュー全体の状態")
     common(sp)
     sp.set_defaults(func=cmd_status)
+
+    sp = sub.add_parser("modules", help="DB内蔵モジュールの目録")
+    common(sp)
+    sp.set_defaults(func=cmd_modules)
 
     sp = sub.add_parser("results", help="結果を見る")
     common(sp)

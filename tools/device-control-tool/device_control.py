@@ -25,6 +25,12 @@ device-control-api のキューから受け取り、端末上で実行して結�
                  jobs.jsonl に積まれ、device_jobs で処理されます。
                  fleet が見回り中なら結果の出現を待ち、止まっていれば
                  その場で device_jobs を1巡だけ回します。
+  engine_install … DB内蔵モジュール（既定は十諦論メガモジュール
+                 エンジン）を device-control-api の DB から取得し、
+                 SHA-256 で照合して ~/ais-link へ組み込む。payload:
+                 {"name": "任意", "version": "任意"}（略すと既定の
+                 モジュールの最新版）。同じ版が組み込み済みなら省く。
+  engine_status … DB内蔵モジュールの組み込み状態を返す。
 
 使い方:
   BOOSTER_API_KEY=<鍵> python3 device_control.py \\
@@ -397,6 +403,209 @@ def do_compute(cmd, node_id):
     return {"status": rec.get("status") or "ok", "job": rec, "note": "ran_once"}
 
 
+# ---------------- DB内蔵モジュール（engine_install / engine_status） ----------------
+#
+# 十諦論メガモジュールエンジン一式は、端末ごとにファイルを配る形では
+# なく、device-control-api の DB（D1）に内蔵してあります。受け手は
+# 指示を受けたら API から目録と実物（分割）を取得し、SHA-256 で
+# 照合してから、連携インストーラ（device_link_install.py）で
+# ~/ais-link へ組み込みます。鍵その物はモジュールにも DB にも
+# 含まれません。端末版の土台は fake のままです。
+
+ENGINE_MODULE_DEFAULT = "jutai-mega-engine"
+ENGINE_STATE_PATH = os.path.join(PKG_ROOT, "engine_module_state.json")
+ENGINE_ZIP_PATH = os.path.join(PKG_ROOT, "engine-module.zip")
+ENGINE_STAGE_DIR = os.path.join(PKG_ROOT, "engine-stage")
+AIS_LINK_HOME = os.path.join(os.path.expanduser("~"), "ais-link")
+
+_API_CTX = {"url": None, "key": None}
+
+
+def _engine_load_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else None
+    except (ValueError, OSError):
+        return None
+
+
+def _engine_load_state():
+    for path in (ENGINE_STATE_PATH,
+                 os.path.join(AIS_LINK_HOME, "engine_module_state.json")):
+        data = _engine_load_json(path)
+        if data and data.get("name"):
+            return data
+    return None
+
+
+def _engine_save_state(state):
+    for path in (ENGINE_STATE_PATH,
+                 os.path.join(AIS_LINK_HOME, "engine_module_state.json")):
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(state, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, path)
+        except OSError:
+            continue
+
+
+def _api_get(path):
+    if not _API_CTX.get("url") or not _API_CTX.get("key"):
+        raise RuntimeError(
+            "API の接続情報がありません（engine_install は受け手の"
+            "見回りの中でだけ実行できます）")
+    return api_request(_API_CTX["url"], "GET", path, None,
+                       _API_CTX["key"], timeout=60)
+
+
+def do_engine_status():
+    state = _engine_load_state()
+    link_result = _engine_load_json(
+        os.path.join(AIS_LINK_HOME, "link_install_result.json"))
+    detail = {
+        "module": state,
+        "installed": bool(state and state.get("install_status") == "ok"),
+        "link_install_status": (link_result or {}).get("status"),
+        "link_package_version": (link_result or {}).get("package_version"),
+    }
+    if not state:
+        detail["reason"] = "DB内蔵モジュールは未組み込みです"
+        return {"status": "ng", "detail": detail}
+    return {"status": "ok" if detail["installed"] else "ng",
+            "detail": detail}
+
+
+def do_engine_install(cmd, worker):
+    import base64
+    import hashlib
+    import shutil
+    import urllib.parse
+    import zipfile
+    payload = cmd.get("payload") or {}
+    name = payload.get("name") or ENGINE_MODULE_DEFAULT
+    want_version = payload.get("version") or None
+    # 1. 目録（版・照合値・分割数）を DB から取る
+    qs = "/module?name=" + urllib.parse.quote(str(name))
+    if want_version:
+        qs += "&version=" + urllib.parse.quote(str(want_version))
+    meta_resp = None
+    last_ex = None
+    for _attempt in range(3):
+        try:
+            meta_resp = _api_get(qs)
+            break
+        except Exception as ex:  # 回線の揺れに備えて取り直す
+            last_ex = ex
+            time.sleep(2)
+    if meta_resp is None:
+        return {"status": "ng", "detail": {
+            "reason": f"モジュールの目録が取得できません: {last_ex}"}}
+    meta = (meta_resp or {}).get("module") or {}
+    if not meta.get("version") or not meta.get("sha256"):
+        return {"status": "ng", "detail": {
+            "reason": "モジュールの目録が不完全です", "module": meta}}
+    # 2. 同じ版が組み込み済みなら省く（冪等）
+    state = _engine_load_state()
+    if (state and state.get("name") == name
+            and state.get("version") == meta["version"]
+            and state.get("sha256") == meta["sha256"]
+            and state.get("install_status") == "ok"):
+        return {"status": "ok", "detail": {
+            "module": {"name": name, "version": meta["version"],
+                       "sha256": meta["sha256"]},
+            "note": "already_installed"}}
+    # 3. 実物を分割ごとに取得し、サイズと SHA-256 で照合する
+    blob = bytearray()
+    try:
+        for idx in range(int(meta["chunk_count"])):
+            # 大きい応答が途中で切れる回線があるため、分割ごとに
+            # 最大5回まで取り直す（切れた分割だけをやり直す）
+            part = None
+            last_ex = None
+            for _attempt in range(5):
+                try:
+                    r = _api_get("/module/chunk?name="
+                                 + urllib.parse.quote(str(name))
+                                 + "&version="
+                                 + urllib.parse.quote(str(meta["version"]))
+                                 + f"&idx={idx}")
+                    part = base64.b64decode(r["data_b64"])
+                    break
+                except Exception as ex:
+                    last_ex = ex
+                    time.sleep(2)
+            if part is None:
+                raise RuntimeError(f"分割 {idx} の取得に失敗: {last_ex}")
+            blob += part
+    except Exception as ex:
+        return {"status": "ng", "detail": {
+            "reason": f"モジュールの実物の取得に失敗: {ex}",
+            "module": {"name": name, "version": meta["version"]}}}
+    if len(blob) != int(meta["size_bytes"]):
+        return {"status": "ng", "detail": {
+            "reason": f"サイズが合いません（目録 {meta['size_bytes']}／"
+                      f"取得 {len(blob)}）",
+            "module": {"name": name, "version": meta["version"]}}}
+    digest = hashlib.sha256(bytes(blob)).hexdigest()
+    if digest != meta["sha256"]:
+        return {"status": "ng", "detail": {
+            "reason": "SHA-256 が目録と合いません（取得した実物を破棄）",
+            "module": {"name": name, "version": meta["version"]}}}
+    # 4. zip を置いて展開する
+    try:
+        with open(ENGINE_ZIP_PATH, "wb") as f:
+            f.write(bytes(blob))
+        if os.path.isdir(ENGINE_STAGE_DIR):
+            shutil.rmtree(ENGINE_STAGE_DIR)
+        os.makedirs(ENGINE_STAGE_DIR, exist_ok=True)
+        with zipfile.ZipFile(ENGINE_ZIP_PATH) as z:
+            z.extractall(ENGINE_STAGE_DIR)
+        src = ENGINE_STAGE_DIR
+        entries = os.listdir(ENGINE_STAGE_DIR)
+        if len(entries) == 1 and os.path.isdir(
+                os.path.join(ENGINE_STAGE_DIR, entries[0])):
+            src = os.path.join(ENGINE_STAGE_DIR, entries[0])
+    except Exception as ex:
+        return {"status": "ng", "detail": {
+            "reason": f"モジュールの展開に失敗: {ex}",
+            "module": {"name": name, "version": meta["version"]}}}
+    installer = os.path.join(src, "device_link_install.py")
+    if not os.path.exists(installer):
+        return {"status": "ng", "detail": {
+            "reason": "モジュールに device_link_install.py がありません",
+            "module": {"name": name, "version": meta["version"]}}}
+    # 5. 連携インストーラで ~/ais-link へ組み込む
+    proc = subprocess.run(
+        [sys.executable, installer, "--from-dir", src,
+         "--device", worker, "--home", AIS_LINK_HOME],
+        capture_output=True, text=True, timeout=900)
+    try:
+        out = json.loads(proc.stdout.strip().splitlines()[-1])
+    except Exception:
+        return {"status": "ng", "detail": {
+            "reason": "インストーラの出力が読めません",
+            "stdout_tail": (proc.stdout or "")[-300:],
+            "stderr_tail": (proc.stderr or "")[-300:],
+            "module": {"name": name, "version": meta["version"]}}}
+    # 6. 組み込みの記録を残す
+    new_state = {
+        "name": name, "version": meta["version"],
+        "sha256": meta["sha256"], "size_bytes": meta["size_bytes"],
+        "installed_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "install_status": out.get("status"),
+        "install_steps": out.get("steps"), "install_smoke": out.get("smoke"),
+        "home": AIS_LINK_HOME,
+    }
+    _engine_save_state(new_state)
+    return {"status": out.get("status", "ng"), "detail": {
+        "module": {"name": name, "version": meta["version"],
+                   "sha256": meta["sha256"]},
+        "install": out}}
+
+
 # ---------------- 指示の実行 ----------------
 
 def execute(cmd, worker, node_id):
@@ -424,6 +633,12 @@ def execute(cmd, worker, node_id):
         except Exception as ex:
             detail["modules"] = {"status": "failed", "reason": str(ex)[:200]}
         return {"status": "ok", "detail": detail}
+    if kind == "engine_install":
+        r = do_engine_install(cmd, worker)
+        return {"status": r["status"], "detail": r["detail"]}
+    if kind == "engine_status":
+        r = do_engine_status()
+        return {"status": r["status"], "detail": r["detail"]}
     if kind == "compute":
         r = do_compute(cmd, node_id)
         return {"status": r["status"], "detail": r}
@@ -433,6 +648,8 @@ def execute(cmd, worker, node_id):
 def run_once(api_url, api_key, worker, node_id):
     """指示を1件処理する。処理したら True、無ければ False。
     claim の通信失敗は例外として呼び出し側へ伝える。"""
+    _API_CTX["url"] = api_url
+    _API_CTX["key"] = api_key
     try:
         flush_outbox(api_url, api_key, worker)
     except Exception as ex:

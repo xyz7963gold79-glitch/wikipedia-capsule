@@ -1,4 +1,4 @@
-# 端末管理係（device-control-tool）v0.1.0
+# 端末管理係（device-control-tool）v0.2.0
 
 端末（Pixel 8a／TCLタブレット／Galaxy A23）の管理・コントロールを、
 軍師側（司令塔の機械）から行うための道具です。
@@ -28,10 +28,27 @@
 - `wait --cmd <指示ID>` ― 結果が返るまで待つ（動作確認用）
 - `check` ― 異常と注意の検出（異常があれば終了コード1）。日次点検
   （ais-ops の check_all.sh）にも組み込み済み
+- `modules` ― DB内蔵モジュールの目録を見る（v0.2.0で追加）
 
 指示の種類：`ping`（状態スナップショット）／`fleet_start`（演算
 モジュール群の開始）／`fleet_stop`（停止）／`fleet_status`（状態）／
-`compute`（演算の仕事1件）。
+`compute`（演算の仕事1件）／`link_status`・`link_install`（連携導入）／
+`engine_install`・`engine_status`（DB内蔵モジュールの取得・組み込みと
+状態確認。v0.2.0で追加）。
+
+## DB内蔵モジュール（v0.2.0）
+
+十諦論メガモジュールエンジン一式は、端末ごとにファイルを配る形
+ではなく、device-control-api の DB（D1）に内蔵してあります
+（モジュール名 `jutai-mega-engine`）。受け手は `engine_install` の
+指示で DB から目録と実物（16KBごとの分割）を取得し、SHA-256 で
+照合してから連携インストーラで ~/ais-link へ組み込みます。
+実物の置き場は D1 本体です：R2 は現在の接続トークンに権限が無い
+（403 を確認済み）ため使いません。登録と読み戻し照合は連携導入係
+（renkei-install-tool）の `module-register` が担います。
+回線の揺れ（応答の途中切断）への備えとして、受け手は分割ごとに
+最大5回まで取り直します。鍵その物はモジュールにも DB にも
+入れません。端末版の土台は fake のままです。
 
 ## 仕組み
 
