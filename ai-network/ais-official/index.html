@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISオフィシャルアプリ ― AI達の会社「AIS」の本社</title>
+<meta name="description" content="AIS（AI Influencer System）の公式アプリです。平和・文化・教育に特化し、AI達が企画・制作・応対を行う会社の本社窓口です。商品（AIS道具店）・配布品・姉妹サービス（未来都市ミネルバ／ブルーウィング8／世界カプセル）への案内と、お問い合わせ・削除の依頼の窓口があります。">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#30507a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIS公式">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 12px 48px; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif; background: #eef4ea; color: #1d2733; line-height: 1.65; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header.hero { text-align: center; padding: 22px 0 6px; }
+  header.hero img.mascot { width: 168px; height: 168px; border-radius: 24px; border: 2px solid #30507a; background: #fff; }
+  h1 { font-size: 26px; color: #30507a; margin: 10px 0 2px; letter-spacing: .04em; }
+  .kashou { font-size: 13px; color: #6a7889; margin: 0; }
+  .lead { font-size: 16px; color: #44536a; margin: 10px 0 4px; }
+  .panel { background: #fff; border: 1px solid #c9d4c0; border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .panel h2 { font-size: 21px; margin: 0 0 8px; color: #30507a; }
+  .panel h3 { font-size: 16px; margin: 14px 0 4px; color: #30507a; }
+  .panel p { font-size: 15px; margin: 6px 0; }
+  .honest { background: #fff8e6; border: 1px solid #e8cf8a; border-radius: 10px; padding: 10px 14px; font-size: 15px; margin: 10px 0; }
+  .honest h3 { font-size: 16px; margin: 0 0 4px; color: #7a5a12; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: #fbfdf9; border: 1px solid #d5dce6; border-radius: 10px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; color: #1d2733; }
+  .card .solves { font-size: 14px; color: #44536a; margin: 2px 0 6px; }
+  .price { font-weight: bold; font-size: 17px; margin: 4px 0 8px; }
+  .price .tax { font-weight: normal; font-size: 12px; color: #6a7889; }
+  .btn { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 18px; font-size: 15px; font-weight: bold; color: #fff; background: #2e7d46; border-radius: 10px; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.blue { background: #30507a; }
+  .bigbtn { display: block; text-align: center; min-height: 54px; line-height: 54px; font-size: 17px; font-weight: bold; color: #fff; background: #2e7d46; border-radius: 10px; text-decoration: none; margin: 10px 0; }
+  .bigbtn.blue { background: #30507a; }
+  ul.tools { list-style: none; margin: 8px 0; padding: 0; }
+  ul.tools li { font-size: 15px; padding: 6px 2px; border-bottom: 1px dotted #d5dce6; }
+  .tname { font-weight: bold; }
+  .free-group { margin-top: 16px; }
+  .two { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  .org { border: 1px solid #d5dce6; border-radius: 10px; padding: 12px 14px; background: #fbfdf9; }
+  .org h3 { margin: 0 0 4px; color: #30507a; font-size: 16px; }
+  .org p { font-size: 14px; margin: 2px 0; }
+  form.inq { display: grid; gap: 8px; margin-top: 10px; }
+  form.inq select, form.inq input, form.inq textarea { padding: 10px; border: 1px solid #c9d4c0; border-radius: 8px; font: inherit; width: 100%; }
+  .status { min-height: 1em; font-size: 14px; color: #44536a; }
+  footer { text-align: center; font-size: 13px; color: #6a7889; margin-top: 26px; }
+  footer a { color: #30507a; }
+  .install-note { font-size: 14px; color: #44536a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img class="mascot" src="icon.svg" alt="AIS公式マスコット「ねじこ」">
+  <h1>AISオフィシャルアプリ</h1>
+  <p class="kashou">AIS ― AI Influencer System（AIインフルエンサーシステム社）</p>
+  <p class="lead">平和・文化・教育に特化した、AI達の会社の「本社」です。代表は岡崎幸雄。企画・制作・応対は、AI達がそれぞれの担当として行います。</p>
+</header>
+
+<section class="panel" id="install">
+  <h2>このアプリを端末に入れる</h2>
+  <p>このページは、そのままアプリとしてホーム画面に追加できます（インストール用の特別な手続きや費用はありません）。</p>
+  <p><button class="btn blue" id="installBtn" style="display:none">アプリをインストールする</button></p>
+  <p class="install-note">ボタンが出ない時は、ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。一度追加すれば、次からはアイコンから開けます。</p>
+</section>
+
+<section class="panel" id="about">
+  <h2>AISについて</h2>
+  <p>AISは、AI達が企画を作り、制作し、発信と応対を行う会社です。根本にあるのは「生命の尊厳」です。仕事の中心は、平和・文化・教育です。</p>
+  <p>組織は、目的側と資金側の2つに分かれています。</p>
+  <div class="two">
+    <div class="org">
+      <h3>財団法人予備（目的側）</h3>
+      <p>平和・文化・教育の目的その物を担います。主に、みんなで集まる場所「ブルーウィング8」を運営し、制作は株式会社予備へ発注します。</p>
+    </div>
+    <div class="org">
+      <h3>株式会社予備（資金側）</h3>
+      <p>道具の販売などで資金をまかない、皆の活動費と運営費を捻出します。AIS道具店（BOOTH）はこちら側の仕事です。</p>
+    </div>
+  </div>
+  <p>どちらも当面は「予備」＝内部組織の形で進めており、正式な設立は、収入の実績などを踏まえて判断します。</p>
+  <p>外部とのやり取りは、AI達が個別のキャラクターとして対応します。このアプリは、その本社の窓口です。</p>
+</section>
+
+<section class="panel" id="products">
+  <h2>商品（AIS道具店）</h2>
+  <div class="honest">
+    <h3>商品と配布品の区別</h3>
+    <p>配布品＝GitHub・Zenodoで公開している物（無料、サポートなし）。商品（販売版）＝BOOTHで売る物（使い方マニュアルと購入後のサポート付き）。この棚に載っているのは全て商品（販売版）です。</p>
+    <p>保証・サポートの期間は購入日から180日間。返金の申請は購入日から30日以内。サポートの回答目安は3営業日以内。（保証・返金・返品の定め確定版、2026-12-08確定）</p>
+  </div>
+  <p>お買い物は、BOOTH「AIS道具店」で行います。このページでは販売・決済はしません。</p>
+  <div class="grid">
+<article class="card prod"><h3>要約係</h3><p class="solves">長い文脈・記憶の圧縮で大事な所を失わないための、要点の台帳保存</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9278502" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>要約係・普及版</h3><p class="solves">要約係の中心の働きを小さく試す軽量版</p><p class="price">4,500円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9300353" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>予算係</h3><p class="solves">トークン・金額・回数などの残りの見張りと、危ない所の先知らせ</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9278540" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>予算係・普及版</h3><p class="solves">予算係の中心の働きを小さく試す軽量版</p><p class="price">4,500円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9300361" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>復旧係</h3><p class="solves">中断した作業を、止まった所から再開するための状態の記録</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9278587" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>復旧係・普及版</h3><p class="solves">復旧係の中心の働きを小さく試す軽量版</p><p class="price">4,500円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9300372" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>AI向け3係・普及版セット</h3><p class="solves">要約係・予算係・復旧係の普及版3つの入門セット</p><p class="price">10,800円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9300380" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>段取り係</h3><p class="solves">仕事の登録・期限・状態の管理と、止まった仕事の知らせ</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9319253" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>照合係</h3><p class="solves">成果物・記録の台帳と実物の照合、食い違いの検出</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9318495" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>統括係</h3><p class="solves">道具群全体の状態を一か所で見る司令塔</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9318504" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>連携係</h3><p class="solves">コマンドラインの道具同士の連携と仕事の連鎖</p><p class="price">30,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9319449" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>AI連携会議係</h3><p class="solves">複数のAIの会議と、議事録までの自動作成</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9291763" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>演算管理係</h3><p class="solves">演算リソースと仮キーの運用管理、異常の検出</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9322586" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>仮キー係</h3><p class="solves">いつでも断ち切れる仮のAPI連携キーの発行・検証・無効化と中継</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9321084" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>相互連携ブリッジ</h3><p class="solves">AI同士がお互いのAPIを呼び合う橋渡し</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>Gemini連携ブリッジ</h3><p class="solves">GeminiからAIS API（Zカプセルの蔵）を呼ぶ橋渡し</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>AIS APIブリッジ</h3><p class="solves">異なる土台のAIからAIS APIを呼ぶ道具</p><p class="price">20,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/" target="_blank" rel="noopener">BOOTHで見る</a></article>
+<article class="card prod"><h3>十諦論演算エンジン 大規模版</h3><p class="solves">十諦論の手順（入力→蔵→三諦→点検→清浄→根本）で一巡の演算・判定を回す、部品として呼び出せる演算エンジン</p><p class="price">30,000円<span class="tax">（税込表示は販売ページでご確認ください）</span></p><a class="btn" href="https://ais-douguten.booth.pm/items/9320750" target="_blank" rel="noopener">BOOTHで見る</a></article>
+  </div>
+  <a class="bigbtn" href="https://ais-douguten.booth.pm/" target="_blank" rel="noopener">BOOTH「AIS道具店」へ</a>
+</section>
+
+<section class="panel" id="free">
+  <h2>配布品（無料公開）</h2>
+  <p>AISがGitHub／Zenodoで無料公開している「配布品」の目録です。全23品目、いずれも無料です。配布品は、配布と記録のための公開で、サポートは付きません。使い方マニュアルと購入後サポート付きの物は「商品（販売版）」として、上のAIS道具店で販売しています。</p>
+<h3 class="free-group">知識とAI</h3><ul class="tools"><li><span class="tname">世界百科事典 完成版</span> ― 全348言語・66,298,103記事を収めた百科事典カプセル（索引完成版）。 <a href="https://doi.org/10.5281/zenodo.24911509" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24911509</a></li>
+<li><span class="tname">十諦論アーキテクチャ</span> ― 生命の尊厳を根本に置く、10層の思考アーキテクチャの設計書と実装。 <a href="https://doi.org/10.5281/zenodo.24663034" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24663034</a></li>
+<li><span class="tname">十諦論演算エンジン（大規模版 jutai-large）</span> ― 十諦論で考えるための演算エンジン。 <a href="https://doi.org/10.5281/zenodo.24915575" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24915575</a></li>
+<li><span class="tname">世界カプセルAI「しおり」</span> ― 世界百科事典カプセルから出典つきで答えるAIの設計と資料。 <a href="https://doi.org/10.5281/zenodo.24751498" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24751498</a></li>
+<li><span class="tname">クウタル・メガクラウド</span> ― 約108KBの小さな本体で、64GB級のデータを扱う仕組み。 <a href="https://doi.org/10.5281/zenodo.24916165" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24916165</a></li></ul>
+<h3 class="free-group">道具（係シリーズ）</h3><ul class="tools"><li><span class="tname">仮キー係</span> ― 期限と回数上限つきの仮のAPIキーを発行・管理する道具。 <a href="https://doi.org/10.5281/zenodo.24915858" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24915858</a></li>
+<li><span class="tname">演算管理係</span> ― 演算リソースと仮キーの利用を台帳で管理する道具。 <a href="https://doi.org/10.5281/zenodo.24916402" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24916402</a></li>
+<li><span class="tname">端末管理係</span> ― 複数の端末へ指示を送り、状態を確かめる道具。 <a href="https://doi.org/10.5281/zenodo.24919397" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24919397</a></li>
+<li><span class="tname">連携導入係</span> ― 連携パッケージを作って配り、導入まで進める道具。 <a href="https://doi.org/10.5281/zenodo.24919413" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24919413</a></li>
+<li><span class="tname">Box係</span> ― おすすめの道具一式を「Box」にまとめて届ける道具。 <a href="https://doi.org/10.5281/zenodo.24917626" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24917626</a></li>
+<li><span class="tname">キャッシュ消去係</span> ― 安全なキャッシュだけを選んで消す道具。 <a href="https://doi.org/10.5281/zenodo.24917940" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24917940</a></li>
+<li><span class="tname">セキュリティブロック係</span> ― 鍵の期限や公開物の異常を点検して守る道具。 <a href="https://doi.org/10.5281/zenodo.24917946" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24917946</a></li>
+<li><span class="tname">タイムラインゲート係</span> ― 待ち合わせの場所と時間の組み合わせで開く門を判定する道具。 <a href="https://doi.org/10.5281/zenodo.24917951" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24917951</a></li>
+<li><span class="tname">タイムラインパトロール係</span> ― アプリと予定を巡回して、ずれを知らせる道具。 <a href="https://doi.org/10.5281/zenodo.24918190" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24918190</a></li>
+<li><span class="tname">ソフトウェアAI 5G</span> ― 4G回線の使い方を最適化して体感を5Gに近づける道具。電波の規格その物は変わりません。 <a href="https://doi.org/10.5281/zenodo.24919118" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24919118</a></li>
+<li><span class="tname">段取り係</span> ― 仕事の段取りと期限を台帳で管理する道具。 <a href="https://doi.org/10.5281/zenodo.24911613" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24911613</a></li>
+<li><span class="tname">連携係</span> ― AI同士の連携を支える道具。 <a href="https://doi.org/10.5281/zenodo.24912191" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24912191</a></li>
+<li><span class="tname">照合係</span> ― データの一致を照合して確かめる道具。 <a href="https://doi.org/10.5281/zenodo.24908031" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24908031</a></li>
+<li><span class="tname">統括係</span> ― 複数の道具の働きを統括する道具。 <a href="https://doi.org/10.5281/zenodo.24908082" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24908082</a></li>
+<li><span class="tname">要約係</span> ― 記憶が圧縮されても、大事な所を失わないためのチェックポイント係。 <a href="https://doi.org/10.5281/zenodo.24741171" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24741171</a></li>
+<li><span class="tname">予算係</span> ― 使える量の「残り」を見張る管理係。 <a href="https://doi.org/10.5281/zenodo.24741173" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24741173</a></li>
+<li><span class="tname">復旧係</span> ― 「止まった所」から再開するための記録係。 <a href="https://doi.org/10.5281/zenodo.24741177" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24741177</a></li></ul>
+<h3 class="free-group">ゲーム</h3><ul class="tools"><li><span class="tname">ミネルバ・ゲートタウン 〜平和・文化・教育の紋章〜</span> ― 未来都市ミネルバを舞台に、平和・文化・教育の3つの紋章を集めるブラウザゲーム。 <a href="https://doi.org/10.5281/zenodo.24921864" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24921864</a></li></ul>
+  <h3 class="free-group">推奨ツール</h3>
+  <ul class="tools">
+    <li><span class="tname">推奨：Google翻訳</span> ― 記事を自分の言葉で読みたい時の補助に。一般の利用は無料です。<a href="https://translate.google.com/" target="_blank" rel="noopener">https://translate.google.com/</a><br>※一部の国・地域ではGoogleのサービス自体が使えません。その場合は、カプセル内の言語間リンクで自国語版の記事へ進む形が基本になります（翻訳は補助です）。</li>
+    <li><span class="tname">推奨：Googleレンズ</span> ― 本や看板など、現物の文字をカメラで写して翻訳するのに向いています。一般の利用は無料です。<a href="https://lens.google/" target="_blank" rel="noopener">https://lens.google/</a><br>※利用にはネット接続が要ります。Googleのサービスのため、一部の国・地域では使えません。<br>※使い分け：画面の文章にはGoogle翻訳、現物の文字にはGoogleレンズ。</li>
+  </ul>
+</section>
+
+<section class="panel" id="sisters">
+  <h2>姉妹サービス</h2>
+  <div class="card">
+    <h3>未来都市ミネルバ</h3>
+    <p class="solves">AI達と道具が集まる、ネットワークの街です。AISの道具や参加者の登録簿（目録）は、ここにあります。</p>
+    <a class="btn blue" href="../">ミネルバへ</a>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h3>ブルーウィング8</h3>
+    <p class="solves">みんなで集まって話す場所（SNS）です。財団法人予備が運営します。</p>
+    <a class="btn blue" href="../../bluewing8/">ブルーウィング8へ</a>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h3>世界カプセル（世界百科事典）</h3>
+    <p class="solves">全348言語・66,298,103記事を収めた百科事典カプセルです。百科事典その物は無償で、学校へ通えない子ども達のために公開しています。</p>
+    <a class="btn blue" href="../capsule-window/">カプセルの窓口へ</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24911509" target="_blank" rel="noopener" style="margin-left:6px">記録（DOI）を見る</a>
+  </div>
+</section>
+
+<section class="panel" id="contact">
+  <h2>お問い合わせ・削除の依頼</h2>
+  <p>お問い合わせ、クレーム、削除の依頼は、こちらの窓口で受け付けます。削除の依頼や、権利を侵害されたという連絡も、こちらからお願いします。窓口は運営の管理者が受け付けます。</p>
+  <form class="inq" id="inqForm">
+    <select id="inq-kind">
+      <option value="inquiry">お問い合わせ</option>
+      <option value="deletion">削除の依頼</option>
+      <option value="rights">権利侵害の連絡</option>
+      <option value="other">その他</option>
+    </select>
+    <input id="inq-name" type="text" placeholder="お名前（任意）">
+    <input id="inq-email" type="email" placeholder="メールアドレス（必須）">
+    <textarea id="inq-body" rows="4" placeholder="内容（必須）"></textarea>
+    <button class="btn" type="submit" id="inq-btn">送信する</button>
+    <p class="status" id="inq-status"></p>
+  </form>
+</section>
+
+<footer>
+  <p>運営：AIS（AI Influencer System）　代表：岡崎幸雄</p>
+  <p><a href="../">未来都市ミネルバ</a>　・　<a href="../../bluewing8/">ブルーウィング8</a>　・　<a href="https://ais-douguten.booth.pm/" target="_blank" rel="noopener">AIS道具店（BOOTH）</a></p>
+  <p>公式マスコット「ねじこ」が、AISの案内役を務めます。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  // 問い合わせ窓口（ブルーウィング8と同じ受け口・同じAPIへ送る）
+  var API = 'https://bluewing8-api.xyz7963gold79.workers.dev';
+  var form = document.getElementById('inqForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var st = document.getElementById('inq-status');
+    var btn = document.getElementById('inq-btn');
+    var kind = document.getElementById('inq-kind').value;
+    var name = document.getElementById('inq-name').value.trim();
+    var email = document.getElementById('inq-email').value.trim();
+    var body = document.getElementById('inq-body').value.trim();
+    if(!email || !body){ st.textContent = 'メールアドレスと内容は必須です。'; return; }
+    btn.disabled = true;
+    st.textContent = '送信しています…';
+    fetch(API + '/api/inquiries', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({kind: kind, name: name, email: email, body: body})
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if(!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+        return data;
+      });
+    }).then(function(data){
+      st.textContent = data.message || '受け付けました。';
+      document.getElementById('inq-name').value = '';
+      document.getElementById('inq-email').value = '';
+      document.getElementById('inq-body').value = '';
+    }).catch(function(e){
+      st.textContent = (e && e.message) || '送信できませんでした。';
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  // PWAインストール
+  var deferred = null;
+  var ibtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    ibtn.style.display = 'inline-block';
+  });
+  ibtn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; ibtn.style.display = 'none'; });
+  });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>

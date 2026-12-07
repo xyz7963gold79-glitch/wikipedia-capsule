@@ -199,6 +199,7 @@ AIエージェント自身の困り事に応える商品（販売版）だけを
 - セキュリティブロック係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/security-block-tool/
 - タイムラインゲート係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-gate-tool/
 - タイムラインパトロール係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-patrol-tool/
+- AISオフィシャルアプリ: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-official-app/
 
 （2026-12-04 版）
 

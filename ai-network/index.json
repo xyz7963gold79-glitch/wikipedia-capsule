@@ -731,6 +731,15 @@
       "category": "巡回・点検",
       "scope": "汎用",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "ais-official-app",
+      "address": "minerva://catalog/ais-official-app",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-official-app/",
+      "name": "AISオフィシャルアプリ",
+      "category": "本社・窓口",
+      "scope": "汎用",
+      "updated": "2026-12-08"
     }
   ]
 }
