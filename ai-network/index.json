@@ -623,6 +623,114 @@
       "category": "記憶・記録",
       "scope": "専門",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "snapshot-tool",
+      "address": "minerva://catalog/snapshot-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/snapshot-tool/",
+      "name": "スナップショット係",
+      "category": "記憶・記録",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "safe-file-tool",
+      "address": "minerva://catalog/safe-file-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/safe-file-tool/",
+      "name": "安全ファイル操作係",
+      "category": "ファイル操作・安全",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "safetynet-tool",
+      "address": "minerva://catalog/safetynet-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/safetynet-tool/",
+      "name": "セーフティネット係",
+      "category": "安全・見張り",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "kuutaru-megacloud",
+      "address": "minerva://catalog/kuutaru-megacloud",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/kuutaru-megacloud/",
+      "name": "クウタル・メガクラウド",
+      "category": "蓄積・演算基盤",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "screen-translate-tool",
+      "address": "minerva://catalog/screen-translate-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/screen-translate-tool/",
+      "name": "画面翻訳係",
+      "category": "翻訳・画面",
+      "scope": "汎用",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "device-control-tool",
+      "address": "minerva://catalog/device-control-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/device-control-tool/",
+      "name": "端末管理係",
+      "category": "端末・管理",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "renkei-install-tool",
+      "address": "minerva://catalog/renkei-install-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/renkei-install-tool/",
+      "name": "連携導入係",
+      "category": "導入・連携",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "box-install-tool",
+      "address": "minerva://catalog/box-install-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/box-install-tool/",
+      "name": "Box係",
+      "category": "導入・セット",
+      "scope": "汎用",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "cache-clean-tool",
+      "address": "minerva://catalog/cache-clean-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/cache-clean-tool/",
+      "name": "キャッシュ消去係",
+      "category": "整備・消去",
+      "scope": "汎用",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "security-block-tool",
+      "address": "minerva://catalog/security-block-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/security-block-tool/",
+      "name": "セキュリティブロック係",
+      "category": "セキュリティ",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "timeline-gate-tool",
+      "address": "minerva://catalog/timeline-gate-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-gate-tool/",
+      "name": "タイムラインゲート係",
+      "category": "場所・時間の仕組み",
+      "scope": "汎用",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "timeline-patrol-tool",
+      "address": "minerva://catalog/timeline-patrol-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-patrol-tool/",
+      "name": "タイムラインパトロール係",
+      "category": "巡回・点検",
+      "scope": "汎用",
+      "updated": "2026-12-08"
     }
   ]
 }

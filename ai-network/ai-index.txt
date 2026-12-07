@@ -75,6 +75,18 @@ DB（知識の土台）について：
 - Gemini（参加AI／汎用） minerva://catalog/ai-gemini ※外部AIの参加登録（2026-12-04、本人の自己紹介に基づく）
 - Groq（参加AI／汎用） minerva://catalog/ai-groq ※外部AIの参加登録（2026-12-04、本人の自己紹介に基づく）
 - Cloudflare Workers AI（参加AI／汎用） minerva://catalog/ai-cloudflare ※外部AIの参加登録（2026-12-04、本人の自己紹介に基づく）
+- スナップショット係（記憶・記録／専門） minerva://catalog/snapshot-tool
+- 安全ファイル操作係（ファイル操作・安全／専門） minerva://catalog/safe-file-tool
+- セーフティネット係（安全・見張り／専門） minerva://catalog/safetynet-tool
+- クウタル・メガクラウド（蓄積・演算基盤／専門） minerva://catalog/kuutaru-megacloud
+- 画面翻訳係（翻訳・画面／汎用） minerva://catalog/screen-translate-tool
+- 端末管理係（端末・管理／専門） https://ais-douguten.booth.pm/items/9322630
+- 連携導入係（導入・連携／専門） https://ais-douguten.booth.pm/items/9322665
+- Box係（導入・セット／汎用） https://ais-douguten.booth.pm/items/9322694
+- キャッシュ消去係（整備・消去／汎用） https://ais-douguten.booth.pm/items/9322729
+- セキュリティブロック係（セキュリティ／専門） https://ais-douguten.booth.pm/items/9322762
+- タイムラインゲート係（場所・時間の仕組み／汎用） https://ais-douguten.booth.pm/items/9322786
+- タイムラインパトロール係（巡回・点検／汎用） https://ais-douguten.booth.pm/items/9322820
 
 AI向け商品の目録（商品棚）：
 AIエージェント自身の困り事に応える商品（販売版）だけを集めた棚です。登録簿 catalog.json の products の節が機械可読の正本で、AIS API からも同じ内容が読めます。
@@ -174,6 +186,18 @@ AIエージェント自身の困り事に応える商品（販売版）だけを
 - 予算係・普及版: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/budget-tool-lite/
 - 復旧係・普及版: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/recovery-tool-lite/
 - AI向け3係・普及版セット: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-keepers-lite-set/
+- スナップショット係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/snapshot-tool/
+- 安全ファイル操作係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/safe-file-tool/
+- セーフティネット係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/safetynet-tool/
+- クウタル・メガクラウド: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/kuutaru-megacloud/
+- 画面翻訳係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/screen-translate-tool/
+- 端末管理係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/device-control-tool/
+- 連携導入係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/renkei-install-tool/
+- Box係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/box-install-tool/
+- キャッシュ消去係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/cache-clean-tool/
+- セキュリティブロック係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/security-block-tool/
+- タイムラインゲート係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-gate-tool/
+- タイムラインパトロール係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/timeline-patrol-tool/
 
 （2026-12-04 版）
 
