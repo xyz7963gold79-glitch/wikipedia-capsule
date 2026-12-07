@@ -1,0 +1,226 @@
+{
+  "version": "0.1.0",
+  "next_task": 9,
+  "next_rule": 2,
+  "tasks": [
+    {
+      "id": "D-0001",
+      "title": "世界百科事典・完成版の公開",
+      "detail": "常設ルール「公開の常設ルール」から起こした一式",
+      "due": null,
+      "status": "open",
+      "owner": "軍師",
+      "done_when": "全ての手順（子仕事）が完了する事",
+      "source": "常設ルール R-0001：企画済みソフトウェア／完成物が完成した時",
+      "rule_id": "R-0001",
+      "parent_id": null,
+      "created_at": "2026-12-07 01:27:05",
+      "updated_at": "2026-12-07 01:27:05",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:05",
+          "kind": "created",
+          "text": "登録"
+        }
+      ]
+    },
+    {
+      "id": "D-0002",
+      "title": "世界百科事典・完成版の公開：GitHub公開",
+      "detail": "",
+      "due": null,
+      "status": "open",
+      "owner": "軍師",
+      "done_when": "「GitHub公開」が完了し、確認できる事",
+      "source": "常設ルール R-0001 の手順",
+      "rule_id": "R-0001",
+      "parent_id": "D-0001",
+      "created_at": "2026-12-07 01:27:05",
+      "updated_at": "2026-12-07 01:27:05",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:05",
+          "kind": "created",
+          "text": "登録"
+        }
+      ]
+    },
+    {
+      "id": "D-0003",
+      "title": "世界百科事典・完成版の公開：Zenodo DOI登録",
+      "detail": "",
+      "due": null,
+      "status": "doing",
+      "owner": "軍師",
+      "done_when": "「Zenodo DOI登録」が完了し、確認できる事",
+      "source": "常設ルール R-0001 の手順",
+      "rule_id": "R-0001",
+      "parent_id": "D-0001",
+      "created_at": "2026-12-07 01:27:05",
+      "updated_at": "2026-12-07 01:27:11",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:05",
+          "kind": "created",
+          "text": "登録"
+        },
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "note",
+          "text": "登録作業は下請けが進行中（2026-12-07）"
+        },
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "update",
+          "text": "状態→doing"
+        }
+      ]
+    },
+    {
+      "id": "D-0004",
+      "title": "世界百科事典・完成版の公開：完了報告",
+      "detail": "",
+      "due": null,
+      "status": "open",
+      "owner": "軍師",
+      "done_when": "「完了報告」が完了し、確認できる事",
+      "source": "常設ルール R-0001 の手順",
+      "rule_id": "R-0001",
+      "parent_id": "D-0001",
+      "created_at": "2026-12-07 01:27:05",
+      "updated_at": "2026-12-07 01:27:05",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:05",
+          "kind": "created",
+          "text": "登録"
+        }
+      ]
+    },
+    {
+      "id": "D-0005",
+      "title": "端末での全言語動作確認",
+      "detail": "全言語包み（ドライブ便に800MB分割4件で配置済み）を実機へ入れ直し、案内付きで確認する。itwiki・zhwiki・ukwikiは大きな単一セグメントのためメモリ不足が確認事項",
+      "due": null,
+      "status": "open",
+      "owner": "軍師",
+      "done_when": "実機で全言語の検索・記事表示が確認でき、富士通・創価大学へ改めて報告する事",
+      "source": "索引完成の報告（2026-12-07）の申し送り",
+      "rule_id": null,
+      "parent_id": null,
+      "created_at": "2026-12-07 01:27:11",
+      "updated_at": "2026-12-07 01:27:11",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "created",
+          "text": "登録"
+        }
+      ]
+    },
+    {
+      "id": "D-0006",
+      "title": "送信先からの返信の見張り",
+      "detail": "富士通／創価大学／サードウェーブ／エムシーデジタル／ピクシブ等の送信先からの実質返信を見張る（Gmailの1時間ごとの確認）。候補6社（アイレット等）からの反応も同様",
+      "due": null,
+      "status": "doing",
+      "owner": "軍師",
+      "done_when": "実質返信があれば代表へ報告し、必要な対応が完了する事",
+      "source": "2026-12-07の送信群と営業の見張り方針",
+      "rule_id": null,
+      "parent_id": null,
+      "created_at": "2026-12-07 01:27:11",
+      "updated_at": "2026-12-07 01:27:13",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "created",
+          "text": "登録"
+        },
+        {
+          "at": "2026-12-07 01:27:13",
+          "kind": "note",
+          "text": "Gmailの1時間ごとの確認で見張り中"
+        },
+        {
+          "at": "2026-12-07 01:27:13",
+          "kind": "update",
+          "text": "状態→doing"
+        }
+      ]
+    },
+    {
+      "id": "D-0007",
+      "title": "拡張アプリ作成ソフトウェアの価格決定",
+      "detail": "価格案は用意済み（本命案30,000円／対案A 20,000円／対案B 50,000円）。価格が決まるまでBOOTH出品はしない",
+      "due": null,
+      "status": "blocked",
+      "owner": "代表",
+      "done_when": "代表が価格を決定する事",
+      "source": "BOOTH出品材料の価格案（2026-12-07）",
+      "rule_id": null,
+      "parent_id": null,
+      "created_at": "2026-12-07 01:27:11",
+      "updated_at": "2026-12-07 01:27:13",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "created",
+          "text": "登録"
+        },
+        {
+          "at": "2026-12-07 01:27:13",
+          "kind": "note",
+          "text": "代表の価格決定待ち。未決定の間は出品しない"
+        },
+        {
+          "at": "2026-12-07 01:27:13",
+          "kind": "update",
+          "text": "状態→blocked"
+        }
+      ]
+    },
+    {
+      "id": "D-0008",
+      "title": "正月特別編の公開段取り",
+      "detail": "『星海鉄道カプセル便』正月特別編（30分、完成済み・未アップロード）の公開に向けた予約投稿等の段取り",
+      "due": "2027-01-01",
+      "status": "open",
+      "owner": "軍師",
+      "done_when": "2027年1月1日に正月特別編がYouTubeで公開される事",
+      "source": "正月特別編の決定（2026-12-06）と完成（2026-12-07）",
+      "rule_id": null,
+      "parent_id": null,
+      "created_at": "2026-12-07 01:27:11",
+      "updated_at": "2026-12-07 01:27:11",
+      "completed_at": null,
+      "history": [
+        {
+          "at": "2026-12-07 01:27:11",
+          "kind": "created",
+          "text": "登録"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-0001",
+      "name": "公開の常設ルール",
+      "trigger": "企画済みソフトウェア／完成物が完成した時",
+      "steps": [
+        "GitHub公開",
+        "Zenodo DOI登録",
+        "完了報告"
+      ],
+      "created_at": "2026-12-07 01:27:01"
+    }
+  ]
+}
