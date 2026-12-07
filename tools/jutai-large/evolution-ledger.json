@@ -138,6 +138,22 @@
       "capsule_candidates": [],
       "capsule_title": "富士山",
       "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+    },
+    {
+      "id": "run-010",
+      "datetime": "2026-12-07T05:44:15",
+      "question": "富士山の高さはどのくらいですか",
+      "status": "found",
+      "stages": {
+        "goun": "vkey",
+        "reason": "vkey",
+        "check": "vkey",
+        "purify": "vkey",
+        "root": "vkey"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "富士山",
+      "citation": "出典：世界カプセル「富士山」"
     }
   ],
   "proposals": [

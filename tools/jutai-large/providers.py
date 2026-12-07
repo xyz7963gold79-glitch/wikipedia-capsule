@@ -2,7 +2,9 @@
 """土台モデルの差し替え窓口（プロバイダ）。
 
 十諦論の各層は、土台のモデルを直接呼ばず、この窓口を通して呼ぶ。
-設定で Gemini・Groq・OpenRouter・NVIDIA の無料APIを切り替えられる。
+設定で Gemini・Groq・OpenRouter・NVIDIA・Mistral の無料APIを切り替えられる。
+（Mistral は 2026-12-07、下請け全経路への演算エンジン実装に合わせて追加。）
+仮キー経由の土台「vkey」もここに登録してある（vkey_provider.py）。
 Cloudflare は生成用ヘルパーが無いため、窓口の形だけを用意し、
 呼ぶと「未接続」を正直に返す（第1段の状態）。
 
@@ -123,10 +125,15 @@ _REGISTRY = {
     "nvidia": lambda: HelperProvider(
         "nvidia", "custom.nvidia/bin/nvidia_api.py", "chat",
         _parse_openai, "google/gemma-3-12b-it"),
+    "mistral": lambda: HelperProvider(
+        "mistral", "custom.mistral/bin/mistral_api.py", "chat",
+        _parse_openai, "mistral-small-latest"),
     "cloudflare": lambda: UnavailableProvider(
         "cloudflare",
         "生成用の接続ヘルパーが無いため、第1段では未接続です。窓口の形だけを用意しています。"),
     "fake": lambda: FakeProvider(),
+    # 仮キー経由（2026-12-07 利用開始）。接続の指定は環境変数で受ける。
+    "vkey": lambda: __import__("vkey_provider").make(),
 }
 
 KNOWN_PROVIDERS = tuple(_REGISTRY.keys())
