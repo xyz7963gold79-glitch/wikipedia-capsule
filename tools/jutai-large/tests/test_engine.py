@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,11 +104,16 @@ class TestStagesMetadata(unittest.TestCase):
 
 
 class TestCommandLine(unittest.TestCase):
-    def run_cli(self, args, stdin_text=None):
+    def run_cli(self, args, stdin_text=None, env_extra=None, env_drop=()):
+        env = dict(os.environ)
+        for k in env_drop:
+            env.pop(k, None)
+        if env_extra:
+            env.update(env_extra)
         return subprocess.run(
             [sys.executable, "-m", "jutai_engine"] + args,
             input=stdin_text, capture_output=True, text=True,
-            cwd=BASE, timeout=60)
+            cwd=BASE, timeout=60, env=env)
 
     def test_single_question(self):
         r = self.run_cli(["尊厳とは何ですか", "--provider", "fake"])
@@ -132,6 +138,55 @@ class TestCommandLine(unittest.TestCase):
         self.assertEqual(lines[1]["status"], "ok")
         self.assertIn("五蘊（色・受・想・行・識）", lines[1]["log"])
         self.assertEqual(lines[2]["status"], "bad_request")
+
+    def test_serve_auth_token(self):
+        # 鍵が設定されている場合：鍵なし・誤った鍵は unauthorized、
+        # 正しい鍵は ok（v0.5.0で追加した簡易トークン認証）
+        token = "test-token-for-serve-auth"
+        req = "\n".join([
+            json.dumps({"question": "尊厳とは何ですか"}),
+            json.dumps({"question": "尊厳とは何ですか", "auth": "wrong"}),
+            json.dumps({"question": "尊厳とは何ですか", "auth": token}),
+        ]) + "\n"
+        r = self.run_cli(["serve", "--provider", "fake"], stdin_text=req,
+                         env_extra={"JUTAI_SERVE_TOKEN": token},
+                         env_drop=("JUTAI_SERVE_TOKEN_FILE",))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = [json.loads(x) for x in r.stdout.splitlines() if x.strip()]
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(lines[0]["status"], "unauthorized")
+        self.assertEqual(lines[1]["status"], "unauthorized")
+        self.assertEqual(lines[2]["status"], "ok")
+        self.assertIn("最終の答えです", lines[2]["answer"])
+
+    def test_serve_auth_token_file(self):
+        # 鍵ファイル（--token-file）でも照合できる
+        token = "test-token-from-file"
+        fd, path = tempfile.mkstemp()
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(token + "\n")
+            req = json.dumps({"question": "尊厳とは何ですか",
+                              "auth": token}) + "\n"
+            r = self.run_cli(["serve", "--provider", "fake",
+                              "--token-file", path], stdin_text=req,
+                             env_drop=("JUTAI_SERVE_TOKEN",
+                                       "JUTAI_SERVE_TOKEN_FILE"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            lines = [json.loads(x) for x in r.stdout.splitlines() if x.strip()]
+            self.assertEqual(len(lines), 1)
+            self.assertEqual(lines[0]["status"], "ok")
+        finally:
+            os.unlink(path)
+
+    def test_serve_require_auth_without_token_refuses(self):
+        # --require-auth で鍵が無ければ起動しない（終了コード4）
+        r = self.run_cli(["serve", "--provider", "fake", "--require-auth"],
+                         stdin_text="",
+                         env_drop=("JUTAI_SERVE_TOKEN",
+                                   "JUTAI_SERVE_TOKEN_FILE"))
+        self.assertEqual(r.returncode, 4, r.stderr)
+        self.assertIn("鍵が設定されていません", r.stderr)
 
 
 if __name__ == "__main__":
