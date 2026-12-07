@@ -1,0 +1,132 @@
+{
+ "demo": "kuutaru-megacloud-compute-fleet/1",
+ "engine_home": "/home/hatch/workspace/jutai-large",
+ "provider": "fake（疑似モデル。ネットワーク不使用）",
+ "fleet_at_start": {
+  "fleet": "kuutaru-megacloud-compute/1",
+  "engine_home": "/home/hatch/workspace/jutai-large",
+  "modules": [
+   {
+    "module_id": "engine-00",
+    "node_id": "node-00",
+    "state": "up",
+    "pid": 9346,
+    "jobs_done": 0,
+    "jobs_failed": 0,
+    "last_error": null
+   },
+   {
+    "module_id": "engine-01",
+    "node_id": "node-01",
+    "state": "up",
+    "pid": 9347,
+    "jobs_done": 0,
+    "jobs_failed": 0,
+    "last_error": null
+   },
+   {
+    "module_id": "engine-02",
+    "node_id": "node-02",
+    "state": "up",
+    "pid": 9348,
+    "jobs_done": 0,
+    "jobs_failed": 0,
+    "last_error": null
+   }
+  ],
+  "up": 3,
+  "total": 3
+ },
+ "batch1": {
+  "elapsed_sec": 0.13,
+  "count": 6,
+  "ok": 6,
+  "failed": 0,
+  "per_module": {
+   "engine-00": 2,
+   "engine-01": 2,
+   "engine-02": 2
+  },
+  "answers_head": [
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+   "最終の答えです。すべての存在は、事実としてある一点で同じです。"
+  ],
+  "modules_used": [
+   "engine-00",
+   "engine-01",
+   "engine-02"
+  ]
+ },
+ "batch2_module_stopped": {
+  "stopped": "engine-00",
+  "elapsed_sec": 0.0,
+  "count": 4,
+  "ok": 4,
+  "failed": 0,
+  "per_module": {
+   "engine-01": 2,
+   "engine-02": 2
+  },
+  "fleet_status": {
+   "fleet": "kuutaru-megacloud-compute/1",
+   "engine_home": "/home/hatch/workspace/jutai-large",
+   "modules": [
+    {
+     "module_id": "engine-00",
+     "node_id": "node-00",
+     "state": "stopped",
+     "pid": null,
+     "jobs_done": 2,
+     "jobs_failed": 0,
+     "last_error": null
+    },
+    {
+     "module_id": "engine-01",
+     "node_id": "node-01",
+     "state": "up",
+     "pid": 9347,
+     "jobs_done": 4,
+     "jobs_failed": 0,
+     "last_error": null
+    },
+    {
+     "module_id": "engine-02",
+     "node_id": "node-02",
+     "state": "up",
+     "pid": 9348,
+     "jobs_done": 4,
+     "jobs_failed": 0,
+     "last_error": null
+    }
+   ],
+   "up": 2,
+   "total": 3
+  }
+ },
+ "stored": [
+  {
+   "job_id": "job-c3b98df51678",
+   "stored": true,
+   "name": "compute/job-c3b98df51678",
+   "sha256": "5ddfef42c5524d5a1d9bf24f7c70a876cd306ef8ff88fc58a9b84a72e5bbe203",
+   "capsules": 1
+  },
+  {
+   "job_id": "job-b960b198508e",
+   "stored": true,
+   "name": "compute/job-b960b198508e",
+   "sha256": "8f6dfa4193f8280feaea20f35cc423134a13bfa1b79b02678c35dc30ff080433",
+   "capsules": 1
+  }
+ ],
+ "proof_of_stored_result": {
+  "name": "compute/job-c3b98df51678",
+  "source": "jutai-engine-fleet:engine-01@node-01",
+  "sha256": "5ddfef42c5524d5a1d9bf24f7c70a876cd306ef8ff88fc58a9b84a72e5bbe203",
+  "all_replicas_ok": true
+ }
+}

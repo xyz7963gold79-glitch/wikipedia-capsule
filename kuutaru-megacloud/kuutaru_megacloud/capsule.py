@@ -81,8 +81,17 @@ def parse_capsule(blob: bytes):
 
 def verify_capsule(blob: bytes):
     """カプセル全体を照合する。
-    戻り値: (ok, capsule_id, root, n_blocks, bad_block_index_or_None)"""
-    capsule_id, blocks, root = parse_capsule(blob)
+    戻り値: (ok, capsule_id, root, n_blocks, bad_block_index_or_None)
+
+    形式そのものが壊れている場合（ヘッダの破損、途中で切れたデータ等）は
+    例外を投げず、(False, None, None, 0, -1) を返す。呼び出し側は
+    「壊れた複製」として扱い、健全な複製へ切り替えられる。
+    （2026-12-07 修正：従来は parse_capsule の ValueError がそのまま
+    呼び出し側へ伝わり、複製の切り替えができずに落ちていた。）"""
+    try:
+        capsule_id, blocks, root = parse_capsule(blob)
+    except (ValueError, struct.error, IndexError, OverflowError):
+        return (False, None, None, 0, -1)
     for i, (bdata, token) in enumerate(blocks):
         n, d = token
         if len(bdata) * 4 != n or hashlib.sha256(bdata).digest() != d:

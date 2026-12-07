@@ -65,6 +65,14 @@ class MegaCloud:
         with open(p, encoding="utf-8") as f:
             return json.load(f)
 
+    # ---------- 演算リソース（多連装メガモジュール） ----------
+    def attach_compute(self, **kw):
+        """このクラウドのノード群へ演算エンジンを多連装で搭載し、
+        ComputeFleet を返す。エンジン側は jutai_engine の serve モードを
+        そのまま使う（compute.py が窓口）。"""
+        from .compute import ComputeFleet
+        return ComputeFleet(cloud=self, **kw)
+
     def list_objects(self):
         out = []
         for fn in sorted(os.listdir(self.index_dir)):

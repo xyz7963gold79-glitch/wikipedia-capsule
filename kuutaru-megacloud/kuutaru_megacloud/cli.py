@@ -31,6 +31,18 @@ def main(argv=None):
 
     sub.add_parser("list", help="格納済みの一覧")
 
+    p = sub.add_parser("compute", help="多連装メガモジュールで演算する")
+    p.add_argument("questions", nargs="+", help="質問（複数可）")
+    p.add_argument("--provider", default=None,
+                   help="エンジンの土台（例: fake / gemini）")
+    p.add_argument("--config", default=None, help="エンジンの設定ファイル")
+    p.add_argument("--modules", type=int, default=None,
+                   help="搭載するモジュール数（既定はノード数）")
+    p.add_argument("--timeout", type=float, default=300.0)
+    p.add_argument("--goun", action="store_true", help="五蘊の段を有効にする")
+    p.add_argument("--store", action="store_true",
+                   help="結果をクラウドへ格納する")
+
     args = ap.parse_args(argv)
     mc = MegaCloud(args.base, n_nodes=args.nodes, replication=args.replication)
     try:
@@ -52,6 +64,20 @@ def main(argv=None):
             print(json.dumps(mc.prove(args.name), ensure_ascii=False, indent=1))
         elif args.cmd == "list":
             print(json.dumps(mc.list_objects(), ensure_ascii=False, indent=1))
+        elif args.cmd == "compute":
+            fleet = mc.attach_compute(provider=args.provider,
+                                      config_path=args.config,
+                                      n_modules=args.modules,
+                                      timeout=args.timeout)
+            try:
+                kw = {"goun": True} if args.goun else {}
+                if args.store:
+                    batch = fleet.compute_and_store(args.questions, **kw)
+                else:
+                    batch = fleet.compute_many(args.questions, **kw)
+                print(json.dumps(batch, ensure_ascii=False, indent=1))
+            finally:
+                fleet.close()
     except MegaCloudError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
