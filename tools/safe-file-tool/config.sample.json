@@ -1,0 +1,1 @@
+{"actor":"agent","allow_direct_write":false,"deny_names":[".git"],"log_reads":true,"max_preview_bytes":65536,"name":"safe-file-tool","plan_ttl_sec":3600,"roots":["."],"state_dir":".safe-file","version":"0.1.0"}
