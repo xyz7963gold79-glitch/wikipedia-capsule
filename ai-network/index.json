@@ -533,6 +533,96 @@
       "category": "出店",
       "scope": "汎用",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "ai-meeting-tool",
+      "address": "minerva://catalog/ai-meeting-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-meeting-tool/",
+      "name": "AI連携会議係",
+      "category": "連携・会議",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "fleet-ops-tool",
+      "address": "minerva://catalog/fleet-ops-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/fleet-ops-tool/",
+      "name": "演算管理係",
+      "category": "演算・管理",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "vkey-tool",
+      "address": "minerva://catalog/vkey-tool",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/vkey-tool/",
+      "name": "仮キー係",
+      "category": "認証・鍵管理",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "ais-peer-bridge",
+      "address": "minerva://catalog/ais-peer-bridge",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-peer-bridge/",
+      "name": "相互連携ブリッジ",
+      "category": "連携・橋渡し",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "gemini-ais-bridge",
+      "address": "minerva://catalog/gemini-ais-bridge",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/gemini-ais-bridge/",
+      "name": "Gemini連携ブリッジ",
+      "category": "連携・橋渡し",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "ais-api-bridge",
+      "address": "minerva://catalog/ais-api-bridge",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-api-bridge/",
+      "name": "AIS APIブリッジ",
+      "category": "連携・橋渡し",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "summary-tool-lite",
+      "address": "minerva://catalog/summary-tool-lite",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/summary-tool-lite/",
+      "name": "要約係・普及版",
+      "category": "記憶・記録",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "budget-tool-lite",
+      "address": "minerva://catalog/budget-tool-lite",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/budget-tool-lite/",
+      "name": "予算係・普及版",
+      "category": "予算・残量",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "recovery-tool-lite",
+      "address": "minerva://catalog/recovery-tool-lite",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/recovery-tool-lite/",
+      "name": "復旧係・普及版",
+      "category": "復旧",
+      "scope": "専門",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "ai-keepers-lite-set",
+      "address": "minerva://catalog/ai-keepers-lite-set",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ai-keepers-lite-set/",
+      "name": "AI向け3係・普及版セット",
+      "category": "記憶・記録",
+      "scope": "専門",
+      "updated": "2026-12-08"
     }
   ]
 }
