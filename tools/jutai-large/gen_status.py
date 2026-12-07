@@ -18,8 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "status.json")
 JST = timezone(timedelta(hours=9))
 
-VERSION = "0.4.0"
-ZENODO_DOI = "10.5281/zenodo.24915575"
+VERSION = "0.5.0"
+ZENODO_DOI = "10.5281/zenodo.24950914"
 GITHUB = "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jutai-large"
 
 LAYERS = [

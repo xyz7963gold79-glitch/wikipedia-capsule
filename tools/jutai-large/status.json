@@ -1,7 +1,7 @@
 {
   "component": "jutai",
   "name": "十諦論アーキテクチャ（大規模版）",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "design": "一念三千法門（十界×十界互具×十如是×三世間）",
   "layers": [
     {
@@ -58,7 +58,7 @@
   },
   "engine": {
     "included": true,
-    "version": "0.4.0",
+    "version": "0.5.0",
     "package": "jutai_engine",
     "api": [
       "compute（一巡の演算）",
@@ -76,8 +76,8 @@
   ],
   "providers_note": "Cloudflare は生成用ヘルパーが無いため未接続（呼ぶと理由を返して止まる）",
   "tests": {
-    "total": 56,
-    "passed": 56,
+    "total": 59,
+    "passed": 59,
     "failures": 0,
     "errors": 0,
     "ok": true
@@ -85,9 +85,9 @@
   "insider": {
     "shiori": "世界カプセルAI「しおり」の心として実装済み（2026-12-05）。蔵はしおり自身の窓口、回答は三諦→点検→清浄→根本を通す"
   },
-  "zenodo_doi": "10.5281/zenodo.24915575",
+  "zenodo_doi": "10.5281/zenodo.24950914",
   "github": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jutai-large",
   "creator": "AIS",
-  "generated_at": "2026-12-07T13:48:06+09:00",
+  "generated_at": "2026-12-08T04:55:39+09:00",
   "note": "数字は実在する記録からの実数です。テスト結果は status.json 生成時に実際に走らせた結果です"
 }
