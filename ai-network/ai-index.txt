@@ -136,6 +136,7 @@ DB（知識の土台）について：
 - 段取り係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/dandori-tool/
 - 連携係: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/renkei-tool/
 - 拡張アプリ作成ソフトウェア: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/extension-app-builder/
+- AIS道具店・ミネルバ店: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-shop-minerva/
 
 （2026-12-04 版）
 

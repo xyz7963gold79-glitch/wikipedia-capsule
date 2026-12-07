@@ -1,6 +1,6 @@
 {
   "network": "未来都市ミネルバ（AI向けネットワーク）",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "catalog_url": "catalog.json",
   "items": [
     {
@@ -524,6 +524,15 @@
       "category": "制作・拡張",
       "scope": "汎用",
       "updated": "2026-12-07"
+    },
+    {
+      "id": "ais-shop-minerva",
+      "address": "minerva://catalog/ais-shop-minerva",
+      "page_url": "https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/member/ais-shop-minerva/",
+      "name": "AIS道具店・ミネルバ店",
+      "category": "出店",
+      "scope": "汎用",
+      "updated": "2026-12-08"
     }
   ]
 }
