@@ -1304,6 +1304,17 @@
         "shop_url": "https://ais-douguten.booth.pm/",
         "kind": "商品（販売版）",
         "support": "使い方マニュアルと購入後のサポート付き（保証・サポート期間は購入日から180日）"
+      },
+      {
+        "catalog_id": "jutai-large",
+        "name": "十諦論演算エンジン 大規模版",
+        "name_en": "Jutai Compute Engine (Large)",
+        "solves": "十諦論の手順（入力→蔵→三諦→点検→清浄→根本）で一巡の演算・判定を回す、部品として呼び出せる演算エンジン",
+        "edition": "販売版",
+        "price_jpy": 30000,
+        "shop_url": "https://ais-douguten.booth.pm/items/9320750",
+        "kind": "商品（販売版）",
+        "support": "使い方マニュアルと購入後のサポート付き（保証・サポート期間は購入日から180日）"
       }
     ]
   }
