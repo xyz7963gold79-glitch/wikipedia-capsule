@@ -26,7 +26,7 @@ import pipeline
 from layers import check, goun, input_layer, purify, reason, root
 from providers import get_provider
 
-ENGINE_VERSION = "0.4.0"
+ENGINE_VERSION = "0.5.0"
 
 # 十層と段の対応表。設計書（十諦論アーキテクチャ・設計書 第1版）の
 # 処理の流れを、機械可読な形で写した物。
