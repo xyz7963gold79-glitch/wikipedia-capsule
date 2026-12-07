@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""タイムラインパトロール係（timeline-patrol-tool）v0.1.0
+"""タイムラインパトロール係（timeline-patrol-tool）v0.1.1
 
 AISの各種アプリ・公開物を定期的に巡回し、状態（生きているか）と
 タイムライン（お知らせの流れ・予定の進み具合）を確認して、
@@ -42,7 +42,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 TZ = ZoneInfo("Asia/Tokyo")
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATE_RE = re.compile(r"20\d{2}-\d{2}-\d{2}")
@@ -449,10 +449,14 @@ def main(argv=None):
                     help="対象リストの場所")
     ap.add_argument("--state-dir", default=HERE, help="状態と記録の置き場所")
     sub = ap.add_subparsers(dest="cmd")
-    sub.add_parser("patrol", help="巡回する")
-    sub.add_parser("report", help="巡回して報告書を残す")
-    sub.add_parser("list", help="巡回先の一覧")
-    sub.add_parser("status", help="前回の巡回の要約")
+    for name, help_text in (("patrol", "巡回する"),
+                            ("report", "巡回して報告書を残す"),
+                            ("list", "巡回先の一覧"),
+                            ("status", "前回の巡回の要約")):
+        sp = sub.add_parser(name, help=help_text)
+        sp.add_argument("--json", action="store_true",
+                        default=argparse.SUPPRESS,
+                        help="機械可読なJSONで返す")
     args = ap.parse_args(argv)
     cmd = args.cmd or "patrol"
 
