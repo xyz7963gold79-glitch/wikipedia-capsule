@@ -1,0 +1,69 @@
+{
+  "name": "ストリーム要約の台帳（要約係・ストリーム要約モジュール）",
+  "version": "0.2.0",
+  "streams": [
+    {
+      "id": "ST-0001",
+      "title": "世界版カプセルの公開作業（見本）",
+      "purpose": "世界版カプセルをZenodoへ公開し、完了を報告する",
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": {
+        "position": "証明書類が仕上がった所",
+        "decisions": [
+          "公開は証明書類が仕上がってから一度に行う",
+          "証明書類の仕上げ",
+          "分割は800MB単位にする"
+        ],
+        "pending": [
+          "分割ファイルの作成",
+          "Zenodoへ登録"
+        ],
+        "next": "分割ファイルの作成",
+        "caution": "",
+        "notes": []
+      },
+      "chunks": [
+        {
+          "seq": 1,
+          "at": "2026-12-07T19:02:10",
+          "key": "demo-001",
+          "hash": "7c6137a403351b698fba42d2377196f64a086182b9430d017ba31b72c5f6fe3f",
+          "added": {
+            "decisions": 1,
+            "pending": 3,
+            "notes": 0
+          },
+          "skipped_duplicates": 0,
+          "moved_done": 0,
+          "state_updated": [
+            "position",
+            "next"
+          ]
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-07T19:02:10",
+          "key": "demo-002",
+          "hash": "d252edc885650164f6c73d46b2816235afee08d6ffc27cacb7834f67d38b4f5f",
+          "added": {
+            "decisions": 2,
+            "pending": 0,
+            "notes": 0
+          },
+          "skipped_duplicates": 0,
+          "moved_done": 1,
+          "state_updated": [
+            "position",
+            "next"
+          ]
+        }
+      ],
+      "chunk_keys": [
+        "demo-001",
+        "demo-002"
+      ]
+    }
+  ],
+  "updated": "2026-12-07"
+}
