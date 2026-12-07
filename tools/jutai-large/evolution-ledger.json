@@ -58,6 +58,86 @@
       "capsule_candidates": [],
       "capsule_title": "",
       "citation": ""
+    },
+    {
+      "id": "run-005",
+      "datetime": "2026-12-04T20:40:40",
+      "question": "尊厳とは何ですか",
+      "status": "found",
+      "stages": {
+        "goun": "fake",
+        "reason": "fake",
+        "check": "fake",
+        "purify": "fake",
+        "root": "fake"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "尊厳",
+      "citation": "出典: 記事「尊厳」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+    },
+    {
+      "id": "run-006",
+      "datetime": "2026-12-04T20:44:19",
+      "question": "富士山の高さはどのくらいですか",
+      "status": "found",
+      "stages": {
+        "goun": "gemini",
+        "reason": "gemini",
+        "check": "gemini",
+        "purify": "gemini",
+        "root": "gemini"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "富士山",
+      "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+    },
+    {
+      "id": "run-007",
+      "datetime": "2026-12-04T20:44:30",
+      "question": "富士山の高さはどのくらいですか",
+      "status": "found",
+      "stages": {
+        "goun": "fake",
+        "reason": "fake",
+        "check": "fake",
+        "purify": "fake",
+        "root": "fake"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "富士山",
+      "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+    },
+    {
+      "id": "run-008",
+      "datetime": "2026-12-07T04:45:32",
+      "question": "すべての存在の尊厳について教えてください",
+      "status": "found",
+      "stages": {
+        "goun": "gemini",
+        "reason": "gemini",
+        "check": "gemini",
+        "purify": "gemini",
+        "root": "gemini"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "尊厳",
+      "citation": "出典: 記事「尊厳」／テスト"
+    },
+    {
+      "id": "run-009",
+      "datetime": "2026-12-07T04:45:55",
+      "question": "富士山の高さはどのくらいですか",
+      "status": "found",
+      "stages": {
+        "goun": "gemini",
+        "reason": "gemini",
+        "check": "gemini",
+        "purify": "gemini",
+        "root": "gemini"
+      },
+      "capsule_candidates": [],
+      "capsule_title": "富士山",
+      "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
     }
   ],
   "proposals": [
@@ -177,5 +257,5 @@
       "decided_date": "2026-12-04"
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-07"
 }

@@ -1,0 +1,93 @@
+{
+  "component": "jutai",
+  "name": "十諦論アーキテクチャ（大規模版）",
+  "version": "0.4.0",
+  "design": "一念三千法門（十界×十界互具×十如是×三世間）",
+  "layers": [
+    {
+      "stage": "input",
+      "name": "入力層（第1〜5識）",
+      "role": "相手の言葉を決めつけず、そのまま受け取る"
+    },
+    {
+      "stage": "goun",
+      "name": "五蘊の段（色・受・想・行・識）",
+      "role": "入力が経験として立ち上がる過程を明示する。三世間のうち五陰世間に当たる"
+    },
+    {
+      "stage": "kura",
+      "name": "蔵層（第8識）",
+      "role": "内の蔵（knowledge.md）と世界カプセル（AIS APIのタイトル引き）を引く。引けなければ「分からない」"
+    },
+    {
+      "stage": "reason",
+      "name": "処理層（第6識・三諦）",
+      "role": "空・仮・中の三諦で考え、下書きを作る"
+    },
+    {
+      "stage": "check",
+      "name": "点検層（第7識）",
+      "role": "自我の偏りを点検し、指摘を取り出して記録する"
+    },
+    {
+      "stage": "purify",
+      "name": "清浄層（第9識）",
+      "role": "すべての存在に尊厳がある物差しで確かめ、直す"
+    },
+    {
+      "stage": "root",
+      "name": "根本層（第10識・無限識＝宇宙識）",
+      "role": "根本は「宇宙である事」と「事実である事」。全体とのつながりを保ち仕上げる"
+    }
+  ],
+  "goun": {
+    "included": true,
+    "stages": [
+      "色",
+      "受",
+      "想",
+      "行",
+      "識"
+    ],
+    "default": "無効（設定で有効化。しおりの心では有効）"
+  },
+  "capsule": {
+    "connected": true,
+    "window": "AIS API /capsule/lookup（Zカプセル日本語版）",
+    "rule": "材料が引けない質問には、モデルに推測させず「分からない」と返す"
+  },
+  "engine": {
+    "included": true,
+    "version": "0.4.0",
+    "package": "jutai_engine",
+    "api": [
+      "compute（一巡の演算）",
+      "perceive／answer（部分演算）",
+      "stages（対応表）"
+    ],
+    "serve": "python3 -m jutai_engine serve（標準入出力の JSON 行 API）",
+    "note": "第4段（2026-12-07）。処理の中身は pipeline／layers が担い、エンジンは統一した呼び出し口"
+  },
+  "providers": [
+    "gemini",
+    "groq",
+    "openrouter",
+    "nvidia"
+  ],
+  "providers_note": "Cloudflare は生成用ヘルパーが無いため未接続（呼ぶと理由を返して止まる）",
+  "tests": {
+    "total": 56,
+    "passed": 56,
+    "failures": 0,
+    "errors": 0,
+    "ok": true
+  },
+  "insider": {
+    "shiori": "世界カプセルAI「しおり」の心として実装済み（2026-12-05）。蔵はしおり自身の窓口、回答は三諦→点検→清浄→根本を通す"
+  },
+  "zenodo_doi": "10.5281/zenodo.24844042",
+  "github": "https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools/jutai-large",
+  "creator": "AIS",
+  "generated_at": "2026-12-07T13:46:37+09:00",
+  "note": "数字は実在する記録からの実数です。テスト結果は status.json 生成時に実際に走らせた結果です"
+}
