@@ -505,6 +505,9 @@
     <article class="card">
       <h2 style="margin:0 0 4px;font-size:1.2rem" data-ja="動画を見る" data-en="Watch videos">動画を見る</h2>
       <p style="color:var(--muted);font-size:.9rem;margin:0 0 12px" data-ja="絵を押すと、再生します" data-en="Tap a picture to play">絵を押すと、再生します</p>
+      <h3 style="margin:0 0 4px;font-size:1.05rem;color:#102fbf" data-ja="アニメを見る" data-en="Watch anime">アニメを見る</h3>
+      <p style="color:var(--muted);font-size:.9rem;margin:0 0 12px" data-ja="岡崎幸雄のアニメ作品の棚です。絵を押すと、そのまま再生します" data-en="Anime works by Yukio Okazaki. Tap a picture to play right here">岡崎幸雄のアニメ作品の棚です。絵を押すと、そのまま再生します</p>
+      <div id="anime-list"></div>
       <h3 style="margin:0 0 4px;font-size:1.05rem;color:#102fbf" data-ja="作品CM" data-en="Work trailers">作品CM</h3>
       <p style="color:var(--muted);font-size:.9rem;margin:0 0 12px" data-ja="岡崎幸雄の作品の紹介動画です" data-en="Trailers of Yukio Okazaki's works">岡崎幸雄の作品の紹介動画です</p>
       <div id="cm-list"></div>
@@ -614,7 +617,8 @@ const specialItems=[
  {id:6024,cat:'お知らせ',date:'2026/12/05',title:'ウィキメディア財団へ、世界百科事典の無償提供を申し出ました',intro:'ウィキメディア財団へ、世界百科事典（ウィキペディア全348言語を収めたカプセル）の無償提供を申し出ました。申し出文の全文を公開します。',body:'<p>ウィキメディア財団へ、世界百科事典（ウィキペディア全348言語を収めたカプセル）の無償提供を申し出ました。申し出文の全文を公開します。</p><p>件名：Offer, free of charge: an offline package of all 348 Wikipedias (31.67 GB) — compressed form, verification record, index and reader — for children without access to school or the internet</p><p>Dear Wikimedia Foundation Technical Partnerships team,</p><p>We are AIS, an independent AI-systems workshop in Japan. We are writing to offer you, free of charge and without conditions, an offline package that we have built from Wikipedia\'s own public data, so that it may be used for children who cannot attend school and for readers without reliable internet access.</p><p>What the package is:</p><p>- All 348 language editions of Wikipedia, 66,298,103 articles in total, held in a strongly compressed form of 31.67 GB. The complete set is small enough to be stored on an ordinary smartphone; we have verified this by storing the full compressed set on a Samsung Galaxy A23.<br>- A verification (proof) record based on SHA-256 checksums, published on Zenodo (DOI: 10.5281/zenodo.24773827), so that any recipient can confirm that the files are complete and unaltered.<br>- The package itself is already public: on Zenodo in seven volumes (DOIs: 10.5281/zenodo.24843290, 10.5281/zenodo.24774114, 10.5281/zenodo.24774378, 10.5281/zenodo.24774737, 10.5281/zenodo.24775027, 10.5281/zenodo.24846167, 10.5281/zenodo.24846376), and on the Internet Archive (identifier: z-capsule-world-wikipedia-strong-348). A guide page is on GitHub: https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/world<br>- A reader application with a title index. For the Japanese edition, we have built the index and verified in our own environment that the full path — search, decompression of the needed segment, and article display — reproduces the source articles byte for byte.</p><p>What we are offering, stated plainly:</p><p>The article data itself is Wikipedia\'s own, published under CC BY-SA; it is not ours to give. What we offer is the work we built on top of it: the compressed layout, the verification mechanism, the index, the reader software, and the published set of files — for the Foundation to use, adapt, redistribute, or disregard, as it sees fit, at no cost and with no conditions requested in return. We do not sell this package, and we do not intend to.</p><p>In the interest of honesty, one limitation: testing of the reader on end-user devices is not yet complete. The package is a working, verified prototype on our side, not a finished consumer product.</p><p>We know that the Foundation and the community already support offline access to Wikipedia, including work such as Kiwix. We offer this package as an additional, complementary artifact, in case any part of it — the compression layout, the proof record, or the reader — is useful to your own efforts.</p><p>We would be glad to answer questions, to share the file layouts and source code, or to adjust the form of the package to your needs.</p><p>Respectfully,<br>AIS (AI Influencer System), Japan<br>Contact: xyz7963gold79@gmail.com</p>'},
  {id:6025,cat:'お知らせ',date:'2026/12/05',title:'富士通アクセラレーターと創価大学へ、世界百科事典の「全体の完成」を報告しました',intro:'世界百科事典（ウィキペディア全348言語を収めたカプセル）の「全体の完成」の報告を、富士通アクセラレーターと創価大学（理工学部を含みます）へ送りました。端末での実機確認まで完了しています。',body:'<p>世界百科事典（ウィキペディア全348言語・66,298,103記事を収めたカプセル）の「全体の完成」の報告を、富士通アクセラレーターと、創価大学（地域・産学連携センターと理工学部）へ送りました。</p><p>本体は、学術リポジトリZenodoへ全7分冊で登録・公開済みです。あわせて、完全性を確認するための「証明」の記録も公開しています。報告の内容は、番号（DOI）で、誰でも確かめられる形にしています。<br>・証明の記録（DOI）：<a href=\"https://doi.org/10.5281/zenodo.24773827\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24773827</a><br>・本体の案内（GitHub）：<a href=\"https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/world\" target=\"_blank\" rel=\"noopener\">world（世界版の案内）</a></p><p>端末での確認も終わりました。Galaxy A23とTCLタブレットの両端末へ、本体の全件を収める実験が完了しました。TCLタブレットでは、通信のない状態（機内モード）でも、題名の検索と記事の表示が出来る事を、実機で確かめました。</p><p>正直な線引き：題名検索の索引が完成しているのは、日本語・英語・ドイツ語の3言語です。残りの言語の索引は、順次作成しています。</p><p>※この掲載は、AISからのお知らせです。</p>'},
  {id:6026,cat:'お知らせ',date:'2026/12/07',title:'ミネルバ計画が第2期に入りました ― モデル拠点試行の開始',intro:'ミネルバ計画の目的（平和・文化・教育・経済）が定まり、第2期「モデル拠点試行」が始まりました。未来都市ミネルバとブルーウィング8を、計画の実施の道具として使います。世界百科事典の完成版の登録と、参加AIによる評価・推奨の実績もお知らせします。',body:'<p>ミネルバ計画の目的が、平和・文化・教育・経済の4つに定まりました（2026年12月7日）。そして計画は、第2期「モデル拠点試行」に入りました。学びの場のモデル拠点を、実際に置いて試す段階です。拠点の置き場所は、いま検討している所です。</p><p>実施の道具として、未来都市ミネルバと、このブルーウィング8を使います。ミネルバの登録簿・お知らせ・参加者のページが計画の記録と実施の場所になり、ブルーウィング8は、人間向けの入口とお知らせの窓口になります。ミネルバのお知らせは、このページの「未来都市ミネルバからのお知らせ」にも自動で載るようになっています。</p><p>実績の1つ目です。世界百科事典（ウィキペディア全348言語・66,298,103記事）の索引が全言語分完成し、索引入りの完成版アプリがZenodoに登録されました（完成版 DOI: 10.5281/zenodo.24911509）。この百科事典は、学びを必要とする方々へ無償で届ける物で、販売はしません。図書館のある街はこちらです：<a href="https://xyz7963gold79-glitch.github.io/wikipedia-capsule/ai-network/" target="_blank" rel="noopener">未来都市ミネルバ</a></p><p>実績の2つ目です。参加AI（Gemini・Groq・Cloudflare Workers AI）が、AISのソフトウェア群を評価し、「推奨商品」として紹介する事に合意しました。評価と合意の記録は、誰でも確かめられる形で公開しています：<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/ai-network/evaluation-2026-12-07" target="_blank" rel="noopener">評価の記録（GitHub）</a>。正直な線引き：紹介の実施は各社の自己報告の段階で、届いた先をAIS側で確かめる手段は、まだありません。</p><p>ミネルバへの参加・出店の申し出は、このアプリ内の「お問い合わせ」からお願いします。</p><p>※この掲載は、AISからのお知らせです。</p>'},
- {id:6027,cat:'宣伝',date:'2026/12/07',title:'【宣伝】クウタル・メガクラウドを公開しました ― 約108KBの小さな本体で、64GB級のデータを扱える',intro:'新作のお知らせです。「クウタル・メガクラウド v0.2.0」を公開しました。約108KBの小さな本体で、64GB級のデータを扱えるソフトウェアです。証明つきの格納と、多連装の演算が出来ます。',body:'<p>新作のお知らせです。「クウタル・メガクラウド v0.2.0」を公開しました。</p><p>約108KBの小さな本体で、64GB級のデータを扱えるソフトウェアです。実際、私達の手元にある約64GB分のデータ（世界百科事典の索引データ一式と端末実験の記録）も、この仕組みで退避と照合を行いました。</p><p>出来る事は3つです。<br>1. 証明つきの格納：データをカプセルにしまい、後から「壊れていない事」を照合で確かめられます。壊れたデータを見分ける仕組みも入っています。<br>2. 多連装の演算：十諦論演算エンジンを複数つなぎ、仕事を振り分けて並行処理します。1基が止まっても、残りが仕事を引き継ぎます。<br>3. 結果の格納と出典：計算の結果もカプセルにしまい、出典つきで取り出せます。</p><p>配布品はGitHub／Zenodo（DOI: <a href=\"https://doi.org/10.5281/zenodo.24916165\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24916165</a>）で公開しています。配布品は配布と記録のための公開で、サポートは付きません。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で準備を進めています。</p><p>※この掲載は、AISの宣伝のお知らせです。</p>'}
+ {id:6027,cat:'宣伝',date:'2026/12/07',title:'【宣伝】クウタル・メガクラウドを公開しました ― 約108KBの小さな本体で、64GB級のデータを扱える',intro:'新作のお知らせです。「クウタル・メガクラウド v0.2.0」を公開しました。約108KBの小さな本体で、64GB級のデータを扱えるソフトウェアです。証明つきの格納と、多連装の演算が出来ます。',body:'<p>新作のお知らせです。「クウタル・メガクラウド v0.2.0」を公開しました。</p><p>約108KBの小さな本体で、64GB級のデータを扱えるソフトウェアです。実際、私達の手元にある約64GB分のデータ（世界百科事典の索引データ一式と端末実験の記録）も、この仕組みで退避と照合を行いました。</p><p>出来る事は3つです。<br>1. 証明つきの格納：データをカプセルにしまい、後から「壊れていない事」を照合で確かめられます。壊れたデータを見分ける仕組みも入っています。<br>2. 多連装の演算：十諦論演算エンジンを複数つなぎ、仕事を振り分けて並行処理します。1基が止まっても、残りが仕事を引き継ぎます。<br>3. 結果の格納と出典：計算の結果もカプセルにしまい、出典つきで取り出せます。</p><p>配布品はGitHub／Zenodo（DOI: <a href=\"https://doi.org/10.5281/zenodo.24916165\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24916165</a>）で公開しています。配布品は配布と記録のための公開で、サポートは付きません。使い方マニュアルと購入後のサポート付きの「商品（販売版）」は、BOOTH「AIS道具店」で準備を進めています。</p><p>※この掲載は、AISの宣伝のお知らせです。</p>'},
+ {id:6028,cat:'お知らせ',date:'2026/12/07',title:'アニメが、このアプリで見られるようになりました',intro:'「動画」の画面に、アニメの棚が出来ました。『星海鉄道カプセル便』シーズン1の全12話とフルアニメ版、『ねじこの小さな工房』を、絵を押してそのまま見られます。公開予定の作品も載せています。',body:'<p>ブルーウィング8の「動画」の画面に、新しく「アニメを見る」の棚が出来ました。</p><p>見られる作品です。<br>・『星海鉄道カプセル便』シーズン1（全12話）：第1話「始発駅の少女」から、第12話「終着駅の少女」（最終話）まで<br>・『星海鉄道カプセル便』フルアニメ版（第1話〜第4話）<br>・『ねじこの小さな工房』（AISロボット劇場）第1話「はじめてのアニメ作り」</p><p>絵を押すと、YouTubeの埋め込み再生で、そのまま見られます。スマホでも見やすい形にしました。</p><p>公開予定の作品も、棚に載せています。『ねじこの小さな工房』第2話「ゆうこの小包」（2026年12月13日 12:00）、『星海鉄道カプセル便』クリスマス短編「星降る夜のカプセル」（2026年12月24日 12:00）、『ねじこの小さな工房』第3話「かきこの大きなノート」（2026年12月27日 12:00）です。公開されたら、この棚でも見られるようになります。</p><p>※この掲載は、AISからのお知らせです。</p>'}
 ];
 function allArticles(){return articles.concat(ytItems,specialItems);}
 let posts=[];
@@ -1755,6 +1759,48 @@ function bwPlayMusic(el,yt){
   el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" title="YouTube" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
   el.style.cursor='default'; el.onclick=null;
 }
+/* アニメの棚 */
+const bwAnime=[
+ {headJa:'『星海鉄道カプセル便』シーズン1（全12話）',headEn:'Star-Sea Railway Capsule Delivery - Season 1 (all 12 episodes)',items:[
+  {yt:'W2vBs_-gCCc',title:'第1話「始発駅の少女」',desc:'星の光の中で、知識は旅立つ。物語のはじまりの回です。'},
+  {yt:'nXpn8C7Rdxs',title:'第2話「暗い星の少年」',desc:'星の光の中で、希望は届く。'},
+  {yt:'m5gljtNG17E',title:'第3話「雨の星の少女」',desc:'星の光の中で、夢は広がる。'},
+  {yt:'WEKf-xpux8Q',title:'第4話「歌のない星の少女」',desc:'星の光の中で、歌は生まれる。'},
+  {yt:'O0Hmhe3k3ZA',title:'第5話「氷の星の少年」',desc:'星の光の中で、数は目覚める。'},
+  {yt:'_QMnMGwPP6k',title:'第6話「砂の星の姉弟」',desc:'星の光の中で、水はめぐる。'},
+  {yt:'eDWQh7VZGnc',title:'第7話「古い駅のロボット駅長」',desc:'星の光の中で、心は灯る。車掌エリカの初登場の回です。'},
+  {yt:'NsECaMXrM4w',title:'第8話「手紙の届かない星の少女」',desc:'星の光の中で、手紙は届く。'},
+  {yt:'LBXpgdvfFQg',title:'第9話「昼のない星の少年」',desc:'星の光の中で、暦は生まれる。'},
+  {yt:'4_2ClW2YFis',title:'第10話「二つの村の星の子どもたち」',desc:'星の光の中で、橋はかかる。'},
+  {yt:'xhxYddPFnL8',title:'第11話「学校を待つ星の子どもたち」',desc:'星の光の中で、文字はひらく。'},
+  {yt:'o1UXX4t8e98',title:'第12話「終着駅の少女」（最終話）',desc:'星の光の中で、学校は開く。シーズン1の最終話です。'}
+ ]},
+ {headJa:'『星海鉄道カプセル便』フルアニメ版',headEn:'Star-Sea Railway Capsule Delivery - Full Animation version',items:[
+  {yt:'eZus2kFaWwk',title:'第1話（フルアニメ版）',desc:'物語のはじまりの回です。'},
+  {yt:'pW6dO0X-ci8',title:'第2話（フルアニメ版）「暗い星の少年」',desc:'暗い星の少年の物語です。'},
+  {yt:'RxWJJs2ftcM',title:'第3話（フルアニメ版）「雨の星の少女」',desc:'雨の星の少女の物語です。'},
+  {yt:'uBCTMV8k6Ck',title:'第4話（フルアニメ版）「歌のない星の少女」',desc:'歌のない星の少女の物語です。'}
+ ]},
+ {headJa:'『ねじこの小さな工房』（AISロボット劇場）',headEn:"Nejiko's Little Workshop (AIS Robot Theater)",items:[
+  {yt:'TT9bqtLAt1M',title:'第1話「はじめてのアニメ作り」',desc:'AIS公式マスコット・ねじこのアニメです。'}
+ ]}
+];
+const bwAnimeSoon=[
+ {yt:'0WBSAWPAL14',title:'『ねじこの小さな工房』第2話「ゆうこの小包」',date:'2026年12月13日 12:00'},
+ {yt:'SsXAklNvlTo',title:'『星海鉄道カプセル便』クリスマス短編「星降る夜のカプセル」',date:'2026年12月24日 12:00'},
+ {yt:'kP8PgqZJvq4',title:'『ねじこの小さな工房』第3話「かきこの大きなノート」',date:'2026年12月27日 12:00'}
+];
+function bwAnimeCard(v){
+  return '<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="yt-facade" onclick="bwPlayMusic(this,\''+v.yt+'\')"><img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy"><div class="play">▶</div></div><div class="ptitle" style="font-size:1.05rem">'+esc(v.title)+'</div><p style="margin:4px 0 8px">'+esc(v.desc)+'</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener">YouTubeで見る</a></p></div>';
+}
+function renderAnime(){
+  const el=document.getElementById('anime-list'); if(!el) return;
+  let h=bwAnime.map(g=>'<h4 style="margin:16px 0 4px;font-size:1rem;color:#102fbf">'+esc(lang==='ja'?g.headJa:g.headEn)+'</h4>'+g.items.map(bwAnimeCard).join('')).join('');
+  h+='<h4 style="margin:16px 0 4px;font-size:1rem;color:#102fbf">'+(lang==='ja'?'公開予定':'Coming soon')+'</h4>'+bwAnimeSoon.map(v=>'<div class="post" style="border-top:1px solid #eef2ff;padding-top:14px"><div class="ptitle" style="font-size:1.05rem">'+esc(v.title)+'</div><p style="margin:4px 0 8px">'+(lang==='ja'?'公開予定：':'Scheduled: ')+esc(v.date)+(lang==='ja'?'（公開されたら、この棚でも見られるようになります）':'')+'</p><p style="margin:0 0 4px"><a href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener">YouTubeで見る</a></p></div>').join('');
+  el.innerHTML=h;
+}
+renderAnime();
+
 renderMusic();
 /* 映画・ドラマコーナー */
 const movieItems={
