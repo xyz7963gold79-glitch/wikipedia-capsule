@@ -1,0 +1,1 @@
+{"ocr_langs":{"ar":"ara","en":"eng","es":"spa","fr":"fra","ja":"jpn","zh":"chi_sim"},"setup_pairs":[["en","ja"],["ja","en"],["zh","en"],["es","en"],["fr","en"],["ar","en"],["en","zh"],["en","es"],["en","fr"],["en","ar"]],"try_pairs_sources":["en","ja","zh","es","fr","ar"],"try_pairs_targets":["ja","en"],"version":"0.1.0"}
