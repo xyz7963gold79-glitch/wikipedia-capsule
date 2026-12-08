@@ -1,0 +1,1 @@
+{"check_files":["apps/shiwake/shiwake.py"],"delivery":"bundled","desc":"仕事を処理の前に仕訳（大きさ・種類・必要な能力）し、処理先の能力表と照らして振り分ける前処理ツール。運べない仕事は入れる前に理由つきで止める。","id":"shiwake","items":[{"dest":"apps/shiwake","src":"shiwake-tool"}],"name":"仕訳係","note":"Box（ais-box）へ組み込む時の部品定義です。本体 shiwake.py と設定の見本 config.sample.json を同梱します。Box本体への組み込みは、次回のBox組み立て時にこの定義で行います。","required":false}
