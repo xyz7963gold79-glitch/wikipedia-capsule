@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""仕訳係（shiwake-tool）v0.1.0
+"""仕訳係（shiwake-tool）v0.2.0
 
 仕事を受け取り、処理の前に材料を仕訳して、最適な処理先へ振り分ける
 前処理ツールです。
@@ -8,10 +8,20 @@
 きっかけは2026-12-09の教訓です。世界カプセルの索引の完全性チェック
 （sqlite・全348言語で合計約6.8GB）を、計算リソースブースター
 （ブースターキュー）で実行しようとしましたが、ブースターキューが
-扱えるのはテキスト渡しの小さい仕事だけで、大容量バイナリを端末へ
-届ける経路がありませんでした。仕事を入れる前に「大きさ・種類・
+扱えるのはテキスト渡しの小さい仕事だけで、大容量バイナリの本体を
+端末へ届ける経路がありませんでした。仕事を入れる前に「大きさ・種類・
 必要な能力」を点検し、処理先の能力表と照らす前処理があれば、
 入れる前に理由つきで止められました。本ツールはその前処理です。
+
+v0.2.0では「ファイル参照方式」を加えました。材料の本体はドライブ便
+（Google Drive）で先に届け、ブースターキューのチケットには指示と
+ファイルの参照（名前・大きさ・形式・SHA-256・DriveのファイルID）
+だけを載せる届け方です。この方式では、材料の大きさやバイナリの
+有無はキュー側の制限に触れないため、大きいファイルの仕事も
+ブースターへ出せるようになります。ただし、参照を受け取った先の
+ワーカーが材料を開いて処理する力は「ワーカー側の必要な能力」と
+して切り分けて記録します。端末側ワーカーの実接続と、端末での
+実処理は未確認です（2026-12-09時点）。
 
 備える仕組みは3つです。
 
@@ -33,11 +43,12 @@
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TOOL = "shiwake-tool"
 TOOL_JA = "仕訳係"
 
@@ -74,9 +85,10 @@ DEFAULT_CONFIG = {
             "id": "booster-queue",
             "name": "ブースターキュー",
             "accepts_binary": False,
+            "accepts_file_reference": True,
             "max_total_bytes": 65536,
             "capabilities": ["index", "verify"],
-            "note": "材料はテキスト渡し（payload_text）の設計。扱える仕事は index と verify のみ",
+            "note": "材料はテキスト渡し（payload_text）の設計。扱える仕事は index と verify のみ。v0.2からはファイル参照方式（材料の本体はドライブ便で別送し、チケットには指示と参照だけを載せる）にも対応し、その場合は材料の大きさ・バイナリの有無は制限に触れず、代わりに参照チケットの大きさが上限の対象になる",
         },
         {
             "id": "device-farm",
@@ -131,6 +143,59 @@ def sniff_format(head):
     return None
 
 
+def sha256_of_file(path):
+    """ファイルの SHA-256 を、少しずつ読んで計算する。"""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_reference_ticket(job, classification):
+    """ファイル参照方式の参照チケット（JSON化できる dict）を作る。
+
+    材料の本体は含めず、名前・大きさ・形式・SHA-256・Driveの
+    ファイルID（job の材料に drive_file_id があれば）だけを載せる。
+    テキスト材料は小さいため、本文もあわせて載せる。
+    """
+    mats = []
+    for src, c in zip(job.get("materials", []),
+                      classification["materials"]):
+        if c["source"] == "path":
+            mats.append({
+                "name": os.path.basename(c["ref"]),
+                "bytes": c["bytes"],
+                "format": c["format"],
+                "kind": c["kind"],
+                "sha256": c.get("sha256"),
+                "drive_file_id": src.get("drive_file_id"),
+            })
+        else:
+            mats.append({
+                "name": "(テキスト材料)",
+                "bytes": c["bytes"],
+                "format": "text",
+                "kind": "text",
+                "text": src.get("text"),
+            })
+    return {
+        "delivery": "file-reference",
+        "tool": TOOL,
+        "version": VERSION,
+        "job_id": job.get("job_id"),
+        "kind": job.get("kind"),
+        "drive_folder_id": job.get("drive_folder_id"),
+        "materials": mats,
+        "worker_requirements": classification.get("worker_requirements", []),
+        "note": "材料の本体はドライブ便（Google Drive）で別送します。"
+                "このチケットには指示と参照だけを載せています",
+    }
+
+
 def looks_text(head):
     """先頭部分がテキストらしく見えるかを判定する。"""
     if b"\x00" in head:
@@ -159,8 +224,12 @@ class Shiwake:
 
     # ---------- 仕訳 ----------
 
-    def classify_material(self, material):
-        """材料1件を仕訳する。{path: ...} または {text: ...} を受け取る。"""
+    def classify_material(self, material, need_hash=False):
+        """材料1件を仕訳する。{path: ...} または {text: ...} を受け取る。
+
+        need_hash が真の時は、ファイル材料の SHA-256 も計算する
+        （ファイル参照方式の参照チケットに載せるため）。
+        """
         if "path" in material:
             path = material["path"]
             if not os.path.isfile(path):
@@ -178,8 +247,11 @@ class Shiwake:
                 kind = "binary"
             if fmt is None:
                 fmt = "text" if kind == "text" else "unknown"
-            return {"source": "path", "ref": path, "bytes": size,
+            item = {"source": "path", "ref": path, "bytes": size,
                     "kind": kind, "format": fmt}
+            if need_hash:
+                item["sha256"] = sha256_of_file(path)
+            return item
         if "text" in material:
             text = material["text"]
             data = text.encode("utf-8")
@@ -188,11 +260,25 @@ class Shiwake:
         raise ShiwakeError("材料は {\"path\": ...} か {\"text\": ...} で指定してください")
 
     def classify(self, job):
-        """仕事全体を仕訳し、必要な能力の一覧まで作る。"""
+        """仕事全体を仕訳し、必要な能力の一覧まで作る。
+
+        届け方（delivery）は "inline"（材料その物を渡す、初期値）か
+        "file-reference"（材料の本体はドライブ便で別送し、チケット
+        には指示と参照だけを載せる）のどちらか。ファイル参照方式
+        では、参照チケットの大きさと、ワーカー側の必要な能力
+        （キュー側ではなく、参照を受け取って材料を開く側に要る
+        能力）も切り分けて記録する。
+        """
         materials = job.get("materials")
         if not materials:
             raise ShiwakeError("材料（materials）が空です")
-        classified = [self.classify_material(m) for m in materials]
+        delivery = job.get("delivery", "inline")
+        if delivery not in ("inline", "file-reference"):
+            raise ShiwakeError(
+                "届け方（delivery）は inline か file-reference で"
+                "指定してください: %s" % delivery)
+        classified = [self.classify_material(
+            m, need_hash=(delivery == "file-reference")) for m in materials]
         total = sum(m["bytes"] for m in classified)
         has_binary = any(m["kind"] == "binary" for m in classified)
 
@@ -214,16 +300,56 @@ class Shiwake:
             auto.append("large-file（材料が %s を超えるため）"
                         % human_bytes(self.large_file_bytes))
 
-        return {"materials": classified, "total_bytes": total,
-                "has_binary": has_binary,
-                "required_capabilities": required,
-                "auto_added": auto}
+        result = {"materials": classified, "total_bytes": total,
+                  "has_binary": has_binary, "kind": kind,
+                  "delivery": delivery,
+                  "required_capabilities": required,
+                  "auto_added": auto,
+                  "worker_requirements": [],
+                  "ticket_bytes": None}
+        if delivery == "file-reference":
+            # キュー側に要るのは仕事の種類（index／verify）だけ。
+            # それ以外の必要な能力は、参照を受け取るワーカー側の物
+            # として切り分ける。
+            queue_caps = set()
+            for dest in self.destinations:
+                if dest.get("accepts_file_reference"):
+                    queue_caps.update(dest.get("capabilities", []))
+            result["worker_requirements"] = [
+                c for c in required if c not in queue_caps]
+            ticket = build_reference_ticket(job, result)
+            result["ticket_bytes"] = len(
+                json.dumps(ticket, ensure_ascii=False).encode("utf-8"))
+        return result
 
     # ---------- 振り分け ----------
 
     def _check_destination(self, dest, classification):
         """処理先1件について、受けられるかどうかと理由を返す。"""
         reasons = []
+        if classification.get("delivery") == "file-reference" \
+                and dest.get("accepts_file_reference"):
+            # ファイル参照方式：材料の本体はドライブ便で別送され、
+            # キューが運ぶのは参照チケットだけ。キュー側の判定は
+            # 「仕事の種類」と「参照チケットの大きさ」で行い、
+            # 材料の大きさ・バイナリの有無は対象にしない。
+            # 残りの必要な能力はワーカー側の物として切り分ける。
+            gate = dest.get("requires_capability")
+            if gate and gate not in classification["required_capabilities"]:
+                reasons.append("この処理先は %s が必要な仕事専用" % gate)
+            kind = classification.get("kind")
+            caps = dest.get("capabilities", [])
+            if kind not in caps:
+                reasons.append(
+                    "仕事の種類 %s はこの処理先の扱える種類（%s）に無い"
+                    % (kind, "・".join(caps)))
+            max_bytes = dest.get("max_total_bytes")
+            ticket_bytes = classification.get("ticket_bytes") or 0
+            if max_bytes is not None and ticket_bytes > max_bytes:
+                reasons.append("参照チケット %s が上限 %s を超える"
+                               % (human_bytes(ticket_bytes),
+                                  human_bytes(max_bytes)))
+            return reasons
         required = classification["required_capabilities"]
         gate = dest.get("requires_capability")
         if gate and gate not in required:
@@ -256,12 +382,28 @@ class Shiwake:
                                  "reasons": problems})
                 continue
             chosen = dest
-            parts = ["必要な能力（%s）を全て持ち、材料の条件も満たす"
-                     % "・".join(classification["required_capabilities"])]
-            if classification["auto_added"]:
-                parts.append("自動で加えた能力: %s"
-                             % "、".join(classification["auto_added"]))
-            chosen_reason = "。".join(parts)
+            if classification.get("delivery") == "file-reference" \
+                    and dest.get("accepts_file_reference"):
+                parts = ["ファイル参照方式のため、キュー側の条件"
+                         "（仕事の種類 %s と、参照チケット %s が上限以下）"
+                         "を満たす"
+                         % (classification.get("kind"),
+                            human_bytes(classification.get("ticket_bytes") or 0))]
+                parts.append("材料の本体はドライブ便（Google Drive）で"
+                             "別送し、チケットには指示と参照だけを載せる"
+                             "ため、材料の大きさとバイナリの有無はこの"
+                             "処理先の制限に触れない")
+                if classification["auto_added"]:
+                    parts.append("自動で加えた能力: %s"
+                                 % "、".join(classification["auto_added"]))
+                chosen_reason = "。".join(parts)
+            else:
+                parts = ["必要な能力（%s）を全て持ち、材料の条件も満たす"
+                         % "・".join(classification["required_capabilities"])]
+                if classification["auto_added"]:
+                    parts.append("自動で加えた能力: %s"
+                                 % "、".join(classification["auto_added"]))
+                chosen_reason = "。".join(parts)
             break
 
         result = {
@@ -280,6 +422,13 @@ class Shiwake:
                 "destination_name": chosen["name"],
                 "reason": chosen_reason,
             }
+            if classification.get("delivery") == "file-reference" \
+                    and chosen.get("accepts_file_reference"):
+                result["decision"]["delivery"] = "file-reference"
+                result["decision"]["worker_requirements"] = \
+                    classification.get("worker_requirements", [])
+                result["decision"]["unverified"] = [
+                    "端末側ワーカーの実接続と、端末での実処理は未確認"]
             result["stopped"] = False
         else:
             result["decision"] = None
@@ -312,6 +461,14 @@ def format_text(result):
     c = result["classification"]
     lines.append("  合計: %s" % human_bytes(c["total_bytes"]))
     lines.append("必要な能力: %s" % "・".join(c["required_capabilities"]))
+    if c.get("delivery") == "file-reference":
+        lines.append("届け方: ファイル参照方式（材料の本体はドライブ便で"
+                     "別送し、チケットには指示と参照だけを載せる。"
+                     "参照チケット: %s）"
+                     % human_bytes(c.get("ticket_bytes") or 0))
+        if c.get("worker_requirements"):
+            lines.append("ワーカー側の必要な能力: %s"
+                         % "・".join(c["worker_requirements"]))
     if result["stopped"]:
         lines.append("振り分け: 停止（振り分け不可）")
         lines.append("理由: %s" % result["stop_reason"])
@@ -319,6 +476,8 @@ def format_text(result):
         d = result["decision"]
         lines.append("振り分け: %s（%s）" % (d["destination_name"], d["destination"]))
         lines.append("理由: %s" % d["reason"])
+        for u in d.get("unverified", []):
+            lines.append("未確認: %s" % u)
     for r in result["rejected"]:
         lines.append("見送り: %s — %s"
                      % (r["destination_name"], "／".join(r["reasons"])))
@@ -346,6 +505,10 @@ def load_job(args):
     job = {"job_id": args.job_id, "kind": args.kind, "materials": materials}
     if args.requires:
         job["requires"] = [r.strip() for r in args.requires.split(",") if r.strip()]
+    if getattr(args, "delivery", None):
+        job["delivery"] = args.delivery
+    if getattr(args, "drive_folder_id", None):
+        job["drive_folder_id"] = args.drive_folder_id
     return job
 
 
@@ -361,6 +524,10 @@ def main(argv=None):
     p_route.add_argument("--job-id", help="仕事の名前")
     p_route.add_argument("--kind", help="仕事の種類（必要な能力の主項目）")
     p_route.add_argument("--requires", help="必要な能力（カンマ区切り）")
+    p_route.add_argument("--delivery", choices=["inline", "file-reference"],
+                         help="届け方（初期値: inline）")
+    p_route.add_argument("--drive-folder-id",
+                         help="ファイル参照方式で材料を届けるDriveフォルダのID")
     p_route.add_argument("--files", nargs="*", help="材料のファイルパス")
     p_route.add_argument("--text", nargs="*", help="材料のテキスト")
     p_route.add_argument("--format", choices=["json", "text"], default="json")
