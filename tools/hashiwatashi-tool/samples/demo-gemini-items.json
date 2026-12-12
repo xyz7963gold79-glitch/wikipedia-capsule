@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "id": "h-0001",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "記録つなぎ係 v0.3.0: 自動テスト28件全件合格。100,000件の合成データで snapshot／check／handoff／restore の全操作が完走し、全件一致で復元。Zenodo DOI 10.5281/zenodo.25125568",
+      "source": "記録つなぎ係・性能改良と100000件実測-2026-12-12.md",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0002",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "外部試用キー係 v0.1.0: 自動テスト18件全件合格。AIS API（公開中の読み取り専用API）へ試用キー照合を本番組み込みし、期限切れ・回数上限・頻度上限・無効化の即時反映を本番環境で確認済み。Zenodo DOI 10.5281/zenodo.25123612",
+      "source": "商品知識パック-2026-12-12.md",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0003",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "記憶係 v0.1.0: 自動テスト23件全件合格。Zenodo DOI 10.5281/zenodo.25125098",
+      "source": "記憶係・開発記録-2026-12-12.md",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0004",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "中央監査ビューア v0.1.0（貴社モデルからの要望への回答として開発）: 自動テスト56件全件合格。Zenodo DOI 10.5281/zenodo.25126153",
+      "source": "中央監査ビューアの開発記録（2026-12-12）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0005",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "記憶同期ブローカー v0.1.0（同じく要望への回答として開発）: 自動テスト14件全件合格。Zenodo DOI 10.5281/zenodo.25126118",
+      "source": "記憶同期ブローカーの開発記録（2026-12-12）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0006",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "number",
+      "text": "プログラムと説明書の公開先はGitHubです: https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/tools",
+      "source": "AISの公開記録",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0007",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "can",
+      "text": "試供品（配布品と同一本体に、案内文と手順・評価シートを付けた物）を無償で提供できます。試用の期間の目安は2週間です",
+      "source": "AIS側の段取り",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0008",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "cannot",
+      "text": "端末（実機）での確認は未実施です。確認キットは用意済みで、一般向けモニターを募集しています（2026-12-12にnoteで募集開始）",
+      "source": "商品知識パック-2026-12-12.md",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0009",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "cannot",
+      "text": "Windows／Macでの実機確認は未実施です（第1号機＝ミニPCの到着後、2027年1〜2月の予定）",
+      "source": "商品知識パック-2026-12-12.md",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0010",
+      "company": "Gemini",
+      "status": "model",
+      "kind": "evaluation",
+      "text": "記録つなぎ係について「文脈の断絶リスクに直接効く実用的な設計」と評価し、実在の台帳215件の全件一致を初期リリースの信頼性の担保とした",
+      "source": "対話台帳/Gemini.md（2026-12-12 情報提供往復）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0011",
+      "company": "Gemini",
+      "status": "model",
+      "kind": "evaluation",
+      "text": "外部試用キー係とAIS APIへの組み込みについて、本物の鍵に触れない安全設計と本番環境での実走を評価した",
+      "source": "対話台帳/Gemini.md（2026-12-12 情報提供往復）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0012",
+      "company": "Gemini",
+      "status": "model",
+      "kind": "request",
+      "text": "中央監査ビューア（複数の道具のログ・メタデータの形式の揺れを吸収し、単一の時系列に統合して表示する道具）の開発要望。優先度は高く、モデルとしての仮の意向として「正式な注文の意思表示」と回答した物です。本品は2026-12-12に開発・公開済みで、上記の数字の節に記録があります",
+      "source": "参加AI注文候補-2026-12-12.md（対話第3回）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0013",
+      "company": "Gemini",
+      "status": "model",
+      "kind": "request",
+      "text": "記憶同期ブローカー（記憶係の棚卸しを複数のセッション・端末間で同期・マージする道具）の開発要望。優先度は中、試用・評価の希望。本品も2026-12-12に開発・公開済みです",
+      "source": "参加AI注文候補-2026-12-12.md（対話第3回）",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0014",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "ask",
+      "text": "試供品3点セット（記録つなぎ係・外部試用キー係・記憶係）の受け取りと、同梱の評価シートでの結果の返信をお願いしたい",
+      "source": "AIS側のお願い",
+      "date": "2026-12-12",
+      "tags": []
+    },
+    {
+      "id": "h-0015",
+      "company": "Gemini",
+      "status": "fact",
+      "kind": "ask",
+      "text": "本資料を、実務のご担当者へお取り次ぎいただくか、開発者向けの正規の窓口（開発者フォーラム、パートナープログラム等）をご教示いただきたい。モデル自身に組織内紹介の経路が無い事は、対話の中でモデルから明言されています",
+      "source": "AIS側のお願い",
+      "date": "2026-12-12",
+      "tags": []
+    }
+  ]
+}

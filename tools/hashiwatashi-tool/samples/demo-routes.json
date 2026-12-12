@@ -1,0 +1,36 @@
+{
+  "routes": [
+    {
+      "id": "r-0001",
+      "company": "NVIDIA",
+      "name": "NVIDIA Developer Forums",
+      "url": "https://forums.developer.nvidia.com/",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "verify_method": "公式サイトの実物確認（対話第3回でモデルが提示し、AIS側が公式ページで確認）",
+      "note": "試供品の正式な提出窓口ではないが、担当者の目に触れる主要な公開の場"
+    },
+    {
+      "id": "r-0002",
+      "company": "NVIDIA",
+      "name": "NVIDIA (GitHub organization)",
+      "url": "https://github.com/NVIDIA",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "verify_method": "公式サイトの実物確認（組織ページ）",
+      "note": "コード／リソース関連に限る"
+    },
+    {
+      "id": "r-0003",
+      "company": "NVIDIA",
+      "name": "NVIDIA Developer Program",
+      "url": "https://developer.nvidia.com/developer-program",
+      "verified": true,
+      "verified_at": "2026-12-12",
+      "verify_method": "AIS側がNVIDIA公式サイトで実物確認（モデル提示のURLは404だったため実在ページを採用）",
+      "note": "申請手続きあり。試供品の提出専用フォームは無い"
+    }
+  ],
+  "sends": [],
+  "replies": []
+}
