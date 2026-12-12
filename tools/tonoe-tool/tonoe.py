@@ -13,7 +13,9 @@
   見つからない版を作って埋める事はしません
 
 点検する事（商品フォルダごと）:
-  1. 必須ファイルの揃い（商品説明文.md／使い方マニュアル.md／ライセンス.md）
+  1. 必須ファイルの揃い：フォルダに商品説明文.md があるか、配布ZIPの中に
+     使い方マニュアル.md と ライセンス.md が入っているか
+     （この家の販売パッケージの約束事。マニュアルとライセンスはZIPの中が正本）
   2. 版の宣言の一致：次の場所に書かれた版が、商品の中で食い違っていないか
      - zenodo-state.json の version
      - box_component.json の version（あれば）
@@ -34,6 +36,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -42,11 +45,12 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(HERE)
 
-REQUIRED_FILES = ["商品説明文.md", "使い方マニュアル.md", "ライセンス.md"]
+REQUIRED_FOLDER_FILES = ["商品説明文.md"]
+REQUIRED_ZIP_FILES = ["使い方マニュアル.md", "ライセンス.md"]
 VERSION_RE = re.compile(r"(?:バージョン|version|v)\s*([0-9]+\.[0-9]+\.[0-9]+)", re.IGNORECASE)
 
 DEFAULT_CONFIG = {
@@ -78,10 +82,29 @@ def read_text(path):
         return None
 
 
-def versions_in_text(text):
+def versions_in_text(text, head_lines=None):
+    """版の宣言を探す。head_lines を指定すると冒頭の行だけを見る
+    （文書の本文には他の製品の版への言及が普通に含まれるため、
+    自製品の版の宣言は冒頭の数行に限って読むのがこの家の約束事）。"""
     if not text:
         return set()
+    if head_lines:
+        text = "\n".join(text.splitlines()[:head_lines])
     return set(VERSION_RE.findall(text))
+
+
+def find_distribution_zip(folder, product_name):
+    """配布ZIPを探す。商品名を含む物を優先し、無ければ最大のZIP。"""
+    zips = []
+    for fn in os.listdir(folder):
+        if fn.lower().endswith(".zip"):
+            zips.append(os.path.join(folder, fn))
+    if not zips:
+        return None
+    named = [z for z in zips if product_name in os.path.basename(z)]
+    if named:
+        return sorted(named)[0]
+    return max(zips, key=lambda z: os.path.getsize(z))
 
 
 def check_product(folder):
@@ -90,9 +113,42 @@ def check_product(folder):
     declared = {}   # 出所 -> 版
     missing = []
 
-    for req in REQUIRED_FILES:
+    for req in REQUIRED_FOLDER_FILES:
         if not os.path.exists(os.path.join(folder, req)):
             missing.append(req)
+
+    # 配布ZIPの中の必須ファイル（マニュアルとライセンスはZIPの中が正本）
+    # あわせて、ZIPの中の文書の版の宣言も集める
+    zip_path = find_distribution_zip(folder, name)
+    zip_name = None
+    zip_texts = {}
+    if zip_path is None:
+        missing.append("配布ZIP")
+    else:
+        zip_name = os.path.basename(zip_path)
+        try:
+            with zipfile.ZipFile(zip_path) as z:
+                basenames = set()
+                for n in z.namelist():
+                    basenames.add(n.replace("\\", "/").rstrip("/").split("/")[-1])
+                for req in REQUIRED_ZIP_FILES:
+                    if req not in basenames:
+                        missing.append(f"{req}（ZIP内）")
+                for n in z.namelist():
+                    base = n.replace("\\", "/").rstrip("/").split("/")[-1]
+                    if base in ("README.md", "使い方マニュアル.md") and base not in zip_texts:
+                        try:
+                            zip_texts[base] = z.read(n).decode("utf-8", errors="replace")
+                        except KeyError:
+                            pass
+        except zipfile.BadZipFile:
+            missing.append("配布ZIP（壊れています）")
+    for fname, text in zip_texts.items():
+        vs = versions_in_text(text, head_lines=6)
+        if len(vs) == 1:
+            declared[f"ZIP内：{fname}"] = next(iter(vs))
+        elif len(vs) > 1:
+            declared[f"ZIP内：{fname}"] = "（複数：" + "・".join(sorted(vs)) + "）"
 
     state_path = os.path.join(folder, "zenodo-state.json")
     zenodo_status = None
@@ -120,7 +176,7 @@ def check_product(folder):
 
     for fname in ["README.md", "商品説明文.md", "使い方マニュアル.md"]:
         text = read_text(os.path.join(folder, fname))
-        vs = versions_in_text(text)
+        vs = versions_in_text(text, head_lines=6)
         if len(vs) == 1:
             declared[fname] = next(iter(vs))
         elif len(vs) > 1:
@@ -131,6 +187,7 @@ def check_product(folder):
     return {
         "product": name,
         "missing_files": missing,
+        "zip": zip_name,
         "declared": declared,
         "distinct_versions": sorted(distinct),
         "conflict": conflict,

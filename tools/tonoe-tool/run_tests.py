@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -33,19 +34,26 @@ def write(path, text):
 
 def build_product(root, name, version="0.1.0", conflict=False, missing=None,
                   state_version=None):
+    """この家の約束事の形で見本パッケージを作る：
+    フォルダに商品説明文.md と zenodo-state.json、配布ZIPの中に
+    使い方マニュアル.md と ライセンス.md を入れる。"""
     folder = os.path.join(root, "packages", name)
     os.makedirs(folder, exist_ok=True)
-    files = {
-        "商品説明文.md": f"# {name}\n\nバージョン{version}の商品です。\n",
+    write(os.path.join(folder, "商品説明文.md"),
+          f"# {name}\n\nバージョン{version}の商品です。\n")
+    zip_members = {
         "使い方マニュアル.md": f"# {name} 使い方マニュアル\n\nバージョン{version}／制作：AIS\n",
         "ライセンス.md": f"# {name} ライセンス\n\nバージョン{version}\n",
+        "README.md": f"# {name} v{version}\n",
     }
-    for fname, text in files.items():
-        if missing and fname in missing:
-            continue
-        if conflict and fname == "使い方マニュアル.md":
-            text = text.replace(version, "0.9.9")
-        write(os.path.join(folder, fname), text)
+    if conflict:
+        zip_members["使い方マニュアル.md"] = \
+            zip_members["使い方マニュアル.md"].replace(version, "0.9.9")
+    with zipfile.ZipFile(os.path.join(folder, name + ".zip"), "w") as z:
+        for fname, text in zip_members.items():
+            if missing and fname in missing:
+                continue
+            z.writestr(fname, text)
     sv = state_version if state_version is not None else version
     write(os.path.join(folder, "zenodo-state.json"),
           json.dumps({"version": sv, "verified_status": "published",
@@ -71,12 +79,13 @@ def main():
     bad = [x for x in res["products"] if x["product"] == "食い違い係"]
     check("版の食い違いが申告される", bad and not bad[0]["ok"] and bad[0]["conflict"])
 
-    # 3. 必須ファイルが欠けた商品は申告される
+    # 3. 必須ファイルが欠けた商品は申告される（ZIP内のライセンス欠け）
     build_product(tmp, "欠け係", missing=["ライセンス.md"])
     res = tonoe.run_checks(cfg, tmp)
     bad = [x for x in res["products"] if x["product"] == "欠け係"]
     check("必須ファイルの欠けが申告される",
-          bad and bad[0]["missing_files"] == ["ライセンス.md"])
+          bad and bad[0]["missing_files"] == ["ライセンス.md（ZIP内）"],
+          str(bad[0]["missing_files"] if bad else None))
 
     # 4. zenodo-state の版が違う場合も食い違いになる
     build_product(tmp, "記録違い係", state_version="0.2.0")
