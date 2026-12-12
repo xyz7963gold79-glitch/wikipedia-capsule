@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-記録つなぎ係（tsunagi-tool）v0.2.0
+記録つなぎ係（tsunagi-tool）v0.3.0
 
 エージェントAIの作業記録（メモ・台帳・申し送り）について、次の3つの
 手順を1つの部品にした道具です。
@@ -16,6 +16,12 @@
    - 時点の照合：前回のスナップショットと現在の実物をレコード単位で
      比べ、変更・消失・追加を申告する（版点検係の考え方）。
    どちらも読み取り専用で、食い違いを直す判断はしない（申告まで）。
+   v0.3.0 では、check の時点の照合と restore の照合を「流し読み」
+   （ストリーミング）方式に改めた。スナップショット側は世代参照の
+   まま1件ずつたどり、実物側も1ソースずつ流して、照合に必要な
+   軽い索引（キー・ハッシュ・出典）だけを残す。全レコードの dict
+   （抜粋つき）を一度に抱えないため、件数が多くても最大メモリを
+   抑えられる。申告の内容は従来と変わらない。
 3. 引き継ぎシートと復元（handoff / restore）
    作業状態（引き継ぎ帳と同じ形式のJSON）を、根拠になった記録の一覧
    （出典＋ハッシュ）と一緒に1枚のシートに固める。再開時はシートを
@@ -67,7 +73,7 @@ for _s in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(HERE)
 _REAL_WORKSPACE = WORKSPACE  # 引き出し係の探索用（テストで WORKSPACE を差し替えても壊れない）
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 TOOL_NAME = "記録つなぎ係"
 
 _HIKIDASHI = None
@@ -247,6 +253,151 @@ def collect_records(config):
 def _records_for_source(snapshot, source_id):
     return [r for r in snapshot.get("records", [])
             if r.get("source_id", "") == source_id]
+
+
+# ------------------------------------------------------------------
+# 流し読み（ストリーミング）収集：check / restore のメモリ改良（v0.3.0）
+#
+# collect_records は全レコードの dict（抜粋つき）を一度に抱えるため、
+# 件数が増えると最大メモリが大きくなる。check と restore は、照合に
+# 必要な項目（キー・ハッシュ・出典・題）だけを1レコードずつ流して
+# 処理すれば足りるので、こちらを使う。レコードの分割の仕方とキーの
+# 作り方は collect_source_records と完全に同じにしてあり、自動テスト
+# で一致を確認している。
+# ------------------------------------------------------------------
+
+def _json_title_of(obj):
+    """引き出し係 split_json_records の題の付け方と同じ。"""
+    if isinstance(obj, dict):
+        for key in ("id", "name", "title", "item"):
+            if obj.get(key):
+                return str(obj[key])
+    return ""
+
+
+def _iter_split_json_records(data):
+    """引き出し係 split_json_records と同じ (locator, title, body) を
+    1件ずつ生成する（結果のリストを一度に作らない）。
+
+    渡された data は、この関数が読み終わった要素から順に手放す
+    （リストの要素を None に置き換える）。呼び出し側が json.load
+    直後の専有データだけを渡す前提で、ピークのメモリを抑えるため
+    の措置。
+    """
+    if isinstance(data, list):
+        for i in range(len(data)):
+            item = data[i]
+            data[i] = None
+            yield (f"[{i}]", _json_title_of(item),
+                   json.dumps(item, ensure_ascii=False))
+    elif isinstance(data, dict):
+        for key, value in data.items():
+            if isinstance(value, list):
+                for i in range(len(value)):
+                    item = value[i]
+                    value[i] = None
+                    yield (f"{key}[{i}]", _json_title_of(item),
+                           json.dumps(item, ensure_ascii=False))
+            else:
+                yield (key, str(key),
+                       json.dumps({key: value}, ensure_ascii=False))
+    else:
+        yield ("(全体)", "", json.dumps(data, ensure_ascii=False))
+
+
+def _iter_source_tuples(source):
+    """1ソース分の (path, locator, title, body) を1件ずつ生成する。
+
+    json 形式はファイルを読み、レコード分割を生成式で行う。それ以外
+    の形式は引き出し係の読み込み（ソース単位）を使い、結果を順に
+    渡す。どちらの場合も、読み込みの失敗は最初の1件を出す前に起きる
+    （collect_records と同じく、失敗したソースは丸ごと対象外になる）。
+    """
+    hk = load_hikidashi()
+    if source.get("kind", "json") != "json":
+        yield from hk.load_source_records(source)
+        return
+    rel = source["path"]
+    abspath = resolve(rel)
+    if not os.path.exists(abspath):
+        raise FileNotFoundError(rel)
+    with open(abspath, encoding="utf-8") as f:
+        data = json.load(f)
+    for locator, title, body in _iter_split_json_records(data):
+        yield (rel, locator, title, body)
+
+
+def iter_source_records(source, light=False, want_keys=None):
+    """1ソース分のレコード dict を1件ずつ生成する。
+
+    collect_source_records と同じ形・同じキーを返すが、全件をリスト
+    にためない。light=True では抜粋を作らない（check 用）。want_keys
+    を渡すと、そのキー以外のレコードは抜粋を作らずに渡す（restore
+    用：根拠にあるレコードだけ抜粋が要る）。
+    """
+    hk = load_hikidashi()
+    label = source.get("label", source.get("id", ""))
+    source_id = source.get("id", "")
+    for path, locator, title, body in _iter_source_tuples(source):
+        key = f"{source_id}|{path}|{locator}"
+        if hk.looks_personal(body):
+            yield {
+                "key": key,
+                "source_id": source_id,
+                "source_label": label,
+                "path": path,
+                "locator": locator,
+                "title": "",
+                "sha256": sha256_text(body),
+                "excerpt": "",
+                "guarded": True,
+            }
+            continue
+        excerpt = ""
+        if not light and (want_keys is None or key in want_keys):
+            excerpt = hk.excerpt_around(body, [])
+        yield {
+            "key": key,
+            "source_id": source_id,
+            "source_label": label,
+            "path": path,
+            "locator": locator,
+            "title": title,
+            "sha256": sha256_text(body),
+            "excerpt": excerpt,
+            "guarded": False,
+        }
+
+
+def iter_snapshot_records(snapshot, vault, _seen=None):
+    """スナップショットのレコードを、世代参照をたどりながら1件ずつ
+    生成する（materialize_snapshot のように全件のリストは作らない）。
+    参照のたどり方と、参照先をソース単位で絞る条件は
+    materialize_snapshot と同じ。
+    """
+    if snapshot is None:
+        return
+    if isinstance(snapshot.get("records"), list):
+        yield from snapshot["records"]
+        return
+    groups = snapshot.get("record_groups")
+    if not isinstance(groups, list):
+        return
+    _seen = set(_seen or [])
+    snapshots = (vault or {}).get("snapshots", [])
+    for group in groups:
+        if isinstance(group.get("records"), list):
+            yield from group["records"]
+            continue
+        ref = group.get("records_from_snapshot")
+        if not isinstance(ref, int) or ref in _seen \
+                or not (0 <= ref < len(snapshots)):
+            continue
+        source_id = group.get("source_id", "")
+        for record in iter_snapshot_records(
+                snapshots[ref], vault, _seen | {ref}):
+            if record.get("source_id", "") == source_id:
+                yield record
 
 
 def build_snapshot(config, label="", previous=None, previous_index=None):
@@ -468,46 +619,69 @@ def check_mirrors(config):
 
 
 def check_drift(config, vault):
-    """時点の照合：最新のスナップショットと現在の実物のレコード照合。"""
-    snap = latest_snapshot(vault)
-    if snap is None:
+    """時点の照合：最新のスナップショットと現在の実物のレコード照合。
+
+    v0.3.0 からは流し読み方式。スナップショット側は世代参照のまま
+    1件ずつたどって軽い索引（キー→ハッシュと出典）だけを残し、
+    実物側も1ソースずつ流し読みして照合する。全レコードの dict
+    （抜粋つき）を一度に抱えないため、件数が多くても最大メモリを
+    抑えられる。申告の内容（変更・消失・追加の切り分け）は従来と
+    同じ。
+    """
+    snaps = vault.get("snapshots", [])
+    if not snaps:
         return None
-    current = collect_records(config)
-    old = {r["key"]: r for r in snap["records"]}
-    new = {r["key"]: r for r in current["records"]}
+    snap = snaps[-1]
+    old = {}
+    for r in iter_snapshot_records(snap, vault):
+        old[r["key"]] = (r["sha256"], r["path"], r["locator"],
+                         r["title"], r["source_label"])
+    new_hash = {}
+    new_meta = {}
+    for source in config.get("sources", []):
+        try:
+            for rec in iter_source_records(source, light=True):
+                key = rec["key"]
+                new_hash[key] = rec["sha256"]
+                if key not in old or old[key][0] != rec["sha256"]:
+                    new_meta[key] = rec
+        except Exception:
+            continue
+    common = set(old) & set(new_hash)
     changed = []
-    for key in sorted(set(old) & set(new)):
-        if old[key]["sha256"] != new[key]["sha256"]:
+    for key in sorted(common):
+        if old[key][0] != new_hash[key]:
+            m = new_meta[key]
             changed.append({
                 "key": key,
-                "path": new[key]["path"],
-                "locator": new[key]["locator"],
-                "title": new[key]["title"],
-                "source_label": new[key]["source_label"],
-                "before_sha256": old[key]["sha256"],
-                "after_sha256": new[key]["sha256"],
+                "path": m["path"],
+                "locator": m["locator"],
+                "title": m["title"],
+                "source_label": m["source_label"],
+                "before_sha256": old[key][0],
+                "after_sha256": new_hash[key],
             })
     missing = [{
         "key": key,
-        "path": old[key]["path"],
-        "locator": old[key]["locator"],
-        "title": old[key]["title"],
-        "source_label": old[key]["source_label"],
-    } for key in sorted(set(old) - set(new))]
+        "path": old[key][1],
+        "locator": old[key][2],
+        "title": old[key][3],
+        "source_label": old[key][4],
+    } for key in sorted(set(old) - set(new_hash))]
     added = [{
         "key": key,
-        "path": new[key]["path"],
-        "locator": new[key]["locator"],
-        "title": new[key]["title"],
-        "source_label": new[key]["source_label"],
-    } for key in sorted(set(new) - set(old))]
+        "path": new_meta[key]["path"],
+        "locator": new_meta[key]["locator"],
+        "title": new_meta[key]["title"],
+        "source_label": new_meta[key]["source_label"],
+    } for key in sorted(set(new_hash) - set(old))]
     return {
         "snapshot_label": snap.get("label", ""),
         "snapshot_taken_at": snap.get("taken_at", ""),
         "changed": changed,
         "missing": missing,
         "added": added,
-        "unchanged_count": len(set(old) & set(new)) - len(changed),
+        "unchanged_count": len(common) - len(changed),
     }
 
 
@@ -670,25 +844,43 @@ def parse_handoff_sheet(text):
 
 
 def restore(sheet_text, config):
-    """根拠一覧を現在の実物と照合し、出典つきで復元する。"""
+    """根拠一覧を現在の実物と照合し、出典つきで復元する。
+
+    v0.3.0 からは流し読み方式。実物側を1ソースずつ流し読みし、
+    根拠にあるキーのレコードだけを残す。全レコードを一度に抱え
+    ないため、件数が多くても最大メモリを抑えられる。申告の内容
+    （復元・変更・消失の切り分け）は従来と同じ。
+    """
     basis = parse_handoff_sheet(sheet_text)
-    current = collect_records(config)
-    by_key = {r["key"]: r for r in current["records"]}
+    want = {item["key"] for item in basis}
+    current_index = {}
+    errors = []
+    for source in config.get("sources", []):
+        label = source.get("label", source.get("id", ""))
+        try:
+            for rec in iter_source_records(source, want_keys=want):
+                if rec["key"] in want:
+                    # 照合に要るのはハッシュと抜粋だけ（レコード dict
+                    # 全体は残さない）
+                    current_index[rec["key"]] = (rec["sha256"],
+                                                 rec["excerpt"])
+        except Exception as e:
+            errors.append(f"{label}: {e}")
     restored, changed, missing = [], [], []
     for item in basis:
-        cur = by_key.get(item["key"])
+        cur = current_index.get(item["key"])
         if cur is None:
             missing.append(item)
-        elif cur["sha256"] != item["sha256"]:
+        elif cur[0] != item["sha256"]:
             changed.append({
                 "basis": item,
-                "current_sha256": cur["sha256"],
-                "current_excerpt": cur["excerpt"],
+                "current_sha256": cur[0],
+                "current_excerpt": cur[1],
             })
         else:
             restored.append({
                 "basis": item,
-                "excerpt": cur["excerpt"],
+                "excerpt": cur[1],
             })
     return {
         "tool": TOOL_NAME,
@@ -698,7 +890,7 @@ def restore(sheet_text, config):
         "restored": restored,
         "changed": changed,
         "missing": missing,
-        "errors": current["errors"],
+        "errors": errors,
     }
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-記録つなぎ係（tsunagi-tool）v0.2.0 の自動テスト。
+記録つなぎ係（tsunagi-tool）v0.3.0 の自動テスト。
 テスト用の台帳と文書は test-run/ の中にだけ作る（正本とは混ぜない）。
 最後に、実在のソフトウェアパソコン台帳への読み取り専用の確認を
 1件だけ行う（snapshot はテスト用の台帳ファイルへ書く）。
@@ -199,6 +199,40 @@ def main():
           and "records" in inc3_groups["inc-doc"]
           and inc3["incremental"]["reused_sources"] == ["inc-ledger"],
           str(inc3["incremental"]))
+
+    # 5c. 流し読み（v0.3.0）：一括収集と同じキー・ハッシュを返す
+    bulk = tsunagi.collect_records(config)
+    bulk_map = {r["key"]: r["sha256"] for r in bulk["records"]}
+    stream_map = {}
+    for src in config["sources"]:
+        for rec in tsunagi.iter_source_records(src, light=True):
+            stream_map[rec["key"]] = rec["sha256"]
+    check("streaming: 流し読みのキーとハッシュが一括収集と一致する",
+          stream_map == bulk_map and len(stream_map) == len(bulk_map),
+          f"stream={len(stream_map)} bulk={len(bulk_map)}")
+    inc_vault_now = tsunagi.load_vault(inc_vpath)
+    inc_latest_raw = inc_vault_now["snapshots"][-1]
+    iter_keys = [r["key"] for r in tsunagi.iter_snapshot_records(
+        inc_latest_raw, inc_vault_now)]
+    mat_keys = [r["key"] for r in
+                tsunagi.latest_snapshot(inc_vault_now)["records"]]
+    check("streaming: 世代参照の流し読みが展開と同じレコードをたどる",
+          iter_keys == mat_keys,
+          f"iter={len(iter_keys)} materialized={len(mat_keys)}")
+    drift_inc = tsunagi.check_drift(inc_config, inc_vault_now)
+    check("streaming: 参照入り台帳でも時点の照合ができ無変更なら申告0",
+          drift_inc is not None and not drift_inc["changed"]
+          and not drift_inc["missing"] and not drift_inc["added"],
+          f"unchanged={drift_inc['unchanged_count'] if drift_inc else '-'}")
+    write("inc-doc.md", DOC_V1.replace("冒頭の文です。",
+                                       "冒頭の文を変更しました。"))
+    drift_inc2 = tsunagi.check_drift(
+        inc_config, tsunagi.load_vault(inc_vpath))
+    check("streaming: 参照入り台帳で変更を申告できる",
+          drift_inc2 is not None and len(drift_inc2["changed"]) >= 1,
+          f"changed={len(drift_inc2['changed']) if drift_inc2 else '-'}")
+    write("inc-doc.md", DOC_V1.replace(
+        "期限と申し送りの話をここに書きます。", "期限の話を変更しました。"))
 
     # 6. 引き継ぎシート：状態と根拠一覧が1枚に固まる
     check_res = tsunagi.run_check(config, vault)
