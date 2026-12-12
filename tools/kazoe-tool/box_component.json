@@ -1,0 +1,1 @@
+{"check_files":["apps/kazoe/kazoe.py"],"delivery":"bundled","desc":"仕訳台帳の月次締めの点検と、締め報告書の下書きづくりを行う道具。事務部のかぞえ（会計担当）の手順（形式の直し所の検出・科目別集計・報告書の型）を部品にした物。台帳は読み取り専用で変更せず、税務の判断はしない。","id":"kazoe","items":[{"dest":"apps/kazoe","src":"kazoe-tool"}],"name":"月次締め係","note":"Box（ais-box）へ組み込む時の部品定義です。本体 kazoe.py を同梱します。Box本体への組み込みは、次回のBox組み立て時にこの定義で行います。","required":false}
