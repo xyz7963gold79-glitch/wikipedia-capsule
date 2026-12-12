@@ -1,0 +1,1 @@
+{"check_files":["apps/tonoe/tonoe.py"],"delivery":"bundled","desc":"販売パッケージの版（バージョン）の一致点検と、必須ファイルの揃いの点検を行う道具。商品整備部のとのえの手順（版の宣言の収集と照合、必須ファイルの点検、ずれの申告）を部品にした物。読み取り専用で、商品その物の変更はしない。","id":"tonoe","items":[{"dest":"apps/tonoe","src":"tonoe-tool"}],"name":"版点検係","note":"Box（ais-box）へ組み込む時の部品定義です。本体 tonoe.py と設定 config.json を同梱します。Box本体への組み込みは、次回のBox組み立て時にこの定義で行います。","required":false}
