@@ -1,0 +1,1 @@
+{"note":"記憶係の登録。store は記憶置き場（JSON）の置き場所で、このフォルダ（kioku-tool）起点の相対パス。--store で差し替えられる。記憶1件は id / kind（fact・learning・decision・caution・note）/ text / source（出典）/ subject（相手・対象）/ tags / recorded_at / sha256 / guarded を持つ。消した記憶は tombstones に墓碑（ID・日時・理由・元のハッシュ）だけが残る。","store":"memory.json"}
