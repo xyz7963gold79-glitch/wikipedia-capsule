@@ -1,0 +1,1 @@
+{"children_dir":"ai-creator/children","manifest":"ai-pc/manifest.json","note":"組織一致点検係が照合する先の登録。path は作業場（workspace）を起点にした相対パス。staff_allowlist は、children に人格シートを持たない担当（人・外部・ボット）の明示リスト。これ以外を黙って見逃す事はありません。","org_chart":"your_files/AIS・組織図と名簿.md","specs_dir":"ai-creator/specs","staff_allowlist":["Muse","下請けAI網","事務員ボット","エリカ","F-Bot"]}
