@@ -1,0 +1,26 @@
+{
+  "seq": 2,
+  "keys": {
+    "TK-0001": {
+      "id": "TK-0001", "hint": "aistk_ab", "holder": "相手先A",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "ais-api", "product": "AIS API", "target_api": "ais-api",
+      "endpoints": ["/records/title"],
+      "created_at": "2026-12-12T01:00:00+09:00",
+      "expires_at": "2026-12-26T01:00:00+09:00",
+      "max_calls": 100, "rate_per_minute": 10, "calls": 3,
+      "recent_verify_ts": [], "status": "active", "revoked_at": null
+    },
+    "TK-0002": {
+      "id": "TK-0002", "hint": "aistk_cd", "holder": "相手先B",
+      "hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "profile": "ais-api", "product": "AIS API", "target_api": "ais-api",
+      "endpoints": ["/records/title"],
+      "created_at": "2026-12-12T02:00:00+09:00",
+      "expires_at": "2026-12-26T02:00:00+09:00",
+      "max_calls": 50, "rate_per_minute": 10, "calls": 1,
+      "recent_verify_ts": [], "status": "revoked",
+      "revoked_at": "2026-12-12T03:00:00+09:00"
+    }
+  }
+}

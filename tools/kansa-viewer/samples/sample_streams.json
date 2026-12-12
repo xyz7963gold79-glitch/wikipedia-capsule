@@ -1,0 +1,7 @@
+{
+  "name": "ストリーム要約の台帳（要約係・ストリーム要約モジュール）",
+  "version": "0.2.0",
+  "streams": [
+    {"id": "ST-0001", "title": "世界版カプセルの公開作業（見本）", "purpose": "世界版カプセルを公開する", "created": "2026-12-07", "updated": "2026-12-08", "summary": {"position": "証明書類が仕上がった所", "decisions": [], "done": [], "todo": [], "cautions": []}}
+  ]
+}

@@ -1,0 +1,1 @@
+{"note":"中央監査ビューアの登録。timeline は統合時系列（build の書き出し先）の既定の場所で、実行したフォルダ起点の相対パス。--out / --timeline で差し替えられる。統合の入力はコマンドラインで渡す台帳・ログのファイル／フォルダで、元の台帳・ログは読み取り専用（変更しない）。イベント1件は ts（正規化した時刻）/ ts_raw / tool / kind / partner（相手）/ title / detail / anomaly / anomaly_kind / guarded / source_file / source_locator（出典）を持つ。","timeline":"kansa-timeline.json"}

@@ -1,0 +1,23 @@
+{
+  "tool": "記録つなぎ係",
+  "version": "0.3.0",
+  "checked_at": "2026-12-12T12:00:00+00:00",
+  "mirrors": [
+    {"name": "台帳の写し", "status": "一致", "entries": [], "missing": []},
+    {"name": "販売パッケージの写し", "status": "食い違い", "entries": [], "missing": []}
+  ],
+  "drift": {
+    "snapshot_label": "見本スナップショット",
+    "snapshot_taken_at": "2026-12-12T11:25:34+00:00",
+    "changed": [
+      {"key": "aipc|ai-pc/manifest.json|version", "path": "ai-pc/manifest.json", "locator": "version", "title": "version", "source_label": "ソフトウェアパソコン台帳", "before_sha256": "aaaa", "after_sha256": "cccc"}
+    ],
+    "missing": [
+      {"key": "aipc|ai-pc/manifest.json|old", "path": "ai-pc/manifest.json", "locator": "old", "title": "old", "source_label": "ソフトウェアパソコン台帳"}
+    ],
+    "added": [
+      {"key": "aipc|ai-pc/manifest.json|new", "path": "ai-pc/manifest.json", "locator": "new", "title": "new", "source_label": "ソフトウェアパソコン台帳"}
+    ],
+    "unchanged_count": 1
+  }
+}

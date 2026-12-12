@@ -1,0 +1,18 @@
+{
+  "snapshots": [
+    {
+      "tool": "記録つなぎ係",
+      "version": "0.3.0",
+      "label": "見本スナップショット",
+      "taken_at": "2026-12-12T11:25:34+00:00",
+      "record_count": 3,
+      "excluded_count": 1,
+      "searched_sources": ["ソフトウェアパソコン台帳", "品質チェック本部の確認台帳"],
+      "errors": [],
+      "records": [
+        {"key": "aipc|ai-pc/manifest.json|version", "source_id": "aipc", "source_label": "ソフトウェアパソコン台帳", "path": "ai-pc/manifest.json", "locator": "version", "title": "version", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "excerpt": "0.9.0", "guarded": false},
+        {"key": "aipc|ai-pc/manifest.json|updated", "source_id": "aipc", "source_label": "ソフトウェアパソコン台帳", "path": "ai-pc/manifest.json", "locator": "updated", "title": "updated", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "excerpt": "2026-12-12", "guarded": false}
+      ]
+    }
+  ]
+}

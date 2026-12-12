@@ -1,0 +1,14 @@
+{
+  "tool": "記憶係",
+  "version": "0.1.0",
+  "created_at": "2026-12-12T00:00:00+09:00",
+  "updated_at": "2026-12-12T10:00:00+09:00",
+  "next_seq": 4,
+  "memories": [
+    {"id": "m-0001", "kind": "fact", "text": "相手先Aは試供を希望した。期間の目安は2週間", "source": "対話台帳/相手先A.md", "subject": "相手先A", "tags": ["試供"], "recorded_at": "2026-12-12T09:00:00+09:00", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "guarded": false, "dup_key": "x", "seq": 1},
+    {"id": "m-0002", "kind": "caution", "text": "連絡先は someone@example.com まで", "source": "往復記録", "subject": "相手先A", "tags": [], "recorded_at": "2026-12-12T09:05:00+09:00", "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "guarded": true, "dup_key": "y", "seq": 2}
+  ],
+  "tombstones": [
+    {"id": "m-0003", "subject": "相手先B", "kind": "note", "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "recorded_at": "2026-12-12T08:00:00+09:00", "forgotten_at": "2026-12-12T10:00:00+09:00", "reason": "持ち主の指示"}
+  ]
+}
