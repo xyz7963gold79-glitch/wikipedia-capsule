@@ -1,0 +1,1 @@
+{"history":"sync-history.json","note":"記憶同期ブローカーの登録。history は同期履歴（JSON）の置き場所で、このフォルダ（kioku-sync-tool）起点の相対パス。--history で差し替えられる。同期の入力は記憶係（kioku-tool）の export（vault JSON）で、各ファイルの最後のスナップショットを棚卸しとして読む。同じ記憶の判定はハッシュ＋題（相手・対象／種別）、食い違いの判定は key（置き場＋ID）の一致とハッシュの不一致による。"}

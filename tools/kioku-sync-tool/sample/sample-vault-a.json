@@ -1,0 +1,52 @@
+{
+  "snapshots": [
+    {
+      "tool": "記憶係",
+      "version": "0.1.0",
+      "format": "記録つなぎ係スナップショット互換（記憶係 export）",
+      "label": "置き場Aの棚卸し（見本）",
+      "taken_at": "2026-12-12T13:46:41+00:00",
+      "record_count": 3,
+      "excluded_count": 0,
+      "searched_sources": [
+        "記憶係の記憶置き場"
+      ],
+      "errors": [],
+      "records": [
+        {
+          "key": "kioku|memory.json|#m-0001",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0001",
+          "title": "Gemini／事実",
+          "sha256": "996e8e96abb5f8f67c66f525f2067b850d7cf0d966bc12a5e5e1941bfb6e4c1a",
+          "excerpt": "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
+          "guarded": false
+        },
+        {
+          "key": "kioku|memory.json|#m-0002",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0002",
+          "title": "Gemini／決定",
+          "sha256": "f6ece2803a17959e993dc997dde76114897af46a4be781d3da4cefcdfc322b13",
+          "excerpt": "有償切り替えの案内は12-23に送る",
+          "guarded": false
+        },
+        {
+          "key": "kioku|memory.json|#m-0003",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0003",
+          "title": "Gemini／決定",
+          "sha256": "caeb086440deeaa99ca63f464a130ae6984d07ee594552e7219fd9c36108ea61",
+          "excerpt": "試用期間は2週間とする",
+          "guarded": false
+        }
+      ]
+    }
+  ]
+}

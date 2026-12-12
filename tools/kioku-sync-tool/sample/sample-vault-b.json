@@ -1,0 +1,63 @@
+{
+  "snapshots": [
+    {
+      "tool": "記憶係",
+      "version": "0.1.0",
+      "format": "記録つなぎ係スナップショット互換（記憶係 export）",
+      "label": "置き場Bの棚卸し（見本）",
+      "taken_at": "2026-12-12T13:46:41+00:00",
+      "record_count": 4,
+      "excluded_count": 1,
+      "searched_sources": [
+        "記憶係の記憶置き場"
+      ],
+      "errors": [],
+      "records": [
+        {
+          "key": "kioku|memory.json|#m-0001",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0001",
+          "title": "Gemini／事実",
+          "sha256": "996e8e96abb5f8f67c66f525f2067b850d7cf0d966bc12a5e5e1941bfb6e4c1a",
+          "excerpt": "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
+          "guarded": false
+        },
+        {
+          "key": "kioku|memory.json|#m-0003",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0003",
+          "title": "Gemini／決定",
+          "sha256": "d078816c7d0c0a6c810623469b308196ac3fd3f618498f99b5bd09e48a07d922",
+          "excerpt": "試用期間は3週間に延ばす",
+          "guarded": false
+        },
+        {
+          "key": "kioku|memory.json|#m-0004",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0004",
+          "title": "Groq／事実",
+          "sha256": "de5a30552d29c1207dbe74cb2bfb2ad402c8cdc3d8f04f0cf3725b2499861d97",
+          "excerpt": "監査ビューアの要望が出た",
+          "guarded": false
+        },
+        {
+          "key": "kioku|memory.json|#m-0002:forgotten",
+          "source_id": "kioku",
+          "source_label": "記憶係の記憶置き場",
+          "path": "memory.json",
+          "locator": "#m-0002:forgotten",
+          "title": "",
+          "sha256": "f6ece2803a17959e993dc997dde76114897af46a4be781d3da4cefcdfc322b13",
+          "excerpt": "",
+          "guarded": true
+        }
+      ]
+    }
+  ]
+}
