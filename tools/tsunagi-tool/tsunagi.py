@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-記録つなぎ係（tsunagi-tool）v0.1.0
+記録つなぎ係（tsunagi-tool）v0.2.0
 
 エージェントAIの作業記録（メモ・台帳・申し送り）について、次の3つの
 手順を1つの部品にした道具です。
@@ -67,7 +67,7 @@ for _s in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(HERE)
 _REAL_WORKSPACE = WORKSPACE  # 引き出し係の探索用（テストで WORKSPACE を差し替えても壊れない）
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TOOL_NAME = "記録つなぎ係"
 
 _HIKIDASHI = None
@@ -130,6 +130,91 @@ def sha256_file(path):
 # 1. 出典つきの保管台帳（スナップショット）
 # ------------------------------------------------------------------
 
+def source_files(source):
+    """ソースを構成する実ファイルの (表示パス, 実パス) 一覧を返す。"""
+    rel = source["path"]
+    abspath = resolve(rel)
+    if source.get("kind", "json") == "dir-md":
+        if not os.path.isdir(abspath):
+            return []
+        return [(f"{rel}/{name}", os.path.join(abspath, name))
+                for name in sorted(os.listdir(abspath))
+                if name.endswith(".md")]
+    return [(rel, abspath)]
+
+
+def source_fingerprint(source):
+    """ソースの実ファイル全体の指紋を作る。
+
+    増分スナップショットでは、この指紋が前回と一致したソースだけを
+    再解析せずに再利用する。ファイルが無い・読めない場合は complete=False
+    とし、再利用の対象にしない。
+    """
+    files = []
+    digest = hashlib.sha256()
+    complete = True
+    for display, abspath in source_files(source):
+        if not os.path.exists(abspath):
+            complete = False
+            files.append({"path": display, "exists": False,
+                          "size": None, "sha256": ""})
+            digest.update(f"{display}|missing\n".encode("utf-8"))
+            continue
+        try:
+            file_hash = sha256_file(abspath)
+            size = os.path.getsize(abspath)
+        except OSError:
+            complete = False
+            files.append({"path": display, "exists": True,
+                          "size": None, "sha256": ""})
+            digest.update(f"{display}|unreadable\n".encode("utf-8"))
+            continue
+        files.append({"path": display, "exists": True,
+                      "size": size, "sha256": file_hash})
+        digest.update(f"{display}|{size}|{file_hash}\n".encode("utf-8"))
+    if not files:
+        complete = False
+    return {"complete": complete, "digest": digest.hexdigest(),
+            "files": files}
+
+
+def collect_source_records(source):
+    """1ソース分のレコードを、出典とハッシュ付きで集める。"""
+    hk = load_hikidashi()
+    label = source.get("label", source.get("id", ""))
+    loaded = hk.load_source_records(source)
+    records = []
+    excluded = 0
+    for path, locator, title, body in loaded:
+        key = f"{source.get('id', '')}|{path}|{locator}"
+        if hk.looks_personal(body):
+            excluded += 1
+            records.append({
+                "key": key,
+                "source_id": source.get("id", ""),
+                "source_label": label,
+                "path": path,
+                "locator": locator,
+                "title": "",
+                "sha256": sha256_text(body),
+                "excerpt": "",
+                "guarded": True,
+            })
+            continue
+        records.append({
+            "key": key,
+            "source_id": source.get("id", ""),
+            "source_label": label,
+            "path": path,
+            "locator": locator,
+            "title": title,
+            "sha256": sha256_text(body),
+            "excerpt": hk.excerpt_around(body, []),
+            "guarded": False,
+        })
+    return records, excluded
+
+
 def collect_records(config):
     """登録した置き場の全レコードを、出典とハッシュ付きで集める。
 
@@ -137,7 +222,6 @@ def collect_records(config):
     個人情報らしいレコードは、抜粋と題を出さず「除外」として数える
     （ハッシュだけは、時点の照合のために保持する）。
     """
-    hk = load_hikidashi()
     records = []
     excluded = 0
     errors = []
@@ -145,38 +229,13 @@ def collect_records(config):
     for source in config.get("sources", []):
         label = source.get("label", source.get("id", ""))
         try:
-            loaded = hk.load_source_records(source)
+            source_records, source_excluded = collect_source_records(source)
         except Exception as e:
             errors.append(f"{label}: {e}")
             continue
         searched.append(label)
-        for path, locator, title, body in loaded:
-            key = f"{source.get('id', '')}|{path}|{locator}"
-            if hk.looks_personal(body):
-                excluded += 1
-                records.append({
-                    "key": key,
-                    "source_id": source.get("id", ""),
-                    "source_label": label,
-                    "path": path,
-                    "locator": locator,
-                    "title": "",
-                    "sha256": sha256_text(body),
-                    "excerpt": "",
-                    "guarded": True,
-                })
-                continue
-            records.append({
-                "key": key,
-                "source_id": source.get("id", ""),
-                "source_label": label,
-                "path": path,
-                "locator": locator,
-                "title": title,
-                "sha256": sha256_text(body),
-                "excerpt": hk.excerpt_around(body, []),
-                "guarded": False,
-            })
+        records.extend(source_records)
+        excluded += source_excluded
     return {
         "records": records,
         "excluded_count": excluded,
@@ -185,19 +244,101 @@ def collect_records(config):
     }
 
 
-def take_snapshot(config, label=""):
-    collected = collect_records(config)
-    return {
+def _records_for_source(snapshot, source_id):
+    return [r for r in snapshot.get("records", [])
+            if r.get("source_id", "") == source_id]
+
+
+def build_snapshot(config, label="", previous=None, previous_index=None):
+    """スナップショットを作る。戻り値は (保存用, 展開済み) の組。
+
+    前回スナップショットがあり、ソースの実ファイル指紋が一致する場合は
+    そのソースのレコードを再解析しない。保存用では再利用したソースの
+    レコード実体を持たず、前回スナップショットへの参照だけを置くため、
+    台帳も前回分を丸ごと写さない。展開済みは従来どおり records を持つ。
+    """
+    records = []
+    record_groups = []
+    fingerprints = {}
+    excluded = 0
+    errors = []
+    searched = []
+    reused_sources = []
+    reloaded_sources = []
+    previous_fingerprints = (previous or {}).get("source_fingerprints", {})
+    for source in config.get("sources", []):
+        source_id = source.get("id", "")
+        label_for_source = source.get("label", source_id)
+        fingerprint = source_fingerprint(source)
+        fingerprints[source_id] = fingerprint
+        previous_fingerprint = previous_fingerprints.get(source_id)
+        can_reuse = bool(
+            previous is not None and previous_index is not None
+            and fingerprint.get("complete")
+            and previous_fingerprint
+            and previous_fingerprint.get("complete")
+            and previous_fingerprint.get("digest") == fingerprint.get("digest"))
+        if can_reuse:
+            source_records = _records_for_source(previous, source_id)
+            records.extend(source_records)
+            excluded += sum(1 for r in source_records if r.get("guarded"))
+            searched.append(label_for_source)
+            reused_sources.append(source_id)
+            record_groups.append({
+                "source_id": source_id,
+                "records_from_snapshot": previous_index,
+                "record_count": len(source_records),
+            })
+            continue
+        try:
+            source_records, source_excluded = collect_source_records(source)
+        except Exception as e:
+            errors.append(f"{label_for_source}: {e}")
+            record_groups.append({
+                "source_id": source_id,
+                "records": [],
+                "record_count": 0,
+                "error": str(e),
+            })
+            continue
+        records.extend(source_records)
+        excluded += source_excluded
+        searched.append(label_for_source)
+        reloaded_sources.append(source_id)
+        record_groups.append({
+            "source_id": source_id,
+            "records": source_records,
+            "record_count": len(source_records),
+        })
+    base = {
         "tool": TOOL_NAME,
         "version": VERSION,
         "label": label,
         "taken_at": now_text(),
-        "record_count": len(collected["records"]),
-        "excluded_count": collected["excluded_count"],
-        "searched_sources": collected["searched_sources"],
-        "errors": collected["errors"],
-        "records": collected["records"],
+        "record_count": len(records),
+        "excluded_count": excluded,
+        "searched_sources": searched,
+        "errors": errors,
+        "source_fingerprints": fingerprints,
+        "incremental": {
+            "reused_sources": reused_sources,
+            "reloaded_sources": reloaded_sources,
+            "reused_record_count": sum(
+                g.get("record_count", 0) for g in record_groups
+                if "records_from_snapshot" in g),
+        },
     }
+    storage = dict(base)
+    storage["record_groups"] = record_groups
+    materialized = dict(base)
+    materialized["record_groups"] = record_groups
+    materialized["records"] = records
+    return storage, materialized
+
+
+def take_snapshot(config, label=""):
+    _storage, materialized = build_snapshot(config, label=label)
+    return materialized
 
 
 def vault_path(config, override=None):
@@ -224,18 +365,54 @@ def save_vault(path, vault):
         json.dump(vault, f, ensure_ascii=False, indent=2)
 
 
+def materialize_snapshot(snapshot, vault, _seen=None):
+    """保存用の参照入りスナップショットを、records 入りの形へ展開する。"""
+    if snapshot is None:
+        return None
+    if isinstance(snapshot.get("records"), list):
+        return snapshot
+    groups = snapshot.get("record_groups")
+    if not isinstance(groups, list):
+        return dict(snapshot, records=[])
+    _seen = set(_seen or [])
+    records = []
+    snapshots = (vault or {}).get("snapshots", [])
+    for group in groups:
+        if isinstance(group.get("records"), list):
+            records.extend(group["records"])
+            continue
+        ref = group.get("records_from_snapshot")
+        if not isinstance(ref, int) or ref in _seen \
+                or not (0 <= ref < len(snapshots)):
+            continue
+        referenced = materialize_snapshot(
+            snapshots[ref], vault, _seen | {ref})
+        records.extend(_records_for_source(
+            referenced, group.get("source_id", "")))
+    materialized = dict(snapshot)
+    materialized["records"] = records
+    return materialized
+
+
 def append_snapshot(config, label="", path=None):
     path = path or vault_path(config)
     vault = load_vault(path)
-    snap = take_snapshot(config, label=label)
-    vault["snapshots"].append(snap)
+    previous = latest_snapshot(vault)
+    previous_index = len(vault.get("snapshots", [])) - 1 \
+        if previous is not None else None
+    storage, materialized = build_snapshot(
+        config, label=label, previous=previous,
+        previous_index=previous_index)
+    vault["snapshots"].append(storage)
     save_vault(path, vault)
-    return snap, path
+    return materialized, path
 
 
 def latest_snapshot(vault):
     snaps = vault.get("snapshots", [])
-    return snaps[-1] if snaps else None
+    if not snaps:
+        return None
+    return materialize_snapshot(snaps[-1], vault)
 
 
 # ------------------------------------------------------------------
@@ -609,6 +786,11 @@ def main(argv=None):
         print(f"- 保管した記録: {snap['record_count']}件")
         print(f"- 除外した記録: {snap['excluded_count']}件"
               "（個人情報らしい内容を含むため）")
+        inc = snap.get("incremental") or {}
+        if inc.get("reused_sources"):
+            print(f"- 増分再利用: {len(inc['reused_sources'])}ソース"
+                  f"／{inc.get('reused_record_count', 0)}件"
+                  "（変わっていない記録は写し直していません）")
         for e in snap["errors"]:
             print(f"- 読めなかった場所: {e}")
         return 0

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-記録つなぎ係（tsunagi-tool）v0.1.0 の自動テスト。
+記録つなぎ係（tsunagi-tool）v0.2.0 の自動テスト。
 テスト用の台帳と文書は test-run/ の中にだけ作る（正本とは混ぜない）。
 最後に、実在のソフトウェアパソコン台帳への読み取り専用の確認を
 1件だけ行う（snapshot はテスト用の台帳ファイルへ書く）。
@@ -153,6 +153,52 @@ def main():
           drift0 is not None and not drift0["changed"]
           and not drift0["missing"] and not drift0["added"],
           f"unchanged={drift0['unchanged_count'] if drift0 else '-'}")
+
+    # 5b. 増分スナップショット：変わっていないソースは写し直さない
+    write("inc-ledger.json", json.dumps(LEDGER, ensure_ascii=False, indent=2))
+    write("inc-doc.md", DOC_V1)
+    inc_config = {
+        "sources": [
+            {"id": "inc-ledger", "label": "増分テスト台帳",
+             "path": "inc-ledger.json", "kind": "json"},
+            {"id": "inc-doc", "label": "増分テスト文書",
+             "path": "inc-doc.md", "kind": "md"},
+        ],
+        "mirrors": [],
+        "vault": "inc-vault.json",
+    }
+    inc_vpath = os.path.join(WS_TEST, "inc-vault.json")
+    if os.path.exists(inc_vpath):
+        os.remove(inc_vpath)
+    inc1, _ = tsunagi.append_snapshot(inc_config, label="増分初回",
+                                      path=inc_vpath)
+    inc2, _ = tsunagi.append_snapshot(inc_config, label="増分2回目",
+                                      path=inc_vpath)
+    inc_raw = tsunagi.load_vault(inc_vpath)
+    inc_storage = inc_raw["snapshots"][-1]
+    check("incremental: 無変更の2回目はレコード実体を写し直さない",
+          "records" not in inc_storage
+          and all("records_from_snapshot" in g
+                  for g in inc_storage["record_groups"])
+          and inc2["incremental"]["reused_record_count"]
+          == inc1["record_count"],
+          f"reused={inc2['incremental']['reused_record_count']}")
+    inc_latest = tsunagi.latest_snapshot(inc_raw)
+    check("incremental: 参照入りでも最新スナップショットを展開できる",
+          len(inc_latest["records"]) == inc1["record_count"],
+          f"records={len(inc_latest['records'])}")
+    write("inc-doc.md", DOC_V1.replace("期限と申し送りの話をここに書きます。",
+                                       "期限の話を変更しました。"))
+    inc3, _ = tsunagi.append_snapshot(inc_config, label="増分3回目",
+                                      path=inc_vpath)
+    inc3_groups = {g["source_id"]: g
+                   for g in tsunagi.load_vault(inc_vpath)["snapshots"][-1]
+                   ["record_groups"]}
+    check("incremental: 変わったソースだけを読み直す",
+          "records_from_snapshot" in inc3_groups["inc-ledger"]
+          and "records" in inc3_groups["inc-doc"]
+          and inc3["incremental"]["reused_sources"] == ["inc-ledger"],
+          str(inc3["incremental"]))
 
     # 6. 引き継ぎシート：状態と根拠一覧が1枚に固まる
     check_res = tsunagi.run_check(config, vault)
