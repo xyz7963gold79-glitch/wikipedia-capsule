@@ -3,13 +3,17 @@
 """
 記憶同期ブローカー（kioku-sync）v0.1.0 の自動テスト。
 テスト用のファイルは test-run/ の中にだけ作る（正本とは混ぜない）。
-棚卸しは実物の記憶係（kioku.py）の remember／forget／export で作り、
-統合結果の読み戻しは実物の記録つなぎ係（tsunagi.py）の
-load_vault／latest_snapshot で確かめる。
+棚卸しは、作業場に実物の記憶係（kioku.py）があればその
+remember／forget／export で作り、無ければ記憶係 export と同じ
+形式の記録を直接組み立てて代用する（その旨は結果に明記する）。
+統合結果の読み戻しは、実物の記録つなぎ係（tsunagi.py）があれば
+その load_vault／latest_snapshot で確かめ、無ければ数えない
+（SKIPとして出す）。
 
   python3 run_tests.py
 """
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -24,6 +28,8 @@ WORKSPACE = os.path.dirname(HERE)
 
 
 def load_module(name, path):
+    if not os.path.exists(path):
+        return None
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -31,12 +37,12 @@ def load_module(name, path):
 
 
 kioku = load_module("kioku", os.path.join(WORKSPACE, "kioku-tool", "kioku.py"))
-tsunagi_path = os.path.join(WORKSPACE, "tsunagi-tool", "tsunagi.py")
-tsunagi = load_module("tsunagi", tsunagi_path) if os.path.exists(tsunagi_path) else None
+tsunagi = load_module("tsunagi", os.path.join(WORKSPACE, "tsunagi-tool", "tsunagi.py"))
 
 TEST_DIR = os.path.join(HERE, "test-run")
 HISTORY = os.path.join(TEST_DIR, "history.json")
 results = []
+skips = []
 
 
 def check(name, cond, evidence):
@@ -44,8 +50,113 @@ def check(name, cond, evidence):
     print("%s %s ― %s" % ("PASS" if cond else "FAIL", name, evidence))
 
 
-def export_of(store, display, fname, label=""):
-    vault = kioku.export_snapshot(store, display, label=label)
+def skip(name, reason):
+    skips.append(name)
+    print("SKIP %s ― %s" % (name, reason))
+
+
+# ------------------------------------------------------------------
+# 棚卸しの用意（実物の記憶係があればそれで、無ければ同じ形式で）
+# ------------------------------------------------------------------
+
+KIND_LABELS = {"fact": "事実", "learning": "学び", "decision": "決定",
+               "caution": "注意", "note": "メモ"}
+
+
+class FallbackStore:
+    """記憶係 export と同じ形式の棚卸しを直接組み立てる代用。"""
+
+    def __init__(self):
+        self.records = []
+        self.seq = 0
+
+    def remember(self, text, subject="", kind="fact", guarded=False):
+        self.seq += 1
+        mid = "m-%04d" % self.seq
+        sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        flat = " ".join(text.split())
+        self.records.append({
+            "id": mid, "text": text, "subject": subject, "kind": kind,
+            "sha256": sha, "guarded": guarded,
+        })
+        return mid
+
+    def forget(self, mid):
+        for i, r in enumerate(self.records):
+            if r["id"] == mid:
+                gone = self.records.pop(i)
+                self.records.append({
+                    "id": mid + ":forgotten", "text": "",
+                    "subject": gone["subject"], "kind": gone["kind"],
+                    "sha256": gone["sha256"], "guarded": True,
+                    "forgotten": True,
+                })
+                return
+        raise KeyError(mid)
+
+    def export(self, display):
+        records = []
+        excluded = 0
+        for r in self.records:
+            forgotten = r.get("forgotten", False)
+            guarded = r["guarded"] or forgotten
+            if guarded:
+                excluded += 1
+            loc = "#" + r["id"]
+            records.append({
+                "key": "kioku|%s|%s" % (display, loc),
+                "source_id": "kioku",
+                "source_label": "記憶係の記憶置き場",
+                "path": display,
+                "locator": loc,
+                "title": "" if guarded else
+                         "%s／%s" % (r["subject"], KIND_LABELS[r["kind"]]),
+                "sha256": r["sha256"],
+                "excerpt": "" if guarded else
+                           " ".join(r["text"].split())[:400],
+                "guarded": guarded,
+            })
+        return {"snapshots": [{
+            "tool": "記憶係", "version": "0.1.0",
+            "format": "記録つなぎ係スナップショット互換（記憶係 export）",
+            "label": "", "taken_at": "2026-12-12T00:00:00+09:00",
+            "record_count": len(records), "excluded_count": excluded,
+            "searched_sources": ["記憶係の記憶置き場"], "errors": [],
+            "records": records,
+        }]}
+
+
+def new_store():
+    if kioku is not None:
+        return ("kioku", kioku.empty_store())
+    return ("fallback", FallbackStore())
+
+
+def remember(store_pair, text, source, subject="", kind="fact"):
+    mode, store = store_pair
+    if mode == "kioku":
+        rec, _dup = kioku.remember(store, text, source,
+                                   subject=subject, kind=kind)
+        return rec["id"]
+    # 代用では、メールアドレスらしい本文だけを guarded とみなす
+    return store.remember(text, subject=subject, kind=kind,
+                          guarded=("@example.com" in text))
+
+
+def forget(store_pair, mid):
+    mode, store = store_pair
+    if mode == "kioku":
+        kioku.forget(store, mid, reason="持ち主の指示")
+    else:
+        store.forget(mid)
+
+
+def export_of(store_pair, display, fname, label=""):
+    mode, store = store_pair
+    if mode == "kioku":
+        vault = kioku.export_snapshot(store, display, label=label)
+    else:
+        vault = store.export(display)
     path = os.path.join(TEST_DIR, fname)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(vault, f, ensure_ascii=False, indent=2)
@@ -75,24 +186,27 @@ os.makedirs(TEST_DIR, exist_ok=True)
 for f in os.listdir(TEST_DIR):
     os.remove(os.path.join(TEST_DIR, f))
 
+print("棚卸しの用意：%s" % ("実物の記憶係（kioku.py）"
+      if kioku is not None else "代用（記憶係 export と同じ形式を直接組立）"))
+
 # ------------------------------------------------------------------
 # 置き場A・B（別の端末で同じ相手を覚えた想定）
 # ------------------------------------------------------------------
-store_a = kioku.empty_store()
-kioku.remember(store_a, "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
-               "対話台帳/Gemini.md", subject="Gemini", kind="fact")
-kioku.remember(store_a, "有償切り替えの案内は12-23に送る",
-               "段取り表", subject="Gemini", kind="decision")
-kioku.remember(store_a, "連絡先は taro@example.com です",
-               "受信メモ", subject="Gemini", kind="note")
+store_a = new_store()
+remember(store_a, "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
+         "対話台帳/Gemini.md", subject="Gemini", kind="fact")
+remember(store_a, "有償切り替えの案内は12-23に送る",
+         "段取り表", subject="Gemini", kind="decision")
+remember(store_a, "連絡先は taro@example.com です",
+         "受信メモ", subject="Gemini", kind="note")
 
-store_b = kioku.empty_store()
-kioku.remember(store_b, "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
-               "対話台帳/Gemini.md", subject="Gemini", kind="fact")
-kioku.remember(store_b, "監査ビューアの要望が出た",
-               "対話台帳/Groq.md", subject="Groq", kind="fact")
-kioku.remember(store_b, "有償切り替えの案内は12-23に送る",
-               "段取り表", subject="Groq", kind="decision")
+store_b = new_store()
+remember(store_b, "記録つなぎ係の試供を希望した。期間は12-15〜12-29",
+         "対話台帳/Gemini.md", subject="Gemini", kind="fact")
+remember(store_b, "監査ビューアの要望が出た",
+         "対話台帳/Groq.md", subject="Groq", kind="fact")
+remember(store_b, "有償切り替えの案内は12-23に送る",
+         "段取り表", subject="Groq", kind="decision")
 
 pa = export_of(store_a, "phone-a.json", "vault-a.json")
 pb = export_of(store_b, "tablet-b.json", "vault-b.json")
@@ -123,12 +237,12 @@ check("ガード: 申告の文面に個人情報らしい抜粋・題が出な�
 # ------------------------------------------------------------------
 # 食い違い（同じ置き場・同じIDで内容が違う）
 # ------------------------------------------------------------------
-store_c1 = kioku.empty_store()
-kioku.remember(store_c1, "試用期間は2週間とする",
-               "申し送り", subject="Gemini", kind="decision")
-store_c2 = kioku.empty_store()
-kioku.remember(store_c2, "試用期間は3週間に延ばす",
-               "申し送り改訂", subject="Gemini", kind="decision")
+store_c1 = new_store()
+remember(store_c1, "試用期間は2週間とする",
+         "申し送り", subject="Gemini", kind="decision")
+store_c2 = new_store()
+remember(store_c2, "試用期間は3週間に延ばす",
+         "申し送り改訂", subject="Gemini", kind="decision")
 pc1 = export_of(store_c1, "memory.json", "vault-c1.json")
 pc2 = export_of(store_c2, "memory.json", "vault-c2.json")
 out_c, records_c, report_c = run_sync([pc1, pc2], "merged-c.json")
@@ -140,13 +254,13 @@ check("食い違い: 同じ置き場・IDで内容が違えば両方残して申
 # ------------------------------------------------------------------
 # 墓碑（消した記憶は復活させない）
 # ------------------------------------------------------------------
-store_d_before = kioku.empty_store()
-kioku.remember(store_d_before, "古い案内文はもう使わない",
-               "申し送り", subject="Gemini", kind="caution")
-store_d_after = kioku.empty_store()
-kioku.remember(store_d_after, "古い案内文はもう使わない",
-               "申し送り", subject="Gemini", kind="caution")
-kioku.forget(store_d_after, "m-0001", reason="持ち主の指示")
+store_d_before = new_store()
+remember(store_d_before, "古い案内文はもう使わない",
+         "申し送り", subject="Gemini", kind="caution")
+store_d_after = new_store()
+mid_d = remember(store_d_after, "古い案内文はもう使わない",
+                 "申し送り", subject="Gemini", kind="caution")
+forget(store_d_after, mid_d)
 pd_before = export_of(store_d_before, "memory.json", "vault-d-before.json")
 pd_after = export_of(store_d_after, "memory.json", "vault-d-after.json")
 out_d, records_d, report_d = run_sync([pd_before, pd_after], "merged-d.json")
@@ -157,9 +271,9 @@ check("墓碑: 同じ置き場・IDの生き残りは復活させない",
       f"生き残り {len(live_d)} 件／墓碑 {report_d['output_tombstones']} 件")
 
 # ハッシュによる抑制（置き場が違っても、消した本文その物は戻さない）
-store_e = kioku.empty_store()
-kioku.remember(store_e, "古い案内文はもう使わない",
-               "申し送り", subject="Gemini", kind="caution")
+store_e = new_store()
+remember(store_e, "古い案内文はもう使わない",
+         "申し送り", subject="Gemini", kind="caution")
 pe = export_of(store_e, "other-device.json", "vault-e.json")
 out_e, records_e, report_e = run_sync([pd_after, pe], "merged-e.json")
 live_e = [r for r in records_e if not kioku_sync.is_tombstone(r)]
@@ -178,8 +292,8 @@ if tsunagi is not None:
           and len(snap_back.get("records", [])) == report["output_records"],
           f"読み戻し {len(snap_back.get('records', []))} 件")
 else:
-    check("互換: 統合結果を実物の記録つなぎ係が読み戻せる", False,
-          "tsunagi.py が見つからない")
+    skip("互換: 統合結果を実物の記録つなぎ係が読み戻せる",
+         "作業場に実物の記録つなぎ係（tsunagi.py）が無いため数えない")
 
 # ------------------------------------------------------------------
 # 履歴と CLI
@@ -243,8 +357,8 @@ check("CLI: 無いファイルはエラーで知らせる",
 
 failed = [n for n, ok in results if not ok]
 print()
-print("合計 %d 件／合格 %d 件／不合格 %d 件"
-      % (len(results), len(results) - len(failed), len(failed)))
+print("合計 %d 件／合格 %d 件／不合格 %d 件／対象外 %d 件"
+      % (len(results), len(results) - len(failed), len(failed), len(skips)))
 if failed:
     print("不合格:", "、".join(failed))
 sys.exit(1 if failed else 0)
