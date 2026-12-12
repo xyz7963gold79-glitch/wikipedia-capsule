@@ -1,0 +1,13 @@
+2026-12-13 06:00:01,120 INFO worker: ジョブを開始しました
+2026-12-13 06:00:05,301 ERROR worker: ジョブの処理に失敗しました
+Traceback (most recent call last):
+  File "worker.py", line 42, in run
+    value = int(row["count"])
+ValueError: invalid literal for int() with base 10: 'abc'
+2026-12-13 06:00:09,002 INFO worker: 次のジョブを開始しました
+2026-12-13 06:00:12,450 ERROR worker: ジョブの処理に失敗しました
+Traceback (most recent call last):
+  File "worker.py", line 42, in run
+    value = int(row["count"])
+ValueError: invalid literal for int() with base 10: 'xyz'
+2026-12-13 06:00:15,000 INFO worker: 終了しました

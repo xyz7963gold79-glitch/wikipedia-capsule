@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-13T06:00:01+09:00", "level": "info", "message": "server started", "logger": "http"}
+{"timestamp": "2026-12-13T06:00:20+09:00", "level": "error", "message": "upstream 10.0.0.5 returned 502", "logger": "proxy"}
+{"timestamp": "2026-12-13T06:01:02+09:00", "level": "error", "message": "upstream 10.0.0.9 returned 502", "logger": "proxy"}
+{"timestamp": "2026-12-13T06:01:40+09:00", "level": "warning", "message": "slow request took 3200ms", "logger": "http"}
+{"timestamp": "2026-12-13T06:02:11+09:00", "level": "error", "message": "upstream 10.0.0.5 returned 502", "logger": "proxy"}
+{"timestamp": "2026-12-13T06:03:00+09:00", "level": "info", "message": "health check ok", "logger": "http"}
