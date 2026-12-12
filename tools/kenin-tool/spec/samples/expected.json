@@ -1,0 +1,48 @@
+{
+  "valid.json": {
+    "ok": true,
+    "ng_items": []
+  },
+  "invalid-format.json": {
+    "ok": false,
+    "ng_items": [
+      "format の値"
+    ]
+  },
+  "invalid-count.json": {
+    "ok": false,
+    "ng_items": [
+      "record_count の一致"
+    ]
+  },
+  "invalid-digest-tamper.json": {
+    "ok": false,
+    "ng_items": [
+      "連なりダイジェストの一致"
+    ]
+  },
+  "invalid-digest-missing.json": {
+    "ok": false,
+    "ng_items": [
+      "連なりダイジェストの一致"
+    ]
+  },
+  "invalid-guarded.json": {
+    "ok": false,
+    "ng_items": [
+      "guarded の空欄（題と抜粋）"
+    ]
+  },
+  "invalid-key.json": {
+    "ok": false,
+    "ng_items": [
+      "記録の必須項目と key の形"
+    ]
+  },
+  "invalid-sha.json": {
+    "ok": false,
+    "ng_items": [
+      "sha256 の形"
+    ]
+  }
+}

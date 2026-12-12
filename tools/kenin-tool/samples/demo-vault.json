@@ -1,0 +1,40 @@
+{
+  "snapshots": [
+    {
+      "tool": "記録つなぎ係",
+      "version": "0.3.0",
+      "label": "検印係デモ",
+      "taken_at": "2026-12-12T20:18:08+00:00",
+      "record_count": 2,
+      "excluded_count": 0,
+      "searched_sources": [
+        "見本の台帳"
+      ],
+      "errors": [],
+      "records": [
+        {
+          "key": "demo|demo-src.json|items[0]",
+          "source_id": "demo",
+          "source_label": "見本の台帳",
+          "path": "demo-src.json",
+          "locator": "items[0]",
+          "title": "d-1",
+          "sha256": "381471991877bb592c2fc552c09942dad21994855519482fdcbc2b56d94a5605",
+          "excerpt": "{\"id\": \"d-1\", \"name\": \"見本の項目1\", \"value\": 1}",
+          "guarded": false
+        },
+        {
+          "key": "demo|demo-src.json|items[1]",
+          "source_id": "demo",
+          "source_label": "見本の台帳",
+          "path": "demo-src.json",
+          "locator": "items[1]",
+          "title": "d-2",
+          "sha256": "8e5f154ce213b736f47558126273c9970f7f548917a746b11d5eb51dd74888da",
+          "excerpt": "{\"id\": \"d-2\", \"name\": \"見本の項目2\", \"value\": 2}",
+          "guarded": false
+        }
+      ]
+    }
+  ]
+}

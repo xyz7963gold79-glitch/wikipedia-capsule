@@ -1,0 +1,40 @@
+{
+  "format": "AIS記録受け渡し形式",
+  "format_version": "1.0",
+  "kind": "snapshot",
+  "producer": {
+    "tool": "見本の道具",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-13T05:00:00+09:00",
+  "record_count": 2,
+  "excluded_count": 1,
+  "records": [
+    {
+      "key": "demo|台帳.json|items[0]",
+      "source_id": "demo",
+      "source_label": "見本の台帳",
+      "path": "台帳.json",
+      "locator": "items[0]",
+      "title": "見本1",
+      "sha256": "228b64ce59205aa625dbab99adb358ce7f2f0624a64d28f50b2df61991c5c68a",
+      "excerpt": "見本の記録です",
+      "guarded": false
+    },
+    {
+      "key": "demo|台帳.json|items[1]",
+      "source_id": "demo",
+      "source_label": "見本の台帳",
+      "path": "台帳.json",
+      "locator": "items[1]",
+      "title": "",
+      "sha256": "6998edd6929f5b4872163dbd0ec4944a27864ea86fc2a304fbc51395e26d4fd6",
+      "excerpt": "",
+      "guarded": true
+    }
+  ],
+  "chain": {
+    "prev": null,
+    "digest": "8978abe93535215ae5ef24ab7aa0a574ad70c6a75b8a54c0ef2562372dd016f8"
+  }
+}
