@@ -299,5 +299,179 @@ class TrialKeyKitDistProfileTest(unittest.TestCase):
         self.assertEqual(recs[0]["state"], "試用中")
 
 
+
+
+class TrialKeyRotationTests(unittest.TestCase):
+    """v0.2.0で足した、自動ローテーション（交代）のテスト。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger_path = os.path.join(self.tmp.name, "trialkeys.json")
+        self.usage_path = os.path.join(self.tmp.name, "trial_usage.jsonl")
+        self.rotation_log_path = os.path.join(self.tmp.name, "rotation_log.jsonl")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def issue_rot(self, holder="交代テスト相手先", days=7, rotate_days=3, grace_hours=24, **kw):
+        ledger, _ = tk.load_ledger(self.ledger_path)
+        rec, plain = tk.issue_key(ledger, holder, days, at=BASE,
+                                  rotate_days=rotate_days, grace_hours=grace_hours, **kw)
+        tk.save_ledger(self.ledger_path, ledger)
+        return rec, plain
+
+    def verify(self, plain, endpoint=EP, at=BASE):
+        return tk.verify_and_record(self.ledger_path, self.usage_path,
+                                    plain, endpoint, at=at)
+
+    def rotate(self, key_id, at):
+        ledger, _ = tk.load_ledger(self.ledger_path)
+        old, new_rec, plain = tk.rotate_key(
+            ledger, key_id, at=at, rotation_log_path=self.rotation_log_path)
+        tk.save_ledger(self.ledger_path, ledger)
+        return old, new_rec, plain
+
+    # 19) 交代で後継が発行される（同じ持ち主・範囲・上限・有効日数、世代+1）
+    def test_rotate_issues_successor(self):
+        rec, plain = self.issue_rot(max_calls=50, rate_per_minute=5)
+        rot_at = BASE + timedelta(days=3)
+        old, new_rec, new_plain = self.rotate(rec["id"], rot_at)
+        self.assertNotEqual(new_plain, plain)
+        self.assertTrue(new_plain.startswith("aistk_"))
+        self.assertEqual(new_rec["holder"], rec["holder"])
+        self.assertEqual(new_rec["profile"], rec["profile"])
+        self.assertEqual(new_rec["endpoints"], rec["endpoints"])
+        self.assertEqual(new_rec["max_calls"], 50)
+        self.assertEqual(new_rec["rate_per_minute"], 5)
+        self.assertEqual(new_rec["validity_days"], 7)
+        self.assertEqual(new_rec["expires_at"], tk.fmt(rot_at + timedelta(days=7)))
+        self.assertEqual(tk.rotation_info(new_rec)["generation"], 2)
+        self.assertEqual(tk.rotation_info(new_rec)["previous_id"], rec["id"])
+        self.assertEqual(tk.rotation_info(old)["next_id"], new_rec["id"])
+        self.assertEqual(tk.rotation_info(new_rec)["next_rotation_at"],
+                         tk.fmt(rot_at + timedelta(days=3)))
+
+    # 20) 猶予内は旧キーが通る
+    def test_old_key_passes_within_grace(self):
+        rec, plain = self.issue_rot()
+        rot_at = BASE + timedelta(days=3)
+        self.rotate(rec["id"], rot_at)
+        ok, code, key_id = self.verify(plain, at=rot_at + timedelta(hours=23))
+        self.assertTrue(ok, code)
+        self.assertEqual(key_id, rec["id"])
+
+    # 21) 猶予後は key_rotated で拒否
+    def test_old_key_rejected_after_grace(self):
+        rec, plain = self.issue_rot()
+        rot_at = BASE + timedelta(days=3)
+        self.rotate(rec["id"], rot_at)
+        ok, code, _ = self.verify(plain, at=rot_at + timedelta(hours=25))
+        self.assertFalse(ok)
+        self.assertEqual(code, "key_rotated")
+
+    # 22) 後継キーは通常どおり照合できる
+    def test_successor_verifies_normally(self):
+        rec, _plain = self.issue_rot()
+        rot_at = BASE + timedelta(days=3)
+        _old, new_rec, new_plain = self.rotate(rec["id"], rot_at)
+        ok, code, key_id = self.verify(new_plain, at=rot_at + timedelta(days=1))
+        self.assertTrue(ok, code)
+        self.assertEqual(key_id, new_rec["id"])
+        ok, code, _ = self.verify(new_plain, endpoint="/system/sales",
+                                  at=rot_at + timedelta(days=1))
+        self.assertFalse(ok)
+        self.assertEqual(code, "out_of_scope")
+
+    # 23) rotate-due の対象判定と一括交代
+    def test_rotate_due_selection_and_apply(self):
+        rec, _ = self.issue_rot()
+        other, _ = self.issue_rot(holder="交代しない相手先", rotate_days=None)
+        ledger, _ = tk.load_ledger(self.ledger_path)
+        self.assertEqual(tk.find_due_rotations(ledger, at=BASE + timedelta(days=2)), [])
+        due = tk.find_due_rotations(ledger, at=BASE + timedelta(days=3))
+        self.assertEqual([r["id"] for r in due], [rec["id"]])
+        done = tk.rotate_due(ledger, at=BASE + timedelta(days=3),
+                             rotation_log_path=self.rotation_log_path)
+        tk.save_ledger(self.ledger_path, ledger)
+        self.assertEqual(len(done), 1)
+        self.assertEqual(done[0][0]["id"], rec["id"])
+        ledger, _ = tk.load_ledger(self.ledger_path)
+        self.assertEqual(tk.find_due_rotations(ledger, at=BASE + timedelta(days=3)), [])
+        self.assertIsNotNone(tk.rotation_info(ledger["keys"][other["id"]]))
+
+    # 24) 交代履歴にキーの値とハッシュが残らない
+    def test_rotation_log_has_no_key_or_hash(self):
+        rec, plain = self.issue_rot()
+        _old, new_rec, new_plain = self.rotate(rec["id"], BASE + timedelta(days=3))
+        entries = tk.read_rotation_log(self.rotation_log_path)
+        self.assertEqual(len(entries), 1)
+        e = entries[0]
+        self.assertEqual(e["old_key_id"], rec["id"])
+        self.assertEqual(e["new_key_id"], new_rec["id"])
+        self.assertEqual(e["holder"], rec["holder"])
+        with open(self.rotation_log_path, encoding="utf-8") as f:
+            text = f.read()
+        self.assertNotIn(plain, text)
+        self.assertNotIn(new_plain, text)
+        self.assertNotIn(tk.hash_key(plain), text)
+        self.assertNotIn(tk.hash_key(new_plain), text)
+
+    # 25) CLI の rotate 一巡（issue --rotate-days → rotate → verify後継 → rotate-due）
+    def test_cli_rotate_roundtrip(self):
+        def run(*argv):
+            return subprocess.run(
+                [sys.executable, os.path.join(HERE, "trialkey.py"), *argv],
+                capture_output=True, text=True)
+
+        common = ("--ledger", self.ledger_path, "--usage", self.usage_path,
+                  "--rotation-log", self.rotation_log_path)
+        r = run("issue", "--json", *common, "--holder", "CLI交代相手先",
+                "--days", "7", "--rotate-days", "3", "--grace-hours", "24")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        issued = json.loads(r.stdout)["result"]
+        self.assertEqual(issued["rotation"]["rotate_days"], 3)
+        self.assertEqual(issued["rotation"]["generation"], 1)
+        self.assertIsNotNone(issued["rotation"]["next_rotation_at"])
+
+        r = run("rotate", "--json", *common, "--id", issued["id"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        rotated = json.loads(r.stdout)["result"]
+        new_plain = rotated["key"]
+        new_id = rotated["new_key"]["id"]
+        self.assertEqual(rotated["new_key"]["rotation"]["generation"], 2)
+        self.assertEqual(rotated["old_key"]["rotation"]["next_id"], new_id)
+
+        r = run("verify", "--json", *common, "--key", new_plain, "--endpoint", EP)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(json.loads(r.stdout)["result"]["ok_key"])
+
+        r = run("list", "--json", *common)
+        self.assertEqual(json.loads(r.stdout)["result"]["count"], 2)
+        r = run("list", *common)
+        self.assertIn("世代:2", r.stdout)
+        self.assertIn("次回交代予定:", r.stdout)
+
+        r = run("status", "--json", *common)
+        st = json.loads(r.stdout)["result"]
+        gens = {d["id"]: d["generation"] for d in st["keys"]}
+        self.assertEqual(gens[new_id], 2)
+
+        r = run("rotate-due", "--json", *common)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        due_res = json.loads(r.stdout)["result"]
+        self.assertFalse(due_res["applied"])
+        self.assertEqual(due_res["rotated"], [])
+
+    # 26) キットにローテーション方針が載る
+    def test_kit_mentions_rotation(self):
+        rec, plain = self.issue_rot()
+        kit = tk.build_kit(rec)
+        self.assertNotIn(plain, kit)
+        self.assertIn("ローテーション", kit)
+        self.assertIn("3日ごと", kit)
+        self.assertIn("24時間", kit)
+        self.assertIn("key_rotated", kit)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

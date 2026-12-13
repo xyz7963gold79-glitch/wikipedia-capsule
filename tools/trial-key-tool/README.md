@@ -1,6 +1,8 @@
-# 外部試用キー係（trial-key-tool）v0.1.0
+# 外部試用キー係（trial-key-tool）v0.2.0 ― 自動ローテーション機能つき
 
-相手先ごとに「試用キー」を発行し、期限・回数・頻度で自動に止め、いつでも無効化でき、使われ方を記録し、連携キットと配布台帳までそろえる、**試用配布の管理道具**です。
+v0.2.0 は v0.1.0「外部試用キー係」の拡張版です。v0.1.0 の仕組みはそのままに、試用キーの**自動ローテーション（定期交代）**を追加しました（後述）。
+
+相手先ごとに「試用キー」を発行し、期限・回数・頻度で自動に止め、いつでも無効化でき、使われ方を記録し、連携キットと配布台帳までそろえ、v0.2.0では定期交代（自動ローテーション）まで行う、**試用配布の管理道具**です。
 
 ## 汎用設計（大事な前提）
 
@@ -19,7 +21,9 @@
 ## できること
 
 - **issue**：相手先ごとに試用キーを発行（平文の表示は発行時の1回だけ。台帳にはSHA-256ハッシュのみ）
-- **verify**：照合し、結果を区別して返す（ok／unknown_key／key_revoked／key_expired／out_of_scope／limit_exceeded／rate_limited）。成功も拒否も利用記録に残る
+- **verify**：照合し、結果を区別して返す（ok／unknown_key／key_revoked／key_expired／out_of_scope／limit_exceeded／rate_limited／key_rotated）。成功も拒否も利用記録に残る
+- **rotate**：指定キーの後継キーを、同じ持ち主・対象範囲・上限・有効日数で発行する。旧キーは即時無効化せず、猶予時間（既定24時間）までは照合を通し、猶予を過ぎると key_rotated で拒否する。交代の履歴は rotation_log.jsonl に残る（キーの値・ハッシュは残さない）
+- **rotate-due**：次回交代予定を過ぎた有効キーを一覧する。--apply を付けると一括で交代を実行する
 - **revoke**：無効化。台帳を照合のたびに読み直すため、次の照合から即時に効く
 - **kit**：相手先向け連携キット文書（接続仕様・呼び出し例・試用条件・問い合わせ先）を生成。**キーの値は文書に印刷しない**（値は別に渡す前提）
 - **distribute／dist-state／dist-list**：配布台帳。誰に・いつ・どの条件で渡したかと、試用の状態（未開始／試用中／終了／評価済み）を記録する
@@ -31,6 +35,9 @@
 python3 trialkey.py issue --holder 相手先の会社名 --days 14 --max-calls 100 --rate-per-minute 10
 python3 trialkey.py kit --id TK-0001 --out kit.md
 python3 trialkey.py distribute --id TK-0001 --channel メールで個別送付
+python3 trialkey.py issue --holder 相手先の会社名 --days 30 --rotate-days 7 --grace-hours 24
+python3 trialkey.py rotate --id TK-0001
+python3 trialkey.py rotate-due --apply
 python3 trialkey.py verify --key （試用キーの値） --endpoint /capsule
 python3 trialkey.py revoke --id TK-0001
 ```
@@ -43,4 +50,4 @@ python3 trialkey.py revoke --id TK-0001
 
 ## 確認の段階
 
-実走確認（自動テスト18件全件合格、実走の発行・照合・キット生成・配布記録まで実施）。実機確認は未実施です。
+実走確認（自動テスト26件全件合格＝v0.1.0の18件＋ローテーション8件、実走の発行・交代・照合・キット生成・配布記録まで実施）。実機確認は未実施です。

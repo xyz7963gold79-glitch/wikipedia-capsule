@@ -1,8 +1,16 @@
 # -*- coding: utf-8 -*-
-"""外部試用キー係（trial-key-tool）v0.1.0
+"""外部試用キー係（trial-key-tool）v0.2.0（自動ローテーション機能つき）
 
 外部の相手先へ渡す「試用キー」の発行・照合・無効化・利用記録と、
 連携キットの生成、配布台帳の管理を行う道具。
+
+v0.2.0 は v0.1.0「外部試用キー係」の拡張版で、試用キーの自動
+ローテーション（定期交代）を追加した物である。発行時に交代方針
+（N日ごとの交代・交代後の旧キーの猶予時間）を付けられ、期限が
+来たキーを rotate-due で一括交代できる。交代後、旧キーは猶予
+時間内だけ照合を通し、猶予を過ぎると key_rotated で拒否する。
+交代の履歴は rotation_log.jsonl に残す（キーの値・ハッシュは
+残さない）。
 
 汎用設計: 核の仕組み（相手先ごとの発行・ハッシュ台帳・期限／回数／
 頻度上限・無効化・利用記録・キット生成・配布台帳）は対象に依らない。
@@ -49,11 +57,12 @@ import secrets
 import sys
 from datetime import datetime, timedelta
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LEDGER = os.path.join(HERE, "trialkeys.json")
 DEFAULT_USAGE = os.path.join(HERE, "trial_usage.jsonl")
 DEFAULT_DIST = os.path.join(HERE, "distributions.json")
+DEFAULT_ROTATION_LOG = os.path.join(HERE, "rotation_log.jsonl")
 DIST_STATES = ("未開始", "試用中", "終了", "評価済み")
 KEY_PREFIX = "aistk_"
 TARGET_API = "https://ais-api.xyz7963gold79.workers.dev"
@@ -243,7 +252,10 @@ def public_record(rec):
 # ---------------- 発行 ----------------
 
 def issue_key(ledger, holder, days, endpoints=None, max_calls=100,
-              rate_per_minute=10, at=None, profile=None):
+              rate_per_minute=10, at=None, profile=None,
+              rotate_days=None, grace_hours=24,
+              _internal=False, _generation=1, _previous_id=None,
+              _last_rotated_at=None):
     """試用キーを発行する。(記録, 平文) を返す。平文は台帳に残らない。
 
     days は必須（期限つきが設計条件）。endpoints を省略すると
@@ -275,13 +287,22 @@ def issue_key(ledger, holder, days, endpoints=None, max_calls=100,
             raise TrialKeyError(
                 "endpoint_not_public", f"プロファイルの対象範囲の外のエンドポイントです: {ep}",
                 f"許可できるのは {', '.join(allowed)} だけです")
+    if rotate_days is not None and int(rotate_days) <= 0:
+        raise TrialKeyError("bad_rotate_days", "ローテーション間隔は1日以上で指定してください",
+                            "--rotate-days に正の数を指定してください")
+    if grace_hours is None or int(grace_hours) < 0:
+        raise TrialKeyError("bad_grace_hours", "猶予時間は0以上で指定してください",
+                            "--grace-hours に0以上の数を指定してください")
     # 相手先ごとに1キー: 同じ持ち主の有効なキーがあれば追加発行しない。
-    for rec in ledger["keys"].values():
-        if rec.get("holder") == holder and rec.get("status") == "active":
-            raise TrialKeyError(
-                "duplicate_holder",
-                f"持ち主「{holder}」には既に有効な試用キーがあります: {rec['id']}",
-                "相手先ごとに1キーです。先に revoke してから発行してください")
+    # ただし交代による後継発行（_internal）は、旧キーが猶予期間中も
+    # 有効なまま残る設計のため、この重複チェックの対象外とする。
+    if not _internal:
+        for rec in ledger["keys"].values():
+            if rec.get("holder") == holder and rec.get("status") == "active":
+                raise TrialKeyError(
+                    "duplicate_holder",
+                    f"持ち主「{holder}」には既に有効な試用キーがあります: {rec['id']}",
+                    "相手先ごとに1キーです。先に revoke してから発行してください")
     base = at or now_dt()
     ledger["seq"] = int(ledger.get("seq", 0)) + 1
     key_id = "TK-%04d" % ledger["seq"]
@@ -303,6 +324,19 @@ def issue_key(ledger, holder, days, endpoints=None, max_calls=100,
         "recent_verify_ts": [],
         "status": "active",
         "revoked_at": None,
+        "validity_days": int(days),
+        "rotation": {
+            "enabled": rotate_days is not None,
+            "rotate_days": int(rotate_days) if rotate_days is not None else None,
+            "grace_hours": int(grace_hours),
+            "generation": int(_generation),
+            "previous_id": _previous_id,
+            "next_id": None,
+            "last_rotated_at": _last_rotated_at,
+            "next_rotation_at": (fmt(base + timedelta(days=int(rotate_days)))
+                                 if rotate_days is not None else None),
+            "grace_until": None,
+        },
     }
     ledger["keys"][key_id] = rec
     return rec, plain
@@ -318,19 +352,164 @@ def find_by_key(ledger, plain):
     return None
 
 
+# ---------------- ローテーション ----------------
+
+def rotation_info(rec):
+    """記録の rotation 情報を、旧形式（v0.1.0）の記録でも読める形で返す。"""
+    rot = dict(rec.get("rotation") or {})
+    rot.setdefault("enabled", False)
+    rot.setdefault("rotate_days", None)
+    rot.setdefault("grace_hours", 24)
+    rot.setdefault("generation", 1)
+    rot.setdefault("previous_id", None)
+    rot.setdefault("next_id", None)
+    rot.setdefault("last_rotated_at", None)
+    rot.setdefault("next_rotation_at", None)
+    rot.setdefault("grace_until", None)
+    return rot
+
+
+def log_rotation(rotation_log_path, old_id, new_id, holder, at=None):
+    """交代履歴を1行足す。残すのは日時・旧キーID・新キーID・持ち主だけ。
+    キーの値（平文・ハッシュ）は残さない。"""
+    entry = {
+        "ts": fmt(at or now_dt()),
+        "old_key_id": old_id,
+        "new_key_id": new_id,
+        "holder": holder,
+    }
+    with open(rotation_log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return entry
+
+
+def read_rotation_log(rotation_log_path):
+    if not rotation_log_path or not os.path.exists(rotation_log_path):
+        return []
+    out = []
+    with open(rotation_log_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    continue
+    return out
+
+
+def _validity_days_of(rec, at):
+    days = rec.get("validity_days")
+    if days:
+        return int(days)
+    created = parse_dt(rec.get("created_at"))
+    expires = parse_dt(rec.get("expires_at"))
+    if created and expires:
+        return max(1, (expires - created).days)
+    return 7
+
+
+def rotate_key(ledger, key_id, at=None, rotation_log_path=None):
+    """指定キーの後継キーを発行する。(旧記録, 新記録, 平文) を返す。
+
+    後継は同じ持ち主・プロファイル・対象範囲・上限・有効日数で作る。
+    旧キーは即時無効化せず、猶予期限（grace_until）までは照合を通し、
+    猶予を過ぎたら key_rotated で拒否する（check_record 参照）。
+    平文が表示されるのは発行時の1回だけ（v0.1.0と同じ作法）。
+    """
+    at = at or now_dt()
+    old = ledger["keys"].get(key_id)
+    if old is None:
+        raise TrialKeyError("not_found", f"そのIDの試用キーはありません: {key_id}",
+                            "list で ID を確認してください")
+    rot = rotation_info(old)
+    if rot.get("next_id"):
+        raise TrialKeyError(
+            "already_rotated",
+            f"{key_id} は既に交代済みです（後継: {rot['next_id']}）",
+            "後継キーの方を rotate してください")
+    if old.get("status") != "active":
+        raise TrialKeyError("not_active",
+                            f"{key_id} は有効なキーではないため交代できません（状態: {old.get('status')}）",
+                            "有効なキーを指定してください")
+    profile = get_profile(old.get("profile"))
+    new_rec, plain = issue_key(
+        ledger, old["holder"], _validity_days_of(old, at),
+        endpoints=list(old.get("endpoints") or []),
+        max_calls=old.get("max_calls", 100),
+        rate_per_minute=old.get("rate_per_minute", 10),
+        at=at, profile=profile,
+        rotate_days=rot.get("rotate_days") if rot.get("enabled") else None,
+        grace_hours=rot.get("grace_hours", 24),
+        _internal=True,
+        _generation=int(rot.get("generation", 1)) + 1,
+        _previous_id=old["id"],
+        _last_rotated_at=fmt(at))
+    grace_until = fmt(at + timedelta(hours=int(rot.get("grace_hours", 24))))
+    old_rot = old.setdefault("rotation", rotation_info(old))
+    old_rot.update({
+        "enabled": rot.get("enabled", False),
+        "rotate_days": rot.get("rotate_days"),
+        "grace_hours": rot.get("grace_hours", 24),
+        "generation": int(rot.get("generation", 1)),
+        "previous_id": rot.get("previous_id"),
+        "next_id": new_rec["id"],
+        "last_rotated_at": fmt(at),
+        "next_rotation_at": None,
+        "grace_until": grace_until,
+    })
+    if rotation_log_path:
+        log_rotation(rotation_log_path, old["id"], new_rec["id"],
+                     old["holder"], at=at)
+    return old, new_rec, plain
+
+
+def find_due_rotations(ledger, at=None):
+    """次回交代予定日時を過ぎた有効キー（交代対象）の一覧を返す。"""
+    at = at or now_dt()
+    due = []
+    for rec in ledger["keys"].values():
+        if rec.get("status") != "active":
+            continue
+        rot = rotation_info(rec)
+        if not rot.get("enabled") or rot.get("next_id"):
+            continue
+        nxt = parse_dt(rot.get("next_rotation_at"))
+        if nxt is not None and at >= nxt:
+            due.append(rec)
+    return due
+
+
+def rotate_due(ledger, at=None, rotation_log_path=None):
+    """交代対象を一括で交代する。[(旧記録, 新記録, 平文), ...] を返す。"""
+    at = at or now_dt()
+    done = []
+    for rec in find_due_rotations(ledger, at=at):
+        done.append(rotate_key(ledger, rec["id"], at=at,
+                               rotation_log_path=rotation_log_path))
+    return done
+
+
 # ---------------- 照合 ----------------
 
 def check_record(rec, endpoint, at=None):
     """検証だけを行う（台帳は変更しない）。(True, None) か (False, 拒否コード)。
 
     拒否コード: unknown_key / key_revoked / key_expired /
-    out_of_scope / limit_exceeded / rate_limited
+    out_of_scope / limit_exceeded / rate_limited / key_rotated
     """
     at = at or now_dt()
     if rec is None:
         return False, "unknown_key"
     if rec.get("status") != "active":
         return False, "key_revoked"
+    rot = rotation_info(rec)
+    if rot.get("next_id"):
+        grace_until = parse_dt(rot.get("grace_until"))
+        if grace_until is not None and at > grace_until:
+            return False, "key_rotated"
+        if grace_until is None:
+            return False, "key_rotated"
     exp = parse_dt(rec.get("expires_at"))
     if exp is not None and at > exp:
         return False, "key_expired"
@@ -459,6 +638,15 @@ def build_kit(rec, profile=None):
     lines.append(f"- 頻度上限: 1分あたり {rec.get('rate_per_minute', '')} 回")
     for t in profile.get("terms") or []:
         lines.append(f"- {t}")
+    rot = rotation_info(rec)
+    if rot.get("enabled"):
+        lines.append("")
+        lines.append("## キーの自動ローテーション（交代）")
+        lines.append("")
+        lines.append(f"- このキーにはローテーション方針があります: {rot.get('rotate_days')}日ごとに新しいキーへ交代します（現在は第{rot.get('generation')}世代）")
+        lines.append(f"- 次回交代予定: {rot.get('next_rotation_at')}")
+        lines.append(f"- 交代後も旧キーは {rot.get('grace_hours')}時間 の猶予の間だけ使えます。猶予を過ぎると旧キーは key_rotated として拒否されます")
+        lines.append("- 交代時は、新しいキーの値を発行元から別にお渡しします。猶予が終わる前に新しいキーへ切り替えてください")
     lines.append("")
     lines.append("## 問い合わせ先")
     lines.append("")
@@ -557,7 +745,9 @@ def cmd_issue(args):
         ledger, args.holder, args.days,
         endpoints=(args.endpoints.split(",") if args.endpoints else None),
         max_calls=args.max_calls, rate_per_minute=args.rate_per_minute,
-        profile=profile)
+        profile=profile,
+        rotate_days=getattr(args, "rotate_days", None),
+        grace_hours=getattr(args, "grace_hours", 24))
     save_ledger(args.ledger, ledger)
     result = public_record(rec)
     result["key"] = plain
@@ -571,6 +761,10 @@ def cmd_issue(args):
              f"エンドポイント: {', '.join(rec['endpoints'])}",
              f"期限: {rec['expires_at']} / 回数上限: {rec['max_calls']} / "
              f"頻度上限: 1分あたり{rec['rate_per_minute']}回"]
+    rot = rotation_info(rec)
+    if rot.get("enabled"):
+        lines.append(f"ローテーション: {rot['rotate_days']}日ごと（猶予{rot['grace_hours']}時間） "
+                     f"次回交代予定: {rot['next_rotation_at']}")
     emit(args, "issue", result, lines)
     return 0
 
@@ -599,15 +793,78 @@ def cmd_revoke(args):
     return 0
 
 
+def _at_arg(args):
+    raw = getattr(args, "at", None)
+    if not raw:
+        return None
+    at = parse_dt(raw)
+    if at is None:
+        raise TrialKeyError("bad_at", f"日時の形式が違います: {raw}",
+                            "--at は YYYY-MM-DD HH:MM:SS の形式で指定してください")
+    return at
+
+
+def cmd_rotate(args):
+    at = _at_arg(args)
+    ledger, _ = load_ledger(args.ledger)
+    old, new_rec, plain = rotate_key(
+        ledger, args.id, at=at,
+        rotation_log_path=getattr(args, "rotation_log", None) or DEFAULT_ROTATION_LOG)
+    save_ledger(args.ledger, ledger)
+    result = {"old_key": public_record(old), "new_key": public_record(new_rec),
+              "key": plain,
+              "grace_until": rotation_info(old).get("grace_until"),
+              "note": "後継キーの平文が表示されるのは今回だけです。旧キーは猶予期限まで使えます。"}
+    lines = [f"{old['id']} を交代しました。後継は {new_rec['id']}（第{rotation_info(new_rec)['generation']}世代）です",
+             f"後継キー: {plain}",
+             "この平文が表示されるのは今回だけです。",
+             f"旧キー {old['id']} は {result['grace_until']} まで使えます（猶予）"]
+    emit(args, "rotate", result, lines)
+    return 0
+
+
+def cmd_rotate_due(args):
+    at = _at_arg(args)
+    ledger, _ = load_ledger(args.ledger)
+    due = find_due_rotations(ledger, at=at)
+    due_view = [{"id": r["id"], "holder": r["holder"],
+                 "generation": rotation_info(r)["generation"],
+                 "next_rotation_at": rotation_info(r)["next_rotation_at"]}
+                for r in due]
+    rotated = []
+    if getattr(args, "apply", False) and due:
+        done = rotate_due(ledger, at=at,
+                          rotation_log_path=getattr(args, "rotation_log", None) or DEFAULT_ROTATION_LOG)
+        save_ledger(args.ledger, ledger)
+        for old, new_rec, plain in done:
+            rotated.append({"old_key": public_record(old),
+                            "new_key": public_record(new_rec), "key": plain})
+    result = {"due": due_view, "due_count": len(due_view),
+              "applied": bool(getattr(args, "apply", False)),
+              "rotated": rotated,
+              "note": ("--apply の時だけ交代を実行します。後継キーの平文はこの結果の中に今回だけ表示されます。"
+                       if rotated else "一覧だけの確認です（--apply で交代を実行）")}
+    lines = [f"交代対象は {len(due_view)} 件です"]
+    for d in due_view:
+        lines.append(f"- {d['id']} 持ち主:{d['holder']} 世代:{d['generation']} 次回交代予定:{d['next_rotation_at']}")
+    for r in rotated:
+        lines.append(f"交代しました: {r['old_key']['id']} → {r['new_key']['id']} 後継キー: {r['key']}")
+    emit(args, "rotate-due", result, lines)
+    return 0
+
+
 def cmd_list(args):
     ledger, warn = load_ledger(args.ledger)
     keys = [public_record(r) for r in ledger["keys"].values()]
     lines = [f"試用キーは {len(keys)} 件です"]
     for r in keys:
+        rot = rotation_info(r)
         lines.append(f"- {r['id']} 持ち主:{r['holder']} 状態:{r['status']} "
                      f"使った回数:{r['calls']}/{r['max_calls']} "
                      f"頻度上限:1分あたり{r['rate_per_minute']}回 "
-                     f"期限:{r['expires_at']}")
+                     f"期限:{r['expires_at']} "
+                     f"世代:{rot['generation']} "
+                     f"次回交代予定:{rot['next_rotation_at'] or 'なし'}")
     emit(args, "list", {"keys": keys, "count": len(keys), "warning": warn}, lines)
     return 0
 
@@ -635,13 +892,25 @@ def cmd_status(args):
     for rec in ledger["keys"].values():
         counts[rec.get("status")] = counts.get(rec.get("status"), 0) + 1
         total_calls += int(rec.get("calls", 0))
+    key_details = []
+    for rec in ledger["keys"].values():
+        rot = rotation_info(rec)
+        key_details.append({"id": rec["id"], "holder": rec.get("holder"),
+                            "status": rec.get("status"),
+                            "generation": rot["generation"],
+                            "rotation_enabled": rot["enabled"],
+                            "next_rotation_at": rot["next_rotation_at"]})
     result = {"keys_total": len(ledger["keys"]), "by_status": counts,
               "total_calls": total_calls, "target_api": TARGET_API,
               "public_read_endpoints": list(PUBLIC_READ_ENDPOINTS),
+              "keys": key_details,
               "warning": warn}
     lines = [f"試用キー: 全{result['keys_total']}件（状態別: {counts}） "
              f"照合に成功した回数: {total_calls}",
              f"対象: {TARGET_API} の読み取り専用・公開範囲のみ"]
+    for d in key_details:
+        lines.append(f"- {d['id']} 世代:{d['generation']} "
+                     f"次回交代予定:{d['next_rotation_at'] or 'なし'}")
     emit(args, "status", result, lines)
     return 0
 
@@ -709,6 +978,7 @@ def build_parser():
         sp.add_argument("--usage", default=DEFAULT_USAGE)
         sp.add_argument("--dist", default=DEFAULT_DIST)
         sp.add_argument("--config", default=DEFAULT_CONFIG)
+        sp.add_argument("--rotation-log", default=DEFAULT_ROTATION_LOG)
 
     sp = sub.add_parser("issue", help="試用キーを発行する（平文の表示は今回だけ）")
     common(sp)
@@ -723,7 +993,23 @@ def build_parser():
                     help="頻度上限・1分あたりの回数（既定10）")
     sp.add_argument("--profile", default=None,
                     help="プロファイル名（省略時は設定の既定。AIS APIプリセット等）")
+    sp.add_argument("--rotate-days", type=int, default=None,
+                    help="自動ローテーションの間隔（日）。指定するとN日ごとに交代する方針を付ける")
+    sp.add_argument("--grace-hours", type=int, default=24,
+                    help="交代後も旧キーが使える猶予時間（既定24時間）")
     sp.set_defaults(func=cmd_issue)
+
+    sp = sub.add_parser("rotate", help="指定キーの後継キーを発行する（旧キーは猶予期限まで使える）")
+    common(sp)
+    sp.add_argument("--id", required=True)
+    sp.add_argument("--at", default=None, help="交代日時の固定（テスト用。YYYY-MM-DD HH:MM:SS）")
+    sp.set_defaults(func=cmd_rotate)
+
+    sp = sub.add_parser("rotate-due", help="交代予定を過ぎた有効キーの一覧（--apply で一括交代）")
+    common(sp)
+    sp.add_argument("--apply", action="store_true", help="一覧だけでなく交代を実行する")
+    sp.add_argument("--at", default=None, help="判定日時の固定（テスト用。YYYY-MM-DD HH:MM:SS）")
+    sp.set_defaults(func=cmd_rotate_due)
 
     sp = sub.add_parser("kit", help="連携キット文書を生成する（キーの値は含めない）")
     common(sp)

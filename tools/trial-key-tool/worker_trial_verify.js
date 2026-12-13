@@ -4,8 +4,10 @@
 // 現行Workerの /key 配下は静的スナップショット方式です。本番化する時は、
 // 台帳を KV 等の動的ストアへ置き、下記の照合を GET 経路の前段へ入れます。
 // 照合ルールは trialkey.py の check_record と同じ意味にそろえてあります:
-// unknown_key(401) / key_revoked・key_expired・out_of_scope・
-// limit_exceeded(403) / rate_limited(429)。
+// unknown_key(401) / key_revoked・key_expired・key_rotated・
+// out_of_scope・limit_exceeded(403) / rate_limited(429)。
+// key_rotated（v0.2.0で追加）: 交代済みキーで、猶予（rotation.grace_until）
+// を過ぎた物。猶予内は通常どおり通す。
 //
 // 台帳レコード（KVに置く形）: キーのSHA-256ハッシュをキー名にし、
 // 値に {id, holder, endpoints, expires_at, max_calls, rate_per_minute,
@@ -24,6 +26,7 @@ export async function verifyTrialKey(request, env, pathname) {
   const rec = await env.TRIALKEYS.get("hash:" + (await sha256hex(key)), "json");
   if (!rec) return new Response(JSON.stringify({ ok: false, code: "unknown_key" }), { status: 401 });
   if (rec.status !== "active") return new Response(JSON.stringify({ ok: false, code: "key_revoked" }), { status: 403 });
+  if (rec.rotation && rec.rotation.next_id && rec.rotation.grace_until && new Date(rec.rotation.grace_until.replace(" ", "T")) < new Date()) return new Response(JSON.stringify({ ok: false, code: "key_rotated" }), { status: 403 });
   if (new Date(rec.expires_at.replace(" ", "T")) < new Date()) return new Response(JSON.stringify({ ok: false, code: "key_expired" }), { status: 403 });
   if (!rec.endpoints.includes(pathname)) return new Response(JSON.stringify({ ok: false, code: "out_of_scope" }), { status: 403 });
   if (rec.calls >= rec.max_calls) return new Response(JSON.stringify({ ok: false, code: "limit_exceeded" }), { status: 403 });

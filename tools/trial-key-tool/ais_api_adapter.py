@@ -23,6 +23,7 @@ STATUS_BY_CODE = {
     "ok": 200,
     "unknown_key": 401,
     "key_revoked": 403,
+    "key_rotated": 403,
     "key_expired": 403,
     "out_of_scope": 403,
     "limit_exceeded": 403,
