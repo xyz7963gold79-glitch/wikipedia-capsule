@@ -300,10 +300,12 @@
       <p class="bio" id="acct-bio"></p>
       <div class="stats">
         <div class="stat"><b id="acct-count">0</b><span data-ja="この人の投稿" data-en="Posts by this person">この人の投稿</span></div>
+        <div class="stat" id="acct-follow-stat" style="display:none"><b id="acct-followers">0</b><span data-ja="フォロワー" data-en="Followers">フォロワー</span></div>
       </div>
       <div class="actions">
         <button class="btn btn-ghost" id="acct-back" data-ja="← メンバーへ戻る" data-en="← Back to members">← メンバーへ戻る</button>
         <button class="btn btn-blue" id="acct-self-btn" style="display:none;margin-left:8px" data-ja="自分のプロフィール" data-en="My profile">自分のプロフィール</button>
+        <button class="btn btn-blue" id="acct-follow-btn" style="display:none;margin-left:8px">フォローする</button>
       </div>
     </article>
     <div class="section-head" style="margin-top:22px"><h2 data-ja="この人の投稿" data-en="Posts by this person">この人の投稿</h2></div>
@@ -1602,6 +1604,8 @@ const bwPeople=[
  {id:1,name:"岡崎幸雄",country:"日本",bio:"ブルーウィング8の運営者です。ウィキペディアのカプセルと、アニメを作っています。",initial:"岡",avatar_url:"",admin:true}
 ];
 const bwFollowing=new Set();
+function bwHostFollowing(){ try{ return localStorage.getItem('bw8_follow_host')==='1'; }catch(e){ return false; } }
+function bwSetHostFollowing(v){ try{ localStorage.setItem('bw8_follow_host', v?'1':'0'); }catch(e){} if(typeof bwRenderAcctFollow==='function') bwRenderAcctFollow(); }
 function renderPeople(){
   const q=document.getElementById('people-q').value.trim().toLowerCase();
   const list=bwPeople.filter(m=>!q||(m.name+m.country+m.bio).toLowerCase().includes(q));
@@ -1610,11 +1614,11 @@ function renderPeople(){
      <div class="who"><div class="avatar">${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:m.initial}</div><div><div class="pname">${esc(m.name)}</div><div class="pdate">${esc(m.country)}</div></div></div>
      <p style="margin:8px 0 10px">${esc(m.bio)}</p>
      ${m.admin?`<span class="tag" style="background:#ffedd5;color:#9a3412">${lang==='ja'?'運営':'Operator'}</span>`:``}
+     ${m.admin?`<div style="margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ${bwHostFollowing()?'btn-ghost':'btn-blue'}" data-follow-host="1">${bwHostFollowing()?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow')}</button><span style="font-size:.9rem"><b>${bwHostFollowing()?1:0}</b> ${lang==='ja'?'フォロワー':'followers'}</span></div><p style="color:var(--muted);font-size:.78rem;margin:6px 0 0">${lang==='ja'?'フォローの記録と数は、この端末の中だけに保存されます（サーバーには送られません）。数は、この端末でフォローした分だけを数えた表示です。':'Your follow and its count are stored only on this device (never sent to a server). The count reflects follows made on this device only.'}</p>`:``}
      <div style="margin-top:10px"><button class="btn btn-blue" data-acct="${esc(m.name)}">${lang==='ja'?'アカウント画面':'Account page'}</button></div>
    </div>`).join(''):'<p class="empty-note">見つかりませんでした。</p>';
-  document.querySelectorAll('[data-follow-person]').forEach(b=>b.addEventListener('click',()=>{
-    const id=Number(b.getAttribute('data-follow-person'));
-    if(bwFollowing.has(id)) bwFollowing.delete(id); else bwFollowing.add(id);
+  document.querySelectorAll('[data-follow-host]').forEach(b=>b.addEventListener('click',()=>{
+    bwSetHostFollowing(!bwHostFollowing());
     renderPeople();
   }));
   document.querySelectorAll('[data-acct]').forEach(b=>b.addEventListener('click',()=>bwOpenAccount(b.getAttribute('data-acct'))));
@@ -1631,6 +1635,7 @@ function bwOpenAccount(name){
   document.getElementById('acct-self-btn').style.display=me?'':'none';
   const mine=(typeof posts!=='undefined'?posts:[]).filter(p=>p.name===name);
   document.getElementById('acct-count').textContent=mine.length;
+  bwRenderAcctFollow();
   document.getElementById('acct-posts').innerHTML=mine.length?mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join(''):'<p class="empty-note">'+(lang==='ja'?'この人の投稿は、まだありません。':'No posts by this person yet.')+'</p>';
   show('account');
 }
@@ -1638,8 +1643,18 @@ function bwOpenAccountByPost(id){
   const p=(typeof posts!=='undefined'?posts:[]).find(x=>x.id===id)||(typeof profilePosts!=='undefined'?profilePosts:[]).find(x=>x.id===id);
   if(p&&p.name) bwOpenAccount(p.name);
 }
+function bwRenderAcctFollow(){
+  const name=window._bwAcctName||''; const person=bwPeople.find(m=>m.name===name);
+  let myName=''; try{ myName=localStorage.getItem('bw8_name')||''; }catch(e){}
+  const hostAcct=!!(person&&person.admin)&&!(myName&&myName===name);
+  const st=document.getElementById('acct-follow-stat'); const btn=document.getElementById('acct-follow-btn'); const cnt=document.getElementById('acct-followers');
+  if(st) st.style.display=hostAcct?'':'none';
+  if(btn){ btn.style.display=hostAcct?'':'none'; btn.textContent=bwHostFollowing()?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow'); btn.className='btn '+(bwHostFollowing()?'btn-ghost':'btn-blue'); btn.style.marginLeft='8px'; }
+  if(cnt) cnt.textContent=bwHostFollowing()?1:0;
+}
 window.bwOpenAccount=bwOpenAccount; window.bwOpenAccountByPost=bwOpenAccountByPost;
 document.getElementById('acct-back').addEventListener('click',()=>show('people'));
+document.getElementById('acct-follow-btn').addEventListener('click',()=>{ bwSetHostFollowing(!bwHostFollowing()); bwRenderAcctFollow(); renderPeople(); });
 document.getElementById('acct-self-btn').addEventListener('click',()=>show('profile'));
 document.getElementById('people-q').addEventListener('input',renderPeople);
 async function bwLoadMembers(){
