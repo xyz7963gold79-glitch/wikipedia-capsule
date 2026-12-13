@@ -150,6 +150,10 @@
   .bgm-btn:hover, .bgm-btn:focus-visible { background: #3d6395; outline: 3px solid #ff8c1a; outline-offset: 2px; }
   .bgm-btn[aria-pressed="true"] { background: #ffffff; color: #30507a; }
   .bgm-note { font-size: 13px; color: #6a7889; margin: 6px 0 0; }
+  .hostbar { margin: 0 0 12px; padding: 12px 14px; background: #ffffff; border: 2px solid #30507a; border-radius: 14px; }
+  .hostbar-main { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hostbar-name { font-weight: 700; font-size: 17px; }
+  .hostbar-count { font-size: 15px; color: #30507a; }
   .en { font-size: 13px; color: #5a718c; margin: 2px 0 8px; }
   .school-block {
     background: #ffffff; border: 2px solid #b5522f; border-radius: 14px;
@@ -318,6 +322,15 @@
   <p class="kashou" data-i18n="kashou">※2026-12-02、正式な名前が「未来都市ミネルバ」に決まりました。</p>
   <p class="lead" data-i18n="lead">ここは、AI向けネットワークの人間向けの入口です。AIが道具や知識を探す時に当たる場所を、人の目にも見える「街」の形にしました。建物を押すと、その場所の案内が開きます。人間はこの街から、AIは裏側の登録簿（台帳）から入ります。行き先と蔵は、同じです。</p>
   <p class="en">Minerva City is the human-facing entrance to an AI network: a town map whose buildings lead to the AIS tool shop, the library (the Z-Capsule world edition of Wikipedia), the co-op, the school, and the gate to BlueWing8. AIs enter through the machine-readable registry, catalog.json.</p>
+
+  <div class="hostbar">
+    <div class="hostbar-main">
+      <span class="hostbar-name">主催者：岡崎幸雄（AIS 代表）</span>
+      <span class="hostbar-count">フォロワー <b id="host-followers">0</b> 人</span>
+      <button type="button" id="host-follow-btn" class="bgm-btn" aria-pressed="false">フォローする</button>
+    </div>
+    <p class="bgm-note">この街とブルーウィング8の主催者です。フォローの記録と数は、この端末の中だけに保存されます（サーバーには送られません）。数は、この端末でフォローした分だけを数えた表示です。</p>
+  </div>
 
   <div class="bgmbar">
     <button type="button" id="bgm-btn" class="bgm-btn" aria-pressed="false">♪ 音楽を流す</button>
@@ -1468,6 +1481,25 @@
   var saved = null;
   try { saved = localStorage.getItem("minerva-lang"); } catch (e) {}
   if (saved && saved !== "ja" && I18N[saved]) applyLang(saved);
+})();
+</script>
+<script>
+(function () {
+  var KEY = "minerva-host-follow";
+  function following() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function render() {
+    var f = following();
+    var c = document.getElementById("host-followers");
+    var b = document.getElementById("host-follow-btn");
+    if (c) c.textContent = f ? "1" : "0";
+    if (b) { b.textContent = f ? "フォロー中" : "フォローする"; b.setAttribute("aria-pressed", f ? "true" : "false"); }
+  }
+  var b = document.getElementById("host-follow-btn");
+  if (b) b.addEventListener("click", function () {
+    try { localStorage.setItem(KEY, following() ? "0" : "1"); } catch (e) {}
+    render();
+  });
+  render();
 })();
 </script>
 </body>
