@@ -1,0 +1,6 @@
+{
+  "ts_window_seconds": 120,
+  "rate_limit_per_minute": 60,
+  "nonce_ttl_seconds": 600,
+  "patrol_burst_threshold": 5
+}
