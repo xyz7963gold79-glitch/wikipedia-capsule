@@ -7,6 +7,6 @@
   ],
   "check_files": ["apps/zettai-auth/zettai.py"],
   "delivery": "bundled",
-  "required": false,
-  "note": "Box（ais-box）へ組み込む時の部品定義です。本体 zettai.py と設定 config.json、仕様書を同梱します。Box本体への組み込みは、次回のBox組み立て時にこの定義で行います。"
+  "required": true,
+  "note": "Box（ais-box）へ組み込む時の部品定義です。本体 zettai.py と設定 config.json、仕様書を同梱します。Box本体への組み込みは、次回のBox組み立て時にこの定義で行います。【2026-12-13、代表の決定により格上げ】AISのシステムと製品では絶対認証システムを「定番の基本要素」として組み込む事を標準とするため、Boxでは必須部品（required）として扱います。標準の正本記録：~/workspace/your_files/絶対認証・基本要素標準-2026-12-13/00-標準記録.md。"
 }
