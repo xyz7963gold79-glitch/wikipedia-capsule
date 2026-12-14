@@ -1280,6 +1280,7 @@ function bwRenderMenu(){
   const el=document.getElementById('bw-menu'); if(!el) return;
   el.innerHTML=BW_MENU_ITEMS.map(m=>'<button onclick="bwGoMenu(\''+m[0]+'\')" style="display:block;width:100%;text-align:left;background:#f4f7ff;border:1px solid #dbe4ff;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#1e293b;cursor:pointer">'+(lang==='ja'?m[1]:m[2])+'</button>').join('');
   el.innerHTML+='<button onclick="location.href=\'../ai-network/ais-official/\'" style="display:block;width:100%;text-align:left;background:#f4f7ff;border:1px solid #dbe4ff;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#1e293b;cursor:pointer">'+(lang==='ja'?'🏢 AISオフィシャルアプリ':'🏢 AIS Official App')+'</button>';
+  el.innerHTML+='<button onclick="location.href=\'../\'" style="display:block;width:100%;text-align:left;background:#f4f7ff;border:1px solid #dbe4ff;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#1e293b;cursor:pointer">'+(lang==='ja'?'🌐 Zカプセル（ウィキペディア世界版）':'🌐 Z Capsule (World Wikipedia)')+'</button>';
   if(window.bwShowInstall&&window.bwShowInstall()){
     el.innerHTML+='<button onclick="bwInstallApp()" style="display:block;width:100%;text-align:left;background:#102fbf;border:1px solid #102fbf;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#fff;cursor:pointer">'+(lang==='ja'?'📲 アプリとして入れる':'📲 Install as an app')+'</button>';
   }
