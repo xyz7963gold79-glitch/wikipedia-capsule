@@ -300,7 +300,8 @@
       <p class="bio" id="acct-bio"></p>
       <div class="stats">
         <div class="stat"><b id="acct-count">0</b><span data-ja="この人の投稿" data-en="Posts by this person">この人の投稿</span></div>
-        <div class="stat" id="acct-follow-stat" style="display:none"><b id="acct-followers">0</b><span data-ja="フォロワー" data-en="Followers">フォロワー</span></div>
+        <div class="stat" id="acct-follow-stat"><b id="acct-followers">0</b><span data-ja="フォロワー" data-en="Followers">フォロワー</span></div>
+        <div class="stat"><b id="acct-following-num">0</b><span data-ja="フォロー中" data-en="Following">フォロー中</span></div>
       </div>
       <div class="actions">
         <button class="btn btn-ghost" id="acct-back" data-ja="← メンバーへ戻る" data-en="← Back to members">← メンバーへ戻る</button>
@@ -475,6 +476,7 @@
       <p style="color:var(--muted);font-size:.9rem;margin:0 0 12px" data-ja="やさしい言葉で、世界とつながる" data-en="Connect with the world, gently">やさしい言葉で、世界とつながる</p>
       <div class="field" style="margin-top:0"><input id="people-q" type="search" data-ph-ja="名前で探す" data-ph-en="Search by name" placeholder="名前で探す" style="width:100%;font-size:1rem;padding:12px 14px;border-radius:16px;border:2px solid #c9d8ff;background:#fbfdff;font-family:inherit"></div>
       <div id="people-list" style="margin-top:14px"></div>
+      <p style="color:var(--muted);font-size:.82rem;margin:10px 0 0" data-ja="フォローの記録はサーバーに保存され、フォロワー数は実数で表示されます。" data-en="Follows are recorded on the server, and follower counts show real numbers.">フォローの記録はサーバーに保存され、フォロワー数は実数で表示されます。</p>
       <p style="color:var(--muted);font-size:.88rem;margin-top:14px" data-ja="メンバーは、登録した方が増えると、ここに並びます。" data-en="Members will appear here as more people register.">メンバーは、登録した方が増えると、ここに並びます。</p>
     </article>
   </section>
@@ -952,7 +954,7 @@ function bwFmtDate(sec){
 }
 function bwSrvPost(r){
   const alias=++bwSrvSeq; bwSrvIds[alias]=r.id;
-  return {id:alias,srv:true,name:r.display_name||'',avatar_url:r.avatar_url||'',image_url:r.image_url||'',body:r.content,date:bwFmtDate(r.created_at),likes:r.like_count||0,liked:false,status:r.status};
+  return {id:alias,srv:true,uid:r.user_id||'',name:r.display_name||'',avatar_url:r.avatar_url||'',image_url:r.image_url||'',body:r.content,date:bwFmtDate(r.created_at),likes:r.like_count||0,liked:false,status:r.status};
 }
 async function loadServerPosts(){
   try{
@@ -1539,7 +1541,7 @@ document.getElementById('loginBtn').addEventListener('click',async()=>{
   bwBusy=true;
   try{
     const r=await bwApi('/api/login',{method:'POST',body:{email:email,password:pass}});
-    bwSetSession(r.token,r.name); bwRefreshAuthBtn(); bwCheckAdmin();
+    bwSetSession(r.token,r.name); bwRefreshAuthBtn(); bwCheckAdmin(); bwLoadMembers();
     bwNotice('loginOk','ok','できました。タイムラインへようこそ！','Done! Welcome to your timeline!');
     loadServerPosts();
     setTimeout(()=>show('timeline'),600);
@@ -1559,7 +1561,7 @@ document.getElementById('regBtn').addEventListener('click',async()=>{
   try{
     await bwApi('/api/register',{method:'POST',body:{email:email,password:pass,name:name}});
     const r=await bwApi('/api/login',{method:'POST',body:{email:email,password:pass}});
-    bwSetSession(r.token,r.name); bwRefreshAuthBtn(); bwCheckAdmin();
+    bwSetSession(r.token,r.name); bwRefreshAuthBtn(); bwCheckAdmin(); bwLoadMembers();
     bwNotice('regOk','ok','できました。アカウントを作りました。さあ、世界とつながりましょう！','Done! Your account is created. Let us connect with the world!');
     loadServerPosts();
     setTimeout(()=>show('timeline'),600);
@@ -1604,69 +1606,117 @@ document.getElementById('saveBtn').addEventListener('click',async()=>{
 });
 /* メンバー */
 const bwPeople=[
- {id:1,name:"岡崎幸雄",country:"日本",bio:"ブルーウィング8の運営者です。ウィキペディアのカプセルと、アニメを作っています。",initial:"岡",avatar_url:"",admin:true}
+ {id:1,uid:"",name:"岡崎幸雄",country:"日本",bio:"ブルーウィング8の運営者です。ウィキペディアのカプセルと、アニメを作っています。",initial:"岡",avatar_url:"",admin:true,followers:0,following_count:0,followed_by_me:0,post_count:0}
 ];
 const bwFollowing=new Set();
-function bwHostFollowing(){ try{ return localStorage.getItem('bw8_follow_host')==='1'; }catch(e){ return false; } }
-function bwSetHostFollowing(v){ try{ localStorage.setItem('bw8_follow_host', v?'1':'0'); }catch(e){} if(typeof bwRenderAcctFollow==='function') bwRenderAcctFollow(); }
+function bwMeName(){ try{ return localStorage.getItem('bw8_name')||''; }catch(e){ return ''; } }
+function bwIsMe(m){ const nm=bwMeName(); return !!(nm&&m&&m.name===nm); }
+async function bwToggleFollow(m){
+  if(!m||!m.uid) return;
+  if(!bwToken()){ show('login'); return; }
+  try{
+    const r=await bwApi(m.followed_by_me?'/api/unfollow':'/api/follow',{method:'POST',body:{followee_id:m.uid}});
+    m.followed_by_me=m.followed_by_me?0:1;
+    if(r&&typeof r.followers==='number') m.followers=r.followers;
+    renderPeople();
+    if(window._bwAcctUid&&window._bwAcctUid===m.uid) bwRenderAcctFollow();
+  }catch(e){ alert(e&&e.message?e.message:(lang==='ja'?'操作できませんでした。':'Failed.')); }
+}
+function bwMigrateLocalFollow(){
+  let old=''; try{ old=localStorage.getItem('bw8_follow_host')||''; }catch(e){}
+  if(old!=='1') return;
+  const host=bwPeople.find(m=>m.admin);
+  if(!bwToken()||!host||!host.uid) return;
+  try{ localStorage.removeItem('bw8_follow_host'); }catch(e){}
+  if(!host.followed_by_me){
+    bwApi('/api/follow',{method:'POST',body:{followee_id:host.uid}}).then(r=>{ host.followed_by_me=1; if(r&&typeof r.followers==='number') host.followers=r.followers; renderPeople(); if(window._bwAcctUid&&window._bwAcctUid===host.uid) bwRenderAcctFollow(); }).catch(()=>{});
+  }
+}
 function renderPeople(){
   const q=document.getElementById('people-q').value.trim().toLowerCase();
   const list=bwPeople.filter(m=>!q||(m.name+m.country+m.bio).toLowerCase().includes(q));
-  document.getElementById('people-list').innerHTML=list.length?list.map(m=>`
+  const logged=!!bwToken();
+  document.getElementById('people-list').innerHTML=list.length?list.map(m=>{
+    const me=bwIsMe(m);
+    const fbtn=(!me&&m.uid)?(logged?`<button class="btn ${m.followed_by_me?'btn-ghost':'btn-blue'}" data-follow-uid="${esc(m.uid)}">${m.followed_by_me?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow')}</button>`:`<span style="font-size:.82rem;color:var(--muted)">${lang==='ja'?'フォローはログイン後':'Log in to follow'}</span>`):'';
+    return `
    <div class="post" style="border-top:1px solid #eef2ff;padding-top:14px">
      <div class="who"><div class="avatar">${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:m.initial}</div><div><div class="pname">${esc(m.name)}</div><div class="pdate">${esc(m.country)}</div></div></div>
      <p style="margin:8px 0 10px">${esc(m.bio)}</p>
      ${m.admin?`<span class="tag" style="background:#ffedd5;color:#9a3412">${lang==='ja'?'運営':'Operator'}</span>`:``}
-     ${m.admin?`<div style="margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ${bwHostFollowing()?'btn-ghost':'btn-blue'}" data-follow-host="1">${bwHostFollowing()?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow')}</button><span style="font-size:.9rem"><b>${bwHostFollowing()?1:0}</b> ${lang==='ja'?'フォロワー':'followers'}</span></div><p style="color:var(--muted);font-size:.78rem;margin:6px 0 0">${lang==='ja'?'フォローの記録と数は、この端末の中だけに保存されます（サーバーには送られません）。数は、この端末でフォローした分だけを数えた表示です。':'Your follow and its count are stored only on this device (never sent to a server). The count reflects follows made on this device only.'}</p>`:``}
-     <div style="margin-top:10px"><button class="btn btn-blue" data-acct="${esc(m.name)}">${lang==='ja'?'アカウント画面':'Account page'}</button></div>
-   </div>`).join(''):'<p class="empty-note">見つかりませんでした。</p>';
-  document.querySelectorAll('[data-follow-host]').forEach(b=>b.addEventListener('click',()=>{
-    bwSetHostFollowing(!bwHostFollowing());
-    renderPeople();
-  }));
+     <div style="margin-top:8px;font-size:.88rem;color:var(--muted)"><b>${m.followers||0}</b> ${lang==='ja'?'フォロワー':'Followers'} ・ <b>${m.following_count||0}</b> ${lang==='ja'?'フォロー中':'Following'} ・ <b>${m.post_count||0}</b> ${lang==='ja'?'投稿':'Posts'}</div>
+     <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-blue" data-acct="${esc(m.uid||m.name)}">${lang==='ja'?'アカウントページ':'Account page'}</button>${fbtn}</div>
+   </div>`;}).join(''):'<p class="empty-note">見つかりませんでした。</p>';
   document.querySelectorAll('[data-acct]').forEach(b=>b.addEventListener('click',()=>bwOpenAccount(b.getAttribute('data-acct'))));
+  document.querySelectorAll('[data-follow-uid]').forEach(b=>b.addEventListener('click',()=>{ const m=bwPeople.find(x=>x.uid===b.getAttribute('data-follow-uid')); bwToggleFollow(m); }));
 }
-function bwOpenAccount(name){
-  window._bwAcctName=name;
-  const person=bwPeople.find(m=>m.name===name);
-  let myName=''; try{ myName=localStorage.getItem('bw8_name')||''; }catch(e){}
-  const me=!!myName&&myName===name;
-  const avEl=document.getElementById('acct-avatar'); if(person&&person.avatar_url){ avEl.innerHTML='<img src="'+esc(person.avatar_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">'; } else { avEl.textContent=person?person.initial:(name?name.charAt(0):'?'); }
-  document.getElementById('acct-name').textContent=name||'';
-  document.getElementById('acct-sub').textContent=[(person&&person.country)?person.country:'', me?(lang==='ja'?'あなた':'You'):(lang==='ja'?'メンバー':'Member')].filter(Boolean).join(' ・ ');
-  document.getElementById('acct-bio').textContent=person?person.bio:(lang==='ja'?'ブルーウィング8のメンバーです。':'A member of BlueWing8.');
+function bwRenderAcctPosts(list){
+  const box=document.getElementById('acct-posts'); if(!box) return;
+  box.innerHTML=list&&list.length?list.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'</article>').join(''):'<p class="empty-note">'+(lang==='ja'?'まだ投稿がありません。':'No posts yet.')+'</p>';
+}
+async function bwOpenAccount(key){
+  let person=bwPeople.find(m=>m.uid&&m.uid===key)||bwPeople.find(m=>m.name===key);
+  if(!person){ person={uid:'',name:key||'',country:'',bio:'',avatar_url:'',initial:(key||'?').charAt(0),admin:false,followers:0,following_count:0,followed_by_me:0,post_count:0}; }
+  window._bwAcctUid=person.uid||''; window._bwAcctName=person.name;
+  const me=bwIsMe(person);
+  const avEl=document.getElementById('acct-avatar'); if(person.avatar_url){ avEl.innerHTML='<img src="'+esc(person.avatar_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">'; } else { avEl.textContent=person.initial||(person.name?person.name.charAt(0):'?'); }
+  document.getElementById('acct-name').textContent=person.name||'';
+  document.getElementById('acct-sub').textContent=[person.country||'', me?(lang==='ja'?'あなた':'You'):(lang==='ja'?'メンバー':'Member'), (lang==='ja'?'アカウントページ':'Account page')].filter(Boolean).join(' ・ ');
+  document.getElementById('acct-bio').textContent=person.bio||(lang==='ja'?'ブルーウィング8のメンバーです。':'A member of BlueWing8.');
   document.getElementById('acct-self-btn').style.display=me?'':'none';
-  const mine=(typeof posts!=='undefined'?posts:[]).filter(p=>p.name===name);
-  document.getElementById('acct-count').textContent=mine.length;
+  const mine=(typeof posts!=='undefined'?posts:[]).filter(p=>(person.uid&&p.uid===person.uid)||p.name===person.name);
+  document.getElementById('acct-count').textContent=person.post_count||mine.length;
   bwRenderAcctFollow();
-  document.getElementById('acct-posts').innerHTML=mine.length?mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join(''):'<p class="empty-note">'+(lang==='ja'?'この人の投稿は、まだありません。':'No posts by this person yet.')+'</p>';
+  bwRenderAcctPosts(mine);
   show('account');
+  if(person.uid){
+    try{
+      const u=await bwApi('/api/users/'+encodeURIComponent(person.uid));
+      person.followers=u.followers; person.following_count=u.following_count; person.followed_by_me=u.followed_by_me; person.post_count=u.post_count;
+      if(u.bio) person.bio=u.bio;
+      if(u.avatar_url){ person.avatar_url=u.avatar_url; avEl.innerHTML='<img src="'+esc(person.avatar_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">'; }
+      document.getElementById('acct-count').textContent=u.post_count;
+      document.getElementById('acct-bio').textContent=person.bio||(lang==='ja'?'ブルーウィング8のメンバーです。':'A member of BlueWing8.');
+      bwRenderAcctFollow();
+    }catch(e){}
+    try{
+      const rows=await bwApi('/api/users/'+encodeURIComponent(person.uid)+'/posts');
+      if(Array.isArray(rows)) bwRenderAcctPosts(rows.map(bwSrvPost));
+    }catch(e){}
+  }
 }
 function bwOpenAccountByPost(id){
   const p=(typeof posts!=='undefined'?posts:[]).find(x=>x.id===id)||(typeof profilePosts!=='undefined'?profilePosts:[]).find(x=>x.id===id);
-  if(p&&p.name) bwOpenAccount(p.name);
+  if(p){ if(p.uid) bwOpenAccount(p.uid); else if(p.name) bwOpenAccount(p.name); }
 }
 function bwRenderAcctFollow(){
-  const name=window._bwAcctName||''; const person=bwPeople.find(m=>m.name===name);
-  let myName=''; try{ myName=localStorage.getItem('bw8_name')||''; }catch(e){}
-  const hostAcct=!!(person&&person.admin)&&!(myName&&myName===name);
+  const person=bwPeople.find(m=>m.uid&&m.uid===window._bwAcctUid)||bwPeople.find(m=>m.name===window._bwAcctName);
   const st=document.getElementById('acct-follow-stat'); const btn=document.getElementById('acct-follow-btn'); const cnt=document.getElementById('acct-followers');
-  if(st) st.style.display=hostAcct?'':'none';
-  if(btn){ btn.style.display=hostAcct?'':'none'; btn.textContent=bwHostFollowing()?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow'); btn.className='btn '+(bwHostFollowing()?'btn-ghost':'btn-blue'); btn.style.marginLeft='8px'; }
-  if(cnt) cnt.textContent=bwHostFollowing()?1:0;
+  const fg=document.getElementById('acct-following-num');
+  if(!person){ if(st) st.style.display='none'; if(btn) btn.style.display='none'; return; }
+  const me=bwIsMe(person);
+  if(st) st.style.display='';
+  if(cnt) cnt.textContent=person.followers||0;
+  if(fg) fg.textContent=person.following_count||0;
+  if(btn){
+    if(me||!person.uid){ btn.style.display='none'; }
+    else if(!bwToken()){ btn.style.display=''; btn.textContent=(lang==='ja'?'フォローはログイン後':'Log in to follow'); btn.className='btn btn-ghost'; btn.style.marginLeft='8px'; }
+    else{ btn.style.display=''; btn.textContent=person.followed_by_me?(lang==='ja'?'フォロー中':'Following'):(lang==='ja'?'フォローする':'Follow'); btn.className='btn '+(person.followed_by_me?'btn-ghost':'btn-blue'); btn.style.marginLeft='8px'; }
+  }
 }
 window.bwOpenAccount=bwOpenAccount; window.bwOpenAccountByPost=bwOpenAccountByPost;
 document.getElementById('acct-back').addEventListener('click',()=>show('people'));
-document.getElementById('acct-follow-btn').addEventListener('click',()=>{ bwSetHostFollowing(!bwHostFollowing()); bwRenderAcctFollow(); renderPeople(); });
+document.getElementById('acct-follow-btn').addEventListener('click',()=>{ const person=bwPeople.find(m=>m.uid&&m.uid===window._bwAcctUid)||bwPeople.find(m=>m.name===window._bwAcctName); if(person) bwToggleFollow(person); });
 document.getElementById('acct-self-btn').addEventListener('click',()=>show('profile'));
 document.getElementById('people-q').addEventListener('input',renderPeople);
 async function bwLoadMembers(){
   try{
-    const r=await fetch(BW_API+'/api/members'); if(!r.ok) return;
-    const list=await r.json(); if(!Array.isArray(list)||!list.length) return;
+    const list=await bwApi('/api/members');
+    if(!Array.isArray(list)||!list.length) return;
     bwPeople.length=0;
-    list.forEach(u=>{ const nm=u.display_name||''; if(!nm) return; bwPeople.push({id:bwPeople.length+1,name:nm,country:'',bio:u.bio||'',avatar_url:u.avatar_url||'',initial:nm.charAt(0),admin:!!u.is_admin}); });
+    list.forEach(u=>{ const nm=u.display_name||''; if(!nm) return; bwPeople.push({id:bwPeople.length+1,uid:u.id||'',name:nm,country:'',bio:u.bio||'',avatar_url:u.avatar_url||'',initial:nm.charAt(0),admin:!!u.is_admin,followers:u.followers||0,following_count:u.following_count||0,followed_by_me:u.followed_by_me||0,post_count:u.post_count||0}); });
     renderPeople();
+    bwMigrateLocalFollow();
     if(typeof renderProfilePosts==='function') renderProfilePosts();
   }catch(e){}
 }
@@ -1674,6 +1724,8 @@ window.bwLoadMembers=bwLoadMembers;
 window.bwMyAvatar=function(nm){ try{ const me=bwPeople.find(m=>m.name===nm); return me?(me.avatar_url||''):''; }catch(e){ return ''; } };
 bwLoadMembers();
 renderPeople();
+/* 閲覧数：ページが開かれた回数だけを数える（誰が見たかは記録しない） */
+(function(){ try{ if(sessionStorage.getItem('bw8_pv')) return; sessionStorage.setItem('bw8_pv','1'); fetch(BW_API+'/api/view',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{}); }catch(e){} })();
 /* 写真 */
 const bwPhotos=[
  {id:1,img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Red_Avadavat_in_Baruipur_September_2025_by_Tisha_Mukherjee_06.jpg/960px-Red_Avadavat_in_Baruipur_September_2025_by_Tisha_Mukherjee_06.jpg",title:"ベニスズメ",desc:"インドで撮られた、赤い小さな鳥、ベニスズメです。ウィキメディア・コモンズの「今日の写真」から。",likes:0},
@@ -2282,7 +2334,8 @@ async function bwLoadListings(){
 }
 function bwAdminCard(){
   const ja=lang==='ja';
-  return `<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'運営ポータル':'Admin portal'}</h3><p class="desc">${ja?'管理者だけが見られる画面です。窓口に届いたお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。':'This page is visible to admins only. Review inquiries and listing applications.'}</p><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwAdminLoad()">${ja?'更新する':'Refresh'}</button></div></article>`
+  return `<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'インサイド（数字の確認）':'Insights'}</h3><div id="bw-insights"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`
+  +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'運営ポータル':'Admin portal'}</h3><p class="desc">${ja?'管理者だけが見られる画面です。窓口に届いたお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。':'This page is visible to admins only. Review inquiries and listing applications.'}</p><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwAdminLoad()">${ja?'更新する':'Refresh'}</button></div></article>`
   +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'窓口（お問い合わせ・削除の依頼）':'Inquiries'}</h3><div id="bw-admin-inq"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`
   +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'掲載のお申し込み':'Listing applications'}</h3><div id="bw-admin-app"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`;
 }
@@ -2306,8 +2359,34 @@ function bwAdminAppCard(r){
   const btns=r.status==='new'?`<div class="actions" style="margin-top:8px;gap:8px"><button class="btn btn-blue" onclick="bwAdminAppAct('${r.id}','approve')">${ja?'承認する':'Approve'}</button><button class="btn" onclick="bwAdminAppAct('${r.id}','reject')">${ja?'却下する':'Decline'}</button></div>`:'';
   return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:12px"><div class="ptitle" style="font-size:1rem">${esc(r.org_name||'')}<span style="margin-left:8px;font-size:.8rem">${esc(kindLabel)}／${esc(st)}</span></div><p class="desc" style="margin:4px 0">${esc(bwFmtDate(r.created_at))}／${esc(r.contact_name||'')}（${esc(r.email||'')}）</p>${img}${title}${desc}${msg}<p style="margin:4px 0"><a href="${esc(r.url||'')}" target="_blank" rel="noopener">${esc(r.url||'')}</a></p>${btns}</div>`;
 }
+function bwInsightsHTML(s){
+  const ja=lang==='ja';
+  const row=(label,val)=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #eef2ff;padding:8px 0"><span>${label}</span><b>${val}</b></div>`;
+  let h='';
+  h+=row(ja?'会員数':'Members', s.members);
+  h+=row(ja?'主催者（運営）のフォロワー数':'Host followers', s.host_followers);
+  h+=row(ja?'フォローの総数':'Total follows', s.follows_total);
+  h+=row(ja?'投稿数（公開）':'Posts (public)', s.posts_public);
+  h+=row(ja?'投稿数（全体）':'Posts (total)', s.posts_total);
+  h+=row(ja?'確認待ちの投稿':'Pending posts', s.posts_pending);
+  h+=row(ja?'コメント数':'Comments', s.comments_total);
+  h+=row(ja?'いいね数':'Likes', s.likes_total);
+  h+=row(ja?'お知らせ・特集の件数':'Notices and features', (typeof specialItems!=='undefined'?specialItems.length:0));
+  h+=row(ja?'読み物の件数':'Stories', (typeof articles!=='undefined'?articles.length:0));
+  h+=row(ja?'動画などの件数':'Videos and media items', (typeof ytItems!=='undefined'?ytItems.length:0));
+  h+=row(ja?'窓口の新規（未対応）':'New inquiries', s.inquiries_new);
+  h+=row(ja?'掲載のお申し込みの新規':'New applications', s.applications_new);
+  h+=row(ja?'閲覧数（累計）':'Page views (total)', s.pv_total);
+  h+=row(ja?'閲覧数（今日）':'Page views (today)', s.pv_today);
+  const daily=(s.pv_daily||[]).map(d=>`<div style="display:flex;justify-content:space-between;padding:3px 0"><span>${esc(d.day)}</span><span>${d.count}</span></div>`).join('');
+  if(daily) h+=`<div style="margin-top:10px"><div style="font-weight:700;margin-bottom:2px">${ja?'最近の閲覧数（日ごと）':'Recent daily views'}</div>${daily}</div>`;
+  h+=`<p class="desc" style="margin-top:8px">${ja?'閲覧数は、ページが開かれた回数の合計だけを数えています。誰が見たかは記録していません。':'Page views count only how many times pages were opened. Who viewed them is not recorded.'}</p>`;
+  return h;
+}
 async function bwAdminLoad(){
   const ja=lang==='ja';
+  const insBox=document.getElementById('bw-insights');
+  if(insBox){ try{ const st=await bwApi('/api/admin/insights'); insBox.innerHTML=bwInsightsHTML(st); }catch(e){ insBox.innerHTML=`<p class="desc">${ja?'読み込めませんでした。':'Could not load.'}</p>`; } }
   const inqBox=document.getElementById('bw-admin-inq');
   const appBox=document.getElementById('bw-admin-app');
   if(inqBox){ try{ const rows=await bwApi('/api/admin/inquiries'); inqBox.innerHTML=rows&&rows.length?rows.map(bwAdminInqCard).join(''):`<p class="desc">${ja?'窓口への届け出は、まだありません。':'No inquiries yet.'}</p>`; }catch(e){ inqBox.innerHTML=`<p class="desc">${ja?'読み込めませんでした。':'Could not load.'}</p>`; } }
