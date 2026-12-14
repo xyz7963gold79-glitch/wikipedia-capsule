@@ -1279,6 +1279,9 @@ const BW_MENU_ITEMS=[['list','ニュース','News'],['timeline','タイムライ
 function bwRenderMenu(){
   const el=document.getElementById('bw-menu'); if(!el) return;
   el.innerHTML=BW_MENU_ITEMS.map(m=>'<button onclick="bwGoMenu(\''+m[0]+'\')" style="display:block;width:100%;text-align:left;background:#f4f7ff;border:1px solid #dbe4ff;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#1e293b;cursor:pointer">'+(lang==='ja'?m[1]:m[2])+'</button>').join('');
+  if(window.bwShowInstall&&window.bwShowInstall()){
+    el.innerHTML+='<button onclick="bwInstallApp()" style="display:block;width:100%;text-align:left;background:#102fbf;border:1px solid #102fbf;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#fff;cursor:pointer">'+(lang==='ja'?'📲 アプリとして入れる':'📲 Install as an app')+'</button>';
+  }
 }
 function bwToggleMenu(){
   const el=document.getElementById('bw-menu'); if(!el) return;
@@ -2619,6 +2622,44 @@ renderList(); renderTimeline(); renderProfilePosts(); doSearch();
       });
     }
   }).catch(function(){ fallback(); });
+})();
+</script>
+<script>
+/* PWA：サービスワーカー登録と、アプリとして入れるための案内 */
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+  });
+  window.addEventListener('appinstalled',function(){ deferredPrompt=null; });
+  window.bwShowInstall=function(){
+    try{
+      if(window.matchMedia('(display-mode: standalone)').matches) return false;
+      if(window.navigator.standalone) return false;
+    }catch(e){}
+    return true;
+  };
+  window.bwInstallApp=function(){
+    if(deferredPrompt){
+      var p=deferredPrompt; deferredPrompt=null;
+      p.prompt();
+      if(p.userChoice) p.userChoice.then(function(){},function(){});
+      return;
+    }
+    var ua=navigator.userAgent||'';
+    var ja=(typeof lang==='undefined'||lang==='ja');
+    if(/iphone|ipad|ipod/i.test(ua)){
+      alert(ja?'ホーム画面に追加するには：\n1. 画面の下（または上）にある「共有」ボタンを押します\n2. 「ホーム画面に追加」を選びます\n3. 「追加」を押すと、ホーム画面にブルーウィング8のアイコンが出来ます':'To add BlueWing8 to your Home Screen:\n1. Tap the Share button\n2. Choose "Add to Home Screen"\n3. Tap "Add"');
+    }else{
+      alert(ja?'アプリとして入れるには：\nブラウザのメニュー（︙）を開いて、「アプリをインストール」または「ホーム画面に追加」を選んでください。':'To install BlueWing8 as an app:\nOpen the browser menu and choose "Install app" or "Add to Home screen".');
+    }
+  };
 })();
 </script>
 </body>
