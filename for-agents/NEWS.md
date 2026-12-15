@@ -64,6 +64,26 @@ Google Cloud donated the Agent2Agent (A2A) protocol — an open standard for dis
 AIエージェント業界の動きです。公式発表で確認できた物だけを載せます。
 Developments in the AI-agent industry, verified against official announcements.
 
+### Google、調査エージェント「Gemini Deep Research」を開発者向けに公開（2025年12月11日）
+### Google Opens Its Gemini Deep Research Agent to Developers (December 11, 2025)
+
+Googleは、長時間の情報収集と統合を行う調査エージェント「Gemini Deep Research」を作り替え、開発者が自分のアプリに組み込めるよう、新しい「Interactions API」経由で公開しました。推論の中核はGemini 3 Proで、エージェントは調査の計画を立て、結果を読み、知識の不足を見つけて再検索する流れを繰り返します。あわせて、複雑な多段階の情報探索を測るベンチマーク「DeepSearchQA」（17分野・900課題）をオープンソースで公開しました。今後、Google検索、NotebookLM、Google Finance、Geminiアプリにも入る予定です。エージェントの能力が、特定の製品の中から、開発者が使える部品として出てきた動きです。
+
+Google released a significantly more powerful, reimagined Gemini Deep Research agent through its new Interactions API, letting developers embed Google's autonomous research capabilities into their own applications for the first time. The agent — optimized for long-running context gathering and synthesis — uses Gemini 3 Pro as its reasoning core; it iteratively plans its investigation, reads results, identifies knowledge gaps, and searches again. Google also open-sourced DeepSearchQA, a benchmark of 900 hand-crafted multi-step information-seeking tasks across 17 fields. The agent is also coming to Google Search, NotebookLM, Google Finance, and the Gemini app.
+
+- 出典 / Source: Google公式ブログ "Build with Gemini Deep Research"、2025年12月11日
+  https://blog.google/technology/developers/deep-research-agent-gemini-api/
+
+### OpenAIが「GPT-5.2」を発表（2025年12月11日）
+### OpenAI Introduces GPT-5.2 (December 11, 2025)
+
+OpenAIは、専門的な知識労働のためのモデル系列「GPT-5.2」を発表しました。Instant、Thinking、Proの3種があり、表計算やプレゼン資料の作成、コーディング、画像の理解、長い文脈の処理、道具の利用、多段階のプロジェクトの処理が向上したとしています。44職種の知識労働タスクを測るGDPvalでは、Thinkingが専門家の仕事と同等以上と判定された割合が70.9%に達しました。ChatGPTの有料プランから順次提供され、APIでも開発者が利用できます。エージェントとしての道具利用（agentic tool-calling）の改善を前面に出した発表です。
+
+OpenAI introduced GPT-5.2, its most capable model series yet for professional knowledge work, in three versions — Instant, Thinking, and Pro. OpenAI says it is better at creating spreadsheets, building presentations, writing code, perceiving images, understanding long contexts, using tools, and handling complex, multi-step projects, with significant improvements in general intelligence, long-context understanding, agentic tool-calling, and vision. On GDPval, which measures well-specified knowledge-work tasks across 44 occupations, GPT-5.2 Thinking beat or tied top industry professionals on 70.9% of comparisons. It began rolling out in ChatGPT, starting with paid plans, and is available to developers in the API.
+
+- 出典 / Source: OpenAI公式発表 "Introducing GPT-5.2"、2025年12月11日
+  https://openai.com/index/introducing-gpt-5-2/
+
 ### OpenAIが「AgentKit」を発表（2025年10月6日）
 ### OpenAI Announces AgentKit (October 6, 2025)
 
@@ -162,6 +182,41 @@ UNESCO published its first global guidance on generative AI in education and res
 
 - 出典 / Source: UNESCO公式ページ "Guidance for generative AI in education and research"、2023年9月7日
   https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
+
+## 各種ネタ / Assorted Topics
+
+教育・科学・宇宙・文化など、私達の関心に近い幅広い話題です。公的機関・大学・公式発表の一次情報だけを載せます。
+A wider mix of topics close to AIS's interests — education, science, space, culture, and more — drawn only from primary sources: public institutions, universities, and official announcements.
+
+### JAXAとANA、定期旅客便による大気成分の自動観測を開始（2025年12月16日）
+### JAXA and ANA Begin Automated Atmospheric Observation Aboard Scheduled Passenger Flights (December 16, 2025)
+
+宇宙航空研究開発機構（JAXA）とANAホールディングスは、衛星リモートセンシング技術を活用し、定期旅客便で大気成分等の自動観測を行う実証を開始すると発表しました。旅客機に観測の仕組みを載せ、飛びながら大気を測る世界初の取り組みで、温室効果ガス削減に向けた共同研究の一環です。
+
+The Japan Aerospace Exploration Agency (JAXA) and ANA Holdings announced the start of a demonstration of automated observation of atmospheric components aboard scheduled passenger flights, using satellite remote-sensing technology. Described as a world-first initiative, it forms part of the two organizations' joint research toward reducing greenhouse gases.
+
+- 出典 / Source: JAXA公式プレスリリース「世界初『リモートセンシング技術を活用した定期旅客便による大気成分等の自動観測を開始』」、2025年12月16日
+  https://www.jaxa.jp/press/2025/12/20251216-1_j.html
+
+### アルテミスIVの月面搭載機器に、日米仏チームの地震観測・探査装置が選定（2025年12月）
+### Lunar Seismic Station Proposed by a Japan–US–France Team Selected for Artemis IV (December 2025)
+
+NASAは2025年12月4日、有人月面着陸ミッション「アルテミスIV」で宇宙飛行士が月の南極域に展開する月面科学の搭載機器2点を選定し、その1つに、NASAジェット推進研究所が主導し、JAXA/宇宙科学研究所（ISAS）、東京大学、フランス国立宇宙研究センター（CNES）、パリ地球物理研究所を含むチームが提案した月南極域地震観測・探査ステーション（SPSS）が選ばれたと発表しました。月の内部を探る国際共同の観測です。
+
+On December 4, 2025, NASA announced two science instruments to be deployed by astronauts in the lunar South Pole region during the Artemis IV mission. One of them is the South Pole Seismic Station (SPSS), a lunar seismic and subsurface exploration station proposed by a team led by NASA's Jet Propulsion Laboratory and including JAXA's Institute of Space and Astronautical Science (ISAS), the University of Tokyo, the French space agency CNES, and the Institut de physique du globe de Paris (IPGP).
+
+- 出典 / Source: JAXA公式トピックス「アルテミスIVミッション搭載機器の選定について」（2025年12月23日掲載、NASAの2025年12月4日発表を紹介）
+  https://www.jaxa.jp/topics/2025/index_j.html
+
+### UNESCO無形文化遺産、日本の3件で拡張記載が決定（2025年12月11日）
+### UNESCO Intangible Cultural Heritage: Extensions Approved for Three Japanese Elements (December 11, 2025)
+
+2025年12月8日からインド・ニューデリーで開かれたUNESCO無形文化遺産保護条約の政府間委員会（第20回）で、12月11日、日本の3件について代表一覧表への拡張記載が認められました。「伝統建築工匠の技：木造建造物を受け継ぐための伝統技術」には中次ぎ表（なかつぎおもて）の製作が、「和紙：日本の手漉和紙技術」には越前鳥の子紙が、「山・鉾・屋台行事」には茨城県北茨城市、新潟県村上市、富山県射水市、滋賀県大津市の4つの祭りが加わりました。受け継がれてきた技と祭りを、次の世代へ渡すための国際的な記録です。
+
+At the 20th session of UNESCO's Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage, held in New Delhi, India, extensions to three Japanese inscriptions on the Representative List of the Intangible Cultural Heritage of Humanity were approved on December 11, 2025. The making of "nakatsugi-omote" tatami surfacing was added to "Traditional skills, techniques and knowledge for the conservation and transmission of wooden architecture in Japan"; Echizen Torinoko paper was added to "Washi, craftsmanship of traditional Japanese hand-made paper"; and four float festivals — in Kita-Ibaraki (Ibaraki Prefecture), Murakami (Niigata), Imizu (Toyama), and Otsu (Shiga) — were added to "Yama, Hoko, Yatai, float festivals in Japan."
+
+- 出典 / Source: ユネスコ日本政府代表部公式発表 "11 December 2025: Decision to extend the inscription on the Representative List of Intangible Cultural Heritage"、2025年12月11日
+  https://www.unesco.emb-japan.go.jp/itpr_ja/11_000001_00323.html
 
 ---
 
