@@ -245,6 +245,15 @@
           <p style="color:var(--muted)">How to request the free distribution edition: AIS offers a free "distribution edition" of its tools for people in developing countries. The programs are from the same line as the paid edition; the manual is a simplified version, and no after-purchase support is included. The distribution edition is for residents of countries and regions other than the "high-income" economies in the World Bank classification (high-income countries and regions, including Japan, are not eligible). Distribution is by request. So that we can check eligibility, we ask only for the name of your country or region when you apply. We do not need your detailed address or any documents. The country or region name you give us is used only for the distribution records. To apply, choose the distribution request in the kind menu above and send us the name of the tool you would like and your country or region. If you are in a developing country, you are also welcome to purchase the paid edition instead. The paid edition includes a full manual and 180 days of support after purchase. The free distribution edition is an entry point; it never blocks a purchase.</p>
         </div>
       </details>
+      <details style="margin-top:10px;border:1px solid var(--line,#ccc);border-radius:8px;padding:10px 12px">
+        <summary style="cursor:pointer;font-weight:bold">配布アカウントのお申し込みについて</summary>
+        <div style="margin-top:8px;font-size:.92rem;line-height:1.7">
+          <p>ブルーウィング8の「配布アカウント」は、AISが設定したアカウントをフォロワーの方へお渡しし、AISが運用する形のアカウントです。各アカウントには、簡略型のAIエージェント「フレンボット」が内蔵されます。</p>
+          <p>お申し込みは、この窓口で受け付けています。上の「種類」で「配布アカウントのお申し込み」を選び、本文に、希望するアカウント名（表示名）と、フレンボットへの希望（名前・あいさつ等があれば）をお知らせください。住所などの詳しい個人情報は必要ありません。</p>
+          <p>受け付け後、運営から、申し込みの確認と次の手順をメールでご案内します。</p>
+          <p style="color:var(--muted)">About account applications: a "distributed account" is an account set up by AIS, handed to a follower, and operated by AIS, with a simplified AI agent ("Frenbot") built in. To apply, choose the account application in the kind menu above and tell us your preferred display name. We do not need your detailed personal information. After we receive your application, we will email you a confirmation and the next steps.</p>
+        </div>
+      </details>
       <div style="display:grid;gap:8px;margin-top:10px">
         <select id="bw-inq-kind" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
           <option value="inquiry">お問い合わせ</option>
@@ -252,10 +261,11 @@
           <option value="rights">権利侵害の連絡</option>
           <option value="other">その他</option>
           <option value="distribution">配布のお申し込み</option>
+          <option value="account">配布アカウントのお申し込み</option>
         </select>
         <input id="bw-inq-name" type="text" placeholder="お名前（任意）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
         <input id="bw-inq-email" type="email" placeholder="メールアドレス（必須）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
-        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
+        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください。配布アカウントのお申し込みの場合は、希望するアカウント名（表示名）をお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
         <button class="btn" id="bw-inq-btn" onclick="bwSendInquiry()">送信する</button>
         <p class="desc" id="bw-inq-status" style="min-height:1em"></p>
       </div>
@@ -2441,7 +2451,7 @@ function bwAdminCard(){
 }
 function bwAdminInqCard(r){
   const ja=lang==='ja';
-  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
+  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',collab:ja?'連携の相談':'Collaboration',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request',account:ja?'配布アカウントのお申し込み':'Account application'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
   const done=r.status==='done';
   const st=done?(ja?'対応済み':'Done'):(ja?'未対応':'Open');
   const btn=done?'':`<div class="actions" style="margin-top:8px"><button class="btn" onclick="bwAdminInqDone('${r.id}')">${ja?'対応済みにする':'Mark as done'}</button></div>`;
