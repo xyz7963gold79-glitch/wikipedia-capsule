@@ -166,11 +166,12 @@
     .logo{width:44px;height:44px;flex-basis:44px}
     h1{font-size:1.2rem}
     header .subhead{font-size:.68rem;padding:3px 9px;margin-top:2px}
-    .head-actions{flex-wrap:nowrap !important;justify-content:flex-start !important;gap:6px !important;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-    .head-actions::-webkit-scrollbar{display:none}
+    .head-actions{flex-wrap:wrap !important;justify-content:flex-start !important;gap:6px !important;row-gap:6px !important;overflow:visible;padding-bottom:2px}
     .head-actions button{padding:7px 11px !important;font-size:.8rem !important}
-    .head-actions .lang{order:-1;flex:0 0 auto}
-    .head-actions #bgmBtn{order:-2;flex:0 0 auto}
+    .head-actions #bgmBtn{order:-4;flex:0 0 auto}
+    .head-actions .lang{order:-3;flex:0 0 auto}
+    .head-actions #authBtn{order:-2;flex:0 0 auto}
+    .head-actions #ntfBtn{order:-1;flex:0 0 auto}
     nav{position:sticky;top:6px;z-index:9;margin-top:8px;background:rgba(255,255,255,.9)}
     #bw-join-banner{padding:14px 12px !important;margin-bottom:10px}
     #bw-join-banner h2{font-size:1.08rem !important}
