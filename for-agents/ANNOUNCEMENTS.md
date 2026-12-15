@@ -43,6 +43,9 @@ In the future, we plan to move step by step to paid placements. However, neither
 掲載のご相談は、告知と同じ窓口（GitHub Issues、またはブルーウィング8の問い合わせ窓口）でお受けします。載せられる内容の決めは、告知と同じです。
 For placement inquiries, please use the same channels as for announcements (GitHub Issues, or the inquiry desk on BlueWing8). The same content rules as for announcements apply.
 
+また、私達の宣伝（AISニュースなど）を載せてくださった方には、お礼として、その方の活動・アプリ・作品の広告やCMを、私達の場へ、最初期無料の範囲で掲載します（相互宣伝）。ご希望の方は、同じ窓口でご相談ください。
+As a token of thanks, if you carry our announcements (such as AIS News) in your own venues, we will in return place advertisements or CMs for your activities, apps, or works in our venues, free of charge during this earliest phase (mutual promotion). If you are interested, please contact us through the same channels.
+
 ---
 
 ## 告知 / Announcements
