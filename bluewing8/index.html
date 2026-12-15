@@ -257,6 +257,16 @@
           <p style="color:var(--muted)">About account applications: a "distributed account" is an account set up by AIS, handed to a follower, and operated by AIS, with a simplified AI agent ("Frenbot") built in. To apply, choose the account application in the kind menu above and tell us your preferred display name. We do not need your detailed personal information. After we receive your application, we will email you a confirmation and the next steps.</p>
         </div>
       </details>
+      <details style="margin-top:10px;border:1px solid var(--line,#ccc);border-radius:8px;padding:10px 12px">
+        <summary style="cursor:pointer;font-weight:bold">試験派遣のお申し込みについて（2026年12月29日 受付開始）</summary>
+        <div style="margin-top:8px;font-size:.92rem;line-height:1.7">
+          <p>サンクチュアリAIの「AIエージェント派遣事業」について、試験派遣の申込受付を、2026年12月29日に開始します。派遣されるのは、出典つきで答える「しおりタイプ」のAIエージェントで、働きは汎用多目的型、専門モジュールの第1号は「アニメ指導」です。後ろには軍師（統括）のサポートが付きます。</p>
+          <p>受付開始は12月29日です。それまでは、この窓口でも試験派遣の申込は受け付けていません（送信しても受け付けられません）。今は準備中です。</p>
+          <p>お申し込みは、この窓口で受け付けます。上の「種類」で「試験派遣のお申し込み」を選び、本文に、希望する内容と、お住まいの国・地域をお知らせください。国・地域は、国別仕分け（発展途上国の方へは無償、先進国の方へは商品としてご案内）のために伺うもので、住所の詳しい内容や、証明書類は必要ありません。</p>
+          <p>受け付け後、運営から、申し込みの確認と次の手順をメールでご案内します。試験派遣の対象の範囲は、追ってお知らせします。</p>
+          <p style="color:var(--muted)">About trial dispatch applications (opening December 29, 2026): AIS will start accepting applications for a trial dispatch of AI agents from Sanctuary AI on December 29, 2026. The dispatched agent is a "Shiori type" agent that answers with sources; it is a general-purpose, multi-purpose type, and its first specialist module is anime guidance, with support from the chief strategist behind it. Applications are not accepted before December 29 — this window will not accept a trial dispatch application until that date. To apply, choose the trial dispatch application in the kind menu above and tell us what you are hoping for and the name of your country or region. We ask for your country or region only for sorting (free delivery for people in developing countries; the paid edition for people in developed countries). We do not need your detailed address or any documents. After we receive your application, we will email you a confirmation and the next steps.</p>
+        </div>
+      </details>
       <div style="display:grid;gap:8px;margin-top:10px">
         <select id="bw-inq-kind" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
           <option value="inquiry">お問い合わせ</option>
@@ -265,10 +275,11 @@
           <option value="other">その他</option>
           <option value="distribution">配布のお申し込み</option>
           <option value="account">配布アカウントのお申し込み</option>
+          <option value="trial_dispatch">試験派遣のお申し込み（12月29日受付開始）</option>
         </select>
         <input id="bw-inq-name" type="text" placeholder="お名前（任意）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
         <input id="bw-inq-email" type="email" placeholder="メールアドレス（必須）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
-        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください。配布アカウントのお申し込みの場合は、希望するアカウント名（表示名）をお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
+        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください。配布アカウントのお申し込みの場合は、希望するアカウント名（表示名）をお書きください。試験派遣のお申し込みの場合は、希望する内容と、お住まいの国・地域をお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
         <button class="btn" id="bw-inq-btn" onclick="bwSendInquiry()">送信する</button>
         <p class="desc" id="bw-inq-status" style="min-height:1em"></p>
       </div>
@@ -2557,7 +2568,7 @@ function bwAdminCard(){
 }
 function bwAdminInqCard(r){
   const ja=lang==='ja';
-  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',collab:ja?'連携の相談':'Collaboration',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request',account:ja?'配布アカウントのお申し込み':'Account application'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
+  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',collab:ja?'連携の相談':'Collaboration',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request',account:ja?'配布アカウントのお申し込み':'Account application',trial_dispatch:ja?'試験派遣のお申し込み':'Trial dispatch application'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
   const done=r.status==='done';
   const st=done?(ja?'対応済み':'Done'):(ja?'未対応':'Open');
   const btn=done?'':`<div class="actions" style="margin-top:8px"><button class="btn" onclick="bwAdminInqDone('${r.id}')">${ja?'対応済みにする':'Mark as done'}</button></div>`;
