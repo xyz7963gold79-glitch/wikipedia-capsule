@@ -25,3 +25,9 @@ python3 shared_llm.py "質問" [--mode auto|tool|knowledge|education|chat|ensemb
   synthesis_by に明記される（Claude本人ではない）。
 - 全応答は点検 review() を通り、結果が応答と sanctuary_review.jsonl に
   残る。--evolve-report は記録を集計し、規則見直しの候補を出す。
+
+## 公開・登録
+
+- GitHub：https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/sanctuary-ai
+- Zenodo（版0.2.0、2026-12-15登録）：DOI 10.5281/zenodo.25239001
+  （概念DOI 10.5281/zenodo.25239000、https://zenodo.org/records/25239001 ）
