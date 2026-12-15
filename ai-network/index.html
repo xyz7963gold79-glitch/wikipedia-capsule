@@ -41,8 +41,9 @@
     -webkit-overflow-scrolling: touch; cursor: grab;
   }
   .townmap.dragging { cursor: grabbing; }
+  .townmap:focus { outline: 3px solid #ff8c1a; outline-offset: 2px; }
   .mapworld { position: relative; width: 1680px; }
-  .mapworld img { display: block; width: 100%; height: auto; }
+  .mapworld img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
   .maphint { font-size: 13px; color: #6a7889; margin: 6px 2px 0; }
   .hs {
     position: absolute; padding: 0; border: 0; border-radius: 12px;
@@ -350,9 +351,9 @@
 
 
   <div class="mapbox">
-    <div class="townmap" id="townmap-scroll">
+    <div class="townmap" id="townmap-scroll" tabindex="0" role="region" aria-label="街の地図。リモコンやキーボードでは、地図にフォーカスを合わせて方向キーで動かせます。">
       <div class="mapworld" id="mapworld">
-      <img id="townmap-img" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門、池を見下ろす丘の上の城のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
+      <img id="townmap-img" draggable="false" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門、池を見下ろす丘の上の城のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
       <div class="layer layer-mid" aria-hidden="true">
         <span class="flag flag-big" style="left:14.05%;top:0.1%;"><span class="pole"></span><span class="cloth"></span></span>
         <span class="flag flag-small" style="left:59.6%;top:71.6%;"><span class="pole"></span><span class="cloth"></span></span>
@@ -444,7 +445,7 @@
       </div>
       </div>
     </div>
-    <p class="maphint" data-i18n="mapHint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
+    <p class="maphint" data-i18n="mapHint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。リモコンやキーボードでは、地図を選んで方向キーで動かせます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
   </div>
 
   <div class="navrow" role="group" aria-label="建物のボタン">
@@ -1161,10 +1162,30 @@
   });
   function up() { down = false; sc.classList.remove("dragging"); }
   sc.addEventListener("pointerup", up);
-  sc.addEventListener("pointercancel", up);
+  sc.addEventListener("pointercancel", function () { up(); moved = false; });
   sc.addEventListener("click", function (e) {
     if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
   }, true);
+  // リモコン・キーボード操作：地図その物にフォーカスがある時、方向キーで地図を動かす。
+  // 建物のボタンにフォーカスがある時は、そのままブラウザのフォーカス移動に任せる。
+  sc.addEventListener("keydown", function (e) {
+    if (e.target !== sc) { return; }
+    var stepX = Math.max(60, Math.round(sc.clientWidth * 0.25));
+    var stepY = Math.max(60, Math.round(sc.clientHeight * 0.25));
+    var used = true;
+    switch (e.key) {
+      case "ArrowLeft": sc.scrollLeft -= stepX; break;
+      case "ArrowRight": sc.scrollLeft += stepX; break;
+      case "ArrowUp": sc.scrollTop -= stepY; break;
+      case "ArrowDown": sc.scrollTop += stepY; break;
+      case "PageDown": sc.scrollTop += Math.round(sc.clientHeight * 0.9); break;
+      case "PageUp": sc.scrollTop -= Math.round(sc.clientHeight * 0.9); break;
+      case "Home": sc.scrollLeft = 0; sc.scrollTop = 0; break;
+      case "End": sc.scrollLeft = sc.scrollWidth; sc.scrollTop = sc.scrollHeight; break;
+      default: used = false;
+    }
+    if (used) { e.preventDefault(); e.stopPropagation(); }
+  });
 })();
 </script>
 <script>
