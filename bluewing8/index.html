@@ -1361,7 +1361,20 @@ function bwRenderMenu(){
   if(window.bwShowInstall&&window.bwShowInstall()){
     el.innerHTML+='<button onclick="bwInstallApp()" style="display:block;width:100%;text-align:left;background:#102fbf;border:1px solid #102fbf;border-radius:12px;padding:14px 16px;margin:0 0 8px;font-size:1.1rem;color:#fff;cursor:pointer">'+(lang==='ja'?'📲 アプリとして入れる':'📲 Install as an app')+'</button>';
   }
+  el.innerHTML+='<div style="background:#f4f7ff;border:1px solid #dbe4ff;border-radius:12px;padding:14px 16px;margin:0 0 8px"><div style="font-size:1.1rem;color:#1e293b;margin:0 0 8px">'+(lang==='ja'?'🌐 Google翻訳で読む':'🌐 Read with Google Translate')+'</div><select id="bwGtLang" style="width:100%;padding:10px;border-radius:10px;border:1px solid #c9d8ff;font-family:inherit;font-size:1rem;margin:0 0 8px;background:#fff;color:#1e293b">'+BW_GT_LANGS.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('')+'</select><button onclick="bwGoogleTranslate()" style="display:block;width:100%;background:#102fbf;border:1px solid #102fbf;border-radius:12px;padding:12px 16px;font-size:1.05rem;color:#fff;cursor:pointer">'+(lang==='ja'?'Google翻訳で開く':'Open in Google Translate')+'</button><p style="font-size:.8rem;color:#64748b;margin:8px 0 0">'+(lang==='ja'?'※ Google翻訳による機械翻訳です（100を超える言語から選べます）。新しいタブで開きます。':'* Machine translation by Google Translate (100+ languages). Opens in a new tab.')+'</p></div>';
 }
+const BW_GT_LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['zh-CN','中文（简体）'],['zh-TW','中文（繁體）'],['ko','한국어'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['id','Bahasa Indonesia'],['vi','Tiếng Việt'],['th','ไทย'],['tr','Türkçe'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['uk','Українська'],['tl','Filipino']];
+function bwGoogleTranslate(){
+  const sel=document.getElementById('bwGtLang');
+  const tl=sel?sel.value:'en';
+  let pageUrl='https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/';
+  try{ if(location.protocol==='http:'||location.protocol==='https:'){ pageUrl=location.origin+location.pathname; } }catch(e){}
+  let u;
+  try{ const url=new URL(pageUrl); const host=url.hostname.replace(/-/g,'--').split('.').join('-')+'.translate.goog'; u='https://'+host+url.pathname+'?_x_tr_sl=auto&_x_tr_tl='+encodeURIComponent(tl)+'&_x_tr_hl='+encodeURIComponent(tl); }
+  catch(e){ u='https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(tl)+'&u='+encodeURIComponent(pageUrl); }
+  window.open(u,'_blank','noopener');
+}
+window.bwGoogleTranslate=bwGoogleTranslate;
 function bwToggleMenu(){
   const el=document.getElementById('bw-menu'); if(!el) return;
   if(el.style.display!=='none'){ el.style.display='none'; } else { bwRenderMenu(); el.style.display='block'; }
