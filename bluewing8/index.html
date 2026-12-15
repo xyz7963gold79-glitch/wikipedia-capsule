@@ -764,6 +764,9 @@ function bwPostMenu(ev,id){
   const p=bwFindPost(id); if(!p) return;
   const mine=!!(bwMyName()&&p.name===bwMyName());
   let h='<button onclick="bwSharePost('+id+')">'+(lang==='ja'?'共有':'Share')+'</button>';
+  if(window.bwIsAdmin===true&&p.srv){
+    h+='<button onclick="bwTogglePin('+id+')">'+(p.pinned?(lang==='ja'?'固定を外す':'Unpin'):(lang==='ja'?'固定する':'Pin'))+'</button>';
+  }
   if(mine){
     h+='<button onclick="bwEditPost('+id+')">'+(lang==='ja'?'編集する':'Edit')+'</button>';
     h+='<button onclick="bwDeletePost('+id+')">'+(lang==='ja'?'削除する':'Delete')+'</button>';
@@ -811,7 +814,21 @@ async function bwDeletePost(id){
   if(typeof profilePosts!=='undefined') rm(profilePosts);
   bwRefreshPostViews();
 }
-window.bwPostMenu=bwPostMenu; window.bwEditPost=bwEditPost; window.bwSaveEdit=bwSaveEdit; window.bwCancelEdit=bwCancelEdit; window.bwDeletePost=bwDeletePost;
+/* 固定枠の指定・解除（管理者だけ。サーバー側でも管理者確認をしている） */
+async function bwTogglePin(id){
+  bwClosePops();
+  const p=bwFindPost(id); if(!p) return;
+  if(!(p.srv&&typeof bwSrvIds!=='undefined'&&bwSrvIds[id])) return;
+  if(!bwToken()){ alert(lang==='ja'?'ログインが必要です。':'Please log in.'); return; }
+  const next=p.pinned?0:1;
+  try{
+    const r=await bwApi('/api/admin/posts/'+bwSrvIds[id]+'/pin',{method:'POST',body:{pinned:next===1}});
+    p.pinned=r.pinned?1:0;
+    bwToast(r.message||(p.pinned?(lang==='ja'?'固定枠に入れました。':'Pinned.'):(lang==='ja'?'固定を外しました。':'Unpinned.')));
+  }catch(e){ alert(e.message); return; }
+  loadServerPosts();
+}
+window.bwPostMenu=bwPostMenu; window.bwEditPost=bwEditPost; window.bwSaveEdit=bwSaveEdit; window.bwCancelEdit=bwCancelEdit; window.bwDeletePost=bwDeletePost; window.bwTogglePin=bwTogglePin;
 document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('.bw-dots-wrap')) bwClosePops(); });
 
 /* タイムライン */
@@ -820,7 +837,7 @@ function postHTML(p){
   const initial=esc(p.name.trim().charAt(0)||'？').toUpperCase();
   let myName=''; try{ myName=localStorage.getItem('bw8_name')||''; }catch(e){}
   const mine=!!(p.srv&&myName&&p.name===myName);
-  return `<article class="card post"><div class="who"><div class="avatar">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:initial}</div><div><div class="pname" style="cursor:pointer;text-decoration:underline" onclick="bwOpenAccountByPost(${p.id})">${esc(p.name)}</div><div class="pdate">${esc(p.date)}</div>${bwRemainHTML(p,mine)}</div><div class="bw-dots-wrap"><button class="bw-dots" onclick="bwPostMenu(event,${p.id})" aria-label="その他の操作">⋯</button><div class="bw-pop"></div></div></div><div class="pbody" data-bwbody="${p.id}">${esc(p.body)}</div>${bwPostVideoHTML(p)}${p.image_url?`<img src="${esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">`:``}<div class="post-actions"><button class="like ${p.liked?'active':''}" onclick="toggleLike(${p.id})">${lang==='ja'?'いいね':'Like'} <span>${p.likes}</span></button><button class="like" onclick="openComments(${p.id})">${lang==='ja'?'コメント':'Comments'}</button><button class="like" onclick="bwSharePost(${p.id})">${lang==='ja'?'共有':'Share'}</button><button class="like" onclick="reportPost(${p.id})">${lang==='ja'?'非表示':'Hide'}</button></div></article>`;
+  return `<article class="card post"><div class="who"><div class="avatar">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:initial}</div><div><div class="pname" style="cursor:pointer;text-decoration:underline" onclick="bwOpenAccountByPost(${p.id})">${esc(p.name)}</div><div class="pdate">${esc(p.date)}</div>${bwPinBadgeHTML(p)}${bwRemainHTML(p,mine)}</div><div class="bw-dots-wrap"><button class="bw-dots" onclick="bwPostMenu(event,${p.id})" aria-label="その他の操作">⋯</button><div class="bw-pop"></div></div></div><div class="pbody" data-bwbody="${p.id}">${esc(p.body)}</div>${bwPostVideoHTML(p)}${p.image_url?`<img src="${esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">`:``}<div class="post-actions"><button class="like ${p.liked?'active':''}" onclick="toggleLike(${p.id})">${lang==='ja'?'いいね':'Like'} <span>${p.likes}</span></button><button class="like" onclick="openComments(${p.id})">${lang==='ja'?'コメント':'Comments'}</button><button class="like" onclick="bwSharePost(${p.id})">${lang==='ja'?'共有':'Share'}</button><button class="like" onclick="reportPost(${p.id})">${lang==='ja'?'非表示':'Hide'}</button></div></article>`;
 }
 /* 投稿内YouTubeリンクの動画化：本文から動画IDを厳密に検証して取り出し、ファサードを出す */
 function bwYtId(text){
@@ -966,7 +983,7 @@ function renderProfilePosts(){
   const el=document.getElementById('profile-posts'); if(!el) return;
   if(!logged){ el.innerHTML='<article class="card post"><p style="line-height:1.8">'+(lang==='ja'?'ログインすると、あなたの投稿がここに表示されます。':'Log in to see your posts here.')+'</p></article>'; return; }
   if(!mine.length){ el.innerHTML='<article class="card post"><p style="line-height:1.8">'+(lang==='ja'?'まだ投稿がありません。':'No posts yet.')+'</p></article>'; return; }
-  el.innerHTML=mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date)+'</div>'+bwRemainHTML(p,true)+'<div class="pbody" data-bwbody="'+p.id+'">'+esc(p.body)+'</div>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like '+(p.liked?'active':'')+'" onclick="toggleLike('+p.id+')">'+(lang==='ja'?'いいね':'Like')+' <span>'+p.likes+'</span></button><button class="like" onclick="openComments('+p.id+')">'+(lang==='ja'?'コメント':'Comments')+'</button><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><button class="like" onclick="reportPost('+p.id+')">'+(lang==='ja'?'非表示':'Hide')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join('');
+  el.innerHTML=mine.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date)+'</div>'+bwPinBadgeHTML(p)+bwRemainHTML(p,true)+'<div class="pbody" data-bwbody="'+p.id+'">'+esc(p.body)+'</div>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'<div class="post-actions"><button class="like '+(p.liked?'active':'')+'" onclick="toggleLike('+p.id+')">'+(lang==='ja'?'いいね':'Like')+' <span>'+p.likes+'</span></button><button class="like" onclick="openComments('+p.id+')">'+(lang==='ja'?'コメント':'Comments')+'</button><button class="like" onclick="bwSharePost('+p.id+')">'+(lang==='ja'?'共有':'Share')+'</button><button class="like" onclick="reportPost('+p.id+')">'+(lang==='ja'?'非表示':'Hide')+'</button><span class="bw-dots-wrap"><button class="like" onclick="bwPostMenu(event,'+p.id+')" aria-label="その他の操作">⋯</button><span class="bw-pop bw-pop-up"></span></span></div></article>').join('');
 }
 
 const $profLogin=document.getElementById('prof-login-btn'); if($profLogin) $profLogin.addEventListener('click',()=>show('login'));
@@ -1014,11 +1031,17 @@ function bwFmtDate(sec){
 }
 function bwSrvPost(r){
   const alias=++bwSrvSeq; bwSrvIds[alias]=r.id;
-  return {id:alias,srv:true,uid:r.user_id||'',name:r.display_name||'',avatar_url:r.avatar_url||'',image_url:r.image_url||'',body:r.content,date:bwFmtDate(r.created_at),created_at:r.created_at||0,likes:r.like_count||0,liked:false,status:r.status};
+  return {id:alias,srv:true,uid:r.user_id||'',name:r.display_name||'',avatar_url:r.avatar_url||'',image_url:r.image_url||'',body:r.content,date:bwFmtDate(r.created_at),created_at:r.created_at||0,likes:r.like_count||0,liked:false,status:r.status,pinned:r.pinned?1:0};
+}
+/* 固定枠の印（2026-12-15追加）：固定した投稿は表示期限の対象外で、先頭に出続ける */
+function bwPinBadgeHTML(p){
+  if(!p||!p.pinned) return '';
+  return '<div class="pdate" style="color:#102fbf;font-weight:700">'+(lang==='ja'?'固定枠':'Pinned')+'</div>';
 }
 /* 投稿の表示期限（投稿から1週間。2026-12-15決定）：自分の投稿にだけ、残りの表示期間を小さく出す */
 function bwRemainHTML(p,mine){
   if(!mine||!p||!p.srv||!p.created_at) return '';
+  if(p.pinned) return ''; /* 固定枠の投稿は表示期限の対象外 */
   const rs=p.created_at+7*24*3600-Math.floor(Date.now()/1000);
   if(rs<0) return '';
   let txt;
@@ -1779,7 +1802,7 @@ function renderPeople(){
 }
 function bwRenderAcctPosts(list){
   const box=document.getElementById('acct-posts'); if(!box) return;
-  box.innerHTML=list&&list.length?list.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div><p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'</article>').join(''):'<p class="empty-note">'+(lang==='ja'?'まだ投稿がありません。':'No posts yet.')+'</p>';
+  box.innerHTML=list&&list.length?list.map(p=>'<article class="card post"><div class="pdate">'+esc(p.date||'')+'</div>'+bwPinBadgeHTML(p)+'<p style="margin:6px 0 8px;line-height:1.7" data-bwbody="'+p.id+'">'+esc(p.body)+'</p>'+(p.image_url?'<img src="'+esc(p.image_url.indexOf('http')===0?p.image_url:BW_API+p.image_url)+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:8px">':'')+'</article>').join(''):'<p class="empty-note">'+(lang==='ja'?'まだ投稿がありません。':'No posts yet.')+'</p>';
 }
 async function bwOpenAccount(key){
   let person=bwPeople.find(m=>m.uid&&m.uid===key)||bwPeople.find(m=>m.name===key);
