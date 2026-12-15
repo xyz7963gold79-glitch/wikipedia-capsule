@@ -500,6 +500,16 @@
       <div class="toggle"><div><b data-ja="コメント" data-en="Comments">コメント</b><div style="font-size:.8rem;color:var(--muted)" data-ja="コメントが付いた時" data-en="When someone comments">コメントが付いた時</div></div><div class="switch on" data-key="comment"></div></div>
       <div class="toggle"><div><b data-ja="フォロー" data-en="Follows">フォロー</b><div style="font-size:.8rem;color:var(--muted)" data-ja="新しくフォローされた時" data-en="When someone follows you">新しくフォローされた時</div></div><div class="switch" data-key="follow"></div></div>
     </article>
+    <article class="card" id="botSetCard" style="display:none">
+      <h2 style="margin:0 0 4px;font-size:1.15rem" data-ja="フレンボットの設定" data-en="Frenbot settings">フレンボットの設定</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin:0 0 10px" data-ja="あなた専用のボット（フレンボット）の、名前・あいさつ・口調を決められます。ログイン中だけ、ここが出ます。" data-en="Set your own bot's (Frenbot's) name, greeting and tone. This appears only while you are logged in.">あなた専用のボット（フレンボット）の、名前・あいさつ・口調を決められます。ログイン中だけ、ここが出ます。</p>
+      <div class="field"><div class="label" data-ja="ボットの名前（20文字まで）" data-en="Bot name (up to 20 characters)">ボットの名前（20文字まで）</div><input id="botSetName" type="text" maxlength="20" placeholder="例：ほしぞら"><p style="font-size:.8rem;color:var(--muted);margin:4px 0 0"><span id="botSetNameCount">0</span> / 20</p></div>
+      <div class="field"><div class="label" data-ja="あいさつの文面（200文字まで）" data-en="Greeting (up to 200 characters)">あいさつの文面（200文字まで）</div><textarea id="botSetGreeting" maxlength="200" placeholder="例：こんにちは。わたしは、ほしぞらです。"></textarea><p style="font-size:.8rem;color:var(--muted);margin:4px 0 0"><span id="botSetGreetingCount">0</span> / 200</p><p style="font-size:.8rem;color:var(--muted);margin:4px 0 0" data-ja="電話番号やメールアドレスなど、個人情報らしい内容は入れられません。" data-en="Personal information such as phone numbers or email addresses cannot be entered.">電話番号やメールアドレスなど、個人情報らしい内容は入れられません。</p></div>
+      <div class="field"><div class="label" data-ja="口調" data-en="Tone">口調</div><select id="botSetTone"><option value="丁寧な口調">丁寧</option><option value="親しみやすい口調">親しみやすい</option><option value="明るい口調">明るい</option><option value="落ち着いた口調">落ち着いた</option></select></div>
+      <button id="botSetSaveBtn" type="button" class="btn btn-blue" style="width:100%" data-ja="フレンボットの設定を保存する" data-en="Save Frenbot settings">フレンボットの設定を保存する</button>
+      <div id="botSetOk" class="notice ok"></div>
+      <div id="botSetNg" class="notice ng"></div>
+    </article>
     <button id="saveBtn" class="btn btn-blue" style="width:100%" data-ja="保存する" data-en="Save">保存する</button>
     <div id="savedNotice" class="notice ok" data-ja="保存しました。ありがとうございます。" data-en="Saved. Thank you!">保存しました。ありがとうございます。</div>
   </section>
@@ -1647,6 +1657,53 @@ document.getElementById('saveBtn').addEventListener('click',async()=>{
   n.classList.add('show');
   setTimeout(()=>n.classList.remove('show'),2500);
 });
+/* フレンボット設定（ログイン中だけ表示。裏側は /api/bot/profile） */
+function bwBotSetNotice(id,msg){
+  ['botSetOk','botSetNg'].forEach(x=>{ const el=document.getElementById(x); if(el){ el.textContent=''; el.style.display='none'; } });
+  const el=document.getElementById(id); if(!el) return;
+  el.textContent=msg; el.style.display='block';
+}
+function bwBotSetCounts(){
+  const nm=document.getElementById('botSetName'), gr=document.getElementById('botSetGreeting');
+  const nc=document.getElementById('botSetNameCount'), gc=document.getElementById('botSetGreetingCount');
+  if(nc&&nm) nc.textContent=nm.value.length;
+  if(gc&&gr) gc.textContent=gr.value.length;
+}
+async function bwLoadBotProfile(){
+  const card=document.getElementById('botSetCard'); if(!card) return;
+  if(!bwToken()){ card.style.display='none'; return; }
+  card.style.display='';
+  try{
+    const p=await bwApi('/api/bot/profile');
+    const nm=document.getElementById('botSetName'); if(nm) nm.value=p.bot_name||'';
+    const gr=document.getElementById('botSetGreeting'); if(gr) gr.value=p.greeting||'';
+    const tn=document.getElementById('botSetTone'); if(tn) tn.value=p.tone||'丁寧な口調';
+    bwBotSetCounts();
+  }catch(e){
+    bwBotSetNotice('botSetNg',(lang==='ja'?'フレンボットの設定を読み込めませんでした。':'Could not load the Frenbot settings. ')+(e&&e.message?e.message:''));
+  }
+}
+(function(){
+  const sb=document.getElementById('settingsBtn'); if(sb) sb.addEventListener('click',()=>{ bwLoadBotProfile(); });
+  const nm=document.getElementById('botSetName'), gr=document.getElementById('botSetGreeting');
+  if(nm) nm.addEventListener('input',bwBotSetCounts);
+  if(gr) gr.addEventListener('input',bwBotSetCounts);
+  const sv=document.getElementById('botSetSaveBtn');
+  if(sv) sv.addEventListener('click',async()=>{
+    if(bwBusy) return; bwBusy=true;
+    try{
+      const r=await bwApi('/api/bot/profile',{method:'POST',body:{bot_name:document.getElementById('botSetName').value.trim(),greeting:document.getElementById('botSetGreeting').value.trim(),tone:document.getElementById('botSetTone').value}});
+      const nm2=document.getElementById('botSetName'); if(nm2) nm2.value=r.bot_name||'';
+      const gr2=document.getElementById('botSetGreeting'); if(gr2) gr2.value=r.greeting||'';
+      const tn2=document.getElementById('botSetTone'); if(tn2) tn2.value=r.tone||'丁寧な口調';
+      bwBotSetCounts();
+      bwBotSetNotice('botSetOk',lang==='ja'?'保存しました。次にボットと話す時から、新しい設定で応えます。':'Saved. The bot will use the new settings from the next chat.');
+    }catch(e){
+      bwBotSetNotice('botSetNg',(lang==='ja'?'保存できませんでした。':'Could not save. ')+(e&&e.message?e.message:''));
+    }
+    bwBusy=false;
+  });
+})();
 /* メンバー */
 const bwPeople=[
  {id:1,uid:"",name:"岡崎幸雄",country:"日本",bio:"ブルーウィング8の運営者です。ウィキペディアのカプセルと、アニメを作っています。",initial:"岡",avatar_url:"",admin:true,followers:0,following_count:0,followed_by_me:0,post_count:0}
