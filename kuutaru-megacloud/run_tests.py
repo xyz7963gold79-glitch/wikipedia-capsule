@@ -362,6 +362,215 @@ def main():
         check("鍵なしの list は拒否される", r.returncode == 2,
               f"(rc={r.returncode})")
 
+        # ---------- 11. 暗号化・仮キー認証・HTTP受け口（v0.4.0） ----------
+        print("== 11. 暗号化（AES-256-GCM）・仮キー認証・HTTP受け口 ==")
+        import urllib.error
+        import urllib.request
+        from kuutaru_megacloud import crypto as crypto_mod
+        from kuutaru_megacloud.auth import KeyStore, PresentedKey
+        from kuutaru_megacloud.server import make_server
+
+        # --- 暗号化 ---
+        base12 = os.path.join(tmp, "enc")
+        enc_key = crypto_mod.generate_key()
+        mc12 = MegaCloud(base12, n_nodes=4, replication=2,
+                         encryption_key=enc_key)
+        marker = b"KUUTARU-SECRET-MARKER-"
+        data12 = marker + bytes(rng.randrange(256) for _ in range(150000))
+        m12 = mc12.put("secret", data12, source="test:enc")
+        check("暗号化つき格納でマニフェストに方式が記録される",
+              m12.get("encryption", {}).get("algorithm") == "AES-256-GCM")
+        leaked = False
+        nodes_dir = os.path.join(base12, "nodes")
+        for root, _dirs, files in os.walk(nodes_dir):
+            for fn in files:
+                with open(os.path.join(root, fn), "rb") as f:
+                    if marker in f.read():
+                        leaked = True
+        check("置かれたカプセルに平文が含まれない", not leaked)
+        back12, rep12 = mc12.get("secret")
+        check("暗号化した物を復号して取り出せる（往復一致）",
+              back12 == data12 and rep12["verified"])
+        v12 = mc12.verify("secret")
+        check("暗号化した物の照合（鍵なしでも完全性は照合できる）",
+              v12["all_replicas_ok"] and v12["grand_total_ok"])
+        cert12 = mc12.prove("secret")
+        check("証明書に暗号化の方式が出る",
+              cert12.get("encryption", {}).get("algorithm") == "AES-256-GCM")
+        try:
+            MegaCloud(base12, n_nodes=4, replication=2).get("secret")
+            check("鍵なしの取り出しは拒否される", False)
+        except MegaCloudError:
+            check("鍵なしの取り出しは拒否される", True)
+        try:
+            MegaCloud(base12, n_nodes=4, replication=2,
+                      encryption_key=crypto_mod.generate_key()).get("secret")
+            check("違う鍵での取り出しは拒否される", False)
+        except MegaCloudError:
+            check("違う鍵での取り出しは拒否される", True)
+
+        # --- 仮キー認証（ライブラリ） ---
+        base13 = os.path.join(tmp, "vkey")
+        store13 = KeyStore.for_base(base13)
+        rec13, plain13 = store13.issue("試験ボット", ["put", "get"],
+                                       expires_spec="+1h", max_calls=3)
+        mc13 = MegaCloud(base13, n_nodes=4, replication=2,
+                         authorizer=PresentedKey(store13, plain13))
+        mc13.put("auth-obj", b"vkey-auth " * 100, source="test")
+        back13, _ = mc13.get("auth-obj")
+        check("仮キーで put/get ができる", back13 == b"vkey-auth " * 100)
+        try:
+            mc13.verify("auth-obj")
+            check("範囲外の操作（verify）は拒否される", False)
+        except MegaCloudError:
+            check("範囲外の操作（verify）は拒否される", True)
+        mc13.get("auth-obj")  # 3回目で上限に届く
+        try:
+            mc13.get("auth-obj")
+            check("回数上限を超えると拒否される", False)
+        except MegaCloudError:
+            check("回数上限を超えると拒否される", True)
+        rec13b, plain13b = store13.issue("期限切れ試験", ["get"],
+                                         expires_spec="2000-01-01")
+        ok13, code13 = store13.check(plain13b, "get")
+        check("期限切れの仮キーは拒否される",
+              (not ok13) and code13 == "key_expired", f"({code13})")
+        rec13c, plain13c = store13.issue("無効化試験", ["get"])
+        store13.revoke(rec13c["id"])
+        ok13, code13 = store13.check(plain13c, "get")
+        check("無効化した仮キーは次の照合から拒否される",
+              (not ok13) and code13 == "key_revoked", f"({code13})")
+        with open(store13.path, encoding="utf-8") as f:
+            ledger_text = f.read()
+        check("台帳に仮キーの平文が残っていない",
+              plain13 not in ledger_text and plain13c not in ledger_text)
+
+        # --- 仮キー認証（CLI） ---
+        base14 = os.path.join(tmp, "vkeycli")
+        r = run_cli(["--base", base14, "vkey-issue", "--holder", "CLI試験",
+                     "--scopes", "put,get,list"])
+        issued = None
+        try:
+            issued = json.loads(r.stdout)
+        except Exception:
+            pass
+        check("CLI で仮キーを発行できる",
+              r.returncode == 0 and issued and issued.get("key"),
+              f"(rc={r.returncode})")
+        plain14 = (issued or {}).get("key", "")
+        src14 = os.path.join(tmp, "vkey-src.txt")
+        with open(src14, "w", encoding="utf-8") as f:
+            f.write("vkey cli payload")
+        r = run_cli(["--base", base14, "put", "cli-obj", src14])
+        check("台帳があると仮キーなしの put は拒否される（終了コード2）",
+              r.returncode == 2, f"(rc={r.returncode})")
+        r = run_cli(["--base", base14, "--vkey", plain14,
+                     "put", "cli-obj", src14])
+        check("仮キーを渡せば put が通る", r.returncode == 0,
+              f"(rc={r.returncode})")
+        r = run_cli(["--base", base14, "vkey-revoke",
+                     "--id", (issued or {}).get("id", "")])
+        check("CLI で仮キーを無効化できる", r.returncode == 0,
+              f"(rc={r.returncode})")
+        r = run_cli(["--base", base14, "--vkey", plain14, "list"])
+        check("無効化した後は CLI の操作も拒否される",
+              r.returncode == 2, f"(rc={r.returncode})")
+
+        # --- 暗号化（CLI: enckeygen → put/get） ---
+        base15 = os.path.join(tmp, "enccli")
+        enc_file = os.path.join(tmp, "enc.key")
+        r = run_cli(["--base", base15, "enckeygen", "--out", enc_file])
+        check("enckeygen で鍵ファイルができる（値は表示されない）",
+              r.returncode == 0 and os.path.exists(enc_file)
+              and "aismk_" not in r.stdout
+              and len(r.stdout) < 1000, f"(rc={r.returncode})")
+        src15 = os.path.join(tmp, "enc-src.bin")
+        data15 = b"cli-enc-" + bytes(rng.randrange(256) for _ in range(5000))
+        with open(src15, "wb") as f:
+            f.write(data15)
+        r = run_cli(["--base", base15, "--enc-key-file", enc_file,
+                     "put", "enc-obj", src15])
+        check("鍵ファイルを指定した put が通る", r.returncode == 0,
+              f"(rc={r.returncode})")
+        out15 = os.path.join(tmp, "enc-out.bin")
+        r = run_cli(["--base", base15, "--enc-key-file", enc_file,
+                     "get", "enc-obj", out15])
+        got15 = None
+        if os.path.exists(out15):
+            with open(out15, "rb") as f:
+                got15 = f.read()
+        check("鍵ファイルを指定した get で往復一致",
+              r.returncode == 0 and got15 == data15, f"(rc={r.returncode})")
+        r = run_cli(["--base", base15, "get", "enc-obj", out15])
+        check("鍵なしの get は失敗する", r.returncode != 0,
+              f"(rc={r.returncode})")
+
+        # --- HTTP 受け口 ---
+        base16 = os.path.join(tmp, "http")
+        store16 = KeyStore.for_base(base16)
+        rec16, plain16 = store16.issue(
+            "HTTP試験", ["put", "get", "verify", "prove", "list"])
+        mc16 = MegaCloud(base16, n_nodes=4, replication=2,
+                         encryption_key=crypto_mod.generate_key())
+        srv = make_server(mc16, host="127.0.0.1", port=0, key_store=store16)
+        port16 = srv.server_address[1]
+        th16 = threading.Thread(target=srv.serve_forever, daemon=True)
+        th16.start()
+        try:
+            def http_req(method, path, data=None, key=None):
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{port16}" + path, data=data,
+                    method=method)
+                if key:
+                    req.add_header("X-Virtual-Key", key)
+                try:
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        return resp.status, resp.read(), resp.headers
+                except urllib.error.HTTPError as e:
+                    return e.code, e.read(), e.headers
+
+            st, _b, _h = http_req("GET", "/health")
+            check("HTTP: /health が返る", st == 200, f"({st})")
+            st, _b, _h = http_req("PUT", "/v1/objects/h1",
+                                  data=b"http-payload" * 100)
+            check("HTTP: 仮キーなしの PUT は 401", st == 401, f"({st})")
+            st, body, _h = http_req("PUT", "/v1/objects/h1?source=test",
+                                    data=b"http-payload" * 100, key=plain16)
+            res16 = {}
+            try:
+                res16 = json.loads(body).get("result", {})
+            except Exception:
+                pass
+            check("HTTP: 仮キーで PUT ができ、暗号化されて格納される",
+                  st == 200 and res16.get("encrypted") is True, f"({st})")
+            st, body, hdrs = http_req("GET", "/v1/objects/h1", key=plain16)
+            check("HTTP: GET で復号されたデータが往復する",
+                  st == 200 and body == b"http-payload" * 100
+                  and bool(hdrs.get("X-Kuutaru-Sha256")), f"({st})")
+            st, body, _h = http_req("GET", "/v1/objects/h1/verify",
+                                    key=plain16)
+            v16 = {}
+            try:
+                v16 = json.loads(body).get("result", {})
+            except Exception:
+                pass
+            check("HTTP: verify の結果が JSON で返る",
+                  st == 200 and v16.get("all_replicas_ok") is True, f"({st})")
+            st, body, _h = http_req("GET", "/v1/objects", key=plain16)
+            names16 = []
+            try:
+                names16 = [o["name"] for o in json.loads(body)["objects"]]
+            except Exception:
+                pass
+            check("HTTP: 一覧が返る", st == 200 and names16 == ["h1"],
+                  f"({names16})")
+            store16.revoke(rec16["id"])
+            st, _b, _h = http_req("GET", "/v1/objects/h1", key=plain16)
+            check("HTTP: 無効化した仮キーは次のリクエストから 403",
+                  st == 403, f"({st})")
+        finally:
+            srv.shutdown()
+
         print()
         failed = [r for r in RESULTS if not r[1]]
         print(f"{len(RESULTS) - len(failed)}/{len(RESULTS)} passed")

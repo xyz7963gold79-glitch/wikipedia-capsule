@@ -28,6 +28,7 @@ import time
 import uuid
 
 from . import capsule as capsule_mod
+from . import crypto as crypto_mod
 from .codec import iter_blocks, SYMBOLS_PER_BLOCK
 from .store import DirNode, make_node, placement
 
@@ -38,7 +39,20 @@ class MegaCloudError(Exception):
 
 class MegaCloud:
     def __init__(self, base_dir: str, n_nodes: int = 4, replication: int = 2,
-                 node_specs=None):
+                 node_specs=None, encryption_key: bytes = None,
+                 authorizer=None):
+        # 暗号化（v0.4.0）: 鍵が渡された場合、put でブロックを暗号化して
+        # から置き、get で復号する。鍵の値はここでは保持するだけで、
+        # ディスクへは書かない（マニフェストには照合用の控えだけ）。
+        self.encryption_key = None
+        self._key_hint = None
+        if encryption_key is not None:
+            self.encryption_key = crypto_mod.validate_key(encryption_key)
+            self._key_hint = crypto_mod.key_hint(self.encryption_key)
+        # 認証（v0.4.0）: authorizer は authorize(操作名) を持ち、拒否する
+        # 時に MegaCloudError を投げる物（auth.PresentedKey 等）。
+        # None の時は認証なし（従来どおり）。
+        self.authorizer = authorizer
         self.base_dir = base_dir
         self.index_dir = os.path.join(base_dir, "index")
         os.makedirs(self.index_dir, exist_ok=True)
@@ -79,7 +93,12 @@ class MegaCloud:
         from .compute import ComputeFleet
         return ComputeFleet(cloud=self, **kw)
 
+    def _authorize(self, op: str):
+        if self.authorizer is not None:
+            self.authorizer.authorize(op)
+
     def list_objects(self):
+        self._authorize("list")
         out = []
         for fn in sorted(os.listdir(self.index_dir)):
             if fn.endswith(".json"):
@@ -92,8 +111,14 @@ class MegaCloud:
 
     # ---------- 格納 ----------
     def put(self, name: str, data: bytes, source: str = "") -> dict:
+        self._authorize("put")
         file_sha = hashlib.sha256(data).hexdigest()
         blocks = list(iter_blocks(data, SYMBOLS_PER_BLOCK))
+        if self.encryption_key is not None:
+            # 置く前にブロックごと暗号化する。総和トークンと Merkle
+            # ルートは暗号文に対して計算される（照合は鍵なしで可能）。
+            blocks = [crypto_mod.encrypt_block(self.encryption_key, b)
+                      for b in blocks]
         cap_entries = []
         for j in range(0, len(blocks), BLOCKS_PER_CAPSULE):
             chunk = blocks[j:j + BLOCKS_PER_CAPSULE]
@@ -127,6 +152,12 @@ class MegaCloud:
             "grand_total": grand,
             "capsules": cap_entries,
         }
+        if self.encryption_key is not None:
+            m["encryption"] = {
+                "algorithm": crypto_mod.ALGORITHM,
+                "scope": "block",
+                "key_hint": self._key_hint,
+            }
         self._save_manifest(m)
         return m
 
@@ -157,7 +188,19 @@ class MegaCloud:
 
     def get(self, name: str):
         """(data, report) を返す。report は証明つき取り出しの記録。"""
+        self._authorize("get")
         m = self._load_manifest(name)
+        encrypted = "encryption" in m
+        if encrypted:
+            if self.encryption_key is None:
+                raise MegaCloudError(
+                    "このデータは暗号化されています"
+                    "（復号の鍵が必要です。--enc-key-file か環境変数 "
+                    "KUUTARU_MEGACLOUD_ENC_KEY で渡してください）")
+            want = (m.get("encryption") or {}).get("key_hint")
+            if want and want != self._key_hint:
+                raise MegaCloudError(
+                    "復号の鍵が、格納時に使った鍵と合いません")
         parts = []
         cap_reports = []
         for entry in m["capsules"]:
@@ -167,6 +210,12 @@ class MegaCloud:
                     f"capsule {entry['capsule_id']} unrecoverable: {tried}")
             _, blocks, _ = capsule_mod.parse_capsule(blob)
             for bdata, _token in blocks:
+                if encrypted:
+                    try:
+                        bdata = crypto_mod.decrypt_block(
+                            self.encryption_key, bdata)
+                    except crypto_mod.CryptoError as e:
+                        raise MegaCloudError(str(e)) from e
                 parts.append(bdata)
             cap_reports.append({"capsule_id": entry["capsule_id"],
                                 "served_by": nid, "tried": tried})
@@ -185,7 +234,12 @@ class MegaCloud:
 
     # ---------- 照合と証明 ----------
     def verify(self, name: str) -> dict:
-        """全カプセルの全複製を照合し、結果を返す（データは組み立てない）。"""
+        """全カプセルの全複製を照合し、結果を返す（データは組み立てない）。
+        暗号化されたデータでも、照合は暗号文に対して行うため鍵は要らない。"""
+        self._authorize("verify")
+        return self._verify_impl(name)
+
+    def _verify_impl(self, name: str) -> dict:
         m = self._load_manifest(name)
         by_id = {n.node_id: n for n in self.nodes}
         results = []
@@ -220,9 +274,10 @@ class MegaCloud:
     def prove(self, name: str) -> dict:
         """証明書（JSON化できる辞書）。出典と証明を1枚にまとめたもの。
         この証明書とマニフェストがあれば、第三者が verify で同じ照合を再現できる。"""
+        self._authorize("prove")
         m = self._load_manifest(name)
-        v = self.verify(name)
-        return {
+        v = self._verify_impl(name)
+        cert = {
             "certificate": "kuutaru-megacloud-proof/1",
             "name": m["name"],
             "source": m["source"],
@@ -242,3 +297,10 @@ class MegaCloud:
                 "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             },
         }
+        if "encryption" in m:
+            # 暗号化されている事と方式だけを証明書にも出す（鍵の控えは出さない）。
+            cert["encryption"] = {
+                "algorithm": m["encryption"].get("algorithm"),
+                "scope": m["encryption"].get("scope"),
+            }
+        return cert
