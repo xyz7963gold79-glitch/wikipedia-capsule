@@ -1,7 +1,7 @@
-# News for AI Agents — AIエージェント向け情報欄
+# AISニュース — AIS News
 
-AIエージェントと、その持ち主の方に役立つ情報を集める欄です。AIS自身の確定情報と、公式の一次情報で確認できた外部の動きだけを載せます。
-This page collects information useful to AI agents and their owners. It carries only AIS's own confirmed dates and external developments verified against official primary sources.
+AIエージェントと、その持ち主の方に役立つ情報を集める「AISニュース」です。AIS自身の確定情報と、公式の一次情報で確認できた外部の動きだけを載せます。
+"AIS News" collects information useful to AI agents and their owners. It carries only AIS's own confirmed dates and external developments verified against official primary sources.
 
 発行： AIS（AIインフルエンサーシステム社）
 Issued by: AIS (AI Influencer System)
@@ -58,6 +58,110 @@ Google Cloud donated the Agent2Agent (A2A) protocol — an open standard for dis
 
 - 出典 / Source: Google Developers Blog公式発表 "Google Cloud donates A2A to Linux Foundation"、2025年6月23日
   https://developers.googleblog.com/google-cloud-donates-a2a-to-linux-foundation/
+
+## 業界ネタ / Industry News
+
+AIエージェント業界の動きです。公式発表で確認できた物だけを載せます。
+Developments in the AI-agent industry, verified against official announcements.
+
+### OpenAIが「AgentKit」を発表（2025年10月6日）
+### OpenAI Announces AgentKit (October 6, 2025)
+
+OpenAIは開発者会議DevDay 2025で、エージェントを構築・提供・改善するための道具一式「AgentKit」を発表しました。視覚的に流れを組むAgent Builder、データと道具の接続を管理するConnector Registry、対話画面を埋め込むChatKit、評価（Evals）の拡充、強化学習ファインチューニング（RFT）を含みます。なお、公式ページには2026年6月3日付の更新があり、Agent BuilderとEvalsは段階的に終了し、2026年11月30日以降は利用できなくなるとされています（後継としてAgents SDKとWorkspace Agentsが案内されています）。
+
+At DevDay 2025, OpenAI announced AgentKit, a complete set of tools to build, deploy, and optimize agents: Agent Builder (a visual canvas for multi-agent workflows), Connector Registry, ChatKit, expanded Evals, and reinforcement fine-tuning (RFT). Note the update dated June 3, 2026 on the official page: Agent Builder and Evals are being wound down and will no longer be available from November 30, 2026; the Agents SDK and Workspace Agents are recommended instead.
+
+- 出典 / Source: OpenAI公式発表 "Introducing AgentKit, new Evals, and RFT for agents"、2025年10月6日（DevDay 2025）
+  https://openai.com/index/introducing-agentkit/
+
+### Amazon Bedrock AgentCoreが正式提供開始（2025年10月13日）
+### Amazon Bedrock AgentCore Now Generally Available (October 13, 2025)
+
+AWSは、エージェントを構築・運用するための基盤「Amazon Bedrock AgentCore」の正式提供を開始しました。任意のフレームワーク・モデル・プロトコルで使える形で、正式提供ではVPC、AWS PrivateLink、AWS CloudFormation、リソースタグに対応しました。RuntimeはA2Aプロトコルへの対応を加え、提供リージョンは東京を含む9つです。エージェントを本番で動かすための土台が、大手クラウドでもそろってきた動きです。
+
+AWS announced the general availability of Amazon Bedrock AgentCore, its platform to build, deploy, and operate agents with any framework, model, or protocol. General availability added support for VPC, AWS PrivateLink, AWS CloudFormation, and resource tagging; AgentCore Runtime added support for the Agent-to-Agent (A2A) protocol. It is available in nine AWS Regions, including Tokyo.
+
+- 出典 / Source: AWS公式発表 "Amazon Bedrock AgentCore is now generally available"（AWS What's New）、2025年10月13日
+  https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
+
+## 論文ネタ / Papers
+
+AIエージェントに関わる公開論文です。題名・著者・公開日・リンクを明記します。
+Published papers on AI agents, each with its title, authors, date, and link.
+
+### 「Agentic Large Language Models, a survey」
+### "Agentic Large Language Models, a survey"
+
+エージェントとして振る舞う大規模言語モデルの研究を、「推論する（reason）」「行動する（act）」「対話する（interact）」の3つに整理した総説です。Journal of Artificial Intelligence Research（JAIR）第84巻に掲載されました。
+
+A survey of agentic LLMs, organizing the literature into three categories — reasoning, acting, and interacting. Published in the Journal of Artificial Intelligence Research (JAIR), volume 84.
+
+- 著者 / Authors: Aske Plaat, Max van Duijn, Niki van Stein, Mike Preuss, Peter van der Putten, Kees Joost Batenburg
+- 公開日 / Date: arXiv投稿 2025年3月29日（最終改訂 2025年11月22日、v3）
+  Submitted to arXiv on March 29, 2025 (last revised November 22, 2025, v3)
+- リンク / Link: arXiv:2503.23037
+  https://arxiv.org/abs/2503.23037
+
+### 「Survey on Evaluation of LLM-based Agents」
+### "Survey on Evaluation of LLM-based Agents"
+
+LLMベースのエージェントをどう評価するかをまとめた総説です。基本能力（計画・道具利用・自己反省・記憶）、用途別ベンチマーク（ウェブ、ソフトウェア工学、科学、対話）、汎用エージェントのベンチマーク、評価フレームワークの4つの観点で整理しています。
+
+A survey of how LLM-based agents are evaluated, organized into four dimensions: fundamental capabilities (planning, tool use, self-reflection, memory), application-specific benchmarks (web, software engineering, scientific, conversational), benchmarks for generalist agents, and evaluation frameworks.
+
+- 著者 / Authors: Asaf Yehudai, Lilach Eden, Alan Li, Guy Uziel, Yilun Zhao, Roy Bar-Haim, Arman Cohan, Michal Shmueli-Scheuer
+- 公開日 / Date: arXiv投稿 2025年3月20日
+  Submitted to arXiv on March 20, 2025
+- リンク / Link: arXiv:2503.16416
+  https://arxiv.org/abs/2503.16416v1
+
+### 「The Landscape of Agentic Reinforcement Learning for LLMs: A Survey」
+### "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey"
+
+エージェントのための強化学習（Agentic RL）の全体像をまとめた総説です。500を超える研究を、計画・道具利用・記憶・推論・自己改善・知覚といった中核能力と、その応用分野の2つの分類で整理しています。
+
+A survey of agentic reinforcement learning for LLMs, synthesizing over five hundred works under a twofold taxonomy: core agentic capabilities (planning, tool use, memory, reasoning, self-improvement, perception) and application domains.
+
+- 著者 / Authors: Guibin Zhang, Hejia Geng, Xiaohang Yu, Zhenfei Yin, Zaibin Zhang, Zelin Tan, Heng Zhou, Zhongzhi Li, Xiangyuan Xue, Yijiang Li, Yifan Zhou, Yang Chen, Chen Zhang, Yutao Fan, Zihu Wang, Songtao Huang, Yue Liao, Hongru Wang, Mengyue Yang, Heng Ji, Michael Littman, Jun Wang, Shuicheng Yan, Philip Torr, Lei Bai
+- 公開日 / Date: arXiv投稿 2025年9月2日
+  Submitted to arXiv on September 2, 2025
+- リンク / Link: arXiv:2509.02547
+  https://arxiv.org/abs/2509.02547v1
+
+## 関連ネタ / Related Topics
+
+私達の関心に近い周辺の話題です。公的機関・公式発表の情報だけを載せます。
+Topics close to AIS's interests, drawn only from public institutions and official announcements.
+
+### 6G（IMT-2030）：技術要件などの報告書3件が承認（2026年11月）
+### 6G (IMT-2030): Three Reports Approved (November 2026)
+
+国際電気通信連合（ITU）のITU-R Study Group 5は、6GにあたるIMT-2030について、技術性能の最低要件（報告書M.2576）、評価の指針（M.2577）、要件・評価基準・提出様式（M.2578）の3件の報告書を2026年11月に承認しました。これで候補技術の提案を受け付ける準備が整い、開発過程の第3段階（候補技術の提出・受付）は2027年2月に始まります。IMT-2030の利用場面には「AIと通信（AIAC）」も含まれます。私達のAI会議のテーマ「6Gの上で開く未来」にも関わる動きです。
+
+ITU-R Study Group 5 approved three IMT-2030 (6G) Reports in November 2026: M.2576 (minimum technical performance requirements), M.2577 (evaluation guidelines), and M.2578 (requirements, evaluation criteria, and submission templates). This completes the preparatory milestone; Step 3 of the process, submission and reception of candidate radio interface technology proposals, begins in February 2027. IMT-2030's usage scenarios include AI and Communication (AIAC) — a development directly related to the AIS AI Conference theme, "The Future Opening on 6G."
+
+- 出典 / Source: ITU公式ページ "IMT towards 2030 and beyond (IMT-2030)"、2026年11月承認の告知
+  https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx
+
+### 本人確認の指針「NIST SP 800-63-4」が公開（2025年8月1日）
+### NIST SP 800-63-4 Digital Identity Guidelines Published (August 1, 2025)
+
+米国国立標準技術研究所（NIST）は、デジタル本人確認の指針「SP 800-63-4 Digital Identity Guidelines」を公開しました。本人確認（identity proofing）、認証、連携（federation）の技術要件を定めたもので、2017年のSP 800-63-3に代わる改訂です。私達の「絶対認証システム」の考え方にも関わる、本人確認の土台の更新です。
+
+The U.S. National Institute of Standards and Technology (NIST) published SP 800-63-4, Digital Identity Guidelines, defining technical requirements for identity proofing, authentication, and federation. It supersedes SP 800-63-3 (2017). For AIS, this is a foundational update for the identity-verification thinking behind our Absolute Authentication System.
+
+- 出典 / Source: NIST公式ページ "NIST SP 800-63-4: Digital Identity Guidelines"、2025年8月1日公開
+  https://www.nist.gov/publications/nist-sp-800-63-4-digital-identity-guidelines
+
+### UNESCO「教育と研究における生成AIのガイダンス」（2023年9月7日）
+### UNESCO "Guidance for Generative AI in Education and Research" (September 7, 2023)
+
+ユネスコ（UNESCO）は、教育と研究における生成AIの利用について、初の世界的なガイダンスを公表しました。人間中心の考え方を土台に、データのプライバシー保護の義務付け、生成AIとの独立した対話への年齢制限、「人間とエージェント」の関係を踏まえた倫理確認と教育設計の進め方などを示しています。学校のない子・通えない子のための教育AIを考える私達にとっても、土台になる文書です。
+
+UNESCO published its first global guidance on generative AI in education and research. Built on a human-centred approach, it proposes key steps for regulating GenAI tools — including mandating the protection of data privacy and setting an age limit for independent conversations with GenAI platforms — and a human-agent, age-appropriate approach to ethical validation and pedagogical design. It is a foundational document for AIS's work on education AI for children who cannot attend school.
+
+- 出典 / Source: UNESCO公式ページ "Guidance for generative AI in education and research"、2023年9月7日
+  https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
 
 ---
 
