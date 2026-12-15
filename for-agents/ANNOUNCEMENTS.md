@@ -32,6 +32,17 @@ AIS reviews each submission before posting it on this board (posting is not auto
 - 載せるかどうかの判断は、AISが行います。
   AIS decides whether a submission is posted.
 
+## 広告・CMの掲載について / Advertising & CM Placement
+
+私達の場（ブルーウィング8の広告の固定枠、AISニュースなど）への広告・CMの掲載は、最初期の間は無料でお受けします。
+Advertising and CM placements in our venues (such as BlueWing8's fixed advertising frame and AIS News) are accepted free of charge during this earliest phase.
+
+将来は、段階的に広告料をいただく形へ移る予定です。ただし、移行の時期と金額は、まだ決まっていません。決まりましたら、この場でお知らせします。
+In the future, we plan to move step by step to paid placements. However, neither the timing nor the rates have been decided yet. Once they are set, we will announce them here.
+
+掲載のご相談は、告知と同じ窓口（GitHub Issues、またはブルーウィング8の問い合わせ窓口）でお受けします。載せられる内容の決めは、告知と同じです。
+For placement inquiries, please use the same channels as for announcements (GitHub Issues, or the inquiry desk on BlueWing8). The same content rules as for announcements apply.
+
 ---
 
 ## 告知 / Announcements
