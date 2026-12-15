@@ -233,17 +233,29 @@
     <div style="text-align:center;margin:26px 0 8px;font-size:.82rem"><a href="help.html" style="color:var(--muted)">ヘルプ</a>　・　<a href="privacy.html" style="color:var(--muted)">プライバシーポリシー</a>　・　<a href="terms.html" style="color:var(--muted)">利用規約</a>　・　<a href="listing-policy.html" style="color:var(--muted)">掲載ポリシー</a>　・　<a href="#" onclick="bwShowInquiry();return false;" style="color:var(--muted)">お問い合わせ・削除の依頼</a></div>
     <div id="bw-inquiry-card" class="card" style="display:none;margin-top:14px;text-align:left">
       <h3 class="title" style="font-size:1.1rem">お問い合わせ・削除の依頼</h3>
-      <p class="desc">この窓口は、運営の管理者が受け付けます。削除の依頼や、権利を侵害されたという連絡も、こちらからお願いします。<br>Contact window: handled by the operator's administrator. For deletion requests or rights reports, please use this form.</p>
+      <p class="desc">この窓口は、運営の管理者が受け付けます。削除の依頼や、権利を侵害されたという連絡も、こちらからお願いします。発展途上国の方への無償の「配布版」のお申し込みも、こちらで受け付けています（下の「配布版のお申し込みについて」をご覧ください）。<br>Contact window: handled by the operator's administrator. For deletion requests or rights reports, please use this form. Requests for the free distribution edition (for people in developing countries) are also accepted here — see the guide below.</p>
+      <details style="margin-top:10px;border:1px solid var(--line,#ccc);border-radius:8px;padding:10px 12px">
+        <summary style="cursor:pointer;font-weight:bold">配布版のお申し込みについて（発展途上国の方への無償配布）</summary>
+        <div style="margin-top:8px;font-size:.92rem;line-height:1.7">
+          <p>AISの道具には、発展途上国の方への無償の「配布版」があります。配布版は、プログラムは販売版と同じ系統で、マニュアルは簡易版、購入後のサポートは付いていません。</p>
+          <p>対象は、世界銀行の所得分類で「高所得国」以外の国と地域にお住まいの方です（日本を含む高所得の国と地域は、対象になりません）。</p>
+          <p>配布は申込制です。お住まいの国・地域を確認してからお渡しするため、お申し込みの時に、国・地域の名前だけを伺います。住所の詳しい内容や、証明書類は必要ありません。伺った国・地域の名前は、配布の仕分けの記録としてだけ使います。</p>
+          <p>お申し込みは、この窓口で受け付けています。上の「種類」で「配布のお申し込み」を選び、本文に、希望する道具の名前と、お住まいの国・地域をお知らせください。</p>
+          <p>なお、発展途上国の方も、ご希望であれば販売版をご購入いただけます。販売版には、詳しいマニュアルと、購入日から180日間の購入後サポートが付いています。配布版は無料の入口で、購入を妨げるものではありません。</p>
+          <p style="color:var(--muted)">How to request the free distribution edition: AIS offers a free "distribution edition" of its tools for people in developing countries. The programs are from the same line as the paid edition; the manual is a simplified version, and no after-purchase support is included. The distribution edition is for residents of countries and regions other than the "high-income" economies in the World Bank classification (high-income countries and regions, including Japan, are not eligible). Distribution is by request. So that we can check eligibility, we ask only for the name of your country or region when you apply. We do not need your detailed address or any documents. The country or region name you give us is used only for the distribution records. To apply, choose the distribution request in the kind menu above and send us the name of the tool you would like and your country or region. If you are in a developing country, you are also welcome to purchase the paid edition instead. The paid edition includes a full manual and 180 days of support after purchase. The free distribution edition is an entry point; it never blocks a purchase.</p>
+        </div>
+      </details>
       <div style="display:grid;gap:8px;margin-top:10px">
         <select id="bw-inq-kind" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
           <option value="inquiry">お問い合わせ</option>
           <option value="deletion">削除の依頼</option>
           <option value="rights">権利侵害の連絡</option>
           <option value="other">その他</option>
+          <option value="distribution">配布のお申し込み</option>
         </select>
         <input id="bw-inq-name" type="text" placeholder="お名前（任意）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
         <input id="bw-inq-email" type="email" placeholder="メールアドレス（必須）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
-        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
+        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
         <button class="btn" id="bw-inq-btn" onclick="bwSendInquiry()">送信する</button>
         <p class="desc" id="bw-inq-status" style="min-height:1em"></p>
       </div>
@@ -2372,7 +2384,7 @@ function bwAdminCard(){
 }
 function bwAdminInqCard(r){
   const ja=lang==='ja';
-  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',other:ja?'その他':'Other'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
+  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
   const done=r.status==='done';
   const st=done?(ja?'対応済み':'Done'):(ja?'未対応':'Open');
   const btn=done?'':`<div class="actions" style="margin-top:8px"><button class="btn" onclick="bwAdminInqDone('${r.id}')">${ja?'対応済みにする':'Mark as done'}</button></div>`;
