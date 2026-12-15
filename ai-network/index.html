@@ -42,6 +42,20 @@
   }
   .townmap.dragging { cursor: grabbing; }
   .townmap:focus { outline: 3px solid #ff8c1a; outline-offset: 2px; }
+  .mapwrap { position: relative; }
+  .mapnav {
+    position: absolute; z-index: 40; width: 58px; height: 58px; padding: 0;
+    border-radius: 50%; border: 2px solid #30507a; background: rgba(255,255,255,.9);
+    color: #30507a; font-size: 24px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  }
+  .mapnav:hover { background: #ffffff; }
+  .mapnav:focus { outline: 4px solid #ff8c1a; outline-offset: 2px; background: #ffffff; }
+  .mapnav-up { top: 10px; left: 50%; transform: translateX(-50%); }
+  .mapnav-down { bottom: 10px; left: 50%; transform: translateX(-50%); }
+  .mapnav-left { left: 10px; top: 50%; transform: translateY(-50%); }
+  .mapnav-right { right: 10px; top: 50%; transform: translateY(-50%); }
   .mapworld { position: relative; width: 1680px; }
   .mapworld img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
   .maphint { font-size: 13px; color: #6a7889; margin: 6px 2px 0; }
@@ -351,7 +365,8 @@
 
 
   <div class="mapbox">
-    <div class="townmap" id="townmap-scroll" tabindex="0" role="region" aria-label="街の地図。リモコンやキーボードでは、地図にフォーカスを合わせて方向キーで動かせます。">
+    <div class="mapwrap">
+    <div class="townmap" id="townmap-scroll" tabindex="0" role="region" aria-label="街の地図。リモコンでは、地図の周りの矢印ボタンを選んで決定ボタンで押すと動かせます。キーボードでは、地図にフォーカスを合わせて方向キーでも動かせます。">
       <div class="mapworld" id="mapworld">
       <img id="townmap-img" draggable="false" src="town-map.png" alt="未来都市ミネルバの広いドット絵マップ。石畳の通りが街全体に走り、中央に噴水のある広場、赤白のひさしの道具店、大きな図書館、映画館、時計台のある学校、緑の屋根の生協、石のアーチ門、池を見下ろす丘の上の城のほか、池のある公園や家並み、将来のための空き地が広がっています。" width="1920" height="960">
       <div class="layer layer-mid" aria-hidden="true">
@@ -445,7 +460,12 @@
       </div>
       </div>
     </div>
-    <p class="maphint" data-i18n="mapHint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。リモコンやキーボードでは、地図を選んで方向キーで動かせます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
+      <button type="button" class="mapnav mapnav-up" data-dir="up" aria-label="地図を上へ動かす">▲</button>
+      <button type="button" class="mapnav mapnav-down" data-dir="down" aria-label="地図を下へ動かす">▼</button>
+      <button type="button" class="mapnav mapnav-left" data-dir="left" aria-label="地図を左へ動かす">◀</button>
+      <button type="button" class="mapnav mapnav-right" data-dir="right" aria-label="地図を右へ動かす">▶</button>
+    </div>
+    <p class="maphint" data-i18n="mapHint">地図は画面より大きく広がっています。指のスワイプやマウスのドラッグで動かして、街全体を見渡せます。リモコンでは、地図の周りの矢印ボタン（▲▼◀▶）を選んで決定ボタンで押すと動かせます。キーボードでは、地図を選んで方向キーでも動かせます。池のある公園や家並みのほか、将来の地区のための空き地も残してあります。西の端の丘には、城が建っています。</p>
   </div>
 
   <div class="navrow" role="group" aria-label="建物のボタン">
@@ -1185,6 +1205,50 @@
       default: used = false;
     }
     if (used) { e.preventDefault(); e.stopPropagation(); }
+  });
+  // リモコン向けの矢印ボタン：地図の周りに置いた大きなボタンを選んで決定ボタンで押すたびに、
+  // 地図が一定量スクロールする。テレビのブラウザでも、通常のボタンのクリックとして届く形。
+  function panMap(dx, dy) {
+    sc.scrollLeft += dx;
+    sc.scrollTop += dy;
+  }
+  var navs = document.querySelectorAll(".mapnav");
+  for (var i = 0; i < navs.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var stepX = Math.max(80, Math.round(sc.clientWidth * 0.3));
+        var stepY = Math.max(80, Math.round(sc.clientHeight * 0.3));
+        var dir = btn.getAttribute("data-dir");
+        if (dir === "up") { panMap(0, -stepY); }
+        else if (dir === "down") { panMap(0, stepY); }
+        else if (dir === "left") { panMap(-stepX, 0); }
+        else if (dir === "right") { panMap(stepX, 0); }
+      });
+    })(navs[i]);
+  }
+  // 補助：ページ内のボタン等にフォーカスが無い時、地図が画面に見えている範囲では、
+  // 方向キーで画面全体ではなく地図を動かす（テレビでフォーカスが地図の枠に届かない場合の対策）。
+  // 建物のボタンなどにフォーカスがある時は、従来どおりブラウザのフォーカス移動に任せる。
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "ArrowUp" && e.key !== "ArrowDown") { return; }
+    var t = e.target;
+    if (t && t !== document.body && t !== document.documentElement) {
+      var tag = (t.tagName || "").toLowerCase();
+      if (tag === "button" || tag === "a" || tag === "input" || tag === "select" || tag === "textarea" || t.isContentEditable) { return; }
+    }
+    var r = sc.getBoundingClientRect();
+    if (r.bottom < 100 || r.top > window.innerHeight - 100 || r.right < 100 || r.left > window.innerWidth - 100) { return; }
+    var stepX = Math.max(60, Math.round(sc.clientWidth * 0.25));
+    var stepY = Math.max(60, Math.round(sc.clientHeight * 0.25));
+    var bl = sc.scrollLeft, bt = sc.scrollTop;
+    switch (e.key) {
+      case "ArrowLeft": sc.scrollLeft -= stepX; break;
+      case "ArrowRight": sc.scrollLeft += stepX; break;
+      case "ArrowUp": sc.scrollTop -= stepY; break;
+      case "ArrowDown": sc.scrollTop += stepY; break;
+    }
+    // 地図が実際に動いた時だけ画面全体のスクロールを止める。端まで来たら画面側の動きに任せる。
+    if (sc.scrollLeft !== bl || sc.scrollTop !== bt) { e.preventDefault(); }
   });
 })();
 </script>
