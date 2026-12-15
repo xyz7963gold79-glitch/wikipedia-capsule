@@ -12,7 +12,8 @@ const PRECACHE_URLS = [
   './privacy.html',
   './terms.html',
   './listing-policy.html',
-  './policy.html'
+  './policy.html',
+  './ad-guide.html'
 ];
 
 self.addEventListener('install', function (event) {
