@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-家庭-2026-12-16",
+ "size": 2256,
+ "sha256": "b699032b59d7af584f5221714e403bebd0d704d13804ff590a01f60171ef36d3",
+ "source": "AIS独自編集の電子書籍『家庭』（3章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=3e13dbbf0cb3662b47b55017ac00c12cda5fbcc39d6736fc32108b3730847eb9; 原形bytes=5221",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "f27f5c8e64b21b7f2c92af65ab1c0432e69389bc2f50a00bf81741574e6383b7",
+ "capsules": [
+  {
+   "capsule_id": "0b1e6b57a23b4abe942615ca451cb095",
+   "merkle_root": "3a1feb07a945ad2c665699492dbf7deac5ba3f1263dd1329945d6eb0661b2670",
+   "stored_bytes": 2377,
+   "nodes": [
+    "node-03",
+    "node-00"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

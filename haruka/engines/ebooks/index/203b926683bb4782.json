@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-生命の尊厳-2026-12-16",
+ "size": 956,
+ "sha256": "2a957ee0d5adab4962a104dd68a53b01416dc576a17c6a2bdd1379564d14be44",
+ "source": "AIS独自編集の電子書籍『生命の尊厳』（2章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=56bc5329fbff7b230bc03974c5663fbff0abe2c044e7efa685be6b5beeeb025b; 原形bytes=2263",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "77f49d7751646e207bcb94fbca497b28b8e8e19a69357221cf65a6cfab58ec5b",
+ "capsules": [
+  {
+   "capsule_id": "aad76757606f4259b3358eac04d40a79",
+   "merkle_root": "6fe007357165a876f5dc3f82ea5410b212d593357f3a2c5ae1035c29f993ded9",
+   "stored_bytes": 1077,
+   "nodes": [
+    "node-01",
+    "node-02"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

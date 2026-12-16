@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-体育-2026-12-16",
+ "size": 896,
+ "sha256": "1afd01cf22a9f6868ce3bd5a8882925c63fb2d99a10926d33ba724f1eea4c83a",
+ "source": "AIS独自編集の電子書籍『体育』（1章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=81968ce1320013ac0d6b32d7fdea5f19254a705a1e02be1329dca8df67dcda36; 原形bytes=1526",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "b6d925dc4e8fb4e348f7a1b91c0afbb4204cd34affa7328baea2411a70883614",
+ "capsules": [
+  {
+   "capsule_id": "1ba8e95e25e641a29bfb250d44cd9265",
+   "merkle_root": "3b37fa1761f025673793f1bc2fa0071d6cb859ded4e777655deb25820fd2cef2",
+   "stored_bytes": 1017,
+   "nodes": [
+    "node-01",
+    "node-02"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-生活-2026-12-16",
+ "size": 5100,
+ "sha256": "456ed11540f8df64098ea50862468fcb0e747b8bd71dc0ade753a0c5f056f8a9",
+ "source": "AIS独自編集の電子書籍『生活』（8章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=75d2e31e68e03c4841a14563f60422cc7a268c73ddd50dfaefbe850239809e4c; 原形bytes=13167",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "9db1b6149c8f5d9158939fa3538d6d4fd3c05511339ee6113c7d240c0db0397b",
+ "capsules": [
+  {
+   "capsule_id": "312c29b2b3354e71b18dd77df5badf09",
+   "merkle_root": "2f0332d3a1ab933d2ec7d222cf01419a36ed3e41f25a2d46340cd189bcd0fe40",
+   "stored_bytes": 5221,
+   "nodes": [
+    "node-00",
+    "node-01"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

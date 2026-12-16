@@ -1,0 +1,1 @@
+{"capsule":{"enabled":false},"default_provider":"gemini","goun":{"enabled":true},"stages":{"check":{"provider":"groq"},"goun":{"provider":"gemini"}}}

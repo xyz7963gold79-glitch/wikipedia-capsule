@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-音楽-2026-12-16",
+ "size": 1144,
+ "sha256": "3711563dd65eaccf63d8b5c982fec05ddf30a21e622ac005b454d6f41bf63dbf",
+ "source": "AIS独自編集の電子書籍『音楽』（2章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=546a106d8f33052d285bc1d9997f7707dcb160d3c8f46566a299f214275bb9a9; 原形bytes=2342",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "46b41b6e33e20ce943bb7b0d396592e7c176b6f422b35305d17ab517306f7706",
+ "capsules": [
+  {
+   "capsule_id": "2376afd0bc514b2bbe23fcd685d80cd0",
+   "merkle_root": "1895f5100fa8f448c4ce3d01f225728a9574904888a2586a8f02cab8e70dc402",
+   "stored_bytes": 1265,
+   "nodes": [
+    "node-00",
+    "node-01"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-算数-2026-12-16",
+ "size": 10872,
+ "sha256": "e7dadad5dde60c25e8ddf7ae8a4f2b7a58396972378ce0652b6aecb2dee954aa",
+ "source": "AIS独自編集の電子書籍『算数』（25章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=27de618211c3004309756ced5a15df6c7212f472c587ebc18579f4198e64bc12; 原形bytes=34284",
+ "created_at": "2026-12-16T07:48:52+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "80f06437f62b302ab608bb7934c9790ffe94f1a32a78f375ee057424b7cb5af5",
+ "capsules": [
+  {
+   "capsule_id": "532a9c7aeddd4557a7c920fc6dc9f390",
+   "merkle_root": "8978ba6257863c7937c424561e8619495a8f2056398c8f79ea8af1f25a0ff611",
+   "stored_bytes": 10993,
+   "nodes": [
+    "node-02",
+    "node-03"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

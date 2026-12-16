@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-創価教育学-2026-12-16",
+ "size": 1580,
+ "sha256": "2a5778203dafd79efdf05de4bb03a0a41c5501bb77a4218fc3c88a34bf0d502d",
+ "source": "AIS独自編集の電子書籍『創価教育学』（3章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=acd55f28183548b3c3dbf4adc829e75592e5a1bffd05199ec69be7e02ba0c2f2; 原形bytes=3510",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "1d06b8adbebe19a45bf0c7668e5ca5a2623401e1124384426f904b73d92a5846",
+ "capsules": [
+  {
+   "capsule_id": "5198c9b4e1df4d6d91c566705032e6a9",
+   "merkle_root": "5c59f3d35d4a1e496f8a7673e83453e6f88bf6f13c3d111c06488796ffa882f5",
+   "stored_bytes": 1701,
+   "nodes": [
+    "node-03",
+    "node-00"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

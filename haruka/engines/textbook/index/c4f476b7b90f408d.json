@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-textbook-2026-12-16",
+ "size": 151328,
+ "sha256": "432070a6b61a2677de45ae131544cbfd61b9d314291b3ee82d28511316786f8e",
+ "source": "AIS独自編集の教科書群（全19冊・375章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=8632bf752e9d0d4ac53ba0e0372d939e2e5a0c176c47e2ab0ae30c5ad7c70d13; 原形bytes=577162",
+ "created_at": "2026-12-16T07:48:52+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "41d050069af7b4aa48fa1b7b5dda67c440473196c297d2549832e08e679dc679",
+ "capsules": [
+  {
+   "capsule_id": "519ff2043b7142d4b3fecb80a569c85b",
+   "merkle_root": "572e48759a69d68aa5043cbc95fcdee7cf41c3efa90ceebfe58f38de5152fbd8",
+   "stored_bytes": 151577,
+   "nodes": [
+    "node-01",
+    "node-02"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

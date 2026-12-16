@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-curriculum-map-2026-12-16",
+ "size": 3056,
+ "sha256": "f5ce97540e691c2050b4557bc878762191364a82630584c0ae25c9c21375222a",
+ "source": "カリキュラム地図（231項目）。教科書群の目次。 圧縮=xz(LZMA2,preset6); 原形sha256=edbf60c209bb8216d1e7eaef90d81b221fc93908cfe3907ad83e4c428b132f08; 原形bytes=19824",
+ "created_at": "2026-12-16T07:48:52+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "ffbccf203bcdf739f3d6d8e3f5fa45fedd006c88ab284d006d411b325602316c",
+ "capsules": [
+  {
+   "capsule_id": "eec48902d0d848a38830a91d53808089",
+   "merkle_root": "6d66cacb6f955bc74ebbb882858f5bebc09166168d11fd552721519ccc290ec6",
+   "stored_bytes": 3177,
+   "nodes": [
+    "node-02",
+    "node-03"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

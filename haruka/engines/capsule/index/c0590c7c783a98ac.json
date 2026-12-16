@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-capsule-registry-2026-12-16",
+ "size": 452,
+ "sha256": "f1371f761dbdc5d965cbc79fac897dab91e474f3d79222a08faf17d41ac08010",
+ "source": "世界カプセルの窓口・出典の登録（参照層）。 圧縮=xz(LZMA2,preset6); 原形sha256=6a5b8204b4f8a4355dc15268b10545033b21a04d34168b08e894d76f80b6828a; 原形bytes=502",
+ "created_at": "2026-12-16T07:48:52+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "56362eeb4db96ebb3be5ffaa3242ce41e4d477be42d3214e0aeb339c8bd6ea31",
+ "capsules": [
+  {
+   "capsule_id": "0ee6011b59a94776aa2482a4c73b1d9e",
+   "merkle_root": "2d64b294e54f01dda7234ddf071e0900ff3ab524ce1b1d49609a4ec019a43670",
+   "stored_bytes": 573,
+   "nodes": [
+    "node-02",
+    "node-03"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

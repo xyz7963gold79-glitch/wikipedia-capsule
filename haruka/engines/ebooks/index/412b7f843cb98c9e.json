@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-社会-2026-12-16",
+ "size": 29264,
+ "sha256": "14426a73810b1e9dc961c6418f1321e05c86522af4d62e4ddcea4f33ae431816",
+ "source": "AIS独自編集の電子書籍『社会』（57章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=67d2145dc23e20b40e5b2f4fc4845f8794c2690ff74878fbab64d046d4a66795; 原形bytes=93644",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "9644842270780023943fd20d0663d8b1206671ea5cf6aa57b7560d15bad9cd54",
+ "capsules": [
+  {
+   "capsule_id": "d71d026d03dc40ba91a1ff7b31a44aa9",
+   "merkle_root": "e8b5366500ef92a8a2f62eb318fb91778b99f260758fb825a37d37e9e6be7eb1",
+   "stored_bytes": 29385,
+   "nodes": [
+    "node-03",
+    "node-00"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

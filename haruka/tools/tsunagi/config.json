@@ -1,0 +1,9 @@
+{
+  "vault": "tsunagi/vault.json",
+  "sources": [
+    {"id": "storage-record", "kind": "json", "label": "知識格納の記録（多連装）", "path": "../storage-record.json"},
+    {"id": "checkpoints", "kind": "json", "label": "質問の持ち越し台帳（要約係）", "path": "../checkpoints.json"},
+    {"id": "server-ledger", "kind": "text", "label": "受け口の台帳", "path": "../server-ledger.jsonl"},
+    {"id": "design-doc", "kind": "md", "label": "ハルカ作り直し設計書", "path": "../../your_files/ハルカ作り直し-2026-12-16/設計書.md"}
+  ]
+}

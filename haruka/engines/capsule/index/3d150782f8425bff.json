@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-jawiki-points-2026-12-16",
+ "size": 355888,
+ "sha256": "b448018bb728c0889064fc33885658bd52ae000ed1b80b94b322dfee61d212bc",
+ "source": "jawiki要点層（選んだ記事の要点・検索語・出典）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）。全文は持たず、手元に無い記事はオンライン側のウィキペディアから選択取得する（代表決定 2026-12-16）。 圧縮=xz(LZMA2,preset6); 原形sha256=23008ad060bbe48e45a1c222e759740dd7d57146a35470911a4613d39b27fe06; 原形bytes=1349995",
+ "created_at": "2026-12-16T09:12:56+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "4f6ad6a93895a82a4768f47bef964fe3a580ce89282f76ef40f23160e2f90c63",
+ "capsules": [
+  {
+   "capsule_id": "9b8fe460aeca4daeb83b5bafde1ae377",
+   "merkle_root": "b431587fe5f30a1f79312f99eae622c0d0bd6f9f18d5d6d0026c4b8cf55bd26e",
+   "stored_bytes": 356329,
+   "nodes": [
+    "node-02",
+    "node-03"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-英語-2026-12-16",
+ "size": 2044,
+ "sha256": "1591899ce388a5f58929e0fa3d6bed97407807df6d35b47851b83dc5135593c2",
+ "source": "AIS独自編集の電子書籍『英語』（4章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=c90c65a051fc71c4da2f31908cc7c15ff04b4299f11148cdc210df445649728c; 原形bytes=4945",
+ "created_at": "2026-12-16T07:48:53+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "339e1a0b0d1d3e14433a8f4afba50e1139d41dd9f9fe801904bc22b9258d09ee",
+ "capsules": [
+  {
+   "capsule_id": "a31d7040a9d7402c8a0d1245f23e02c7",
+   "merkle_root": "04288c8e0124dacf526471dfc33747ef7508822cd12518df10a9250e56a2a4ae",
+   "stored_bytes": 2165,
+   "nodes": [
+    "node-02",
+    "node-03"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}

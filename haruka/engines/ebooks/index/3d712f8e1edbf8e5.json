@@ -1,0 +1,27 @@
+{
+ "format": "kuutaru-megacloud-manifest/1",
+ "name": "haruka-ebook-体のこと-2026-12-16",
+ "size": 304,
+ "sha256": "a455418dc23af230b16e89b49cabdf35b1444291dbe8e17b5f951d0e299157f1",
+ "source": "AIS独自編集の電子書籍『体のこと』（1章）。材料は世界カプセル（Zカプセル日本語版、DOI 10.5281/zenodo.24330325）ほか手作りの章を含む。 圧縮=xz(LZMA2,preset6); 原形sha256=c3c62410fe71f436327af4178b2e9adf4070d4262cf5a3c979cd278ec5313352; 原形bytes=341",
+ "created_at": "2026-12-16T07:48:52+0000",
+ "symbols_per_block": 262144,
+ "blocks_per_capsule": 64,
+ "grand_total": "4a020ab621fb1e12c15c16101e668ea622b2debf260d4c18f5a08b4798b07493",
+ "capsules": [
+  {
+   "capsule_id": "4052e6a19c1843dd8f7aafd40b94f93c",
+   "merkle_root": "fcc17f6b8baf570f51c7f24afd7913182cf7f494341fe9bc0b00c32b0f4f5105",
+   "stored_bytes": 425,
+   "nodes": [
+    "node-01",
+    "node-02"
+   ]
+  }
+ ],
+ "encryption": {
+  "algorithm": "AES-256-GCM",
+  "scope": "block",
+  "key_hint": "019b35a5da31df94"
+ }
+}
