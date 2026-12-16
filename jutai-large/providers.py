@@ -170,9 +170,13 @@ _REGISTRY = {
     "openrouter": lambda: HelperProvider(
         "openrouter", "custom.openrouter/bin/openrouter_api.py", "chat",
         _parse_openai, "google/gemma-4-31b-it:free"),
+    # 既定モデルは qwen/qwen4-35b-a3b。以前の google/gemma-3-12b-it は
+    # /v1/models の一覧には載るが chat completions が HTTP 404 を返す
+    # 事が 2026-12-17 の測り直しで判明したため変更した（gemma-3-4b-it
+    # も同様に404。qwen は実経路で応答確認済み）。
     "nvidia": lambda: HelperProvider(
         "nvidia", "custom.nvidia/bin/nvidia_api.py", "chat",
-        _parse_openai, "google/gemma-3-12b-it"),
+        _parse_openai, "qwen/qwen4-35b-a3b"),
     "mistral": lambda: HelperProvider(
         "mistral", "custom.mistral/bin/mistral_api.py", "chat",
         _parse_openai, "mistral-small-latest"),

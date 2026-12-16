@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-17",
+ "timezone": "Asia/Tokyo (JST)",
+ "purpose": "NVIDIA既定モデル修正後の A_fleet 測り直し",
+ "baseline_stage3_A_s": 25.7,
+ "baseline_source": "results/reasoning-stage3-measurement.json A_capsule_2steps",
+ "question": "富士山について教えてください",
+ "steps": [
+  "富士山とはどんな山ですか",
+  "富士山の特徴を教えてください"
+ ],
+ "config": {
+  "default_provider": "gemini"
+ },
+ "use_capsule": true,
+ "capsule_provider": true,
+ "fleet_stage_providers": {
+  "goun": "nvidia",
+  "kura": "groq",
+  "reason": "groq",
+  "check": "openrouter",
+  "purify": "nvidia",
+  "root": "openrouter"
+ },
+ "nvidia_default_model": "qwen/qwen4-35b-a3b",
+ "A_fleet": {
+  "status": "failed",
+  "error_type": "RateLimited",
+  "is_rate_limited": true,
+  "error": "RateLimited: openrouter: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.openrouter/bin/openrouter_api.py\", line 64, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/custom-connectors/custom.openrouter/bin/openrouter_api.py\", line 52",
+  "elapsed_s": 10.2,
+  "unknown": null,
+  "incomplete": null,
+  "stop_reason": null,
+  "steps": [],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": null,
+  "decomposition": null,
+  "capsule": null,
+  "completion": null,
+  "stage_overrides": null,
+  "fleet": null,
+  "timings": null
+ },
+ "notes": [
+  "NVIDIA不具合の修正: providers の nvidia 既定モデルを google/gemma-3-12b-it (chat で HTTP 404) から qwen/qwen4-35b-a3b (実経路で応答確認済み) へ変更した。",
+  "測定は1回だけ実施し、429・例外のいずれでも繰り返していない。",
+  "A_fleet: 測定できなかった (elapsed_s=10.2, error=RateLimited: openrouter: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.openrouter/bin/openrouter_api.py\", line 64, in <module>\n    sys.exit(m)。基準25.7秒との比較はできない。"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-17",
+ "scheduled_job_id": "reasoning-remeasure-2026-12-18",
+ "timezone": "Asia/Tokyo (JST)",
+ "baseline_stage3_A_s": 25.7,
+ "baseline_source": "results/reasoning-stage3-measurement.json A_capsule_2steps",
+ "question": "富士山について教えてください",
+ "steps": [
+  "富士山とはどんな山ですか",
+  "富士山の特徴を教えてください"
+ ],
+ "config": {
+  "default_provider": "gemini"
+ },
+ "use_capsule": true,
+ "capsule_provider": true,
+ "fleet_stage_providers": {
+  "goun": "nvidia",
+  "kura": "groq",
+  "reason": "groq",
+  "check": "openrouter",
+  "purify": "nvidia",
+  "root": "openrouter"
+ },
+ "A_single": {
+  "status": "failed",
+  "error_type": "RateLimited",
+  "is_rate_limited": true,
+  "error": "RateLimited: gemini: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 57, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gem",
+  "elapsed_s": 47.9,
+  "unknown": null,
+  "incomplete": null,
+  "stop_reason": null,
+  "steps": [],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": null,
+  "decomposition": null,
+  "capsule": null,
+  "completion": null,
+  "stage_overrides": null,
+  "fleet": null,
+  "timings": null
+ },
+ "A_fleet": {
+  "status": "failed",
+  "error_type": "ProviderError",
+  "is_rate_limited": false,
+  "error": "ProviderError: nvidia: ヘルパーが3回とも失敗しました: = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 559, in error\n    return self._call_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_c",
+  "elapsed_s": 3.1,
+  "unknown": null,
+  "incomplete": null,
+  "stop_reason": null,
+  "steps": [],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": null,
+  "decomposition": null,
+  "capsule": null,
+  "completion": null,
+  "stage_overrides": null,
+  "fleet": null,
+  "timings": null
+ },
+ "notes": [
+  "A_single は無料枠の制限 (429 / RateLimited) に当たり、そこで測定を止めた (繰り返していない)。この制限は単一土台 gemini 固有であり、A_fleet は gemini を使わない組 (nvidia/groq/openrouter) のため、同じ429を繰り返すことにはならないと判断し、A_fleet は実施した。",
+  "A_fleet は 429 以外の例外で失敗したため記録のみとし、繰り返していない。",
+  "A_single: 測定できなかった (status=failed, elapsed_s=47.9, error=RateLimited: gemini: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/c)。この測定については基準25.7秒との速度比較はできない。",
+  "A_fleet: 測定できなかった (status=failed, elapsed_s=3.1, error=ProviderError: nvidia: ヘルパーが3回とも失敗しました: = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.)。この測定については基準25.7秒との速度比較はできない。",
+  "config は指示どおり {\"default_provider\": \"gemini\"} を使用した。config.example.json には stages の個別指定があるが、第3段/第5段の A_single が単一土台前提の記録であること、および本測り直しの指示がこの config を明示していることを根拠に、ファイル側の stages 上書きは使っていない。",
+  "各測定は1回だけ実施し、429・例外のいずれでも自動再試行はしていない (エンジン内部のカプセル引き再試行は既存仕様どおり)。",
+  "A_fleet の失敗について: これは nvidia ヘルパー側の内部試行 (providers.HelperProvider の attempts=3、土台側の既存仕様) を含む ProviderError であり、本測定側で A_fleet を繰り返したものではない。記録した error は例外文字列の先頭300字で、ヘルパーは失敗出力の末尾500字を例外文に含めるため、この範囲からは HTTP 状況コードは特定できない。なお 429 であれば HelperProvider が RateLimited として投げる仕様のため、429 ではない失敗として記録した。"
+ ]
+}
