@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kuutaru"
+version = "0.1.0"
+description = "クウタル技術のPythonライブラリ: 出典・証明つきカプセル格納、適応圧縮、AES-256-GCM暗号化、多連装の振り分け"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Private / AIS" }
+dependencies = []
+
+[project.optional-dependencies]
+crypto = ["cryptography>=41"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

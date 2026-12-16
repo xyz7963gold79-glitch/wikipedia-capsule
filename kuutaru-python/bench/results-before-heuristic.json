@@ -1,0 +1,50 @@
+{
+ "japanese_text_2MB": {
+  "compress": {
+   "size": 686400,
+   "stored_payload_bytes": 3296,
+   "ratio": 0.0048,
+   "put_sec": 0.3,
+   "get_sec": 0.073
+  },
+  "no_compress": {
+   "size": 686400,
+   "stored_payload_bytes": 686400,
+   "ratio": 1.0,
+   "put_sec": 0.011,
+   "get_sec": 0.005
+  }
+ },
+ "json_lines_280KB": {
+  "compress": {
+   "size": 257780,
+   "stored_payload_bytes": 9588,
+   "ratio": 0.0372,
+   "put_sec": 0.388,
+   "get_sec": 0.005
+  },
+  "no_compress": {
+   "size": 257780,
+   "stored_payload_bytes": 257780,
+   "ratio": 1.0,
+   "put_sec": 0.006,
+   "get_sec": 0.001
+  }
+ },
+ "random_1MB": {
+  "compress": {
+   "size": 1048576,
+   "stored_payload_bytes": 1048576,
+   "ratio": 1.0,
+   "put_sec": 2.294,
+   "get_sec": 0.006
+  },
+  "no_compress": {
+   "size": 1048576,
+   "stored_payload_bytes": 1048576,
+   "ratio": 1.0,
+   "put_sec": 0.01,
+   "get_sec": 0.067
+  }
+ }
+}
