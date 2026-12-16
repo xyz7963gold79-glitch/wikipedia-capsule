@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zengine"
+version = "0.1.0"
+description = "Z方程式の変換アーキテクチャエンジン: 層を通る変換（符号化・圧縮・暗号化・カプセル化）と封印つき復元"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "CC BY 4.0" }
+dependencies = []
+
+[project.optional-dependencies]
+crypto = ["cryptography>=41"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
