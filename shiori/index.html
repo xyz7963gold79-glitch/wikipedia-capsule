@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#43307a">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="しおり">
+<meta name="description" content="世界カプセルAI「しおり」— ウィキペディア日本語版を集成した世界カプセルから、出典つきで答えます。引けない時は、正直に「分からない」と答えます。">
+<title>しおり | 世界カプセルAI</title>
+<style>
+  :root{--main:#43307a;--main2:#6a53b8;--bg:#f5f3fb;--card:#fff;--text:#26232e;--muted:#6b6780;--line:#e3ddf2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px}
+  header{background:linear-gradient(135deg,#2e2154,#43307a 55%,#6a53b8);color:#fff;padding:26px 16px 20px;text-align:center}
+  header .logo{font-size:2rem;font-weight:800;letter-spacing:.06em}
+  header .logo span{color:#ffd93b}
+  header p{margin:6px 0 0;font-size:.9rem;opacity:.92}
+  #installBtn{display:none;margin:12px auto 0;background:#ffd93b;color:#43307a;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:.95rem;cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+  .intro{background:var(--card);border-radius:16px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(67,48,122,.08)}
+  .intro p{margin:6px 0}
+  .askbox{background:var(--card);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(67,48,122,.08)}
+  .askbox label{font-weight:700;color:var(--main)}
+  .askrow{display:flex;gap:8px;margin-top:8px}
+  #q{flex:1;min-width:0;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fbfafe}
+  #q:focus{outline:2px solid var(--main2);border-color:var(--main2)}
+  #askBtn{background:var(--main);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-size:1.05rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  #askBtn:disabled{opacity:.55;cursor:wait}
+  .samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .samples button{background:#fff;color:var(--main);border:1.5px solid var(--main);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;cursor:pointer}
+  #result{margin:14px 0}
+  .card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(67,48,122,.08)}
+  .card h2{margin:0 0 8px;font-size:1.15rem;color:var(--main);line-height:1.5}
+  .card p{margin:7px 0;white-space:pre-wrap;word-break:break-word}
+  .card .src{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;color:var(--muted);font-size:.9rem;word-break:break-all}
+  .card .note{color:var(--muted);font-size:.88rem}
+  .unknown{border:2.5px solid var(--main);background:#efeaff;text-align:center}
+  .unknown .big{font-size:1.5rem;font-weight:800;color:var(--main);margin:6px 0}
+  .status{color:var(--muted);text-align:center;padding:10px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 30px}
+  a{color:var(--main2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔖 しおり</div>
+  <p>世界カプセルAI — 世界カプセル（ウィキペディア日本語版）から、出典つきで答えます</p>
+  <button id="installBtn">📲 アプリとして追加</button>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <p>「しおり」は、世界カプセル（ウィキペディア日本語版・約151万記事を集成したカプセル）のAIです。質問を受けると、カプセルの中の記事を引いて、その内容をもとに答えます。</p>
+    <p>答えには必ず出典（記事名とDOI）を付けます。カプセルに引けない時は、推測で答えず、正直に「分からない」と答えます。</p>
+  </div>
+  <div class="askbox">
+    <label for="q">しおりへの質問</label>
+    <div class="askrow">
+      <input id="q" type="text" placeholder="例：富士山について教えて" autocomplete="off" enterkeyhint="search">
+      <button id="askBtn">聞く</button>
+    </div>
+    <div class="samples">
+      <button type="button" data-q="富士山について教えて">富士山について教えて</button>
+      <button type="button" data-q="日本について教えて">日本について教えて</button>
+      <button type="button" data-q="光合成とは何ですか">光合成とは何ですか</button>
+      <button type="button" data-q="源氏物語について教えて">源氏物語について教えて</button>
+    </div>
+  </div>
+  <div id="result" aria-live="polite"></div>
+  <div class="intro">
+    <p>使い方のコツ：記事の題名が分かる質問（「○○について教えて」「○○とは何ですか」）が得意です。答えは、引いた記事の冒頭の抜粋です。もっと詳しく知りたい時は、出典の記事名で <a href="../">Zカプセル</a> でも読めます。</p>
+  </div>
+</div>
+<footer>発行：AIS（AIインフルエンサーシステム社）<br>知識の芯：世界カプセル（Zカプセル日本語版）／ DOI 10.5281/zenodo.24330325</footer>
+<script>
+(function(){
+  var API = 'https://ais-api.xyz7963gold79.workers.dev';
+  var qEl = document.getElementById('q');
+  var btn = document.getElementById('askBtn');
+  var result = document.getElementById('result');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function buildCandidates(raw){
+    var s = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!s) return [];
+    var out = [];
+    function add(t){
+      t = (t || '').trim().replace(/^[「『（(]|[」』）)]$/g, '');
+      if (t && out.indexOf(t) === -1 && t.length <= 60) out.push(t);
+    }
+    var core = s.replace(/[？?！!。]+$/, '');
+    // 「○○について教えて／知りたい」などの聞き方を取り除く
+    core = core.replace(/(について|に関して)?(教えて(ください)?|知りたい|聞きたい|調べて(ください)?).*$/, '$1') ;
+    core = core.replace(/について$/, '');
+    core = core.replace(/(とは|って)(何ですか|なんですか|何|なに|どういう(もの|こと)ですか)?$/, '');
+    core = core.replace(/(は|が|を)?(何ですか|なんですか|何|なに)$/, '');
+    core = core.replace(/(ですか|でしょうか|なのですか|のでしょう*か)$/, '');
+    core = core.replace(/(について|に関して)$/, '');
+    core = core.replace(/[はがを]$/, '');
+    add(core);
+    // 元の文から「について」より前も候補にする
+    var m = s.match(/^(.+?)について/);
+    if (m) add(m[1]);
+    // 「○○とは」より前
+    m = s.match(/^(.+?)とは/);
+    if (m) add(m[1]);
+    add(s.replace(/[？?！!。]+$/, ''));
+    return out.slice(0, 4);
+  }
+
+  function lookup(title){
+    return fetch(API + '/capsule/lookup?title=' + encodeURIComponent(title))
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+
+  function renderFound(question, data){
+    var src = data.source || {};
+    var title = src.article_title || data.query || '';
+    var html = '<div class="card">'
+      + '<h2>「' + esc(title) + '」について</h2>'
+      + '<p>' + esc(data.excerpt || '') + '</p>'
+      + '<p class="note">※ これは、世界カプセルの記事「' + esc(title) + '」の冒頭の抜粋です。</p>'
+      + '<p class="src">出典: 記事「' + esc(title) + '」／' + esc(src.database || 'Zカプセル日本語版（jawiki）') + '／DOI ' + esc(src.doi || '10.5281/zenodo.24330325') + '</p>'
+      + '</div>';
+    result.innerHTML = html;
+  }
+
+  function renderUnknown(candidates){
+    var tried = candidates.length ? ('（引いてみた題名：' + candidates.map(esc).join('、') + '）') : '';
+    result.innerHTML = '<div class="card unknown">'
+      + '<p class="big">分からない</p>'
+      + '<p>世界カプセル（日本語版）に、その題の記事は引けませんでした。' + tried + '</p>'
+      + '<p>記事の題名が分かる聞き方（「○○について教えて」）で、もう一度聞いてみてください。</p>'
+      + '</div>';
+  }
+
+  function renderError(){
+    result.innerHTML = '<div class="card">'
+      + '<h2>つながりませんでした</h2>'
+      + '<p>窓口（AIS API）へ届きませんでした。通信の状態を確かめて、もう一度お試しください。これは「分からない」とは別の、接続の問題です。</p>'
+      + '</div>';
+  }
+
+  function ask(){
+    var q = qEl.value.trim();
+    if (!q) { qEl.focus(); return; }
+    var candidates = buildCandidates(q);
+    btn.disabled = true;
+    result.innerHTML = '<p class="status">しおりが世界カプセルを引いています…</p>';
+    var chain = Promise.resolve(null);
+    var gotResponse = false; // 窓口から1件でも応答（found / not_found）が返ったか
+    candidates.forEach(function(t){
+      chain = chain.then(function(found){
+        if (found) return found;
+        return lookup(t).then(function(data){
+          gotResponse = true;
+          return (data && data.status === 'found') ? data : null;
+        }).catch(function(e){ return null; });
+      });
+    });
+    chain.then(function(found){
+      btn.disabled = false;
+      if (found) renderFound(q, found);
+      else if (gotResponse) renderUnknown(candidates); // 応答はあったが引けなかった＝「分からない」
+      else renderError(); // 1件も応答が無い＝接続の問題
+    });
+  }
+
+  btn.addEventListener('click', ask);
+  qEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') ask(); });
+  document.querySelectorAll('.samples button').forEach(function(b){
+    b.addEventListener('click', function(){ qEl.value = b.getAttribute('data-q'); ask(); });
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
+document.getElementById('installBtn').addEventListener('click', function(){ if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; } });
+</script>
+</body>
+</html>
