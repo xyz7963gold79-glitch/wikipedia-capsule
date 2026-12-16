@@ -20,6 +20,7 @@ capsule-ai の形）のための物で、従来 jutai_heart.py が層モジュ�
 直接呼んで行っていた分担を、エンジンの呼び出し口へ移した物である。
 """
 import copy
+import time
 from dataclasses import dataclass, field
 
 import pipeline
@@ -138,7 +139,13 @@ class JutaiEngine:
         """
         ctx = input_layer.receive(question)
         provider, model = pipeline._stage_provider(self.config, "goun", self._factory)
-        return goun.perceive(ctx, provider, model=model)
+        t0 = time.time()
+        ctx = goun.perceive(ctx, provider, model=model)
+        # 段ごとの所要時間（ミリ秒）。思考推論エンジンのコア別記録が使う
+        timings = dict(ctx.get("stage_timings") or {})
+        timings["goun"] = timings.get("goun", 0) + int((time.time() - t0) * 1000)
+        ctx["stage_timings"] = timings
+        return ctx
 
     def answer(self, ctx, materials, *, citation=None, capsule_info=None):
         """部分演算：材料を与えて、三諦→点検→清浄→根本を通す。
@@ -157,9 +164,13 @@ class JutaiEngine:
             ctx["capsule"] = capsule_info
         if citation:
             ctx["citation"] = citation
+        timings = dict(ctx.get("stage_timings") or {})
         for stage, fn in _LATE_STAGES:
             provider, model = pipeline._stage_provider(self.config, stage, self._factory)
+            t0 = time.time()
             ctx = fn(ctx, provider, model=model)
+            timings[stage] = timings.get(stage, 0) + int((time.time() - t0) * 1000)
+        ctx["stage_timings"] = timings
         cit = ctx.get("citation")
         if cit and cit not in (ctx.get("answer") or ""):
             ctx["answer"] = ctx["answer"].rstrip() + "\n\n" + cit

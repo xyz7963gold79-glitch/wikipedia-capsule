@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-16T18:22:26+0000",
+  "local_direct": {
+    "ms": 23968,
+    "chars": 215,
+    "head": "三諦とは、仏教の三つの根本的な教義を指します。これらの三つの教義を三つで考えることは、仏教の修行者にとって重要な練習です。\n\n三諦は以下の通りです：\n\n1. 一切の法が苦に満ちている\n2. 一切の法が苦に満ちている\n3. 一切の法が苦に満ち"
+  },
+  "failover_cloudflare_to_local": {
+    "ms": 2910,
+    "chars": 38,
+    "switches": [
+      {
+        "from": "cloudflare",
+        "to": "local",
+        "reason": "ProviderUnavailable: cloudflare: 生成用の接続ヘルパーが無いため、第1段では未接続です。窓口の形だけを用意しています。"
+      },
+      {
+        "from": "cloudflare",
+        "to": "local",
+        "reason": "切り替え先で生成できました"
+      }
+    ],
+    "exhausted": [
+      "cloudflare"
+    ]
+  },
+  "reasoning_all_local": {
+    "ms": 204188,
+    "elapsed_ms": 204187,
+    "unknown": false,
+    "incomplete": false,
+    "conclusion_head": "富士山は日本の三大山峰の一つで、標高3,776メートルの高山山地です。山の主峰は富士山、それ以外の山は富士山と呼ばれます。富士山は自然美と歴史的価値を兼ね備え、日本の象徴的なシンボルとして知られています。また、富士山は日本の観光名所として人気があり、四季折々の美しい風景が楽しめます。富士山は山岳観光や山登り、登山トレーニングなどに適した場所であり、日本の自然を体験できる場所としても人気があります。",
+    "failover": {
+      "enabled": true,
+      "switches": [],
+      "exhausted": []
+    },
+    "core_ms": {
+      "goun": 27535,
+      "kura": 0,
+      "reason": 75918,
+      "check": 9335,
+      "purify": 54113,
+      "root": 37283
+    }
+  }
+}

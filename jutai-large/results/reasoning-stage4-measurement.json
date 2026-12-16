@@ -1,0 +1,80 @@
+{
+ "A_capsule_2steps": {
+  "elapsed_s": 2.5,
+  "unknown": true,
+  "incomplete": true,
+  "stop_reason": "第1段：前提が引けませんでした",
+  "steps": [
+   {
+    "question": "富士山とはどんな山ですか",
+    "check_retries": 0,
+    "check_issues": [],
+    "conclusion": null
+   }
+  ],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": "分からない",
+  "decomposition": {
+   "mode": "caller",
+   "count": 2
+  },
+  "capsule": {
+   "fetched_for": "question",
+   "found": false,
+   "citation": null
+  },
+  "completion": null,
+  "stage_overrides": null,
+  "fleet": {
+   "parallel": [],
+   "stage_providers": {}
+  }
+ },
+ "A_fleet": {
+  "elapsed_s": 6.3,
+  "unknown": true,
+  "incomplete": true,
+  "stop_reason": "第1段：前提が引けませんでした",
+  "steps": [
+   {
+    "question": "富士山とはどんな山ですか",
+    "check_retries": 0,
+    "check_issues": [],
+    "conclusion": null
+   }
+  ],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": "分からない",
+  "decomposition": {
+   "mode": "caller",
+   "count": 2
+  },
+  "capsule": {
+   "fetched_for": "question",
+   "found": false,
+   "citation": null
+  },
+  "completion": null,
+  "stage_overrides": {
+   "check": "groq",
+   "purify": "groq"
+  },
+  "fleet": {
+   "parallel": [],
+   "stage_providers": {
+    "check": "groq",
+    "purify": "groq"
+   }
+  }
+ },
+ "B_decompose": {
+  "error": "RateLimited: gemini: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 57, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 45, in main\n    re",
+  "elapsed_s": 23.3
+ },
+ "B_fleet": {
+  "error": "RateLimited: groq: 無料枠の制限にかかりました: {\n  \"id\": \"chatcmpl-a7717ba1-bcbf-47f4-95c4-b65c99804244\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797444046,\n  \"model\": \"openai/gpt-oss-20b\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"「世界カプセル」という言葉に固定された絶対的な定義があるわけではありません。しかし、今この",
+  "elapsed_s": 21.8
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "A_single": {
+  "error": "RateLimited: gemini: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 57, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 45, in main\n    re",
+  "elapsed_s": 39.9
+ },
+ "A_fleet": {
+  "error": "RateLimited: gemini: 無料枠の制限にかかりました: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 57, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py\", line 45, in main\n    re",
+  "elapsed_s": 2.0
+ }
+}

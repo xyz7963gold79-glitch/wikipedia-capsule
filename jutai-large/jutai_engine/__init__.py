@@ -26,6 +26,14 @@ from jutai_engine.jushiki import (  # noqa: E402
     JushikiEngine,
     JushikiResult,
 )
+from jutai_engine.reasoning import (  # noqa: E402
+    FLEET_STAGE_PROVIDERS,
+    VERSION as REASONING_VERSION,
+    ReasoningEngine,
+    ReasoningResult,
+    ReasoningStep,
+    fleet_stage_providers,
+)
 from providers import (  # noqa: E402
     ProviderError,
     ProviderUnavailable,
@@ -42,6 +50,12 @@ __all__ = [
     "JUSHIKI_VERSION",
     "JushikiEngine",
     "JushikiResult",
+    "REASONING_VERSION",
+    "ReasoningEngine",
+    "ReasoningResult",
+    "ReasoningStep",
+    "FLEET_STAGE_PROVIDERS",
+    "fleet_stage_providers",
     "ProviderError",
     "ProviderUnavailable",
     "RateLimited",

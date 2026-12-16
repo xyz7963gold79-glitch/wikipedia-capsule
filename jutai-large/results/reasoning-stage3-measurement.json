@@ -1,0 +1,106 @@
+{
+ "A_capsule_2steps": {
+  "elapsed_s": 25.7,
+  "unknown": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "steps": [
+   {
+    "question": "富士山とはどんな山ですか",
+    "check_retries": 0,
+    "check_issues": [],
+    "check_repeated_stop": false,
+    "conclusion": "富士山は、宇宙の中でうまれた地球の大自然がつくり出した、日本で一番高い火山という「事実」でできています。\n昔から日本にいる人たちは、その美しい姿を見て神様がいると感じたり、絵や歌にしたりして大切にしてきました。\nすべての山や自然と同じように、富士山にもかけがえのない大切な尊厳があります。\n人の心と自然がどうつながっているのかの本当の理由は、人間にはまだ分からないこともあります。"
+   },
+   {
+    "question": "富士山の特徴を教えてください",
+    "check_retries": 0,
+    "check_issues": [],
+    "check_repeated_stop": false,
+    "conclusion": "富士山は、宇宙の中で生まれた地球の大自然がつくり出した、日本で一番高い火山という事実があります。\n昔から人々はその美しい姿を大切にしてきましたが、富士山も私たちも、同じ宇宙から生まれたかけがえのない存在です。\nそのため、富士山にも私たちと同じように、とても大切な尊厳が備わっています。\nそれ以上の詳しい意味や本当の姿は、私たちには分からない深い神秘に包まれています。"
+   }
+  ],
+  "premise_sources": [
+   "世界カプセル（第8識）",
+   "前段の結論（第1段）"
+  ],
+  "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+  "conclusion": "富士山は、宇宙の中で生まれた地球の大自然がつくり出した、日本で一番高い火山という事実があります。\n昔から人々はその美しい姿を大切にしてきましたが、富士山も私たちも、同じ宇宙から生まれたかけがえのない存在です。\nそのため、富士山にも私たちと同じように、とても大切な尊厳が備わっています。\nそれ以上の詳しい意味や本当の姿は、私たちには分からない深い神秘に包まれています。\n\n出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+  "decomposition": {
+   "mode": "caller",
+   "count": 2
+  },
+  "capsule": {
+   "fetched_for": "question",
+   "found": true,
+   "citation": "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+  },
+  "completion": {
+   "checked": true,
+   "truncated": false,
+   "repaired": false
+  },
+  "stage_overrides": null
+ },
+ "B_decompose": {
+  "elapsed_s": 3.8,
+  "unknown": true,
+  "incomplete": true,
+  "stop_reason": "第1段：前提が引けませんでした",
+  "steps": [
+   {
+    "question": "仏教の五蘊における「行」とは何を指す概念ですか。",
+    "check_retries": 0,
+    "check_issues": [],
+    "check_repeated_stop": false,
+    "conclusion": null
+   }
+  ],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": "分からない",
+  "decomposition": {
+   "mode": "auto",
+   "method": "五蘊の「行」を手がかりに、土台へ段立てを委ねた",
+   "goun_gyou": "言葉の指す具体的な仕組みや背景にある事実を明確に示しつつ、分かりやすく紐解く方向に向きを定める。",
+   "raw_count": 4,
+   "merged": [],
+   "count": 4
+  },
+  "capsule": null,
+  "completion": null,
+  "stage_overrides": null
+ },
+ "A_light": {
+  "elapsed_s": 1.5,
+  "unknown": true,
+  "incomplete": true,
+  "stop_reason": "第1段：前提が引けませんでした",
+  "steps": [
+   {
+    "question": "富士山とはどんな山ですか",
+    "check_retries": 0,
+    "check_issues": [],
+    "check_repeated_stop": false,
+    "conclusion": null
+   }
+  ],
+  "premise_sources": [],
+  "citation": null,
+  "conclusion": "分からない",
+  "decomposition": {
+   "mode": "caller",
+   "count": 2
+  },
+  "capsule": {
+   "fetched_for": "question",
+   "found": false,
+   "citation": null
+  },
+  "completion": null,
+  "stage_overrides": {
+   "check": "groq",
+   "purify": "groq"
+  }
+ }
+}
