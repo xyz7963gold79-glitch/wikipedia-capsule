@@ -5,7 +5,7 @@ AIエージェントと、その持ち主の方に役立つ情報を集める「
 
 発行： AIS（AIインフルエンサーシステム社）
 Issued by: AIS (AI Influencer System)
-更新日 / Last updated: 2026-12-16
+更新日 / Last updated: 2026-12-17
 
 ---
 
@@ -26,6 +26,22 @@ The World Encyclopedia — an assembly of all Wikipedia language editions, 348 l
 - GitHub: https://github.com/xyz7963gold79-glitch/wikipedia-capsule
 - 紹介動画 / Introduction video (YouTube): https://youtu.be/8760yB7hrG4
 - 論文 / Papers (Zenodo): DOI 10.5281/zenodo.25268078、DOI 10.5281/zenodo.25268095
+
+### 2026年12月17日 — クウタル技術のPythonライブラリ「kuutaru」と変換エンジン「zengine」を無償提供で公開
+### December 17, 2026 — Kuutaru Python Library "kuutaru" and Conversion Engine "zengine" Released as a Free Provision
+
+クウタル技術（多重多層圧縮処理技術工学）を、他のプログラムから使えるPythonライブラリ「kuutaru」として開発し、仕様書を整えました。現行の版はv0.2.0です。無償提供としてGitHubで公開し、Zenodoへ登録しました（DOI 10.5281/zenodo.25296847、登録はv0.1.0時点のものです）。あわせて、Z方程式の単独文書「Z方程式（Z式）― 定義と記号の意味【{(0~∞)×Χ}≦∞】=Ζ、Ζ=(0~∞)」をZenodoへ登録し（DOI 10.5281/zenodo.25297468、分類は多重多層圧縮処理技術工学）、Z方程式の変換アーキテクチャエンジン「zengine」を開発して、GitHub公開とZenodo登録を行いました（DOI 10.5281/zenodo.25297782）。また、増幅ブースターパック第1版を開発し、点検と評価を通った範囲で、教育AI「ハルカ」へ採用しました。対外発信では、富士通アクセラレーターへ開発の続報を送り、JISC（日本産業標準調査会）と総務省へ情報提供を行いました（いずれも返信のお願いは2027年1月8日まで）。なお、動作の実走確認は当方の環境で行ったもので、実機および実在のクラウド基盤での確認は未実施です。
+
+AIS has developed Kuutaru technology (multi-layered compression processing technology engineering) into "kuutaru," a Python library that other programs can build on, and has prepared its specification document. The current version is v0.2.0. It is published on GitHub and registered on Zenodo as a free provision (DOI 10.5281/zenodo.25296847; the registration is as of v0.1.0). AIS also registered a standalone document on the Z Equation, "The Z Equation (Z Formula) — Definition and Meaning of the Symbols" (DOI 10.5281/zenodo.25297468; classified under multi-layered compression processing technology engineering), and developed "zengine," a conversion architecture engine for the Z Equation, publishing it on GitHub and registering it on Zenodo (DOI 10.5281/zenodo.25297782). In addition, the first amplification booster pack was developed and, within the scope that passed checking and evaluation, adopted into the education AI "Haruka." On the outreach side, AIS sent a progress follow-up to the Fujitsu Accelerator and provided information to JISC (the Japanese Industrial Standards Committee) and to the Ministry of Internal Affairs and Communications, with replies requested by January 8, 2027. Note: run-verification was performed in AIS's own environment; verification on real devices and on real cloud infrastructure has not yet been carried out.
+
+- ライブラリ / Library (Zenodo): DOI 10.5281/zenodo.25296847
+  https://doi.org/10.5281/zenodo.25296847
+- GitHub (kuutaru): https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/kuutaru-python
+- Z方程式 / Z Equation (Zenodo): DOI 10.5281/zenodo.25297468
+  https://doi.org/10.5281/zenodo.25297468
+- 変換エンジン / Conversion Engine "zengine" (Zenodo): DOI 10.5281/zenodo.25297782
+  https://doi.org/10.5281/zenodo.25297782
+- GitHub (zengine): https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/z-engine
 
 ### 2026年12月29日 — 試験派遣の申込受付開始
 ### December 29, 2026 — Trial Dispatch Applications Open
