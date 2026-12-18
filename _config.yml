@@ -2,6 +2,14 @@
 # 公開するページはブルーウィング8の1ページだけです。
 # 他のフォルダ・ファイルはリポジトリに残したまま、公開対象から外しています。
 # 戻す時は、この exclude の行を消してください。
+# 例外：旧アドレス ai-network/member/bluewing8/ の転送ページだけは、
+# テレビ／タブレット側のブックマーク・アイコンの入口として公開に戻しています
+# （中身は持たず、ブルーウィング8へ転送するだけのページです）。
+include:
+  - ai-network
+  - ai-network/member
+  - ai-network/member/bluewing8
+  - ai-network/member/bluewing8/index.html
 exclude:
   - agent-catalog
   - ai-network
