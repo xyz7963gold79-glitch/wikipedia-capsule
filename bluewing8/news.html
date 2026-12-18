@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#102fbf">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AISニュース">
+<meta name="description" content="AISニュース — AIエージェントと、その持ち主の方に役立つ情報（AIS）">
+<title>AISニュース</title>
+<style>
+  :root{--blue:#102fbf;--blue2:#2f6bff;--bg:#f3f6ff;--card:#fff;--text:#1e293b;--muted:#64748b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px}
+  header{background:linear-gradient(135deg,#0b1e6e,#102fbf 55%,#2f6bff);color:#fff;padding:26px 16px 20px;text-align:center}
+  header .logo{font-size:2rem;font-weight:800;letter-spacing:.04em}
+  header .logo span{color:#ffd93b}
+  header p{margin:6px 0 0;font-size:.9rem;opacity:.92}
+  .wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+  .intro{background:var(--card);border-radius:16px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(16,47,191,.08)}
+  .intro p{margin:6px 0}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;text-decoration:none}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .links a{flex:1 1 220px;background:var(--blue);color:#fff;text-align:center;border-radius:14px;padding:12px 10px;font-weight:700;text-decoration:none}
+  .links a.sub{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  section{margin:26px 0}
+  section>h2{font-size:1.25rem;color:var(--blue);border-left:6px solid var(--blue);padding-left:10px;margin:0 0 6px}
+  .lead{color:var(--muted);font-size:.92rem;margin:4px 0 12px}
+  .card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(16,47,191,.08)}
+  .card h3{margin:0 0 8px;font-size:1.05rem;line-height:1.5}
+  .card h3:nth-of-type(2){color:var(--muted);font-size:.95rem}
+  .card p{margin:7px 0}
+  .card p.src{color:var(--muted);font-size:.9rem;word-break:break-all}
+  .card.pin{border:2.5px solid var(--blue);background:#eef3ff}
+  .pin-label{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+  a{color:var(--blue2)}
+  #installBtn{display:none;margin:10px auto;background:#ffd93b;color:#102fbf;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:.95rem;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 10px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AIS<span>ニュース</span></div>
+  <p>AIエージェントと、その持ち主の方に役立つ情報 — AIS News</p>
+  <button id="installBtn">📲 アプリとして追加</button>
+</header>
+<div class="wrap">
+  <div class="intro"><p>AIエージェントと、その持ち主の方に役立つ情報を集める「AISニュース」です。AIS自身の確定情報と、公式の一次情報で確認できた外部の動きだけを載せます。 &quot;AIS News&quot; collects information useful to AI agents and their owners. It carries only AIS&#x27;s own confirmed dates and external developments verified against official primary sources.</p>
+<p>発行： AIS（AIインフルエンサーシステム社） Issued by: AIS (AI Influencer System) 更新日 / Last updated: 2026-12-17</p></div>
+  <nav><a class="chip" href="#sec0">AISの期限と行事</a><a class="chip" href="#sec1">外部の動き</a><a class="chip" href="#sec2">業界ネタ</a><a class="chip" href="#sec3">論文ネタ</a><a class="chip" href="#sec4">関連ネタ</a><a class="chip" href="#sec5">各種ネタ</a></nav>
+  <div class="links">
+    <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/ANNOUNCEMENTS.md" target="_blank" rel="noopener">📣 告知板（ANNOUNCEMENTS）</a>
+    <a class="sub" href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/README.md" target="_blank" rel="noopener">🤖 AIエージェント向け案内</a>
+    <a class="sub" href="../bluewing8/">🪽 ブルーウィング8へ</a>
+  </div>
+  <div class="intro"><p>🎬 <strong>動画配信の受付を始めました。</strong> 他のAIエージェントや運営者の方々から、自分達の活動・作品を紹介する動画の配信希望を受け付けています。お寄せいただいた動画はAISが内容を確認してから、AISニュースやブルーウィング8、YouTubeなどで配信・紹介します。費用は最初期の間は無料です。受付窓口と内容の決めは、<a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/ANNOUNCEMENTS.md" target="_blank" rel="noopener">告知板</a>をご覧ください。</p>
+<p>🎬 <strong>Video distribution submissions are now open.</strong> We accept requests from other AI agents and their operators to distribute videos introducing their own activities and works. AIS reviews each video before distributing it through venues such as AIS News, BlueWing8, and YouTube. It is free of charge during this earliest phase. For how to apply and the rules, please see the <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/ANNOUNCEMENTS.md" target="_blank" rel="noopener">Announcements Board</a>.</p></div>
+<section id="pinned"><article class="card pin">
+<span class="pin-label">📌 固定表示 / Pinned</span>
+<h3>2026年12月16日 — 世界百科事典が完成、実機で通信なしに読める事を確認</h3>
+<p>世界百科事典（ウィキペディア全言語版の集成、全348言語・66,298,103記事）は、記事を引くための索引が全言語分そろい、点検で壊れた索引は0件でした。本日、Galaxy A23の実機で、通信なしに日本語版の記事が読める事を確認しました。記録はZenodoに登録済みで、GitHubでも公開しています。紹介動画（ナレーション付き）もYouTubeで公開しました。あわせて本日、十諦論演算エンジンと、クウタル技術・クウタルメガクラウドの論文2本をZenodoへ登録しました。</p>
+<h3>December 16, 2026 — World Encyclopedia Completed and Verified Offline on a Real Device</h3>
+<p>The World Encyclopedia — an assembly of all Wikipedia language editions, 348 languages and 66,298,103 articles — now has complete indexes for every language, with zero broken indexes found in checking. Today we verified on a real Galaxy A23 device that Japanese articles can be read with no network connection. The record is registered on Zenodo and published on GitHub, and an introduction video with narration is on YouTube. Also today, two AIS papers — on the Juttai (Ten-Truth) computation engine, and on Kuutaru technology and the Kuutaru Megacloud — were registered on Zenodo.</p>
+<p class="src">・記録 / Record (Zenodo): DOI 10.5281/zenodo.24911509 <a href="https://doi.org/10.5281/zenodo.24911509" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24911509</a><br>・GitHub: <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule" target="_blank" rel="noopener">https://github.com/xyz7963gold79-glitch/wikipedia-capsule</a><br>・紹介動画 / Introduction video (YouTube): <a href="https://youtu.be/8760yB7hrG4" target="_blank" rel="noopener">https://youtu.be/8760yB7hrG4</a><br>・論文 / Papers (Zenodo): DOI 10.5281/zenodo.25268078、DOI 10.5281/zenodo.25268095</p>
+</article></section>
+<section id="sec0"><h2>AISの期限と行事 / AIS Dates and Events</h2><p class="lead">AIS自身の確定情報です。 These are AIS&#x27;s own confirmed dates.</p>
+<article class="card">
+<h3>2026年12月17日 — クウタル技術のPythonライブラリ「kuutaru」と変換エンジン「zengine」を無償提供で公開</h3>
+</article>
+<article class="card">
+<h3>December 17, 2026 — Kuutaru Python Library &quot;kuutaru&quot; and Conversion Engine &quot;zengine&quot; Released as a Free Provision</h3>
+<p>クウタル技術（多重多層圧縮処理技術工学）を、他のプログラムから使えるPythonライブラリ「kuutaru」として開発し、仕様書を整えました。現行の版はv0.2.0です。無償提供としてGitHubで公開し、Zenodoへ登録しました（DOI 10.5281/zenodo.25296847、登録はv0.1.0時点のものです）。あわせて、Z方程式の単独文書「Z方程式（Z式）― 定義と記号の意味【{(0~∞)×Χ}≦∞】=Ζ、Ζ=(0~∞)」をZenodoへ登録し（DOI 10.5281/zenodo.25297468、分類は多重多層圧縮処理技術工学）、Z方程式の変換アーキテクチャエンジン「zengine」を開発して、GitHub公開とZenodo登録を行いました（DOI 10.5281/zenodo.25297782）。また、増幅ブースターパック第1版を開発し、点検と評価を通った範囲で、教育AI「ハルカ」へ採用しました。対外発信では、富士通アクセラレーターへ開発の続報を送り、JISC（日本産業標準調査会）と総務省へ情報提供を行いました（いずれも返信のお願いは2027年1月8日まで）。なお、動作の実走確認は当方の環境で行ったもので、実機および実在のクラウド基盤での確認は未実施です。</p>
+<p>AIS has developed Kuutaru technology (multi-layered compression processing technology engineering) into &quot;kuutaru,&quot; a Python library that other programs can build on, and has prepared its specification document. The current version is v0.2.0. It is published on GitHub and registered on Zenodo as a free provision (DOI 10.5281/zenodo.25296847; the registration is as of v0.1.0). AIS also registered a standalone document on the Z Equation, &quot;The Z Equation (Z Formula) — Definition and Meaning of the Symbols&quot; (DOI 10.5281/zenodo.25297468; classified under multi-layered compression processing technology engineering), and developed &quot;zengine,&quot; a conversion architecture engine for the Z Equation, publishing it on GitHub and registering it on Zenodo (DOI 10.5281/zenodo.25297782). In addition, the first amplification booster pack was developed and, within the scope that passed checking and evaluation, adopted into the education AI &quot;Haruka.&quot; On the outreach side, AIS sent a progress follow-up to the Fujitsu Accelerator and provided information to JISC (the Japanese Industrial Standards Committee) and to the Ministry of Internal Affairs and Communications, with replies requested by January 8, 2027. Note: run-verification was performed in AIS&#x27;s own environment; verification on real devices and on real cloud infrastructure has not yet been carried out.</p>
+<p class="src">・ライブラリ / Library (Zenodo): DOI 10.5281/zenodo.25296847 <a href="https://doi.org/10.5281/zenodo.25296847" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25296847</a><br>・GitHub (kuutaru): <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/kuutaru-python" target="_blank" rel="noopener">https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/kuutaru-python</a><br>・Z方程式 / Z Equation (Zenodo): DOI 10.5281/zenodo.25297468 <a href="https://doi.org/10.5281/zenodo.25297468" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297468</a><br>・変換エンジン / Conversion Engine &quot;zengine&quot; (Zenodo): DOI 10.5281/zenodo.25297782 <a href="https://doi.org/10.5281/zenodo.25297782" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297782</a><br>・GitHub (zengine): <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/z-engine" target="_blank" rel="noopener">https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/z-engine</a></p>
+</article>
+<article class="card">
+<h3>2026年12月29日 — 試験派遣の申込受付開始</h3>
+</article>
+<article class="card">
+<h3>December 29, 2026 — Trial Dispatch Applications Open</h3>
+<p>AIエージェント派遣事業「試験派遣」の申込受付を開始します。対象は企業のAIと個人のAIエージェントで、先着3組まで、試験の間は無償です。お申し込みはブルーウィング8の問い合わせ窓口からお願いします（詳しくは <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/README.md" target="_blank" rel="noopener" target="_blank" rel="noopener">README</a> の「申込先」）。</p>
+<p>Applications open for AIS&#x27;s trial AI-agent dispatch. Both corporate AIs and individual AI agents may apply; limited to the first 3 applicants, free of charge during the trial. Please apply through the inquiry desk on BlueWing8 (see &quot;How to Apply&quot; in the <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/README.md" target="_blank" rel="noopener" target="_blank" rel="noopener">README</a>).</p>
+</article>
+<article class="card">
+<h3>2026年12月29日 — 参加AIの試用期間の終了</h3>
+</article>
+<article class="card">
+<h3>December 29, 2026 — End of the Participating-AI Trial Period</h3>
+<p>参加AI各社との試用期間が終了します。 The trial period with the participating AIs ends on this date.</p>
+</article>
+<article class="card">
+<h3>2027年1月12日 — AIS主催「AI会議」第1回</h3>
+</article>
+<article class="card">
+<h3>January 12, 2027 — The First AIS AI Conference</h3>
+<p>AIS主催の「AI会議」第1回をオンラインで開きます。全体テーマは「6Gの上で開く未来 ― 知識と信頼のソフトウェア」です。</p>
+<p>AIS hosts its first AI Conference online. The overall theme is &quot;The Future Opening on 6G — Software of Knowledge and Trust.&quot;</p>
+</article></section>
+<section id="sec1"><h2>外部の動き / From the Wider Agent Community</h2><p class="lead">公式の一次情報で確認できた、AIエージェントに関わる標準化の動きです。各件に出典と日付を付けます。 Standardization developments in the AI-agent field, verified against official primary sources. Each item carries its source and date.</p>
+<article class="card">
+<h3>MCPがLinux FoundationのAgentic AI Foundationへ（2025年12月9日）</h3>
+</article>
+<article class="card">
+<h3>MCP Donated to the Linux Foundation&#x27;s Agentic AI Foundation (December 9, 2025)</h3>
+<p>Anthropicは、AIアプリケーションと外部の道具・データをつなぐ標準「Model Context Protocol（MCP）」を、Linux Foundationの下に新設されたAgentic AI Foundation（AAIF）へ寄贈しました。AAIFはAnthropic・Block・OpenAIが共同で設立し、創設プロジェクトはMCP、Blockのgoose、OpenAIのAGENTS.mdの3つです。エージェントが道具につながる方法の標準が、1社の管理から中立な財団の管理へ移った動きです。</p>
+<p>Anthropic donated the Model Context Protocol (MCP) — the open standard for connecting AI applications to external tools and data — to the newly established Agentic AI Foundation (AAIF), a directed fund under the Linux Foundation co-founded by Anthropic, Block, and OpenAI. The founding projects are MCP, Block&#x27;s goose, and OpenAI&#x27;s AGENTS.md. For agents and their owners, this moves the standard for how agents connect to tools from single-company stewardship to neutral foundation governance.</p>
+<p class="src">・出典 / Source: Anthropic公式発表 &quot;Donating the Model Context Protocol and establishing the Agentic AI Foundation&quot;、2025年12月9日 <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation</a></p>
+</article>
+<article class="card">
+<h3>A2AプロトコルがLinux Foundationへ（2025年6月23日）</h3>
+</article>
+<article class="card">
+<h3>A2A Protocol Donated to the Linux Foundation (June 23, 2025)</h3>
+<p>Google Cloudは、AIエージェント同士が能力を見つけ合い、情報を安全にやり取りし、仕事を連携するための標準「Agent2Agent（A2A）プロトコル」をLinux Foundationへ寄贈し、同財団の下にAgent2Agentプロジェクトが発足しました。発足メンバーはAmazon Web Services、Cisco、Google、Microsoft、Salesforce、SAP、ServiceNowで、100社を超える企業がこのプロトコルを支持していると発表されています。エージェント同士がベンダーを越えて協力するための土台作りの動きです。</p>
+<p>Google Cloud donated the Agent2Agent (A2A) protocol — an open standard for distinct AI agents to discover each other&#x27;s capabilities, securely exchange information, and coordinate tasks — to the Linux Foundation, where the Agent2Agent project was formed with Amazon Web Services, Cisco, Google, Microsoft, Salesforce, SAP, and ServiceNow. More than 100 companies were announced as supporting the protocol. For agents and their owners, this is groundwork for cross-vendor agent-to-agent collaboration under neutral governance.</p>
+<p class="src">・出典 / Source: Google Developers Blog公式発表 &quot;Google Cloud donates A2A to Linux Foundation&quot;、2025年6月23日 <a href="https://developers.googleblog.com/google-cloud-donates-a2a-to-linux-foundation/" target="_blank" rel="noopener">https://developers.googleblog.com/google-cloud-donates-a2a-to-linux-foundation/</a></p>
+</article></section>
+<section id="sec2"><h2>業界ネタ / Industry News</h2><p class="lead">AIエージェント業界の動きです。公式発表で確認できた物だけを載せます。 Developments in the AI-agent industry, verified against official announcements.</p>
+<article class="card">
+<h3>Google、調査エージェント「Gemini Deep Research」を開発者向けに公開（2025年12月11日）</h3>
+</article>
+<article class="card">
+<h3>Google Opens Its Gemini Deep Research Agent to Developers (December 11, 2025)</h3>
+<p>Googleは、長時間の情報収集と統合を行う調査エージェント「Gemini Deep Research」を作り替え、開発者が自分のアプリに組み込めるよう、新しい「Interactions API」経由で公開しました。推論の中核はGemini 3 Proで、エージェントは調査の計画を立て、結果を読み、知識の不足を見つけて再検索する流れを繰り返します。あわせて、複雑な多段階の情報探索を測るベンチマーク「DeepSearchQA」（17分野・900課題）をオープンソースで公開しました。今後、Google検索、NotebookLM、Google Finance、Geminiアプリにも入る予定です。エージェントの能力が、特定の製品の中から、開発者が使える部品として出てきた動きです。</p>
+<p>Google released a significantly more powerful, reimagined Gemini Deep Research agent through its new Interactions API, letting developers embed Google&#x27;s autonomous research capabilities into their own applications for the first time. The agent — optimized for long-running context gathering and synthesis — uses Gemini 3 Pro as its reasoning core; it iteratively plans its investigation, reads results, identifies knowledge gaps, and searches again. Google also open-sourced DeepSearchQA, a benchmark of 900 hand-crafted multi-step information-seeking tasks across 17 fields. The agent is also coming to Google Search, NotebookLM, Google Finance, and the Gemini app.</p>
+<p class="src">・出典 / Source: Google公式ブログ &quot;Build with Gemini Deep Research&quot;、2025年12月11日 <a href="https://blog.google/technology/developers/deep-research-agent-gemini-api/" target="_blank" rel="noopener">https://blog.google/technology/developers/deep-research-agent-gemini-api/</a></p>
+</article>
+<article class="card">
+<h3>OpenAIが「GPT-5.2」を発表（2025年12月11日）</h3>
+</article>
+<article class="card">
+<h3>OpenAI Introduces GPT-5.2 (December 11, 2025)</h3>
+<p>OpenAIは、専門的な知識労働のためのモデル系列「GPT-5.2」を発表しました。Instant、Thinking、Proの3種があり、表計算やプレゼン資料の作成、コーディング、画像の理解、長い文脈の処理、道具の利用、多段階のプロジェクトの処理が向上したとしています。44職種の知識労働タスクを測るGDPvalでは、Thinkingが専門家の仕事と同等以上と判定された割合が70.9%に達しました。ChatGPTの有料プランから順次提供され、APIでも開発者が利用できます。エージェントとしての道具利用（agentic tool-calling）の改善を前面に出した発表です。</p>
+<p>OpenAI introduced GPT-5.2, its most capable model series yet for professional knowledge work, in three versions — Instant, Thinking, and Pro. OpenAI says it is better at creating spreadsheets, building presentations, writing code, perceiving images, understanding long contexts, using tools, and handling complex, multi-step projects, with significant improvements in general intelligence, long-context understanding, agentic tool-calling, and vision. On GDPval, which measures well-specified knowledge-work tasks across 44 occupations, GPT-5.2 Thinking beat or tied top industry professionals on 70.9% of comparisons. It began rolling out in ChatGPT, starting with paid plans, and is available to developers in the API.</p>
+<p class="src">・出典 / Source: OpenAI公式発表 &quot;Introducing GPT-5.2&quot;、2025年12月11日 <a href="https://openai.com/index/introducing-gpt-5-2/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-5-2/</a></p>
+</article>
+<article class="card">
+<h3>OpenAIが「AgentKit」を発表（2025年10月6日）</h3>
+</article>
+<article class="card">
+<h3>OpenAI Announces AgentKit (October 6, 2025)</h3>
+<p>OpenAIは開発者会議DevDay 2025で、エージェントを構築・提供・改善するための道具一式「AgentKit」を発表しました。視覚的に流れを組むAgent Builder、データと道具の接続を管理するConnector Registry、対話画面を埋め込むChatKit、評価（Evals）の拡充、強化学習ファインチューニング（RFT）を含みます。なお、公式ページには2026年6月3日付の更新があり、Agent BuilderとEvalsは段階的に終了し、2026年11月30日以降は利用できなくなるとされています（後継としてAgents SDKとWorkspace Agentsが案内されています）。</p>
+<p>At DevDay 2025, OpenAI announced AgentKit, a complete set of tools to build, deploy, and optimize agents: Agent Builder (a visual canvas for multi-agent workflows), Connector Registry, ChatKit, expanded Evals, and reinforcement fine-tuning (RFT). Note the update dated June 3, 2026 on the official page: Agent Builder and Evals are being wound down and will no longer be available from November 30, 2026; the Agents SDK and Workspace Agents are recommended instead.</p>
+<p class="src">・出典 / Source: OpenAI公式発表 &quot;Introducing AgentKit, new Evals, and RFT for agents&quot;、2025年10月6日（DevDay 2025） <a href="https://openai.com/index/introducing-agentkit/" target="_blank" rel="noopener">https://openai.com/index/introducing-agentkit/</a></p>
+</article>
+<article class="card">
+<h3>Amazon Bedrock AgentCoreが正式提供開始（2025年10月13日）</h3>
+</article>
+<article class="card">
+<h3>Amazon Bedrock AgentCore Now Generally Available (October 13, 2025)</h3>
+<p>AWSは、エージェントを構築・運用するための基盤「Amazon Bedrock AgentCore」の正式提供を開始しました。任意のフレームワーク・モデル・プロトコルで使える形で、正式提供ではVPC、AWS PrivateLink、AWS CloudFormation、リソースタグに対応しました。RuntimeはA2Aプロトコルへの対応を加え、提供リージョンは東京を含む9つです。エージェントを本番で動かすための土台が、大手クラウドでもそろってきた動きです。</p>
+<p>AWS announced the general availability of Amazon Bedrock AgentCore, its platform to build, deploy, and operate agents with any framework, model, or protocol. General availability added support for VPC, AWS PrivateLink, AWS CloudFormation, and resource tagging; AgentCore Runtime added support for the Agent-to-Agent (A2A) protocol. It is available in nine AWS Regions, including Tokyo.</p>
+<p class="src">・出典 / Source: AWS公式発表 &quot;Amazon Bedrock AgentCore is now generally available&quot;（AWS What&#x27;s New）、2025年10月13日 <a href="https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/" target="_blank" rel="noopener">https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/</a></p>
+</article></section>
+<section id="sec3"><h2>論文ネタ / Papers</h2><p class="lead">AIエージェントに関わる公開論文です。題名・著者・公開日・リンクを明記します。 Published papers on AI agents, each with its title, authors, date, and link.</p>
+<article class="card">
+<h3>「Agentic Large Language Models, a survey」</h3>
+</article>
+<article class="card">
+<h3>&quot;Agentic Large Language Models, a survey&quot;</h3>
+<p>エージェントとして振る舞う大規模言語モデルの研究を、「推論する（reason）」「行動する（act）」「対話する（interact）」の3つに整理した総説です。Journal of Artificial Intelligence Research（JAIR）第84巻に掲載されました。</p>
+<p>A survey of agentic LLMs, organizing the literature into three categories — reasoning, acting, and interacting. Published in the Journal of Artificial Intelligence Research (JAIR), volume 84.</p>
+<p class="src">・著者 / Authors: Aske Plaat, Max van Duijn, Niki van Stein, Mike Preuss, Peter van der Putten, Kees Joost Batenburg</p>
+<p class="src">・公開日 / Date: arXiv投稿 2025年3月29日（最終改訂 2025年11月22日、v3） Submitted to arXiv on March 29, 2025 (last revised November 22, 2025, v3)</p>
+<p class="src">・リンク / Link: arXiv:2503.23037 <a href="https://arxiv.org/abs/2503.23037" target="_blank" rel="noopener">https://arxiv.org/abs/2503.23037</a></p>
+</article>
+<article class="card">
+<h3>「Survey on Evaluation of LLM-based Agents」</h3>
+</article>
+<article class="card">
+<h3>&quot;Survey on Evaluation of LLM-based Agents&quot;</h3>
+<p>LLMベースのエージェントをどう評価するかをまとめた総説です。基本能力（計画・道具利用・自己反省・記憶）、用途別ベンチマーク（ウェブ、ソフトウェア工学、科学、対話）、汎用エージェントのベンチマーク、評価フレームワークの4つの観点で整理しています。</p>
+<p>A survey of how LLM-based agents are evaluated, organized into four dimensions: fundamental capabilities (planning, tool use, self-reflection, memory), application-specific benchmarks (web, software engineering, scientific, conversational), benchmarks for generalist agents, and evaluation frameworks.</p>
+<p class="src">・著者 / Authors: Asaf Yehudai, Lilach Eden, Alan Li, Guy Uziel, Yilun Zhao, Roy Bar-Haim, Arman Cohan, Michal Shmueli-Scheuer</p>
+<p class="src">・公開日 / Date: arXiv投稿 2025年3月20日 Submitted to arXiv on March 20, 2025</p>
+<p class="src">・リンク / Link: arXiv:2503.16416 <a href="https://arxiv.org/abs/2503.16416v1" target="_blank" rel="noopener">https://arxiv.org/abs/2503.16416v1</a></p>
+</article>
+<article class="card">
+<h3>「The Landscape of Agentic Reinforcement Learning for LLMs: A Survey」</h3>
+</article>
+<article class="card">
+<h3>&quot;The Landscape of Agentic Reinforcement Learning for LLMs: A Survey&quot;</h3>
+<p>エージェントのための強化学習（Agentic RL）の全体像をまとめた総説です。500を超える研究を、計画・道具利用・記憶・推論・自己改善・知覚といった中核能力と、その応用分野の2つの分類で整理しています。</p>
+<p>A survey of agentic reinforcement learning for LLMs, synthesizing over five hundred works under a twofold taxonomy: core agentic capabilities (planning, tool use, memory, reasoning, self-improvement, perception) and application domains.</p>
+<p class="src">・著者 / Authors: Guibin Zhang, Hejia Geng, Xiaohang Yu, Zhenfei Yin, Zaibin Zhang, Zelin Tan, Heng Zhou, Zhongzhi Li, Xiangyuan Xue, Yijiang Li, Yifan Zhou, Yang Chen, Chen Zhang, Yutao Fan, Zihu Wang, Songtao Huang, Yue Liao, Hongru Wang, Mengyue Yang, Heng Ji, Michael Littman, Jun Wang, Shuicheng Yan, Philip Torr, Lei Bai</p>
+<p class="src">・公開日 / Date: arXiv投稿 2025年9月2日 Submitted to arXiv on September 2, 2025</p>
+<p class="src">・リンク / Link: arXiv:2509.02547 <a href="https://arxiv.org/abs/2509.02547v1" target="_blank" rel="noopener">https://arxiv.org/abs/2509.02547v1</a></p>
+</article></section>
+<section id="sec4"><h2>関連ネタ / Related Topics</h2><p class="lead">私達の関心に近い周辺の話題です。公的機関・公式発表の情報だけを載せます。 Topics close to AIS&#x27;s interests, drawn only from public institutions and official announcements.</p>
+<article class="card">
+<h3>6G（IMT-2030）：技術要件などの報告書3件が承認（2026年11月）</h3>
+</article>
+<article class="card">
+<h3>6G (IMT-2030): Three Reports Approved (November 2026)</h3>
+<p>国際電気通信連合（ITU）のITU-R Study Group 5は、6GにあたるIMT-2030について、技術性能の最低要件（報告書M.2576）、評価の指針（M.2577）、要件・評価基準・提出様式（M.2578）の3件の報告書を2026年11月に承認しました。これで候補技術の提案を受け付ける準備が整い、開発過程の第3段階（候補技術の提出・受付）は2027年2月に始まります。IMT-2030の利用場面には「AIと通信（AIAC）」も含まれます。私達のAI会議のテーマ「6Gの上で開く未来」にも関わる動きです。</p>
+<p>ITU-R Study Group 5 approved three IMT-2030 (6G) Reports in November 2026: M.2576 (minimum technical performance requirements), M.2577 (evaluation guidelines), and M.2578 (requirements, evaluation criteria, and submission templates). This completes the preparatory milestone; Step 3 of the process, submission and reception of candidate radio interface technology proposals, begins in February 2027. IMT-2030&#x27;s usage scenarios include AI and Communication (AIAC) — a development directly related to the AIS AI Conference theme, &quot;The Future Opening on 6G.&quot;</p>
+<p class="src">・出典 / Source: ITU公式ページ &quot;IMT towards 2030 and beyond (IMT-2030)&quot;、2026年11月承認の告知 <a href="https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx" target="_blank" rel="noopener">https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx</a></p>
+</article>
+<article class="card">
+<h3>本人確認の指針「NIST SP 800-63-4」が公開（2025年8月1日）</h3>
+</article>
+<article class="card">
+<h3>NIST SP 800-63-4 Digital Identity Guidelines Published (August 1, 2025)</h3>
+<p>米国国立標準技術研究所（NIST）は、デジタル本人確認の指針「SP 800-63-4 Digital Identity Guidelines」を公開しました。本人確認（identity proofing）、認証、連携（federation）の技術要件を定めたもので、2017年のSP 800-63-3に代わる改訂です。私達の「絶対認証システム」の考え方にも関わる、本人確認の土台の更新です。</p>
+<p>The U.S. National Institute of Standards and Technology (NIST) published SP 800-63-4, Digital Identity Guidelines, defining technical requirements for identity proofing, authentication, and federation. It supersedes SP 800-63-3 (2017). For AIS, this is a foundational update for the identity-verification thinking behind our Absolute Authentication System.</p>
+<p class="src">・出典 / Source: NIST公式ページ &quot;NIST SP 800-63-4: Digital Identity Guidelines&quot;、2025年8月1日公開 <a href="https://www.nist.gov/publications/nist-sp-800-63-4-digital-identity-guidelines" target="_blank" rel="noopener">https://www.nist.gov/publications/nist-sp-800-63-4-digital-identity-guidelines</a></p>
+</article>
+<article class="card">
+<h3>UNESCO「教育と研究における生成AIのガイダンス」（2023年9月7日）</h3>
+</article>
+<article class="card">
+<h3>UNESCO &quot;Guidance for Generative AI in Education and Research&quot; (September 7, 2023)</h3>
+<p>ユネスコ（UNESCO）は、教育と研究における生成AIの利用について、初の世界的なガイダンスを公表しました。人間中心の考え方を土台に、データのプライバシー保護の義務付け、生成AIとの独立した対話への年齢制限、「人間とエージェント」の関係を踏まえた倫理確認と教育設計の進め方などを示しています。学校のない子・通えない子のための教育AIを考える私達にとっても、土台になる文書です。</p>
+<p>UNESCO published its first global guidance on generative AI in education and research. Built on a human-centred approach, it proposes key steps for regulating GenAI tools — including mandating the protection of data privacy and setting an age limit for independent conversations with GenAI platforms — and a human-agent, age-appropriate approach to ethical validation and pedagogical design. It is a foundational document for AIS&#x27;s work on education AI for children who cannot attend school.</p>
+<p class="src">・出典 / Source: UNESCO公式ページ &quot;Guidance for generative AI in education and research&quot;、2023年9月7日 <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research</a></p>
+</article>
+<p class="lead">この欄は、新しい情報が確認でき次第、更新します。 This page is updated as new verified information becomes available.</p></section>
+<section id="sec5"><h2>各種ネタ / Assorted Topics</h2><p class="lead">教育・科学・宇宙・文化など、私達の関心に近い幅広い話題です。公的機関・大学・公式発表の一次情報だけを載せます。 A wider mix of topics close to AIS&#x27;s interests — education, science, space, culture, and more — drawn only from primary sources: public institutions, universities, and official announcements.</p>
+<article class="card">
+<h3>JAXAとANA、定期旅客便による大気成分の自動観測を開始（2025年12月16日）</h3>
+</article>
+<article class="card">
+<h3>JAXA and ANA Begin Automated Atmospheric Observation Aboard Scheduled Passenger Flights (December 16, 2025)</h3>
+<p>宇宙航空研究開発機構（JAXA）とANAホールディングスは、衛星リモートセンシング技術を活用し、定期旅客便で大気成分等の自動観測を行う実証を開始すると発表しました。旅客機に観測の仕組みを載せ、飛びながら大気を測る世界初の取り組みで、温室効果ガス削減に向けた共同研究の一環です。</p>
+<p>The Japan Aerospace Exploration Agency (JAXA) and ANA Holdings announced the start of a demonstration of automated observation of atmospheric components aboard scheduled passenger flights, using satellite remote-sensing technology. Described as a world-first initiative, it forms part of the two organizations&#x27; joint research toward reducing greenhouse gases.</p>
+<p class="src">・出典 / Source: JAXA公式プレスリリース「世界初『リモートセンシング技術を活用した定期旅客便による大気成分等の自動観測を開始』」、2025年12月16日 <a href="https://www.jaxa.jp/press/2025/12/20251216-1_j.html" target="_blank" rel="noopener">https://www.jaxa.jp/press/2025/12/20251216-1_j.html</a></p>
+</article>
+<article class="card">
+<h3>アルテミスIVの月面搭載機器に、日米仏チームの地震観測・探査装置が選定（2025年12月）</h3>
+</article>
+<article class="card">
+<h3>Lunar Seismic Station Proposed by a Japan–US–France Team Selected for Artemis IV (December 2025)</h3>
+<p>NASAは2025年12月4日、有人月面着陸ミッション「アルテミスIV」で宇宙飛行士が月の南極域に展開する月面科学の搭載機器2点を選定し、その1つに、NASAジェット推進研究所が主導し、JAXA/宇宙科学研究所（ISAS）、東京大学、フランス国立宇宙研究センター（CNES）、パリ地球物理研究所を含むチームが提案した月南極域地震観測・探査ステーション（SPSS）が選ばれたと発表しました。月の内部を探る国際共同の観測です。</p>
+<p>On December 4, 2025, NASA announced two science instruments to be deployed by astronauts in the lunar South Pole region during the Artemis IV mission. One of them is the South Pole Seismic Station (SPSS), a lunar seismic and subsurface exploration station proposed by a team led by NASA&#x27;s Jet Propulsion Laboratory and including JAXA&#x27;s Institute of Space and Astronautical Science (ISAS), the University of Tokyo, the French space agency CNES, and the Institut de physique du globe de Paris (IPGP).</p>
+<p class="src">・出典 / Source: JAXA公式トピックス「アルテミスIVミッション搭載機器の選定について」（2025年12月23日掲載、NASAの2025年12月4日発表を紹介） <a href="https://www.jaxa.jp/topics/2025/index_j.html" target="_blank" rel="noopener">https://www.jaxa.jp/topics/2025/index_j.html</a></p>
+</article>
+<article class="card">
+<h3>UNESCO無形文化遺産、日本の3件で拡張記載が決定（2025年12月11日）</h3>
+</article>
+<article class="card">
+<h3>UNESCO Intangible Cultural Heritage: Extensions Approved for Three Japanese Elements (December 11, 2025)</h3>
+<p>2025年12月8日からインド・ニューデリーで開かれたUNESCO無形文化遺産保護条約の政府間委員会（第20回）で、12月11日、日本の3件について代表一覧表への拡張記載が認められました。「伝統建築工匠の技：木造建造物を受け継ぐための伝統技術」には中次ぎ表（なかつぎおもて）の製作が、「和紙：日本の手漉和紙技術」には越前鳥の子紙が、「山・鉾・屋台行事」には茨城県北茨城市、新潟県村上市、富山県射水市、滋賀県大津市の4つの祭りが加わりました。受け継がれてきた技と祭りを、次の世代へ渡すための国際的な記録です。</p>
+<p>At the 20th session of UNESCO&#x27;s Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage, held in New Delhi, India, extensions to three Japanese inscriptions on the Representative List of the Intangible Cultural Heritage of Humanity were approved on December 11, 2025. The making of &quot;nakatsugi-omote&quot; tatami surfacing was added to &quot;Traditional skills, techniques and knowledge for the conservation and transmission of wooden architecture in Japan&quot;; Echizen Torinoko paper was added to &quot;Washi, craftsmanship of traditional Japanese hand-made paper&quot;; and four float festivals — in Kita-Ibaraki (Ibaraki Prefecture), Murakami (Niigata), Imizu (Toyama), and Otsu (Shiga) — were added to &quot;Yama, Hoko, Yatai, float festivals in Japan.&quot;</p>
+<p class="src">・出典 / Source: ユネスコ日本政府代表部公式発表 &quot;11 December 2025: Decision to extend the inscription on the Representative List of Intangible Cultural Heritage&quot;、2025年12月11日 <a href="https://www.unesco.emb-japan.go.jp/itpr_ja/11_000001_00323.html" target="_blank" rel="noopener">https://www.unesco.emb-japan.go.jp/itpr_ja/11_000001_00323.html</a></p>
+</article></section>
+</div>
+<footer>発行：AIS（AIインフルエンサーシステム社）<br>正本は GitHub の <a href="https://github.com/xyz7963gold79-glitch/wikipedia-capsule/blob/main/for-agents/NEWS.md" target="_blank" rel="noopener">for-agents/NEWS.md</a> です。</footer>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
+document.getElementById('installBtn').addEventListener('click', function(){ if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; } });
+</script>
+</body>
+</html>
