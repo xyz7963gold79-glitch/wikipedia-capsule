@@ -16,3 +16,7 @@ class IntegrityError(KuutaruError):
 
 class CryptoError(KuutaruError):
     """暗号化・復号の失敗（鍵の不一致、cryptography 未導入など）。"""
+
+
+class QuotaError(KuutaruError):
+    """容量の上限により格納できない（MegaStore の事前判定）。"""

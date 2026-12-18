@@ -71,6 +71,24 @@ class Fleet:
         data, _ = self.get(name, domain=domain)
         return data
 
+    def delete(self, name: str, domain: str = None) -> dict:
+        """担当領域の Vault で delete する。領域無指定の場合は
+        振り分け先を先に試し、無ければ全領域を探す。"""
+        if domain is not None:
+            r = self.vault(domain).delete(name)
+            r["domain"] = domain
+            return r
+        order = [self.route(name)] + [d for d in self.domains
+                                      if d != self.route(name)]
+        for d in order:
+            try:
+                r = self.vault(d).delete(name)
+                r["domain"] = d
+                return r
+            except NotFoundError:
+                continue
+        raise NotFoundError(f"not found in any domain: {name}")
+
     def verify(self, name: str, domain: str = None) -> dict:
         if domain is not None:
             v = self.vault(domain).verify(name)

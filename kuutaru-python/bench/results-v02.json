@@ -1,0 +1,163 @@
+{
+ "probe_accuracy": {
+  "per_kind": {
+   "uniform_text": {
+    "blocks": 12,
+    "v01_errors": 0,
+    "v02_errors": 0
+   },
+   "uniform_random": {
+    "blocks": 12,
+    "v01_errors": 0,
+    "v02_errors": 0
+   },
+   "head_random_tail_text": {
+    "blocks": 12,
+    "v01_errors": 12,
+    "v02_errors": 0
+   },
+   "head_text_tail_random": {
+    "blocks": 12,
+    "v01_errors": 0,
+    "v02_errors": 0
+   },
+   "mid_text": {
+    "blocks": 12,
+    "v01_errors": 12,
+    "v02_errors": 0
+   }
+  },
+  "total_blocks": 60,
+  "v01_errors": 24,
+  "v02_errors": 0
+ },
+ "put_compare": {
+  "japanese_text": {
+   "v01_probe": {
+    "stored_payload_bytes": 2772,
+    "ratio": 0.004,
+    "put_sec": 0.108,
+    "put_sec_all": [
+     0.11,
+     0.104,
+     0.109,
+     0.103,
+     0.108
+    ]
+   },
+   "v02_probe": {
+    "stored_payload_bytes": 2772,
+    "ratio": 0.004,
+    "put_sec": 0.097,
+    "put_sec_all": [
+     0.095,
+     0.097,
+     0.099,
+     0.101,
+     0.089
+    ]
+   }
+  },
+  "random_1MB": {
+   "v01_probe": {
+    "stored_payload_bytes": 1048576,
+    "ratio": 1.0,
+    "put_sec": 0.194,
+    "put_sec_all": [
+     0.215,
+     0.408,
+     0.194,
+     0.12,
+     0.113
+    ]
+   },
+   "v02_probe": {
+    "stored_payload_bytes": 1048576,
+    "ratio": 1.0,
+    "put_sec": 0.098,
+    "put_sec_all": [
+     0.189,
+     0.194,
+     0.087,
+     0.091,
+     0.098
+    ]
+   }
+  },
+  "mixed_head_random_tail_text_2MB": {
+   "v01_probe": {
+    "stored_payload_bytes": 2097152,
+    "ratio": 1.0,
+    "put_sec": 0.218,
+    "put_sec_all": [
+     0.383,
+     0.8,
+     0.211,
+     0.211,
+     0.218
+    ]
+   },
+   "v02_probe": {
+    "stored_payload_bytes": 273560,
+    "ratio": 0.1304,
+    "put_sec": 0.574,
+    "put_sec_all": [
+     0.691,
+     0.608,
+     0.574,
+     0.504,
+     0.465
+    ]
+   }
+  },
+  "mixed_head_text_tail_random_2MB": {
+   "v01_probe": {
+    "stored_payload_bytes": 1867192,
+    "ratio": 0.8903,
+    "put_sec": 2.215,
+    "put_sec_all": [
+     2.308,
+     2.084,
+     1.829,
+     2.7,
+     2.215
+    ]
+   },
+   "v02_probe": {
+    "stored_payload_bytes": 1867192,
+    "ratio": 0.8903,
+    "put_sec": 2.005,
+    "put_sec_all": [
+     2.626,
+     2.0,
+     1.968,
+     2.005,
+     2.192
+    ]
+   }
+  }
+ },
+ "memory": {
+  "data_bytes": 25165824,
+  "lzma_single_call_peak_bytes": 97631866,
+  "no_compress": {
+   "peak_bytes_bulk_put": 42499954,
+   "peak_bytes_streaming_put_file": 18447230
+  },
+  "compress": {
+   "peak_bytes_bulk_put": 122885200,
+   "peak_bytes_streaming_put_file": 99819433
+  }
+ },
+ "memory_scaling_no_compress": {
+  "note": "put のみ・圧縮なし・tracemalloc peak。逐次形はデータ量によらず一定、一括形はデータ量に比例して増える",
+  "12MiB": {
+   "bulk_peak_bytes": 29922669,
+   "stream_peak_bytes": 18447263
+  },
+  "24MiB": {
+   "bulk_peak_bytes": 42494679,
+   "stream_peak_bytes": 18447873
+  }
+ }
+}

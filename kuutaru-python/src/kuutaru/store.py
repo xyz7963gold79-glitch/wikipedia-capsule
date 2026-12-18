@@ -40,6 +40,22 @@ class DirNode:
     def has(self, capsule_id_hex: str) -> bool:
         return os.path.exists(self._path(capsule_id_hex))
 
+    def delete(self, capsule_id_hex: str) -> bool:
+        """カプセルファイルを消す。消せたら True、元々無ければ False。"""
+        p = self._path(capsule_id_hex)
+        if not os.path.exists(p):
+            return False
+        os.remove(p)
+        return True
+
+    def list_ids(self):
+        """このノードに置かれているカプセルID（16進）の並び。"""
+        d = os.path.join(self.root, "capsules")
+        if not os.path.isdir(d):
+            return []
+        return sorted(fn[:-4] for fn in os.listdir(d)
+                      if fn.endswith(".kcp"))
+
 
 def placement(capsule_id: bytes, n_nodes: int, replication: int):
     """カプセルを置くノード番号のリスト（主ノード先頭）。"""
