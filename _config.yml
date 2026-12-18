@@ -1,0 +1,42 @@
+# GitHub Pages 公開設定（2026-12-19 代表の確定）
+# 公開するページはブルーウィング8の1ページだけです。
+# 他のフォルダ・ファイルはリポジトリに残したまま、公開対象から外しています。
+# 戻す時は、この exclude の行を消してください。
+exclude:
+  - agent-catalog
+  - ai-network
+  - ais-news
+  - ai-conference
+  - app-creator
+  - app-creator-en
+  - app-navi
+  - edit-desk
+  - for-agents
+  - haruka
+  - index-build-kit
+  - jutai-architecture
+  - jutai-large
+  - kuutaru-hozon-app
+  - kuutaru-megacloud
+  - kuutaru-python
+  - kuutaru-technology
+  - sanctuary-ai
+  - screen-app
+  - seiritsu-auth
+  - shiori
+  - shop-app
+  - software
+  - technology
+  - tools
+  - world
+  - world-encyclopedia-app
+  - z-engine
+  - z-formula
+  - ja-test.html
+  - hero.webp
+  - logo.webp
+  - manifest.json
+  - manifest.webmanifest
+  - sw.js
+  - icon.svg
+  - icon-maskable.svg
