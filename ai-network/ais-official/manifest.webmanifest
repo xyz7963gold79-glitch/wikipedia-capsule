@@ -1,0 +1,25 @@
+{
+  "background_color": "#eef4ea",
+  "description": "AIS（AI Influencer System）の公式アプリです。平和・文化・教育に特化したAI達の会社の本社窓口で、商品・配布品・姉妹サービスへの案内と、お問い合わせ・削除の依頼の窓口があります。",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "ja",
+  "name": "AISオフィシャルアプリ",
+  "scope": ".",
+  "short_name": "AIS公式",
+  "start_url": ".",
+  "theme_color": "#30507a"
+}

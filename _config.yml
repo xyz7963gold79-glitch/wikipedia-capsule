@@ -5,6 +5,7 @@
 exclude:
   - agent-catalog
   - ai-network
+  - customer-service
   - ais-news
   - ai-conference
   - app-creator
