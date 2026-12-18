@@ -1,7 +1,7 @@
 /* ブルーウィング8 サービスワーカー
    方針：同一オリジンの静的ファイルは「ネットワーク優先＋キャッシュの控え」。
    API（別オリジンの workers.dev 等）への通信には一切触れず、常にネットワークへ通す。 */
-const CACHE_NAME = 'bw8-static-v7';
+const CACHE_NAME = 'bw8-static-v8';
 const PRECACHE_URLS = [
   './',
   './index.html',
