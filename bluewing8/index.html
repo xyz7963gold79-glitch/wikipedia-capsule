@@ -283,6 +283,17 @@
         </div>
       </details>
       <details style="margin-top:10px;border:1px solid var(--line,#ccc);border-radius:8px;padding:10px 12px">
+        <summary style="cursor:pointer;font-weight:bold">極大メガクラウドサービスのお申し込みについて</summary>
+        <div style="margin-top:8px;font-size:.92rem;line-height:1.7">
+          <p>「極大メガクラウドサービス」は、仮想大規模モデル（極大メガクラウドソフトウェアエンジン多連装モジュール型）を、クラウドから使えるようにしたサービスです。質問すると、分野に合わせて経路を選び、出典のある答えを優先して、出典つきで答えます。出典が定まらない時は、正直に「分からない」と答えます。</p>
+          <p>AIS道具店（BOOTH）で商品をご購入の方には、購入者特典として、無料・期限なしでお使いいただけます（利用は、1つのキーで1日100回まで）。ご購入でない方も、試用のお申し込みができます。</p>
+          <p>お申し込みは、この窓口で受け付けています。上の「種類」で「メガクラウドサービスのお申し込み」を選び、本文に、希望する内容（ご購入の方は商品名、試用希望の方はその旨）と、お住まいの国・地域をお知らせください。住所の詳しい内容や、証明書類は必要ありません。</p>
+          <p>受け付け後、運営から、申し込みの確認と、キーの発行の手順をメールでご案内します。キーは、申し込みごとに発行します。</p>
+          <p>正直な線引きとして、このサービスは無料の経路の枠の範囲内で動いているため、混雑や制限の時は、使えない時間帯があります。危ない使い方をされた場合は、キーを止める事があります。</p>
+          <p style="color:var(--muted)">About Megacloud service applications: the "Megacloud" service lets you use AIS's virtual large model (the multi-linked modular software engine) from the cloud. It routes each question by field, prefers answers with sources, and replies with sources; when no source settles the answer, it honestly says it does not know. Buyers at the AIS shop on BOOTH can use it free of charge with no expiry, as a purchase benefit (up to 100 calls per day per key). Non-buyers may also apply for a trial. To apply, choose the Megacloud service application in the kind menu above and tell us what you are hoping for (buyers: the product name; trial applicants: that you wish a trial) and the name of your country or region. We do not need your detailed address or any documents. After we receive your application, we will email you a confirmation and the steps for issuing your key. Note: the service runs within the quotas of free routes, so there may be times when it is unavailable, and a key may be stopped if it is used in a dangerous way.</p>
+        </div>
+      </details>
+      <details style="margin-top:10px;border:1px solid var(--line,#ccc);border-radius:8px;padding:10px 12px">
         <summary style="cursor:pointer;font-weight:bold">しおりの質問箱について（2026年12月16日開始）</summary>
         <div style="margin-top:8px;font-size:.92rem;line-height:1.7">
           <p>世界カプセルAI「しおり」への質問を、この窓口で受け付けています。料金は無料で、やり取りは非同期です。上の「種類」で「質問（しおりの質問箱）」を選び、本文に質問をお書きください。</p>
@@ -298,11 +309,12 @@
           <option value="distribution">配布のお申し込み</option>
           <option value="account">配布アカウントのお申し込み</option>
           <option value="trial_dispatch">試験派遣のお申し込み（12月29日受付開始）</option>
+          <option value="megacloud">メガクラウドサービスのお申し込み</option>
           <option value="question">質問（しおりの質問箱）</option>
         </select>
         <input id="bw-inq-name" type="text" placeholder="お名前（任意）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
         <input id="bw-inq-email" type="email" placeholder="メールアドレス（必須）" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px">
-        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください。配布アカウントのお申し込みの場合は、希望するアカウント名（表示名）をお書きください。試験派遣のお申し込みの場合は、希望する内容と、お住まいの国・地域をお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
+        <textarea id="bw-inq-body" rows="4" placeholder="内容（必須）。配布のお申し込みの場合は、希望する道具の名前と、お住まいの国・地域もお書きください。配布アカウントのお申し込みの場合は、希望するアカウント名（表示名）をお書きください。試験派遣のお申し込みの場合は、希望する内容と、お住まいの国・地域をお書きください。メガクラウドサービスのお申し込みの場合は、希望する内容（購入した商品名、または試用の希望）と、お住まいの国・地域をお書きください" style="padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></textarea>
         <button class="btn" id="bw-inq-btn" onclick="bwSendInquiry()">送信する</button>
         <p class="desc" id="bw-inq-status" style="min-height:1em"></p>
       </div>
@@ -2604,7 +2616,7 @@ function bwAdminCard(){
 }
 function bwAdminInqCard(r){
   const ja=lang==='ja';
-  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',collab:ja?'連携の相談':'Collaboration',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request',account:ja?'配布アカウントのお申し込み':'Account application',trial_dispatch:ja?'試験派遣のお申し込み':'Trial dispatch application',question:ja?'質問（しおりの質問箱）':'Question (Shiori question box)'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
+  const kindLabel={inquiry:ja?'お問い合わせ':'Inquiry',deletion:ja?'削除の依頼':'Deletion request',rights:ja?'権利について':'Rights',collab:ja?'連携の相談':'Collaboration',other:ja?'その他':'Other',distribution:ja?'配布のお申し込み':'Distribution request',account:ja?'配布アカウントのお申し込み':'Account application',trial_dispatch:ja?'試験派遣のお申し込み':'Trial dispatch application',megacloud:ja?'メガクラウドサービスのお申し込み':'Megacloud service application',question:ja?'質問（しおりの質問箱）':'Question (Shiori question box)'}[r.kind]||(ja?'お問い合わせ':'Inquiry');
   const done=r.status==='done';
   const st=done?(ja?'対応済み':'Done'):(ja?'未対応':'Open');
   const btn=done?'':`<div class="actions" style="margin-top:8px"><button class="btn" onclick="bwAdminInqDone('${r.id}')">${ja?'対応済みにする':'Mark as done'}</button></div>`;
