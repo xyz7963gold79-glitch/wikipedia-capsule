@@ -24,6 +24,12 @@ import して使える部品として切り出したもの。
 docs/1TBストレージ設計.md）。カプセル形式・マニフェスト形式は
 変更していない。
 
+0.4.0 の追加: 経路カプセル（relay）。あかりと仮想大規模モデルが
+使う各経路（無料API経路・手元の出典引き）の呼び出しと受け渡しを、
+要求・材料・応答の3種類のカプセルとして扱う再解釈の層。
+詳細は docs/経路の再解釈.md。再解釈は呼び出し方の統一であり、
+各経路の先のモデルの中身を作り替える物ではない。
+
 層の構成（クウタル技術としての読み直し。詳細は docs/再解釈.md）:
   層0 索引層       vault のマニフェスト（目次・出典・全体の証明）
   層1 カプセル層   capsule（ブロックの束と Merkleルート）
@@ -44,12 +50,14 @@ from .errors import (CryptoError, IntegrityError, KuutaruError,
                      NotFoundError, QuotaError)
 from .fleet import Fleet
 from .megastore import MegaStore
+from .relay import RouteCapsuleStore, wrap_backend
 from .vault import Vault
 
 __all__ = [
     "Vault", "Fleet", "MegaStore",
+    "RouteCapsuleStore", "wrap_backend",
     "codec", "crypto",
     "KuutaruError", "NotFoundError", "IntegrityError", "CryptoError",
     "QuotaError",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"

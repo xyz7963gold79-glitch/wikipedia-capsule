@@ -7,7 +7,7 @@
 することです。
 
 - 置き場所：`~/workspace/kuutaru-python/`（パッケージ本体は `src/kuutaru/`）
-- 版：0.3.0（0.3.0で MegaStore を追加。設計は `docs/1TBストレージ設計.md`）
+- 版：0.4.0（0.3.0で MegaStore を追加。設計は `docs/1TBストレージ設計.md`。0.4.0で経路カプセル（relay）を追加。設計は `docs/経路の再解釈.md`）
 - ライセンス：CC BY 4.0（無償提供。`LICENSE` 参照）
 - 依存：標準ライブラリのみ。暗号化を使う時だけ `cryptography` が必要。
 - 技術分類：多重多層圧縮処理技術工学（情報処理工学の一分野。2026-12-17、著者の確定）
@@ -103,6 +103,20 @@ print(ms.stats()["total_used_bytes"])          # 実測の使用量
 | `collect_garbage()` | 各シャードの置き残しを掃除する |
 | `stats()` | シャードごとの容量・使用量・空きと全体の集計（使用量は実測の積み上げ） |
 | `list()` | 格納済みの一覧 |
+
+### 経路カプセル（relay、0.4.0）
+あかりと仮想大規模モデルが使う各経路（無料API経路・手元の出典引き）の
+呼び出しと受け渡しを、要求・材料・応答の3種類のカプセルとして扱う
+再解釈の層。設計と正直な線引きは `docs/経路の再解釈.md`。
+
+| メソッド | 働き |
+|---|---|
+| `RouteCapsuleStore(base_dir, vault=None)` | 経路カプセルの置き場（Vault の上に3種類の入れ方・取り方を定める） |
+| `put_request(route, messages, source, field=None, mode=None)` / `get_request(name)` | 経路への入力の格納・照合つき取り出し |
+| `put_material(route, material, source=None)` / `get_material(name)` | 出典引きの材料（題名・引用・本文）の格納・取り出し。出典は省略時に引用その物 |
+| `put_response(route, response, source=None, material_names=None, request_name=None)` / `get_response(name)` | 経路の出力の格納・取り出し（材料・要求への参照つき） |
+| `verify(name)` / `prove(name)` / `list(kind=None)` | 照合・証明・一覧（Vault の写し） |
+| `wrap_backend(backend, store, source)` | 既存のバックエンド `(route_key, messages) -> (本文, モデル名, 出典の列)` を、カプセルで受け渡す形に包む（戻りは4要素、4番目にカプセルの参照） |
 
 ### その他
 - `kuutaru.crypto`: `generate_key()`、`key_to_text()` / `key_from_text()`、

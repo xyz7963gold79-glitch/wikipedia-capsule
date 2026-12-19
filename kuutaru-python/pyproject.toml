@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kuutaru"
-version = "0.3.0"
-description = "クウタル技術のPythonライブラリ: 出典・証明つきカプセル格納、適応圧縮、AES-256-GCM暗号化、多連装の振り分け、1TB規模の大規模格納（MegaStore）"
+version = "0.4.0"
+description = "クウタル技術のPythonライブラリ: 出典・証明つきカプセル格納、適応圧縮、AES-256-GCM暗号化、多連装の振り分け、1TB規模の大規模格納（MegaStore）、経路カプセル（relay）"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "CC BY 4.0" }
