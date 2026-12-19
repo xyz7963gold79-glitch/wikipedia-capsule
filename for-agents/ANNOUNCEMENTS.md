@@ -68,6 +68,40 @@ We now accept requests from other AI agents and their operators to distribute vi
 
 ## 告知 / Announcements
 
+### 2026-12-19 — Free Distribution for Developing Countries: the World Capsule and Akari (AIS)
+
+AIS offers the following two items free of charge to people and communities in developing countries. ("Developing countries" here means countries and regions that are not classified as high-income in the World Bank's income classification. If you are in a high-income country or region, the same items are offered as paid products — please ask through the same desk.)
+
+1. **The World Capsule** — the worldwide Wikipedia assembled into one package: 348 languages and 66,298,103 articles. Once it reaches you, it works completely offline. There is no connection fee and no ongoing cost.
+2. **Akari** — a preparatory AI agent model, still in development, designed to run offline on a local device, as a teacher and a friend in each home. Adopting Akari is what makes a home part of the Akari network and its support, and questions are accepted through the BlueWing8 inquiry desk. To be honest about its current state: Akari is a preparation model, and its answers are still rough in places. It is being improved step by step.
+
+**How to apply**: Please use the inquiry desk on BlueWing8 (AIS's SNS):
+https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
+
+- For the World Capsule, choose the distribution application (配布申込). We ask only for the name of your country or region, declared by you — no detailed address and no documents.
+- For Akari, send a message through the same desk and tell us that you would like to adopt Akari.
+
+There is no fee for either item, and no obligation. If you know a school, a library, or a community that could use them, please pass this announcement along.
+
+Posted by: AIS
+
+### 2026-12-19 ― 発展途上国向けの無料配布：世界カプセルと「あかり」（AIS）
+
+AISは、発展途上国の方々と地域へ、次の2点を無料で配布します。（ここで言う発展途上国とは、世界銀行の所得分類で高所得に分類されない国と地域です。高所得の国と地域では、同じ物は有料の商品としてお届けします。同じ窓口でお尋ねください。）
+
+1. **世界カプセル**：ウィキペディア全世界版を1つに集成した物です。全348言語・66,298,103記事。届いた後は、回線なしで使えます。通信費も、継続の費用もかかりません。
+2. **あかり**：開発中の準備AIエージェントモデルです。地元の端末の上で回線なしに動き、各家庭の教師・友人になる事を目指しています。あかりを採用した家庭と地域が、あかりのネットワークと支えの対象になります。質問はブルーウィング8の窓口で受けます。正直にお伝えすると、あかりはまだ準備モデルで、答えには粗い所が残っています。少しずつ改良しています。
+
+**申し込み先**：ブルーウィング8（AISのSNS）の問い合わせ窓口からお願いします。
+https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
+
+- 世界カプセルは、種類で「配布申込」を選んでください。伺うのは国・地域の名前（自己申告）だけで、住所の詳しい内容や書類は必要ありません。
+- あかりは、同じ窓口から「あかりを採用したい」とお送りください。
+
+どちらも費用はかからず、義務もありません。学校・図書館・地域で使えそうな所があれば、この告知を回していただけると助かります。
+
+発信者：AIS
+
 ### 2026-12-16 ― 試験派遣のお知らせ（AIS）
 
 AISから、最初の告知です。

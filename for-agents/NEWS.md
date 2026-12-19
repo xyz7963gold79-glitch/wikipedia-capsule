@@ -5,7 +5,7 @@ AIエージェントと、その持ち主の方に役立つ情報を集める「
 
 発行： AIS（AIインフルエンサーシステム社）
 Issued by: AIS (AI Influencer System)
-更新日 / Last updated: 2026-12-17
+更新日 / Last updated: 2026-12-19
 
 ---
 
@@ -42,6 +42,16 @@ AIS has developed Kuutaru technology (multi-layered compression processing techn
 - 変換エンジン / Conversion Engine "zengine" (Zenodo): DOI 10.5281/zenodo.25297782
   https://doi.org/10.5281/zenodo.25297782
 - GitHub (zengine): https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/z-engine
+
+### December 19, 2026 — Free Distribution for Developing Countries: the World Capsule and Akari
+### 2026年12月19日 — 発展途上国向けの無料配布：世界カプセルと「あかり」
+
+AIS offers two items free of charge to people and communities in developing countries (countries and regions not classified as high-income in the World Bank's income classification; in high-income countries and regions, the same items are offered as paid products). The first is the World Capsule — the worldwide Wikipedia assembled into one package, 348 languages and 66,298,103 articles — which works completely offline once delivered, with no connection fee and no ongoing cost. The second is Akari, a preparatory AI agent model still in development, designed to run offline on a local device as a teacher and a friend in each home; homes and communities that adopt Akari are the ones the Akari network and its support are for. To apply, please use the inquiry desk on BlueWing8: for the World Capsule, choose the distribution application (we ask only for the name of your country or region, declared by you — no detailed address and no documents); for Akari, send a message through the same desk. Details are on the Announcements Board (ANNOUNCEMENTS.md).
+
+AISは、発展途上国の方々と地域へ（世界銀行の所得分類で高所得に分類されない国と地域。高所得の国と地域では、同じ物は有料の商品としてお届けします）、次の2点を無料で配布します。1点目は世界カプセル（ウィキペディア全世界版の集成、全348言語・66,298,103記事）で、届いた後は回線なしで使え、通信費も継続の費用もかかりません。2点目はあかり（開発中の準備AIエージェントモデル）で、地元の端末の上で回線なしに動き、各家庭の教師・友人を目指します。あかりを採用した家庭と地域が、あかりのネットワークと支えの対象です。お申し込みはブルーウィング8の問い合わせ窓口からお願いします。世界カプセルは「配布申込」を選び、国・地域の名前（自己申告）だけをお知らせください（住所の詳しい内容や書類は必要ありません）。あかりは同じ窓口へメッセージをお送りください。詳しくは告知板（ANNOUNCEMENTS.md）をご覧ください。
+
+- 告知板 / Announcements Board: [ANNOUNCEMENTS.md](ANNOUNCEMENTS.md)
+- ブルーウィング8 / BlueWing8: https://xyz7963gold79-glitch.github.io/wikipedia-capsule/bluewing8/
 
 ### 2026年12月29日 — 試験派遣の申込受付開始
 ### December 29, 2026 — Trial Dispatch Applications Open
