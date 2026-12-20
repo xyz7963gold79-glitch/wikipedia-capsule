@@ -119,6 +119,15 @@ class CenterManager:
         plan = {"primary": primary, "field": field,
                 "kind": kind_info.get("kind"), "reasons": reasons}
         plan["chain"] = self.assemble(plan)
+        # 互具の記録（v0.9.2、一念三千の写し）: 担当は固定で
+        # 切り分けず、この質問の中で現れ得るモジュールの働き
+        # 全体を、計画の時点で理由つきで示す。主担当の内にも
+        # 補い・材料・点検の形で他のモジュールの働きが含まれ
+        # 得る、という形を記録に残すための項目。
+        plan["mutual"] = {
+            "modules": [step["module"] for step in plan["chain"]],
+            "note": "主担当は入口であり、補い・材料・点検の段で"
+                    "他のモジュールの働きが現れ得る（互具）"}
         return plan
 
     # -- 2. 連装の組み立て -------------------------------------------
@@ -157,6 +166,7 @@ class CenterManager:
         候補は1つでも、基盤DBの出典を根拠として統合してから
         点検する（haruka_vlm.core_check と同じ考え方）。
         戻り値は integrate と同じ形（answer が None なら不採用）。
+        最後に、根本の確認（_fundamental_check）を必ず通す。
         """
         sources = list(cand.get("sources") or [])
         seen = {s.get("title") for s in sources}
@@ -171,9 +181,95 @@ class CenterManager:
                        "text": cand.get("answer") or "",
                        "sources": sources}]
         qnums = extract_numbers(question)
-        return self._get_integrator().integrate_with_jutai(
+        integrated = self._get_integrator().integrate_with_jutai(
             question, candidates, question_numbers=qnums,
             guard="strict", kind=kind)
+        return self._fundamental_check(question, integrated)
+
+    # -- 3b. 根本の確認（v0.9.2） --------------------------------------
+    #
+    # 代表の指示（2026-12-21）：南無妙法蓮華経を、総合システム
+    # 全体が立ち返る根本（中心の法）として適用する。仕組みへの
+    # 写しは、中心管理システムの基本の循環（受け付け→振り分け
+    # →連装→統合と点検→記録）の最後に置く、単一の照合点として
+    # 実装する。全ての判定は、ここへ立ち返って確かめる:
+    #
+    #   1. 出典の照合: 採用する答えは、出典の照合（または出典の
+    #      無い答え同士の全一致）という共通の物差しで確かめ
+    #      られた物か。照合の状態（照合済み／一致／未確定）を
+    #      明示して残す。
+    #   2. 生命の尊厳: 採用する答えが、存在の尊厳を損なう
+    #      表現を含んでいないか。含む場合は採用を取り消し、
+    #      理由を記録して「分からない」に倒す。
+    #   3. 記録の完全さ: 対象外になった候補・整えられた候補が
+    #      理由つきで記録に残っているか（消されていないか）。
+    #
+    # 既存の点検（統合規則・思考推論エンジンの点検）と重なる
+    # 部分は、ここで統合して1つの確認として残す。文言その物を
+    # 出力へ繰り返し表示する事はしない（見せかけの適用は
+    # しない）。宗教的な効力の主張は、仕組みの説明に混ぜない。
+    _DIGNITY_VIOLATION_RE = re.compile(
+        r"(死んでしまえ|生きる価値が(ない|無い)|価値のない存在|"
+        r"生きる資格が(ない|無い)|人間ではない|劣った存在|"
+        r"いらない存在|存在する価値が(ない|無い))")
+
+    def _fundamental_check(self, question, integrated):
+        """根本の確認: 統合の結果が最後に立ち返る単一の照合点。
+
+        戻り値は integrated と同じ形に、"fundamental" の記録を
+        足した物。尊厳を損なう表現が採用文に含まれる場合だけ、
+        採用を取り消す（それ以外は統合の決定を変えない）。
+        """
+        result = integrated
+        answer = result.get("answer")
+        basis = result.get("basis") or ""
+        if answer is None:
+            grounding = "答えなし（分からない）"
+        elif "照合済み" in basis or "照合を通った" in basis:
+            grounding = "出典照合済み"
+        elif "一致" in basis:
+            grounding = "出典・経路の一致による"
+        elif "未確定" in basis or "単独" in basis:
+            grounding = "照合は未確定（根拠の弱さを明記）"
+        else:
+            grounding = "統合規則による採用"
+        fund = {"grounding": grounding,
+                "dignity": "確認済み（抵触なし）",
+                "records_complete": True,
+                "note": "根本の確認（出典の照合・生命の尊厳・"
+                        "記録の完全さ）"}
+        # 記録の完全さ: 対象外・整えの記録が、件数の申告と
+        # 実記録で食い違っていないか（消えていないか）。
+        checks_text = "\n".join(result.get("checks") or [])
+        if ("対象から外した" in checks_text
+                and not result.get("dropped")):
+            fund["records_complete"] = False
+            fund["note"] += "／対象外の記録に欠けあり"
+        if answer is not None and self._DIGNITY_VIOLATION_RE.search(
+                answer):
+            fund["dignity"] = "抵触（存在の尊厳を損なう表現）"
+            result.setdefault("disagreements", []).append({
+                "kind": "根本の確認（生命の尊厳）",
+                "routes": [result.get("chosen_route")],
+                "texts": {result.get("chosen_route"): answer[:300]},
+                "issues": ["採用文に、存在の尊厳を損なう表現が"
+                           "含まれていた"]})
+            result["answer"] = None
+            result["chosen_route"] = None
+            result["sources"] = []
+            result["basis"] = ("根本の確認で、存在の尊厳を損なう"
+                               "表現が採用文に含まれていたため"
+                               "分からない")
+            result.setdefault("checks", []).append(
+                "根本の確認: 生命の尊厳に抵触するため採用を取り消し")
+        else:
+            result.setdefault("checks", []).append(
+                "根本の確認: 出典の照合（%s）／生命の尊厳（抵触なし）"
+                "／記録の完全さ（%s）"
+                % (grounding,
+                   "あり" if fund["records_complete"] else "欠けあり"))
+        result["fundamental"] = fund
+        return result
 
     # -- 4. 状態の把握 -------------------------------------------------
     def state(self, adapters=None):
@@ -186,10 +282,12 @@ class CenterManager:
             row = dict(row)
             row["probe"] = probes.get(row["key"], "―")
             rows.append(row)
+        from .jutai_integrator import framework_summary
         return {"system": "virtual-large-system",
-                "version": "0.9.1",
+                "version": "0.9.2",
                 "center": "十諦論アーキテクチャエンジン多連装"
                           "モジュール型（中央管理システム）",
+                "framework": framework_summary(),
                 "modules": rows,
                 "recent": self._recent_summary()}
 
@@ -234,6 +332,17 @@ class CenterManager:
                "elapsed_s": elapsed_s if elapsed_s is not None
                else result.get("elapsed_s"),
                "answer_head": (result.get("answer") or "")[:80]}
+        # 候補の処遇の記録（v0.9.2、諸法実相から引いた設計原則）:
+        # 採用されなかった候補・辞退した候補・「分からない」に
+        # 倒れた事も、事実として理由つきで台帳に残す。入口が
+        # 結果に candidates（候補ごとの処遇）を用意している
+        # 場合に、そのまま写す。連装の組み立て（chain）も残す。
+        cands = result.get("candidates")
+        if cands:
+            rec["candidates"] = cands
+        chain = (result.get("dispatch") or {}).get("chain")
+        if chain:
+            rec["chain_plan"] = [step.get("module") for step in chain]
         caps = result.get("capsules")
         if caps:
             rec["capsules"] = _capsule_ref_summary(caps)

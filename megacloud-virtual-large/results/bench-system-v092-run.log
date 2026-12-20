@@ -1,0 +1,6 @@
+fact [before] 富士山の標高は何メートルですか？ -> True (172s)
+fact [after] 富士山の標高は何メートルですか？ -> True (85s)
+fact [before] 日本で一番大きい湖は何ですか？ -> False (143s)
+fact [after] 日本で一番大きい湖は何ですか？ -> False (167s)
+fact [before] 世界で一番深い湖は何ですか？ -> False (118s)
+fact [after] 世界で一番深い湖は何ですか？ -> True (117s)

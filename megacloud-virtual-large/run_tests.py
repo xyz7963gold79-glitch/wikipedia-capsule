@@ -17,6 +17,7 @@ import test_improvements_v070  # noqa: E402
 import test_improvements_v080  # noqa: E402
 import test_jutai_integrator  # noqa: E402
 import test_topic_expand  # noqa: E402
+import test_v092  # noqa: E402
 import test_virtual_large  # noqa: E402
 
 if __name__ == "__main__":
@@ -43,4 +44,6 @@ if __name__ == "__main__":
     rc |= test_center_v090.main()
     print("--- capsules v0.9.1（Z方程式の適用） ---")
     rc |= test_capsules_v091.main()
+    print("--- v0.9.2（辞退の文単位化・処遇の記録・根本の確認） ---")
+    rc |= test_v092.main()
     sys.exit(rc)

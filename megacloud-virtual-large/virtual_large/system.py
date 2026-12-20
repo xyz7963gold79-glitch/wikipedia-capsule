@@ -33,6 +33,14 @@ v0.9.1（Z方程式の適用、2026-12-20、代表の指示）:
   候補を受け取る。カプセルが使えない環境では素の受け渡しに
   倒れる（候補の中身は変えない）。台帳の行にはハッシュ
   チェーンとカプセルの参照が残る（center.py）。
+
+v0.9.2（さらなる改良、2026-12-21、代表の指示）:
+  - 辞退判定を文単位にした（integrate.py）。出典つき候補の
+    実質の答えが、文中の辞退の言い回しだけで落ちない形。
+  - 候補の処遇（採用・不採用・対象外・不発）を理由つきで
+    結果と台帳に残す（諸法実相から引いた設計原則。設計書
+    4.11節）。計画には互具（この質問の中で現れ得る働きの
+    全体）を記録する（center.py の plan の mutual）。
 """
 import json
 import os
@@ -125,6 +133,37 @@ class VirtualLargeSystem:
     def status(self):
         return self.center.state(adapters=self.adapters)
 
+    # -- 候補の処遇の記録（v0.9.2、諸法実相から引いた設計原則） ------
+    @staticmethod
+    def _note_candidate(result, module, cand, disposition, reason):
+        """候補1件の処遇を、理由つきで結果（→台帳）へ残す。
+
+        採用されなかった候補も、辞退した候補も、事実として
+        残すための記録。候補の本文は冒頭だけを写す。
+        """
+        entry = {"module": module,
+                 "status": (cand or {}).get("status"),
+                 "disposition": disposition,
+                 "reason": reason,
+                 "answer_head": ((cand or {}).get("answer") or "")[:120]}
+        result.setdefault("candidates", []).append(entry)
+        return entry
+
+    @staticmethod
+    def _note_core_drops(result, core):
+        """中心核の統合で対象外になった候補・整えられた候補を残す。"""
+        for d in (core or {}).get("dropped", []):
+            result.setdefault("candidates", []).append(
+                {"module": d.get("route"), "status": "ok",
+                 "disposition": "対象外", "reason": d.get("reason"),
+                 "answer_head": (d.get("text") or "")[:120]})
+        for d in (core or {}).get("trimmed", []):
+            result.setdefault("candidates", []).append(
+                {"module": d.get("route"), "status": "ok",
+                 "disposition": "実質の部分で照合",
+                 "reason": d.get("reason"),
+                 "answer_head": (d.get("text") or "")[:120]})
+
     # -- 振り分け -------------------------------------------------------
     def dispatch(self, question, context=None):
         """担当モジュールを決める（中央の計画。呼び出しはしない）。"""
@@ -167,7 +206,7 @@ class VirtualLargeSystem:
                   "basis": None, "sources": [], "disagreements": [],
                   "field": plan["field"], "question_kind": plan["kind"],
                   "dispatch": plan, "modules_used": used,
-                  "core": None, "capsules": {}}
+                  "core": None, "capsules": {}, "candidates": []}
         capsules = result["capsules"]
 
         if primary == "erika":
@@ -193,6 +232,10 @@ class VirtualLargeSystem:
             used.append("erika")
             if any(d.get("to") == "shiori" for d in out.get("delegated", [])):
                 used.append("shiori")
+            self._note_candidate(
+                result, "erika",
+                {"status": out.get("status"), "answer": out.get("draft")},
+                "下書き（送信しない）", out.get("note"))
             result.update({"status": "draft", "draft": out.get("draft"),
                            "will_send": False,
                            "delegated": out.get("delegated", []),
@@ -208,17 +251,24 @@ class VirtualLargeSystem:
             used.append("akari")
             if cand.get("status") == "ok" and cand.get("answer"):
                 # あかりの答えは最終形。書き換えず、そのまま返す
+                self._note_candidate(result, "akari", cand, "採用",
+                                     cand.get("note"))
                 result.update({"status": "ok",
                                "answer": cand["answer"],
                                "display_answer": cand["answer"],
                                "sources": cand.get("sources", []),
                                "basis": cand.get("note")})
             elif cand.get("status") == "error":
+                self._note_candidate(result, "akari", cand, "不発",
+                                     cand.get("note"))
                 fb = self._ask_routes(question, plan)
                 used.append("routes")
                 result.update(fb)
                 result["basis"] = ("あかりが使えなかったため経路群へ: "
                                    + str(result.get("basis") or ""))
+            else:
+                self._note_candidate(result, "akari", cand, "不採用",
+                                     cand.get("note"))
             return self._finish(result, t0)
 
         if primary == "haruka":
@@ -231,6 +281,8 @@ class VirtualLargeSystem:
                 # ハルカが使えない・根拠が定まらない時は、出典の
                 # 専門（しおり）へ回す（役割定義の補いの順）。
                 # それでも定まらなければ「分からない」のまま。
+                self._note_candidate(result, "haruka", cand, "不発",
+                                     cand.get("note"))
                 fb = self._fact_path(
                     question, plan, used, result,
                     prefix_note="ハルカから出典の専門へ: "
@@ -245,7 +297,13 @@ class VirtualLargeSystem:
                 used.append("core")
                 result["core"] = {"basis": core.get("basis"),
                                   "checks": core.get("checks"),
-                                  "jutai": core.get("jutai")}
+                                  "jutai": core.get("jutai"),
+                                  "fundamental": core.get("fundamental")}
+                self._note_candidate(
+                    result, "haruka", cand,
+                    "採用" if core.get("answer") is not None else "不採用",
+                    core.get("basis"))
+                self._note_core_drops(result, core)
                 if core.get("answer") is not None:
                     result.update({"status": "ok",
                                    "answer": cand["answer"],
@@ -293,7 +351,13 @@ class VirtualLargeSystem:
             used.append("core")
             result["core"] = {"basis": core.get("basis"),
                               "checks": core.get("checks"),
-                              "jutai": core.get("jutai")}
+                              "jutai": core.get("jutai"),
+                              "fundamental": core.get("fundamental")}
+            self._note_candidate(
+                result, "shiori", cand,
+                "採用" if core.get("answer") is not None else "不採用",
+                core.get("basis"))
+            self._note_core_drops(result, core)
             if core.get("answer") is not None:
                 result.update({"status": "ok",
                                "answer": cand["answer"],
@@ -306,6 +370,8 @@ class VirtualLargeSystem:
                 result["basis"] = ("中心核の点検で採用されなかった: "
                                    + str(core.get("basis") or ""))
         else:
+            self._note_candidate(result, "shiori", cand, "不発",
+                                 cand.get("note"))
             fb = self._ask_routes(question, plan)
             used.append("routes")
             result.update(fb)

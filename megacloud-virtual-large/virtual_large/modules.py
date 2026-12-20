@@ -93,7 +93,7 @@ MODULES = {
         "role": "一般の生成",
         "scope": ["summary", "general"],
         "scope_note": "整理・要約とその他の一般の質問。無料APIと手元モデルの多連装（従来の仮想大規模モデル）",
-        "version": "0.9.1",
+        "version": "0.9.2",
         "home": "megacloud-virtual-large",
         "kind": "engine",
     },
@@ -127,6 +127,28 @@ def _candidate(module, status, answer=None, sources=None, note="",
     return {"module": module, "status": status, "answer": answer,
             "sources": sources or [], "note": note,
             "raw_status": raw_status}
+
+
+def _strip_citation_footer(text):
+    """答え本文の末尾に付いた出典表記（「出典: …」の行）を取り除く。
+
+    しおり・ハルカの答えは、本文の末尾に出典表記を付けた形で
+    返ってくる。出典その物は候補の sources へ別に載せるため、
+    本文に残す必要はない。v0.9.1 の実測では、出典表記の中の
+    DOI の数字（10.5281 や登録番号）が答えの数値として数えられ、
+    出典本文との照合（passes_grounding）が「答えの数値が全て
+    出典に在るか」で落ち、正しい候補の照合が未確定に倒れた。
+    そのため、受け口の境界で出典表記を本文から分ける
+    （v0.9.2）。出典表記だけの本文にはならない（本文が空に
+    なる場合は元の本文をそのまま返す）。
+    """
+    lines = (text or "").rstrip().split("\n")
+    while lines and lines[-1].strip().startswith("出典"):
+        lines.pop()
+        while lines and not lines[-1].strip():
+            lines.pop()
+    out = "\n".join(lines).strip()
+    return out if out else (text or "")
 
 
 def _load(path, modname):
@@ -174,6 +196,7 @@ class ShioriAdapter:
             return _candidate(self.key, "unknown", answer=None,
                               note="しおり: 材料が定まらなかった",
                               raw_status=status)
+        ans = _strip_citation_footer(ans)
         sources = []
         cap = (res or {}).get("capsule_result") or {}
         src = cap.get("source") if isinstance(cap, dict) else None
@@ -279,6 +302,8 @@ class HarukaAdapter:
                                                str(e)[:160]))
         res = res or {}
         ans = res.get("answer")
+        if ans:
+            ans = _strip_citation_footer(ans)
         status = res.get("status")
         sources = []
         if res.get("source"):

@@ -68,6 +68,20 @@ v0.8.0 の改良（2026-12-20）:
     です」と「首都は東京です」のような、同じ要点の言い方の
     違いだけの答え同士を食い違いにしないため。要点その物が
     違う場合（東京と京都）は従来どおり食い違いになる。
+
+v0.9.2 の改良（2026-12-21）:
+  - 辞退判定を文単位にした（refusal_profile／_separate_refusals）。
+    従来は本文全体への検索で、生成文の一部に辞退の言い回しが
+    含まれるだけで候補全体が落ちていた（v0.9.0／v0.9.1 の
+    実測：しおりの出典つき候補が総合経路で落ちる主因）。実質
+    の答えの文を含む候補は、辞退の文を除いた部分で出典照合へ
+    進める。辞退の文だけで出来た候補は従来どおり外す。
+    出典のある事実同士が本当に食い違う時に「分からない」へ
+    倒す原則と、誤った答えを採用しない守りは変えていない。
+  - 対象から外した候補（dropped）と、辞退の文を除いて残した
+    候補（trimmed）を、理由つきで結果に残す（諸法実相から
+    引いた設計原則：候補も辞退も事実として記録に残す。
+    設計書 4.11節）。
 """
 import re
 import unicodedata
@@ -454,11 +468,102 @@ def answer_superlative_mismatch(text, question):
 
 
 def is_refusal(text):
-    """候補の本文が「答えられなかった」旨の辞退かどうか。"""
+    """候補の本文が「答えられなかった」旨の辞退かどうか。
+
+    本文全体への検索（従来の判定）。文単位の判定は
+    refusal_profile を使う（v0.9.2）。
+    """
     t = (text or "").strip()
     if not t:
         return True
     return bool(_REFUSAL_RE.search(t))
+
+
+_SENTENCE_SPLIT_RE = re.compile(r"[^。！？\n]*[。！？\n]|[^。！？\n]+$")
+
+
+def split_sentences(text):
+    """本文を文（。！？と改行で区切る）へ分ける。"""
+    t = (text or "").strip()
+    if not t:
+        return []
+    parts = []
+    for m in _SENTENCE_SPLIT_RE.finditer(t):
+        s = m.group(0).strip()
+        if s:
+            parts.append(s)
+    return parts or [t]
+
+
+def refusal_profile(text):
+    """文単位の辞退判定（v0.9.2）。
+
+    候補の本文を文に分け、辞退の言い回しを含む文と、実質の
+    答えの文を仕分ける。戻り値:
+      {"pure": 辞退の文だけで出来ているか,
+       "substantive": 辞退の文を除いた実質の部分,
+       "refusal_sentences": 辞退の文の列,
+       "kept_sentences": 実質の文の列}
+
+    v0.9.0／v0.9.1 の実測で、生成文の一部（留保や「正確には
+    分かりません」のような文）に辞退の言い回しが含まれるだけ
+    で、出典つきの正しい候補全体が辞退として落ちる例が繰り返し
+    確認された。全文への一括判定では、実質の答えを含む候補まで
+    落としてしまうため、文単位に分けた。辞退の文だけで出来た
+    候補は、従来どおり純粋な辞退として扱う。
+    """
+    sentences = split_sentences(text)
+    refusal = [s for s in sentences if _REFUSAL_RE.search(s)]
+    kept = [s for s in sentences if not _REFUSAL_RE.search(s)]
+    substantive = "".join(kept).strip()
+    return {"pure": not substantive, "substantive": substantive,
+            "refusal_sentences": refusal, "kept_sentences": kept}
+
+
+def _candidate_note(route, reason, text):
+    return {"route": route, "reason": reason,
+            "text": (text or "")[:200]}
+
+
+def _separate_refusals(ok, result):
+    """辞退の候補の仕分け（v0.9.2、文単位）。
+
+    - 辞退の文だけで出来た候補（純粋な辞退）は、従来どおり
+      対象から外す。
+    - 実質の答えの文と辞退の文が混ざった候補は、辞退の文を
+      除いた実質の部分を本文として残し、出典照合へ進める。
+    外した候補も、本文を整えた候補も、理由つきで結果の
+    dropped／trimmed と checks へ残す（消したり、無かった
+    事にしたりしない。諸法実相から引いた設計原則、設計書
+    4.11節）。
+    """
+    effective, refused, trimmed = [], [], []
+    for c in ok:
+        prof = refusal_profile(c.get("text"))
+        if prof["pure"]:
+            refused.append(c)
+            result["dropped"].append(_candidate_note(
+                c["route"], "辞退（答えていない文のみの候補）",
+                c.get("text")))
+        elif prof["refusal_sentences"]:
+            c2 = dict(c)
+            c2["text"] = prof["substantive"]
+            effective.append(c2)
+            trimmed.append(c)
+            result["trimmed"].append(_candidate_note(
+                c["route"],
+                "辞退の文 %d 件を除き、実質の答えの部分で照合する"
+                % len(prof["refusal_sentences"]), c.get("text")))
+        else:
+            effective.append(c)
+    if refused:
+        result["checks"].append(
+            "辞退の候補 %d 件を対象から外した" % len(refused))
+    if trimmed:
+        result["checks"].append(
+            "辞退の文を含む候補 %d 件は、実質の答えの部分で照合する"
+            % len(trimmed))
+    return effective
 
 
 def _clusters(cands, question_numbers):
@@ -496,12 +601,7 @@ def _integrate_relaxed(ok, result, kind, question_numbers, choose):
          計算・基礎常識で塊が無いのは本当の食い違いなので、
          「分からない」に倒す。
     """
-    effective = [c for c in ok if not is_refusal(c.get("text"))]
-    refused = [c for c in ok if is_refusal(c.get("text"))]
-    if refused:
-        result["checks"].append(
-            "守り（出典不要の種類）: 辞退の候補 %d 件を対象から外した"
-            % len(refused))
+    effective = _separate_refusals(ok, result)
     if not effective:
         result["basis"] = ("全ての経路が答えられなかった"
                            "（出典不要の種類でも、辞退のみ）")
@@ -560,7 +660,8 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
     ok.sort(key=lambda c: order.index(c["route"])
             if c["route"] in order else 99)
     result = {"answer": None, "basis": "", "chosen_route": None,
-              "sources": [], "disagreements": [], "checks": []}
+              "sources": [], "disagreements": [], "checks": [],
+              "dropped": [], "trimmed": []}
     if not ok:
         result["basis"] = "全ての経路が答えられませんでした"
         return result
@@ -600,15 +701,13 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
     # 実質的に答えていない文が答えになっていた（フランスの
     # 首都の実測）。辞退は候補から外し、残りの候補で従来どおり
     # 統合する。全て辞退なら「分からない」に倒す。
-    refused = [c for c in ok if is_refusal(c.get("text"))]
-    if refused:
-        result["checks"].append(
-            "辞退の候補 %d 件を対象から外した" % len(refused))
-        ok = [c for c in ok if not is_refusal(c.get("text"))]
-        if not ok:
-            result["basis"] = ("全ての経路が答えられなかった"
-                               "（辞退のみ）")
-            return result
+    # v0.9.2: 判定を文単位にした（_separate_refusals）。実質の
+    # 答えの文を含む候補は、辞退の文を除いた部分で照合へ進める。
+    ok = _separate_refusals(ok, result)
+    if not ok:
+        result["basis"] = ("全ての経路が答えられなかった"
+                           "（辞退のみ）")
+        return result
 
     # 最上級の属性を取り違えた答えも、答えていない文として
     # 候補から外す（v0.8.0 の追加。「一番深い湖」に「最大の湖」
@@ -620,6 +719,10 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
         result["checks"].append(
             "最上級の属性が質問と違う候補 %d 件を対象から外した"
             % len(mismatched))
+        for c in mismatched:
+            result["dropped"].append(_candidate_note(
+                c["route"], "最上級の属性・範囲が質問と違う",
+                c.get("text")))
         ok = [c for c in ok if c not in mismatched]
         if not ok:
             result["basis"] = ("全ての経路が、質問と違う属性の"
@@ -688,4 +791,5 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
 
 __all__ = ["integrate", "agree", "similarity", "extract_numbers",
            "passes_grounding", "AGREE_THRESHOLD",
-           "numbers_equivalent", "number_sets_match", "is_refusal"]
+           "numbers_equivalent", "number_sets_match", "is_refusal",
+           "refusal_profile", "split_sentences"]

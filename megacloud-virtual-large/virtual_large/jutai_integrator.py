@@ -168,6 +168,21 @@ class JutaiIntegrator:
                 "engine_ready": self._engine is not None,
                 "engine_error": self._engine_error}
 
+    # 前提へ載せる出典本文の上限（v0.9.2、速さの手当て）。
+    # 点検の材料は出典の冒頭（記事の要旨部）に要点が集まる事が
+    # 多く、全文を載せると手元モデルの処理が桁違いに重くなる
+    # （v0.9.1 の実測で、点検1回に160秒超）。照合その物は
+    # integrate 側が全文で担うため、点検の前提は冒頭で足りる。
+    PREMISE_SOURCE_LIMIT = 1000
+    PREMISE_ANSWER_LIMIT = 1000
+
+    @staticmethod
+    def _clip(text, limit):
+        t = (text or "").strip()
+        if len(t) <= limit:
+            return t
+        return t[:limit] + "…（以下、前提では省略）"
+
     @staticmethod
     def _premises(question, ok_candidates, base):
         """各経路の答えと出典を、前提の台帳の材料（文字列）にする。"""
@@ -176,12 +191,17 @@ class JutaiIntegrator:
             mark = "出典あり" if cand.get("sources") else "出典なし"
             premises.append("経路「%s」の答え（%s）：%s"
                             % (cand["route"], mark,
-                               (cand.get("text") or "").strip()))
+                               JutaiIntegrator._clip(
+                                   cand.get("text"),
+                                   JutaiIntegrator.PREMISE_ANSWER_LIMIT)))
             for src in cand.get("sources") or []:
                 if src.get("text"):
                     premises.append(
                         "経路「%s」の出典「%s」の本文：%s"
-                        % (cand["route"], src.get("title", ""), src["text"]))
+                        % (cand["route"], src.get("title", ""),
+                           JutaiIntegrator._clip(
+                               src["text"],
+                               JutaiIntegrator.PREMISE_SOURCE_LIMIT)))
         if base.get("answer") is not None:
             premises.append(
                 "出典優先の照合による採用候補：経路「%s」の答え"
@@ -220,7 +240,8 @@ class JutaiIntegrator:
         record = {"used": False, "engine": ENGINE_KIND,
                   "premises": 0, "check_issues": [], "unknown": None,
                   "incomplete": None, "conclusion": None, "error": None,
-                  "check_blocking": [], "check_echoes": []}
+                  "check_blocking": [], "check_echoes": [],
+                  "layers_ran": [], "stage_timings": None}
         base["jutai"] = record
         ok = [c for c in candidates
               if c.get("status") == "ok" and (c.get("text") or "").strip()]
@@ -255,6 +276,22 @@ class JutaiIntegrator:
         steps = _field(result, "steps") or []
         if steps:
             issues = list(_field(steps[0], "check_issues") or [])
+            # 一念三千の枠組みの記録（v0.9.2）: 点検の一巡で
+            # 実際に働いた十層（十識エンジンのトレース）と、
+            # 段ごとの所要時間を、結果へ写して残す。従来は
+            # トレースはエンジン内部に留まり、総合システムの
+            # 記録へ現れなかった。働かなかった層は ran=False
+            # のまま写す（推測で埋めない）。
+            trace = _field(steps[0], "trace") or []
+            record["layers_ran"] = [
+                _field(rec, "shiki") for rec in trace
+                if _field(rec, "ran")]
+            record["layers_all"] = [
+                {"shiki": _field(rec, "shiki"),
+                 "ran": bool(_field(rec, "ran"))} for rec in trace]
+            timings = _field(steps[0], "timings")
+            if timings:
+                record["stage_timings"] = timings
         record["check_issues"] = issues
         if record["unknown"] or record["incomplete"]:
             base.setdefault("checks", []).append(
@@ -310,5 +347,85 @@ class JutaiIntegrator:
         return base
 
 
+def framework_summary():
+    """中心核の管理の物差し（一念三千の枠組み）の要約を返す。
+
+    十諦論エンジン側が既に持つ形を写すだけで、新しい解釈は
+    足さない:
+      - 十層（九識＋第十識）: jutai_engine.jushiki の LAYERS。
+        点検の一巡はこの層のトレースで記録される。
+      - 十如是・三世間: jutai_engine.jushiki の
+        build_reaction_frame（反応の枠組み。五蘊モジュール
+        設計書 2.1節・2.2節に基づく）。一巡の記録の読み方
+        として、エンジン側に実装済み。
+      - 十界互具: エンジン内部の計算としては実装されて
+        いない。総合システムの側で、各モジュールが互いの
+        働きを取り次ぎ・補いで含み合う連装の形に写した
+        （設計書 4.11節の対応づけを参照）。
+    エンジンが読み込めない環境では、層の名だけの静かな
+    要約を返す（状態表示を止めないため）。
+    """
+    out = {"measure": "一念三千（十界互具・十如是・三世間）",
+           "foundation": "一切の平等と尊貴（設計原則の層の土台。"
+                   "一元論の出発点は実相＝事実という共通の"
+                   "素因数1つで、代表のZ式（Ζ=(0~∞)）がその"
+                   "数式表現。すべての存在は事実ゆえに平等→"
+                   "尊厳（尊貴）。"
+                   "各モジュール・候補・記録は中心の前で対等な"
+                   "事実として扱い、判定は共通の物差し（出典の"
+                   "照合）だけで行う。自由・高貴・友愛・絶対"
+                   "平和への連なりは設計の目指す所として記すに"
+                   "留め、実装した事にはしない）",
+           "eternal_dignity": "永遠の尊厳（記録と証明は期限で"
+                   "価値を失わず、消さずに残し続ける形。"
+                   "多念無辺経門の記録の継続と結びつく。"
+                   "保存の実物の限界は併記し、「永遠」は原則"
+                   "としての方向）",
+           "root": "南無妙法蓮華経（総合システム全体が立ち返る"
+                   "根本。仕組みへの写しは中心の根本の確認＝"
+                   "出典の照合・生命の尊厳・記録の完全さの単一の"
+                   "照合点。設計書 4.11節）",
+           "gates": {
+               "一念無量経門": "1件の質問（一念）から、中心が"
+                   "必要なモジュールと経路を連装して展開する"
+                   "多連装の形。展開の上限は実物の制約"
+                   "（経路数・モジュール数・同時実行の上限）"
+                   "があり、「無量」は原則としての方向",
+               "多念無辺経門": "1件ごとの呼び出し（念）が"
+                   "多念として連なる形。呼び出し台帳の"
+                   "ハッシュチェーンと Vault 証明で、記録を"
+                   "消さず積み重ね、つながりを確かめられる。"
+                   "保存の限界（容量・媒体）は実物の制約"
+                   "として併記する",
+               "南無正法蓮華経": "「正法」への帰一として、根本の"
+                   "確認のうち出典の照合（正しさの物差しへ"
+                   "立ち返る事）に対応づける",
+               "南舞妙琉蓮華経": "既存の層（根本への帰一・連装の"
+                   "展開・記録の継続）と重なる部分はその層で"
+                   "扱い、固有の対応は今後の検討（実装した事に"
+                   "しない）",
+               "百花繚乱の法華経": "多様なモジュールがそれぞれの"
+                   "専門（花）を持って働く複数システムモジュール"
+                   "型その物の姿。専門化と多様な働きが、中心の"
+                   "法（根本）による統合の下に共存する形"},
+           "layers": [], "juunyoze": [], "sanseken": [],
+           "engine_side": "jutai-large/jutai_engine/jushiki.py",
+           "note": "十界互具はエンジン内部の計算ではなく、総合"
+                   "システムの連装の形への写し（設計書 4.11節）"}
+    try:
+        if JUTAI_DIR not in sys.path:
+            sys.path.insert(0, JUTAI_DIR)
+        from jutai_engine import jushiki
+        out["layers"] = [
+            {"shiki": layer["shiki"], "layer": layer["layer"],
+             "role": layer["role"]}
+            for layer in jushiki.layers_table()]
+        out["juunyoze"] = [item["factor"] for item in jushiki.JUUNYOZE]
+        out["sanseken"] = ["五陰世間", "衆生世間", "国土世間"]
+    except Exception as exc:  # noqa: BLE001 - 状態表示は止めない
+        out["error"] = "%s: %s" % (type(exc).__name__, exc)
+    return out
+
+
 __all__ = ["JutaiIntegrator", "INTEGRATOR_NAME", "ENGINE_KIND",
-           "classify_check_issues"]
+           "classify_check_issues", "framework_summary"]
