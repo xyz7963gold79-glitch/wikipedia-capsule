@@ -7,6 +7,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "tests"))
 import test_basedb  # noqa: E402
+import test_center_v090  # noqa: E402
+import test_system_v090  # noqa: E402
 import test_capsule_grounding  # noqa: E402
 import test_capsule_routes  # noqa: E402
 import test_improvements  # noqa: E402
@@ -34,4 +36,8 @@ if __name__ == "__main__":
     rc |= test_basedb.main()
     print("--- topic expand（主題の言い換え吸収） ---")
     rc |= test_topic_expand.main()
+    print("--- system v0.9.0（複数システムモジュール型） ---")
+    rc |= test_system_v090.main()
+    print("--- center v0.9.0（中央管理システム） ---")
+    rc |= test_center_v090.main()
     sys.exit(rc)

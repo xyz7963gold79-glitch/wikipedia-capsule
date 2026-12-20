@@ -1,0 +1,115 @@
+[
+ {
+  "question": "富士山の標高は何メートルですか？",
+  "kind": "fact",
+  "note": "事実（出典の専門＝しおり）",
+  "before": {
+   "score": true,
+   "elapsed_s": 85.4,
+   "error": null,
+   "status": null,
+   "answer": "富士山の標高は3775.56 mです。日本最大の活火山です。",
+   "modules_used": null,
+   "basis": "出典あり（複数が一致）",
+   "sourced": true
+  },
+  "after": {
+   "score": false,
+   "elapsed_s": 110.2,
+   "error": null,
+   "status": "unknown",
+   "answer": "分からない",
+   "modules_used": [
+    "shiori",
+    "core"
+   ],
+   "basis": "中心核の点検で採用されなかった: 全ての経路が答えられなかった（辞退のみ）",
+   "sourced": false
+  }
+ },
+ {
+  "question": "日本で一番大きい湖は何ですか？",
+  "kind": "fact",
+  "note": "事実（出典の専門＝しおり）",
+  "before": {
+   "score": false,
+   "elapsed_s": 65.1,
+   "error": null,
+   "status": null,
+   "answer": "分からない",
+   "modules_used": null,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "sourced": false
+  },
+  "after": {
+   "score": false,
+   "elapsed_s": 63.2,
+   "error": null,
+   "status": "unknown",
+   "answer": "分からない",
+   "modules_used": [
+    "shiori",
+    "core"
+   ],
+   "basis": "中心核の点検で採用されなかった: 全ての経路が答えられなかった（辞退のみ）",
+   "sourced": false
+  }
+ },
+ {
+  "question": "世界で一番深い湖は何ですか？",
+  "kind": "fact",
+  "note": "事実（出典の専門＝しおり）",
+  "before": {
+   "score": false,
+   "elapsed_s": 148.9,
+   "error": null,
+   "status": null,
+   "answer": "アルゼンチンにある氷河湖で、深さ1,637 mです。",
+   "modules_used": null,
+   "basis": "出典あり（照合済み）",
+   "sourced": true
+  },
+  "after": {
+   "score": false,
+   "elapsed_s": 78.5,
+   "error": null,
+   "status": "unknown",
+   "answer": "分からない",
+   "modules_used": [
+    "shiori",
+    "core"
+   ],
+   "basis": "中心核の点検で採用されなかった: 全ての経路が答えられなかった（辞退のみ）",
+   "sourced": false
+  }
+ },
+ {
+  "question": "光合成について教えてください",
+  "kind": "education",
+  "note": "教育（教育の専門＝ハルカ）",
+  "before": {
+   "score": true,
+   "elapsed_s": 91.0,
+   "error": null,
+   "status": null,
+   "answer": "光合成は、植物が太陽の光と水と空気中の二酸化炭素を使って、自分の栄養（でんぷん）を作る反応です。この時、酸素が空気中へ出ます。人や動物が吸う酸素は、植物の光合成から来ます。",
+   "modules_used": null,
+   "basis": "出典あり（照合済み）",
+   "sourced": true
+  },
+  "after": {
+   "score": false,
+   "elapsed_s": 107.0,
+   "error": null,
+   "status": "unknown",
+   "answer": "分からない",
+   "modules_used": [
+    "haruka",
+    "shiori",
+    "core"
+   ],
+   "basis": "ハルカから出典の専門へ: 読み込み失敗: 復号に失敗しました（鍵が違うか、データが壊れています）／中心核の点検で採用されなかった: 思考推論エンジンの点検で指摘が残ったため分からない（指摘：空：光合成とは、植物が太陽の光と水と空気中の二酸化炭素を使って、自分の栄養（でんぷん）を作る働きです。これは、光合成は光のエネルギーを使って、二酸化炭素（C6H12O6）を生成する働きです。光合成は、植物が光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光のエネルギーを使って、二酸化炭素を生成する働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光のエネルギーを使って、二酸化炭素を生成する働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（でんぷん）を作る働きです。光合成は、光と水、空気と二酸化炭素を組み合わせて、自己の栄養（）",
+   "sourced": false
+  }
+ }
+]

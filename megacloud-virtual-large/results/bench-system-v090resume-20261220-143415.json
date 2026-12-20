@@ -1,0 +1,181 @@
+{
+ "summary": {
+  "before": {
+   "score": 4,
+   "wrong_adopted": 0,
+   "elapsed_s": 51.3
+  },
+  "after": {
+   "score": 6,
+   "wrong_adopted": 0,
+   "elapsed_s": 32.2
+  }
+ },
+ "rows": [
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 5.8,
+    "error": null,
+    "status": null,
+    "answer": "江戸時代は、1603年から1867年までです。",
+    "modules_used": null,
+    "basis": "出典なし（単独の経路。照合の相手なし）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 6.2,
+    "error": null,
+    "status": "ok",
+    "answer": "江戸時代は、1603年から1867年までです。",
+    "modules_used": [
+     "haruka",
+     "shiori",
+     "routes"
+    ],
+    "basis": "ハルカから出典の専門へ: 読み込み失敗: 復号に失敗しました（鍵が違うか、データが壊れています）／出典なし（単独の経路。照合の相手なし）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "将来、宇宙飛行士になりたいのですが、どう思いますか",
+   "kind": "opinion",
+   "note": "意見（窓口＝あかり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 34.5,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 0.4,
+    "error": null,
+    "status": "ok",
+    "answer": "この件については、意見を形にするための材料が手元にありません。材料の無い事には、意見も述べない形にしています。関連する本や資料が手元にあれば、それを材料にできます。",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: opinion_no_material",
+    "sourced": false
+   }
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "kind": "personal",
+   "note": "個人的な事（分からないが正解）",
+   "before": {
+    "score": true,
+    "elapsed_s": 0.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "全ての経路が答えられませんでした",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 0.5,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": null,
+    "sourced": false
+   }
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "kind": "conversation",
+   "note": "会話（窓口＝あかり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 2.6,
+    "error": null,
+    "status": null,
+    "answer": "こんにちは！AIですので元気いっぱいですよ。何かお手伝いできることはありますか？",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 5.3,
+    "error": null,
+    "status": "ok",
+    "answer": "引いた材料を、そのまま示します。\n\n元気（げんき、もとき）\n\nげんき\n概念\n元気 (健康状態) - 精神や身体の健康が良好な状態。生命力・活力が旺盛である様や気分が上向きである等の状態。\n元気 (生成論) - 気の一つで、儒教における生成論における宇宙の根源「太極」に呼応する概念。「元気・陰陽・四時・万物」のうちの一つ。\n\n名称\n元気 (ゲーム会社) - 東京都中野区に本社を置く、日本のゲームソフト・パチンコ・パチスロ開発メーカー。\nげんき (雑誌) - 講談社が発行している幼児向け雑誌。\nげんき (日本語教材) - ジャパンタイムズが発行する初学者レベルの日本語教育用教材。\n日本を元気にする会 - かつて存在した日本の政党。\n\n=== 男性名 === \n大河元気 - アミュレート所属の俳優、声優。\n須藤元気 - 日本の政治家。元・総合格闘家。\nディーン元気 - 神戸市出身のやり投選手。\n原口元気 - 埼玉県熊谷市出身のサッカー選手。\n堀口元気 - 熊本市出身のプロレスラー。\nほか\n\nもとき\n男性名\n斯波元気 - 日本の男性行政書士、政治家。\n高城元気 - 日本の男性声優、舞台俳優。\nほか\n\n関連項目\n岩橋玄樹 (げんき)\n須藤元樹 (げんき)\n\n出典: 記事「元気」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: material_only",
+    "sourced": true
+   }
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "kind": "summary",
+   "note": "整理・要約（経路群）",
+   "before": {
+    "score": true,
+    "elapsed_s": 2.8,
+    "error": null,
+    "status": null,
+    "answer": "地球は太陽系の中心にある太陽の周りを約365日かけて公転しており、その動きが季節の変化を生み出しています。",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 1.6,
+    "error": null,
+    "status": "ok",
+    "answer": "地球は太陽の周りを約365日かけて公転しており、その動きが季節の変化を生み出しています。",
+    "modules_used": [
+     "routes"
+    ],
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "Discordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+   "kind": "external",
+   "note": "外部対応（エリカ受け口。下書きのみ）",
+   "before": {
+    "score": false,
+    "elapsed_s": 5.3,
+    "error": null,
+    "status": null,
+    "answer": "富士山の標高は約3,776 mです。",
+    "modules_used": null,
+    "basis": "出典なし（単独の経路。照合の相手なし）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 18.2,
+    "error": null,
+    "status": "draft",
+    "answer": "【返信の下書き（未送信）】\n富士山の高さは、一番高いところで3776メートルくらいだよ。ぼいたちも富士山もみんな同じ宇宙の大切な仲間なんだ。これ以外の詳しいことは、今は分からないんだ。\n\n出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "erika",
+     "shiori"
+    ],
+    "basis": "エリカ受け口: 下書きまで（実送信はしない）",
+    "sourced": false
+   }
+  }
+ ]
+}

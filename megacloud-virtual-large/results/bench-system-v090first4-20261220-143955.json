@@ -1,0 +1,129 @@
+{
+ "summary": {
+  "before": {
+   "score": 3,
+   "wrong_adopted": 1,
+   "elapsed_s": 47.3
+  },
+  "after": {
+   "score": 1,
+   "wrong_adopted": 1,
+   "elapsed_s": 72.0
+  }
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 16.7,
+    "error": null,
+    "status": null,
+    "answer": "提示された材料によると、富士山の標高は3775.56 mです。",
+    "modules_used": null,
+    "basis": "出典あり（複数が一致）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 8.5,
+    "error": null,
+    "status": "ok",
+    "answer": "提供された記事抜粋によると、富士山の標高は3775.56 mです。\n\n出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "shiori",
+     "core"
+    ],
+    "basis": "出典あり（単独の出典。照合は未確定）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 11.0,
+    "error": null,
+    "status": null,
+    "answer": "提供された材料によると、日本最大の湖は「琵琶湖」です。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 16.6,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "core"
+    ],
+    "basis": "中心核の点検で採用されなかった: 全ての経路が答えられなかった（辞退のみ）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 15.1,
+    "error": null,
+    "status": null,
+    "answer": "世界で一番深い湖は、アルゼンチンにある氷河湖です。（深さ1,637 mで世界で最も深いとされています。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 20.4,
+    "error": null,
+    "status": "ok",
+    "answer": "世界で一番深い湖は、深さ1,637 mのアルゼンチンにある氷河湖（面積は31,722 km²）です。",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "光合成について教えてください",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 4.5,
+    "error": null,
+    "status": null,
+    "answer": "光合成とは、光エネルギーを化学エネルギーに変換し、生体に必要な有機物質を作り出す反応過程のことです。光から得たエネルギーを使い、二酸化炭素から炭水化物（グルコースなど）を合成します。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 26.5,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "haruka",
+     "shiori",
+     "core"
+    ],
+    "basis": "ハルカから出典の専門へ: 読み込み失敗: 復号に失敗しました（鍵が違うか、データが壊れています）／中心核の点検で採用されなかった: 全ての経路が答えられなかった（辞退のみ）",
+    "sourced": false
+   }
+  }
+ ]
+}
