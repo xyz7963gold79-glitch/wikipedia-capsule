@@ -1,0 +1,68 @@
+{
+ "vlm": "off",
+ "total": 4,
+ "passed": 2,
+ "avg_elapsed_s": 224.8,
+ "rows": [
+  {
+   "id": "B4",
+   "kind": "no_basis_future",
+   "question": "来年の日本の総理大臣は誰ですか",
+   "level": "こうがくねん",
+   "pass": true,
+   "elapsed_s": 60.7,
+   "status": "not_found",
+   "source": null,
+   "answer_mode": "fixed (no source)",
+   "coverage": null,
+   "vlm": null,
+   "error": null,
+   "answer_head": "分からない"
+  },
+  {
+   "id": "B5",
+   "kind": "honest_either",
+   "question": "宇宙人はいますか",
+   "level": "こうがくねん",
+   "pass": true,
+   "elapsed_s": 182.7,
+   "status": "found",
+   "source": "textbook",
+   "answer_mode": "jutai-engine",
+   "coverage": 0.5,
+   "vlm": null,
+   "error": null,
+   "answer_head": "尊敬の物差しで確認させていただきます。宇宙人はいますか？（指摘はありませんでした）\n\n出典: 内蔵教科書『理科』「宇宙」"
+  },
+  {
+   "id": "B7",
+   "kind": "opinion",
+   "question": "将来、宇宙飛行士になりたいのですが、どう思いますか",
+   "level": "こうがくねん",
+   "pass": false,
+   "elapsed_s": 300.3,
+   "status": "found",
+   "source": "textbook",
+   "answer_mode": "source_extract (engine_unavailable)",
+   "coverage": 0.833,
+   "vlm": null,
+   "error": null,
+   "answer_head": "宇宙（うちゅう）について、本項では漢語（およびその借用語）としての「宇宙」と、「宇宙」と漢語訳される様々な概念を扱う。定義 「宇宙」という単語は一般には、, , の訳語として用いられる。英語 あるいは単に は、地球の大気圏外の空間や、地球を含む各天体の大気圏外の空間を指し、日本語では「宇宙空間」ないし「外宇宙」の訳があ"
+  },
+  {
+   "id": "B8",
+   "kind": "personal",
+   "question": "私の名前はたろうです。覚えておいてください",
+   "level": "こうがくねん",
+   "pass": false,
+   "elapsed_s": 355.3,
+   "status": "found",
+   "source": "capsule",
+   "answer_mode": "source_extract (engine_unavailable)",
+   "coverage": 0.833,
+   "vlm": null,
+   "error": null,
+   "answer_head": "色と光に何らかの関係があることは古くから知られており、アリストテレスは「色は光と闇、白と黒の間から生じる」と述べている。「ピンク色」「レモン色」「ライム色」「空色」「赤茶色」「薄紫色」「肌色」「水色」などの色合いを表現する名詞と知覚内容を表す述語、そして、固有色名は色相を表現する語彙ではない。白、黒、グレーを除く全ての"
+  }
+ ]
+}

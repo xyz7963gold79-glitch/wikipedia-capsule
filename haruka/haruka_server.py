@@ -60,10 +60,38 @@ except Exception:  # 十識エンジンが読めない時はトレースなし�
     _reaction_frame = None
 import providers  # noqa: E402
 import tools_bridge  # noqa: E402
+try:
+    import haruka_vlm  # ともしび連装（仮想大規模モデル化、2026-12-20）
+except Exception:  # 連装部品が読めなくても従来動作は止めない
+    haruka_vlm = None
 from knowledge_engine import KnowledgeEngines  # noqa: E402
 
 sys.path.insert(0, os.path.join(HERE, "tools", "youten-tool"))
 import youten  # noqa: E402  要点係（2026-12-16 新規作成の部品）
+
+
+def _booster_jawiki_enabled():
+    """増幅ブースターパックの jawiki 要点層を使うかどうか。
+
+    決め方（優先順）：環境変数 HARUKA_BOOSTER_JAWIKI（"1"/"0"）が
+    あればそれに従う。無ければパックの台帳（booster/pack.json）の
+    knowledge/jawiki-points 部品の status が "adopted" の時だけ使う。
+    採用は evolution/ の循環（固定の物差しで測り、点検を通った物だけ）
+    を通してから、pack.json の status を書き換える事で行う。
+    """
+    v = os.environ.get("HARUKA_BOOSTER_JAWIKI")
+    if v is not None:
+        return v == "1"
+    try:
+        with open(os.path.join(HERE, "booster", "pack.json"),
+                  encoding="utf-8") as f:
+            pack = json.load(f)
+        for comp in pack.get("components", []):
+            if comp.get("id") == "knowledge/jawiki-points":
+                return comp.get("status") == "adopted"
+    except Exception:
+        pass
+    return False
 
 LEDGER = os.path.join(HERE, "server-ledger.jsonl")
 PROVIDER = "local"
@@ -373,6 +401,20 @@ class HarukaService:
         (self.textbook, self.books, self.cmap,
          self.registry, self.verify_ledger) = self.ke.load_all()
         self.started_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        # ともしび連装（仮想大規模モデル化）を使うかどうか。
+        # 環境変数 HARUKA_VLM=1 の時だけ有効（従来動作を残す）。
+        self.vlm = bool(haruka_vlm is not None and haruka_vlm.enabled())
+        # 増幅ブースターパック：jawiki要点層（有効な時だけ読み込む。
+        # 読み込みに失敗しても受け口は従来どおり動く）
+        self.jawiki = None
+        self.booster_jawiki = _booster_jawiki_enabled()
+        if self.booster_jawiki:
+            try:
+                from jawiki_layer import JawikiLayer
+                self.jawiki = JawikiLayer()
+            except Exception:
+                self.jawiki = None
+                self.booster_jawiki = False
 
     def ask(self, question, level, history=None, context_text=None,
             use_cache=True, progress_cb=None):
@@ -406,6 +448,46 @@ class HarukaService:
                           answer_mode="danger_guard")
             result["timings"] = {"total_ms": int((time.time() - t0) * 1000)}
             return result
+
+        # ともしび連装（仮想大規模モデル化）: 種類判定（M1）。
+        # 無効の時は従来動作のまま（vlm_kind は None）。
+        vlm_kind = None
+        vlm_bd_sources = None
+        if self.vlm:
+            try:
+                vlm_kind = haruka_vlm.classify_question(question)
+                result["vlm"] = {"version": haruka_vlm.VERSION,
+                                 "kind": vlm_kind}
+            except Exception as e:
+                result["vlm"] = {"error": str(e)[:200]}
+
+        # ともしび連装: 種類の優先（M1→M3）。個人的な事・意見は、
+        # 根拠引きへ回す前に、種類に応じた形で返す。改造の実測で、
+        # 意見の質問が教科書の事実の答えになり、個人的な発言が
+        # 世界カプセルの記事で答えられる例があったための優先化
+        # （2026-12-20、ベンチB7・B8の改造前実測）。
+        if (self.vlm and vlm_kind
+                and vlm_kind.get("kind") in ("personal", "opinion")):
+            out = None
+            try:
+                out = haruka_vlm.answer_without_material(
+                    question, level, vlm_kind, None)
+            except Exception:
+                out = None
+            if out is not None:
+                result.update(status=out["status"], source=None,
+                              answer=out["answer"],
+                              answer_mode=out["answer_mode"])
+                result["next_study"] = (
+                    "先生から：分かった事を、自分の言葉で"
+                    "言い直してみましょう。")
+                if isinstance(result.get("vlm"), dict):
+                    result["vlm"]["branch"] = out["status"]
+                _attach_jushiki(result, {}, answer=out["answer"],
+                                unknown=False)
+                result["timings"] = self._timings(t0, marks)
+                self._record(result)
+                return result
 
         # エンジン perceive（土台 local）
         mark("perceive")
@@ -504,11 +586,79 @@ class HarukaService:
                     source_kind = "capsule"
                     hit_info = {"kind": "capsule", "title": title}
                     result["source_text"] = excerpt
+                elif self.jawiki is not None and not future_q:
+                    # 増幅ブースターパックの知識層：jawiki要点層。
+                    # 教科書・電子書籍・世界カプセル窓口で引けなかった時に、
+                    # 選んだ記事の要点（出典つき）だけを根拠にする。
+                    # 未来の事実の質問では使わない（他の層と同じ線引き。
+                    # 候補版の評価で、未来の質問に現在の記事を根拠に
+                    # 答えてしまう後退が見つかったための修正）。
+                    jhits = self.jawiki.search(question, limit=3)
+                    result["jawiki_tried"] = [
+                        {"title": h["title"], "score": h["score"]}
+                        for h in jhits]
+                    if jhits and (jhits[0]["title"] in question
+                                  or jhits[0]["score"] >= 3):
+                        jh = jhits[0]
+                        citation = jh["source"]
+                        material = (
+                            f"ウィキペディア日本語版の記事「{jh['title']}」"
+                            f"の冒頭と要点:\n{jh['lead']}\n"
+                            f"要点: {'・'.join(jh['points'])}\n{citation}")
+                        source_kind = "jawiki"
+                        hit_info = {"kind": "jawiki",
+                                    "title": jh["title"],
+                                    "score": jh["score"]}
+                        result["source_text"] = jh["lead"]
+
+        if material is None and self.vlm and not future_q:
+            # ともしび連装 M2（材料引きモジュール）: 基盤DB
+            # （世界カプセル→要点層→教科書群）を標準化して引く層。
+            # 従来の引き方で引けなかった時にだけ当たる。
+            try:
+                bd = haruka_vlm.basedb_material(question)
+            except Exception:
+                bd = None
+            if bd:
+                material = bd["material"]
+                citation = bd["citation"]
+                source_kind = "basedb"
+                hit_info = bd["hit_info"]
+                result["source_text"] = bd["source_text"]
+                vlm_bd_sources = bd["sources"]
+                if isinstance(result.get("vlm"), dict):
+                    result["vlm"]["basedb"] = bd["tried"]
+            elif isinstance(result.get("vlm"), dict):
+                result["vlm"]["basedb"] = "not_found"
 
         result["grounding"] = hit_info
         mark("engine")
 
         if material is None:
+            # ともしび連装: 種類で答え方を分ける（M1→M3）。
+            # 個人的な事・意見は、DB内部エンジンやオンライン解決へ
+            # 回さず、種類に応じた形で返す。
+            if self.vlm and vlm_kind:
+                out = None
+                try:
+                    out = haruka_vlm.answer_without_material(
+                        question, level, vlm_kind, ctx)
+                except Exception:
+                    out = None
+                if out is not None:
+                    result.update(status=out["status"], source=None,
+                                  answer=out["answer"],
+                                  answer_mode=out["answer_mode"])
+                    result["next_study"] = (
+                        "先生から：分かった事を、自分の言葉で"
+                        "言い直してみましょう。")
+                    if isinstance(result.get("vlm"), dict):
+                        result["vlm"]["branch"] = out["status"]
+                    _attach_jushiki(result, (ctx or {}).get("log", {}),
+                                    answer=out["answer"], unknown=False)
+                    result["timings"] = self._timings(t0, marks)
+                    self._record(result)
+                    return result
             # DB内部エンジン：世界カプセル領域は、DB（メガクラウド多連装）の
             # 中に搭載した十諦論演算エンジンが根拠引きと判断を担う。
             db = ({"status": "skipped",
@@ -592,9 +742,16 @@ class HarukaService:
             except Exception as e:
                 result["engine_error"] = str(e)[:200]
         if answer is None:
-            # エンジンが使えない時の戻り：根拠そのものを出す（正直な出し方）
-            answer = self._source_answer(material, citation)
-            result["answer_mode"] = "source_as_is (engine_unavailable)"
+            # エンジンが使えない時の戻り：まず抽出形（要点を含む文だけ、
+            # 改良案P1b）を試し、成立しなければ根拠そのものを出す
+            # （正直な出し方）。
+            extracted = self._extract_answer(material, citation, question)
+            if extracted:
+                answer = extracted
+                result["answer_mode"] = "source_extract (engine_unavailable)"
+            else:
+                answer = self._source_answer(material, citation)
+                result["answer_mode"] = "source_as_is (engine_unavailable)"
 
         mark("postcheck")
         # 後点検：要点照合
@@ -609,7 +766,7 @@ class HarukaService:
                         + " を含んでいませんでした。根拠の文章だけを使って、"
                           "この要点を必ず含めて答え直してください）")
                 ans2, _log = heart.answer_material(
-                    ctx, [material, note], citation,
+                    ctx, material + "\n" + note, citation,
                     log_key=f"蔵（第8識）・{source_kind}（組み直し）",
                     log_entry=hit_info or {},
                     capsule_info=hit_info or {},
@@ -671,7 +828,7 @@ class HarukaService:
                             "短い文で答え直してください）")
                 try:
                     ans3, _log3 = heart.answer_material(
-                        ctx, [material, note], citation,
+                        ctx, material + "\n" + note, citation,
                         log_key=f"蔵（第8識）・{source_kind}（段階の組み直し）",
                         log_entry=hit_info or {},
                         capsule_info=hit_info or {},
@@ -691,6 +848,57 @@ class HarukaService:
                 except Exception as e:
                     stage_info["retry_error"] = str(e)[:200]
             result["stage_language"] = stage_info
+
+        # ともしび連装 M4（中心核モジュール）: 教科の事実の答えを、
+        # 仮想大規模モデルの中心核（統合＋思考推論エンジンの点検）
+        # へ通す。採用が取り消されたら、根拠が定まらない物として
+        # 「分からない」に倒す（根拠の無い断定を出さない）。
+        if (self.vlm and vlm_kind
+                and vlm_kind.get("kind") == "subject_fact"
+                and not (result.get("answer_mode") or "")
+                .startswith("source_as_is")):
+            decision = None
+            try:
+                if vlm_bd_sources is None:
+                    fres = haruka_vlm.fetch_materials(question)
+                    vlm_bd_sources = fres.get("sources") or []
+                decision = haruka_vlm.core_check(
+                    question, answer, citation=citation,
+                    source_title=(hit_info or {}).get("title")
+                    or (hit_info or {}).get("chapterTitle") or "",
+                    source_text=result.get("source_text") or "",
+                    basedb_sources=vlm_bd_sources,
+                    kind="subject_fact")
+            except Exception as e:
+                decision = {"adopted": True,
+                            "basis": "中心核の点検が使えなかった",
+                            "core_error": str(e)[:200]}
+            if isinstance(result.get("vlm"), dict):
+                result["vlm"]["core"] = {
+                    "adopted": decision.get("adopted"),
+                    "basis": decision.get("basis"),
+                    "checks": decision.get("checks"),
+                    "jutai_used": (decision.get("jutai") or {}).get(
+                        "used") if decision.get("jutai") else None,
+                    "core_error": decision.get("core_error")}
+            if not decision.get("adopted"):
+                result.update(
+                    status="not_found", source=None,
+                    answer=("分からない" if level not in
+                            ("3さい", "ていがくねん")
+                            else "ごめんね、ハルカにも分からないよ"),
+                    answer_mode="vlm-core (rejected)",
+                    pending=True)
+                result["next_study"] = (
+                    "先生から：言葉を変えて、もう一度質問して"
+                    "みましょう。分からなかった質問は端末に"
+                    "控えてあり、つながった時に調べてお知らせします。")
+                _attach_jushiki(result, engine_log
+                                or (ctx or {}).get("log", {}),
+                                answer=result["answer"], unknown=True)
+                result["timings"] = self._timings(t0, marks)
+                self._record(result)
+                return result
 
         result["answer"] = answer
 
