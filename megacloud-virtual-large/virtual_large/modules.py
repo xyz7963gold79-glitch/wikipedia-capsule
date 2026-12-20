@@ -93,7 +93,7 @@ MODULES = {
         "role": "一般の生成",
         "scope": ["summary", "general"],
         "scope_note": "整理・要約とその他の一般の質問。無料APIと手元モデルの多連装（従来の仮想大規模モデル）",
-        "version": "0.9.2",
+        "version": "0.9.3",
         "home": "megacloud-virtual-large",
         "kind": "engine",
     },

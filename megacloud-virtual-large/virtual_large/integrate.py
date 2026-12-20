@@ -286,6 +286,11 @@ _ENTITY_SPLIT_RE = re.compile(r"[はが、,]")
 _ENTITY_END_RE = re.compile(
     r"(です|ます|でした|である|だった|だ|です。|。)$")
 
+# 最上級の答えが名指しする対象の形（〜湖・〜山・〜川・〜島・
+# 〜海・〜岳で終わる固有名）。v0.9.3 の照合の追加で使う。
+_SUPERLATIVE_ENTITY_RE = re.compile(
+    r"[\u4e00-\u9fffァ-ヶー・]{1,12}?(?:湖|山|川|島|海|岳)")
+
 
 def _answer_entity(text):
     """短い答えの中心の名詞（最後の「は」の先の、最長の名詞の
@@ -300,6 +305,31 @@ def _answer_entity(text):
     if not runs:
         return ""
     return max(runs, key=len)
+
+
+def superlative_entity_mismatch(candidate, question):
+    """最上級の質問で、答えが名指しした対象が出典に無いか。
+
+    答えの最初の文の最後の名指し（〜湖・〜山 等で終わる
+    固有名）が、候補の出典本文のどこにも無ければ True。
+    最上級でない質問、出典が無い候補、名前が取れない答え
+    では False（=この理由では落とさない）。v0.9.3 の追加。
+    """
+    if not question or not _families_in(question):
+        return False
+    sources = candidate.get("sources", [])
+    pool = "\n".join(s.get("text", "") for s in sources
+                     if s.get("text"))
+    if not pool:
+        return False
+    text = (candidate.get("text", "") or "").strip()
+    if not text:
+        return False
+    first = re.split(r"[。\n]", text)[0]
+    named = _SUPERLATIVE_ENTITY_RE.findall(first)
+    # 最初の文の最後の名指しが、答えの対象のはず
+    # （「日本で一番大きい湖は〜湖です」の形）。
+    return bool(named) and named[-1] not in pool
 
 
 def passes_grounding(candidate, question_numbers=frozenset(),
@@ -332,8 +362,18 @@ def passes_grounding(candidate, question_numbers=frozenset(),
     if nums:
         pool_nums = extract_numbers(pool)
         # 数値の表記差（3776 対 3775.56 等）は、出典に在るものとする
-        return all(any(numbers_equivalent(n, p) for p in pool_nums)
-                   for n in nums)
+        if not all(any(numbers_equivalent(n, p) for p in pool_nums)
+                   for n in nums):
+            return False
+        # v0.9.3 の追加: 最上級の質問では、答えの最初の文が
+        # 名指しする対象（〜湖・〜山 等の固有名）が出典本文に
+        # 在る事も確かめる。数値だけ出典と一致していても、
+        # 名前が作り話の答えがあった（材料の数値を借りて、
+        # 実在しない湖の名前を名指しした実測）。名前が取れない
+        # 答え・最上級でない質問では従来どおり数値だけを見る。
+        if superlative_entity_mismatch(candidate, question):
+            return False
+        return True
     if similarity(candidate.get("text", ""), pool) <= 0.0:
         return False
     # v0.8.0 の追加: 短い事実の答えでは、答えの中心の名詞
@@ -743,6 +783,18 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
             if passes_grounding(cand, question_numbers, question):
                 result["checks"].append("出典照合: 数値・内容が出典と一致")
                 return choose(cand, "出典あり（照合済み）")
+            if superlative_entity_mismatch(cand, question):
+                # v0.9.3: 名指しした対象が出典に無い事が
+                # はっきりした候補は、「照合は未確定」の
+                # 扱いでも採用しない（作り話の名前の実測
+                # への対策）。照合が「確かめられなかった」
+                # だけの候補は、従来どおり未確定と明記して
+                # 採用する（断片の整え等の既存の働きを保つ）。
+                result["checks"].append(
+                    "出典照合: 名指しした対象が出典に無い")
+                result["basis"] = ("出典のある答えが名指しする"
+                                   "対象が出典に無いため分からない")
+                return result
             result["checks"].append("出典照合: 出典本文で照合できず")
             return choose(cand, "出典あり（単独の出典。照合は未確定）")
         # 出典あり同士

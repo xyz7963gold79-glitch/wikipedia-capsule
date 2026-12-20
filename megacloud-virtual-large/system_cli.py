@@ -7,6 +7,8 @@
   python3 system_cli.py "質問文"              # 総合システムへ質問
   python3 system_cli.py "質問文" --json       # JSONで出す
   python3 system_cli.py "質問文" --external   # 外部対応として扱う
+  python3 system_cli.py --serve               # 常駐モード（標準入力
+                                              # から1行1要求を受ける）
   python3 system_cli.py --status              # モジュール台帳の表示
   python3 system_cli.py --write-ledger        # モジュール台帳.md を
                                               # 現在の稼働状態で更新
@@ -89,6 +91,56 @@ def cmd_prove_ledger(system):
     return 0
 
 
+def serve_handle(system, line):
+    """常駐モードの1行分の処理（テスト可能な形に分けた物）。
+
+    受け付ける行:
+      - JSON: {"q": "質問文", "external": true/false}
+      - それ以外: 行その物を質問文として扱う
+    戻り値: 応答のJSON文字列。空行は None（終了の合図）。
+    """
+    line = (line or "").strip()
+    if not line:
+        return None
+    q, external = line, False
+    if line.startswith("{"):
+        try:
+            req = json.loads(line)
+            q = str(req.get("q", ""))
+            external = bool(req.get("external"))
+        except Exception:  # noqa: BLE001
+            q, external = line, False
+    ctx = {"channel": "external"} if external else None
+    res = system.ask(q, context=ctx)
+    return json.dumps(res, ensure_ascii=False)
+
+
+def serve(system):
+    """常駐モード（v0.9.3、速さ対策）。
+
+    プロセスを起動したままにし、検索器と索引の読み込みを
+    初回だけに済ませる。標準入力から1行1要求（JSON）を受け、
+    1行JSONで返す。空行で終了。vlm_cli.py --serve／
+    basedb_cli.py --serve と同じ作りに揃えた。
+
+    総合システムの入口は従来、質問のたびにプロセスを起動して
+    いたため、モジュールと索引の読み込みが毎回かかっていた。
+    bench_system.py もこの常駐モードで測る形に変えた。
+    """
+    try:
+        from virtual_large import basedb
+        basedb.warmup()
+    except Exception:  # noqa: BLE001
+        pass
+    print(json.dumps({"ready": True}, ensure_ascii=False), flush=True)
+    for line in sys.stdin:
+        out = serve_handle(system, line)
+        if out is None:
+            break
+        print(out, flush=True)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="複数システムモジュール型")
     ap.add_argument("question", nargs="?", default="")
@@ -99,9 +151,14 @@ def main(argv=None):
     ap.add_argument("--write-ledger", action="store_true")
     ap.add_argument("--verify-ledger", action="store_true")
     ap.add_argument("--prove-ledger", action="store_true")
+    ap.add_argument("--serve", action="store_true",
+                    help="常駐モード: 起動したまま標準入力から"
+                         "1行1要求（JSON）を受け、1行JSONで返す")
     args = ap.parse_args(argv)
 
     system = VirtualLargeSystem()
+    if args.serve:
+        return serve(system)
     if args.status:
         return cmd_status(system)
     if args.write_ledger:

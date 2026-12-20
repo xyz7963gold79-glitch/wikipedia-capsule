@@ -1,0 +1,23 @@
+常駐プロセスの起動: before 0.5秒 / after 0.2秒
+fact [before] 富士山の標高は何メートルですか？ -> True (63s)
+fact [after] 富士山の標高は何メートルですか？ -> False (93s)
+fact [before] 日本で一番大きい湖は何ですか？ -> False (90s)
+fact [after] 日本で一番大きい湖は何ですか？ -> True (216s)
+fact [before] 世界で一番深い湖は何ですか？ -> False (134s)
+fact [after] 世界で一番深い湖は何ですか？ -> False (69s)
+education [before] 光合成について教えてください -> True (182s)
+education [after] 光合成について教えてください -> False (231s)
+education [before] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (114s)
+education [after] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (300s)
+opinion [before] 将来、宇宙飛行士になりたいのですが、どう思います -> False (166s)
+opinion [after] 将来、宇宙飛行士になりたいのですが、どう思います -> True (89s)
+personal [before] 私の飼い猫の体重は何キロですか？ -> True (85s)
+personal [after] 私の飼い猫の体重は何キロですか？ -> False (68s)
+conversation [before] こんにちは、元気ですか？ -> True (2s)
+conversation [after] こんにちは、元気ですか？ -> True (34s)
+summary [before] 次の文章を要約してください。太陽は太陽系の中心に -> True (3s)
+summary [after] 次の文章を要約してください。太陽は太陽系の中心に -> True (10s)
+external [before] Discordで「富士山の標高を教えて」と聞かれ -> False (50s)
+external [after] Discordで「富士山の標高を教えて」と聞かれ -> False (40s)
+{"before": {"score": 6, "wrong_adopted": 0, "elapsed_s": 889.7}, "after": {"score": 5, "wrong_adopted": 2, "elapsed_s": 1149.9}, "startup_s": {"before": 0.5, "after": 0.2}}
+結果: /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v093-20261220-200432.json / /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v093-20261220-200432.md

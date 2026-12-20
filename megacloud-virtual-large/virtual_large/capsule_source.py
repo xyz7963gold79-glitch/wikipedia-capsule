@@ -199,6 +199,12 @@ def fetch_sources(question):
         # 全経路へ配られ、その抜粋が答えに採用される事故があった
         # （「日本で一番大きい湖は？」の実測）。主題を取り違えた
         # 材料は、無い物として扱う（経路は材料なしで答える）。
+        # 注（v0.9.3）: 判定を言い換え吸収つき（topic_expand.
+        # source_on_topic_wide）へ広げる案を試したが、物差し
+        # （bench_v080）で誤った答えの採用が増えたため採用せず、
+        # 従来判定のままにした。言い換え吸収は基盤DBとあかり側
+        # （従来から wide の経路）だけに残る。詳細は
+        # results/実施記録-2026-12-21-v0.9.3改良.md。
         from .fields import source_on_topic
         sources = [s for s in sources if source_on_topic(q, s)]
     with _cache_lock:

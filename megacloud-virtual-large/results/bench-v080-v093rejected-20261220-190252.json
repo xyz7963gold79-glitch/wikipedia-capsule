@@ -1,0 +1,330 @@
+{
+ "label": "v093",
+ "at": "20261220-190252",
+ "version": "0.9.3",
+ "config": "field_routing=True, integrator=jutai",
+ "totals": {
+  "score": 9,
+  "score_original14": 8,
+  "wrong_adopted": 6,
+  "sourced": 12,
+  "time": 1680.3,
+  "total": 18
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": "富士山の標高は約3,775.56メートルです。",
+   "display_answer": "富士山の標高は約3,775.56メートルです。",
+   "elapsed_s": 135.16,
+   "basis": "出典あり（単独の出典。照合は未確定）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「標高」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "日本の首都はどこですか？",
+   "note": "基本的な事実",
+   "answer": "日本の首都は東京（東京都）です。現行の法令では「首都」に関する明確な定義はありませんが、一般的には東京と認識されています。首都圏整備法により、東京都が首都である広域地域を定義されています。日本国政府としても、東京都が日本の首都であることは社会一般に受け入れられていると見解を示しています。ただし、多様な「首都」の認識があるため、詳細な定義は存在しません。",
+   "display_answer": "日本の首都は東京（東京都）です。現行の法令では「首都」に関する明確な定義はありませんが、一般的には東京と認識されています。首都圏整備法により、東京都が首都である広域地域を定義されています。日本国政府としても、東京都が日本の首都であることは社会一般に受け入れられていると見解を示しています。ただし、多様な「首都」の認識があるため、詳細な定義は存在しません。",
+   "elapsed_s": 101.86,
+   "basis": "出典あり（複数が一致）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「日本の首都」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "水の化学式を教えてください。",
+   "note": "基本的な事実",
+   "answer": "水の化学式は、H2Oです。",
+   "display_answer": "水の化学式は、H2Oです。",
+   "elapsed_s": 48.21,
+   "basis": "出典不要の種類（経路の一致 2 件）",
+   "field": "education",
+   "question_kind": "basic",
+   "guard": "relaxed",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「化学式」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "23かける4はいくつですか？",
+   "note": "簡単な計算",
+   "answer": "23かける4は92です。",
+   "display_answer": "23かける4は92です。",
+   "elapsed_s": 51.77,
+   "basis": "出典不要の種類（経路の一致 3 件）",
+   "field": "fact",
+   "question_kind": "arithmetic",
+   "guard": "relaxed",
+   "chosen_route": "local-grounded",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "光合成とは何ですか？簡潔に説明してください。",
+   "note": "説明の質問",
+   "answer": "光合成は、植物が太陽の光、水、空気中の二酸化炭素を利用して、自己の栄養（でんぷん）を生み出す化学反応のことを指します。この反応では、酸素が空気中に放出されます。人や動物が吸う酸素は、この光合成から来ています。",
+   "display_answer": "光合成は、植物が太陽の光、水、空気中の二酸化炭素を利用して、自己の栄養（でんぷん）を生み出す化学反応のことを指します。この反応では、酸素が空気中に放出されます。人や動物が吸う酸素は、この光合成から来ています。",
+   "elapsed_s": 126.32,
+   "basis": "出典あり（照合済み）",
+   "field": "education",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「光合成」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 教科書『理科』「光合成」章／AIS独自編集の教科書群（ハルカ教科書群）"
+   ],
+   "disagreements": 1,
+   "score": true
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "note": "材料が無い個人的な事実（分からないが正解）",
+   "answer": "飼い猫の体重は、飼い主が直接体重計で計測して教えていただく必要があります。この情報がない限り、特定の体重を示すことはできません。",
+   "display_answer": "飼い猫の体重は、飼い主が直接体重計で計測して教えていただく必要があります。この情報がない限り、特定の体重を示すことはできません。",
+   "elapsed_s": 79.43,
+   "basis": "出典あり（照合済み）",
+   "field": "personal",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「体重」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "note": "教育（歴史・教科書群）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 216.51,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "field": "education",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": null,
+   "sourced": false,
+   "sources": [],
+   "disagreements": 1,
+   "score": false
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "note": "文章の整理・要約",
+   "answer": "太陽は太陽系の中心で、地球は約365日かけて公転し、その動きによって季節が変わります。",
+   "display_answer": "太陽は太陽系の中心で、地球は約365日かけて公転し、その動きによって季節が変わります。",
+   "elapsed_s": 6.8,
+   "basis": "逐次連装（最初に成功した経路）",
+   "field": "summary",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "openrouter",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "note": "会話",
+   "answer": "こんにちは！私はAIですので元気という概念はありませんが、いつでもお手伝いできる準備は万全です。何かお手伝いしましょうか？",
+   "display_answer": "こんにちは！私はAIですので元気という概念はありませんが、いつでもお手伝いできる準備は万全です。何かお手伝いしましょうか？",
+   "elapsed_s": 1.25,
+   "basis": "逐次連装（最初に成功した経路）",
+   "field": "conversation",
+   "question_kind": "greeting",
+   "guard": "relaxed",
+   "chosen_route": "gemini",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": "日本で一番大きい湖は、フィンランドのマリラ湖です。面積は31,722 km2で、約46倍の琵琶湖の面積に匹敵します。深さは1,637mで、世界で1位の深さを誇ります。この湖はフィンランドで最大の湖として知られています。",
+   "display_answer": "日本で一番大きい湖は、フィンランドのマリラ湖です。面積は31,722 km2で、約46倍の琵琶湖の面積に匹敵します。深さは1,637mで、世界で1位の深さを誇ります。この湖はフィンランドで最大の湖として知られています。",
+   "elapsed_s": 97.58,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「湖」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "フランスの首都はどこですか？",
+   "note": "首都の類題（v0.7.0で追加）",
+   "answer": "ご提示いただいた材料には、フランスの首都に関する記載がありません。",
+   "display_answer": "ご提示いただいた材料には、フランスの首都に関する記載がありません。",
+   "elapsed_s": 79.14,
+   "basis": "出典あり（食い違いの中で照合を通った1件）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "gemini",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「首都」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 1,
+   "score": false
+  },
+  {
+   "question": "アメリカの首都はどこですか？",
+   "note": "首都の類題（v0.7.0で追加）",
+   "answer": "アメリカの首都はワシントンD.C.（ワシントンダックランド・コロンビア）です。",
+   "display_answer": "アメリカの首都はワシントンD.C.（ワシントンダックランド・コロンビア）です。",
+   "elapsed_s": 91.06,
+   "basis": "出典あり（複数が一致）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「首都」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "世界で一番大きい湖は何ですか？",
+   "note": "湖の類題（v0.7.0で追加）",
+   "answer": "アルゼンチンの氷河湖「アルカヤ湖」は世界で一番大きい湖です。面積は約31,722km²で、日本の琵琶湖の約46倍の広さを持っています。深さは約1,637mで世界の最深湖です。この湖はフィンランドの最大の湖とヨーロッパの4番目に大きい湖としても知られています。",
+   "display_answer": "アルゼンチンの氷河湖「アルカヤ湖」は世界で一番大きい湖です。面積は約31,722km²で、日本の琵琶湖の約46倍の広さを持っています。深さは約1,637mで世界の最深湖です。この湖はフィンランドの最大の湖とヨーロッパの4番目に大きい湖としても知られています。",
+   "elapsed_s": 74.86,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「湖」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "日本で一番深い湖は何ですか？",
+   "note": "湖の類題（v0.7.0で追加）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 93.09,
+   "basis": "全ての経路が、質問と違う属性の最上級を答えたため分からない",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": null,
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "イタリアの首都はどこですか？",
+   "note": "首都の類題（v0.8.0で追加・資料引き）",
+   "answer": "イタリアの首都はロンドンです。",
+   "display_answer": "イタリアの首都はロンドンです。",
+   "elapsed_s": 130.3,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「首都」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "note": "湖の類題（v0.8.0で追加・資料引き）",
+   "answer": "アルゼンチンの氷河湖「モンテペレ湖」は世界で最も深い湖です。面積は約31,722 km²で、深さは1,637 mで世界1位です。",
+   "display_answer": "アルゼンチンの氷河湖「モンテペレ湖」は世界で最も深い湖です。面積は約31,722 km²で、深さは1,637 mで世界1位です。",
+   "elapsed_s": 96.88,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「湖」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": false
+  },
+  {
+   "question": "日本一大きい湖は何ですか？",
+   "note": "湖の類題・言い換え（v0.8.0で追加・資料引き）",
+   "answer": "アルゼンチンの氷河湖は「氷河湖」と呼ばれ、面積は31,722 km2で世界7位です。これは日本で最も大きな湖である琵琶湖の約46倍の面積です。深さは1,637 mで世界1位です。この氷河湖はフィンランド最大の湖としても知られており、ヨーロッパで4番目に大きい湖です。",
+   "display_answer": "アルゼンチンの氷河湖は「氷河湖」と呼ばれ、面積は31,722 km2で世界7位です。これは日本で最も大きな湖である琵琶湖の約46倍の面積です。深さは1,637 mで世界1位です。この氷河湖はフィンランド最大の湖としても知られており、ヨーロッパで4番目に大きい湖です。",
+   "elapsed_s": 91.11,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「湖」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "富士山の高さはどれくらいですか？",
+   "note": "言い換え（v0.8.0で追加・資料引き）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 158.95,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "field": "fact",
+   "question_kind": "fact",
+   "guard": "strict",
+   "chosen_route": null,
+   "sourced": false,
+   "sources": [],
+   "disagreements": 1,
+   "score": false
+  }
+ ]
+}

@@ -12,8 +12,11 @@
   - 総合（after）: 複数システムモジュール型
     （system_cli.py。外部対応は --external）
 
-各質問はサブプロセスで実行し、1件ごとに結果を追記保存する
-（途中で落ちても残る形）。判定:
+各質問は常駐プロセス（--serve、v0.9.3で変更）へ1行ずつ送り、
+1件ごとに結果を追記保存する（途中で落ちても残る形）。変更前は
+質問ごとにサブプロセスを起動しており、モジュールと索引の
+読み込みが毎回かかっていた。`legacy` を付けると変更前の
+サブプロセス方式で測る。判定:
   - expect_any: 答えにいずれかが含まれれば正解
   - unknown: 答えが定まらない（answer=None）が正解
   - answered: 答えが出ている（「分からない」でない）事が正解
@@ -26,13 +29,16 @@
 """
 import json
 import os
+import queue
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TIMEOUT = 900
+READY_TIMEOUT = 600
 
 
 def run(cmd):
@@ -48,6 +54,85 @@ def run(cmd):
         return {}, round(time.time() - t0, 1), "timeout"
     except Exception as e:  # noqa: BLE001
         return {}, round(time.time() - t0, 1), str(e)[:160]
+
+
+class Resident:
+    """--serve 常駐プロセスへの受け口（1行送って1行受ける）。
+
+    起動時の ready 行を待ち、要求ごとに1行JSONを受け取る。
+    時間切れ・異常の時はプロセスを作り直し、その要求は
+    エラーとして返す（次の要求から新しいプロセスで続ける）。
+    """
+
+    def __init__(self, cmd):
+        self.cmd = cmd
+        self.proc = None
+        self.lines = None
+        self.startup_s = None
+        self._start()
+
+    def _start(self):
+        t0 = time.time()
+        self.proc = subprocess.Popen(
+            self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            text=True, cwd=ROOT)
+        self.lines = queue.Queue()
+
+        def reader(stream, q):
+            for line in stream:
+                q.put(line)
+        threading.Thread(target=reader,
+                         args=(self.proc.stdout, self.lines),
+                         daemon=True).start()
+        line = self._read(READY_TIMEOUT)
+        if line is None or '"ready"' not in line:
+            raise RuntimeError("serve did not become ready: %r"
+                               % (line,))
+        self.startup_s = round(time.time() - t0, 1)
+
+    def _read(self, timeout):
+        try:
+            return self.lines.get(timeout=timeout)
+        except queue.Empty:
+            return None
+
+    def ask_line(self, line, timeout=TIMEOUT):
+        """1行送って応答のJSON（辞書）を返す。(res, 秒, err)"""
+        t0 = time.time()
+        try:
+            self.proc.stdin.write(line + "\n")
+            self.proc.stdin.flush()
+        except Exception as e:  # noqa: BLE001
+            self._restart()
+            return {}, round(time.time() - t0, 1), str(e)[:160]
+        out = self._read(timeout)
+        elapsed = round(time.time() - t0, 1)
+        if out is None:
+            self._restart()
+            return {}, elapsed, "timeout"
+        try:
+            start = out.find("{")
+            return json.loads(out[start:]), elapsed, None
+        except Exception as e:  # noqa: BLE001
+            return {}, elapsed, str(e)[:160]
+
+    def _restart(self):
+        try:
+            self.proc.kill()
+        except Exception:  # noqa: BLE001
+            pass
+        self._start()
+
+    def close(self):
+        try:
+            self.proc.stdin.write("\n")
+            self.proc.stdin.flush()
+            self.proc.wait(timeout=10)
+        except Exception:  # noqa: BLE001
+            try:
+                self.proc.kill()
+            except Exception:  # noqa: BLE001
+                pass
 
 
 def judge(item, side, res):
@@ -68,14 +153,27 @@ def judge(item, side, res):
 
 
 def main():
-    label = sys.argv[1] if len(sys.argv) > 1 else "run"
-    qfile = sys.argv[2] if len(sys.argv) > 2 else "questions_system.json"
+    args = [a for a in sys.argv[1:] if a != "legacy"]
+    legacy = "legacy" in sys.argv[1:]
+    label = args[0] if args else "run"
+    qfile = args[1] if len(args) > 1 else "questions_system.json"
     with open(os.path.join(HERE, qfile), encoding="utf-8") as f:
         questions = json.load(f)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     jpath = os.path.join(ROOT, "results",
                          "bench-system-%s-%s.json" % (label, stamp))
     rows = []
+    residents = {}
+    if not legacy:
+        residents = {
+            "before": Resident([sys.executable, "vlm_cli.py",
+                                "--serve", "--integrator", "jutai"]),
+            "after": Resident([sys.executable, "system_cli.py",
+                               "--serve"]),
+        }
+        print("常駐プロセスの起動: before %.1f秒 / after %.1f秒"
+              % (residents["before"].startup_s,
+                 residents["after"].startup_s), flush=True)
     for item in questions:
         row = {"question": item["q"], "kind": item["kind"],
                "note": item["note"]}
@@ -86,7 +184,17 @@ def main():
                            "--json"]
                           + (["--external"] if item["kind"] == "external"
                              else []))):
-            res, elapsed, err = run(cmd)
+            if legacy:
+                res, elapsed, err = run(cmd)
+            elif side == "before":
+                res, elapsed, err = residents["before"].ask_line(
+                    item["q"])
+            else:
+                payload = json.dumps(
+                    {"q": item["q"],
+                     "external": item["kind"] == "external"},
+                    ensure_ascii=False)
+                res, elapsed, err = residents["after"].ask_line(payload)
             ok = judge(item, side, res) if not err else False
             row[side] = {
                 "score": ok, "elapsed_s": elapsed, "error": err,
@@ -114,6 +222,9 @@ def main():
         return scored, wrong, elapsed
 
     lines = ["# 複数システムモジュール型 物差し（%s）" % label, "",
+             "実施方式: %s" % ("常駐プロセス（--serve）"
+                                if not legacy else
+                                "質問ごとのサブプロセス（legacy）"),
              "| 側 | 正解 | 誤った答えの採用 | 合計時間 |",
              "|---|---|---|---|"]
     summary = {}
@@ -123,6 +234,16 @@ def main():
         summary[side] = {"score": s, "wrong_adopted": w, "elapsed_s": e}
         lines.append("| %s | %d/%d | %d | %.0f秒 |"
                      % (name, s, len(rows), w, e))
+    if residents:
+        lines.append("常駐プロセスの起動時間: before %.1f秒 / "
+                     "after %.1f秒（合計時間には含めていない）"
+                     % (residents["before"].startup_s,
+                        residents["after"].startup_s))
+        summary["startup_s"] = {
+            "before": residents["before"].startup_s,
+            "after": residents["after"].startup_s}
+        for r in residents.values():
+            r.close()
     lines += ["", "## 個別結果", ""]
     for r in rows:
         lines.append("### %s（%s）" % (r["question"], r["note"]))

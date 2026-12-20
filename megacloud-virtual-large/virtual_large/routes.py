@@ -190,6 +190,18 @@ def _grounded_local(messages):
         if m.get("role") == "user":
             question = str(m.get("content", ""))
             break
+    # 個人的な事（v0.9.3）: 本人の事は公開の材料では答え
+    # られない（飼い猫の体重等）。材料引き自体をせず、材料
+    # なしの通常の答えにする。最終的な「分からない」への
+    # 倒し方は model 側の分野方針（出典必須）が担う。
+    # capsule_source.fetch_sources の歯止めと同じ線。
+    try:
+        from .fields import classify as _classify_field
+        if _classify_field(question).get("field") == "personal":
+            text, model = _mc_call("local", messages)
+            return text, model, []
+    except Exception:  # noqa: BLE001
+        pass
     sources = []
     try:
         from .fields import source_on_topic

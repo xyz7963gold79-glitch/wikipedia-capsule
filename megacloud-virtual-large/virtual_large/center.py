@@ -284,7 +284,7 @@ class CenterManager:
             rows.append(row)
         from .jutai_integrator import framework_summary
         return {"system": "virtual-large-system",
-                "version": "0.9.2",
+                "version": "0.9.3",
                 "center": "十諦論アーキテクチャエンジン多連装"
                           "モジュール型（中央管理システム）",
                 "framework": framework_summary(),

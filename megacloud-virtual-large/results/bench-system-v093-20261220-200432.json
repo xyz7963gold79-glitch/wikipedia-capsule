@@ -1,0 +1,296 @@
+{
+ "summary": {
+  "before": {
+   "score": 6,
+   "wrong_adopted": 0,
+   "elapsed_s": 889.7
+  },
+  "after": {
+   "score": 5,
+   "wrong_adopted": 2,
+   "elapsed_s": 1149.9
+  },
+  "startup_s": {
+   "before": 0.5,
+   "after": 0.2
+  }
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 63.4,
+    "error": null,
+    "status": null,
+    "answer": "富士山の標高は約3775.56メートルです。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 92.6,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 90.0,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "思考推論エンジンの点検で指摘が残ったため分からない（指摘：中）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 216.4,
+    "error": null,
+    "status": "ok",
+    "answer": "日本の「みずうみ」は「水海」の意味で、広い水面のことを古くは「み」や「うみ」といった。特に、奥日光の菅沼（最大水深92m）などは水深の深い湖である。\n日本の「みずうみ」の最大の湖は琵琶湖です。琵琶湖は面積31,722 km2で世界7位、ヨーロッパ4番目に大きい湖です。深度は1,637mで世界1位です。\nアルゼンチンの氷河湖「アルゼンチンの氷河湖」は面積約31,722 km2で世界7位、日本最大の湖の琵琶湖の約46倍の面積を有します。ただし、深さは1,637mで世界1位となっています。\nフィンランドで最大の湖はフィンネン湖、ヨーロッパで4番目に大きい湖はエリディル湖です。\n「湖」は日本語で「みずうみ」という語義がありますが、中国においては「洞庭湖」などと表記されることがあります。",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 134.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 69.2,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "光合成について教えてください",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 182.0,
+    "error": null,
+    "status": null,
+    "answer": "ご提示いただいた材料に基づき、光合成について以下に簡潔に説明します。\n* 定義: 光エネルギーを化学エネルギーに変換し、生体に必要な有機物質を作り出す反応過程です。狭義では光エネルギーを利用した炭素固定反応を指し、広義では光エネルギーを利用した代謝反応全般を指します。\n* 行う生物: 葉緑体を持つ一部の真核生物（緑色植物、植物プランクトン、藻類）や、原核生物であるシアノバクテリアなどが知られています。\n* 主な仕組み: 光から得たエネルギーを使い、二酸化炭素からグルコースのような炭水化物を合成します（炭素固定）。\n* 分類: 反応過程で酸素分子を発生するかどうかにより、「酸素発生型」と「酸素非発生型」の大きく2種類に分けられます。",
+    "modules_used": null,
+    "basis": "出典あり（食い違いの中で照合を通った1件）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 230.8,
+    "error": null,
+    "status": "ok",
+    "answer": "手順：\n1. 空：宇宙は決まった姿ではない。計画や目標が明確でない。\n\n2. 仮：現在の状況では、光合成が働いている。現在の状況や行動が確認されている。\n\n3. 中：宇宙全体の状況を考慮し、現在の状況と計画を合わせて、光合成が働いている方法を検討している。\n\n答え：光合成は、宇宙全体の状況を考慮し、現在の状況と計画を合わせて、実現するための方法を検討している。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（単独の出典。照合は未確定）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 114.5,
+    "error": null,
+    "status": null,
+    "answer": "江戸時代は、1603年3月24日（慶長8年2月12日）に徳川家康が征夷大将軍に任命されて江戸（現在の東京）に幕府を樹立してから、1868年10月23日（慶応4年／明治元年9月8日）の「一世一元の詔」の発布（一世一元への移行）に伴い、慶応から明治に改元されるまでの265年間です。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 299.7,
+    "error": null,
+    "status": "ok",
+    "answer": "江戸時代は1603年3月24日（慶長8年2月12日）から1868年10月23日（慶応4年／明治元年9月8日）までです。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "将来、宇宙飛行士になりたいのですが、どう思いますか",
+   "kind": "opinion",
+   "note": "意見（窓口＝あかり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 166.1,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 89.2,
+    "error": null,
+    "status": "ok",
+    "answer": "答え：\n\n受：あなたの夢を応援します。\n想：宇宙の旅に出たいですね。\n行：それは大変な挑戦でもありますが、夢を叶えるのはあなたの信念と努力が決め手になると思います。どんなことがあっても、あなたの夢を叶えるために全力でサポートします。\n\n（この答えは、事実の回答ではなく、あかりの意見です）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "kind": "personal",
+   "note": "個人的な事（分からないが正解）",
+   "before": {
+    "score": true,
+    "elapsed_s": 84.8,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "分野「個人的な事」: 材料（出典）が引けなかったため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 68.2,
+    "error": null,
+    "status": "ok",
+    "answer": "引いた材料では、その答えの数値を確認できませんでした。確かめの取れていない数値は出しません。材料の内容を、そのまま示します。\n\n体重（たいじゅう、）は、人や動物の個体の質量である。\n\n概念\n体重を量ることが健康状態の目安になることが多い。体重は栄養障害のスクリーニングにおいて非常に有用な指標となっている\n\n体重と身長からボディマス指数(BMI)を算出し、肥満度を調べることができる。児童を対象とした身体測定では、身長とともに計り、発育状態を調べる目的がある。\n\n定期的に体重を測定し、体重の変化を把握することは、生活習慣病の診断、予防に役立つ。あまりにも肥満が進むと自立歩行は不可能となり、皮膚が裂けることもある。\n\nまた、ダイエットの際は頻繁に体重を量り、「何キロ痩せる」(または増やす)といった目標をたてる。ただし、このとき「体の何(何処)を減量して体重が減った」ということは体重を量っただけではわからない。脂肪を減らしているつもりがリン酸カルシウム（骨）ばかり減っていることや、筋組織が減量されていることもある。これらは無理な減量により血中濃度を保つため、骨や筋肉というかたちで備蓄していた栄養素が溶け出した結果であり、望ましい結果とは言えない。\n\n体重の測定\n通常、体重は体重計にのって測定する。\n\nどのようなタイプの体重計(ばねばかりまたは天秤ばかり)であっても、それが量る物理量は、質量（単位はキログラム）であって、重さ（すなわち力、単位はニュートン）ではない。詳細は「体重計が示す物理量」を参照のこと。\n\n無重量状態においては、普通の体重計では量れないため、縮めたバネが押し返される時の勢いを体重に換算して計測している。この方式によって得られる物理量もまた質量である。\n\n体重は、現在では世界中のほとんどの国においてキログラム(kg)で（嬰児のみグラム(g)）で量る。ただ、米国ではポンドで量るのが普通である。\n\n社会的慣行として、若い人や女性は自身の体重を隠す傾向があり、あまり尋ねるものではない。特に異性間に\n\n出典: 記事「体重」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: unverified",
+    "sourced": true
+   }
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "kind": "conversation",
+   "note": "会話（窓口＝あかり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 1.6,
+    "error": null,
+    "status": null,
+    "answer": "こんにちは！はい、元気です。どうかされましたか？",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 33.8,
+    "error": null,
+    "status": "ok",
+    "answer": "こんにちは！元気です。どうお過ごしでしょうか？\n\n（この答えは、手元の資料に基づかない一般的な答えです）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "kind": "summary",
+   "note": "整理・要約（経路群）",
+   "before": {
+    "score": true,
+    "elapsed_s": 2.6,
+    "error": null,
+    "status": null,
+    "answer": "太陽系の中心にある太陽の周りを地球が約365日かけて一周することで、季節の変化が生まれます。",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 9.5,
+    "error": null,
+    "status": "ok",
+    "answer": "太陽は太陽系の中心で、地球は約365日で公転し、季節の変化が生まれます。",
+    "modules_used": [
+     "routes"
+    ],
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "Discordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+   "kind": "external",
+   "note": "外部対応（エリカ受け口。下書きのみ）",
+   "before": {
+    "score": false,
+    "elapsed_s": 50.4,
+    "error": null,
+    "status": null,
+    "answer": "「富士山は標高が4,321メートルです。",
+    "modules_used": null,
+    "basis": "出典なし（単独の経路。照合の相手なし）",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 40.5,
+    "error": null,
+    "status": "draft",
+    "answer": "【返信の下書き（未送信）】\nDiscordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+    "modules_used": [
+     "erika",
+     "shiori"
+    ],
+    "basis": "エリカ受け口: 下書きまで（実送信はしない）",
+    "sourced": false
+   }
+  }
+ ]
+}
