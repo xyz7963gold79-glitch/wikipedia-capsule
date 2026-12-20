@@ -52,6 +52,10 @@ v0.8.0 の改良（2026-12-20）:
     （照合済み）」として採用され、答えていない文が答えになる
     事故（フランスの首都の実測）への対策。全て辞退なら
     「分からない」に倒す。
+  - 短い答えの照合の強化: 数値を含まない短い事実の答えは、
+    要点の塊が出典本文に在る事まで確かめる（主題の記事の
+    語彙で組み立てた作り話が、重なりだけで照合を通らない
+    ように）。質問の反復の塊は除く。長い答えは従来どおり。
   - 最上級の属性の取り違えの除外: 質問と違う属性の最上級を
     答える候補（「一番深い湖」に「最大の湖」）は、答えていない
     文として候補から外す。辞退の言い回し（「記述はありません」
@@ -264,6 +268,26 @@ def agree(a_text, b_text, question_numbers=frozenset()):
     return True
 
 
+_ENTITY_SPLIT_RE = re.compile(r"[はが、,]")
+_ENTITY_END_RE = re.compile(
+    r"(です|ます|でした|である|だった|だ|です。|。)$")
+
+
+def _answer_entity(text):
+    """短い答えの中心の名詞（最後の「は」の先の、最長の名詞の
+    連なり）。「日本の首都は東京です」→「東京」。
+    取れなければ空文字（その場合は追加の照合をしない）。
+    """
+    t = _ENTITY_END_RE.sub("", (text or "").strip())
+    parts = [p for p in _ENTITY_SPLIT_RE.split(t) if p.strip()]
+    if not parts:
+        return ""
+    runs = _CHUNK_RE.findall(parts[-1])
+    if not runs:
+        return ""
+    return max(runs, key=len)
+
+
 def passes_grounding(candidate, question_numbers=frozenset(),
                      question=""):
     """出典との照合: 答えの数値が全て出典本文に在るか。
@@ -296,7 +320,42 @@ def passes_grounding(candidate, question_numbers=frozenset(),
         # 数値の表記差（3776 対 3775.56 等）は、出典に在るものとする
         return all(any(numbers_equivalent(n, p) for p in pool_nums)
                    for n in nums)
-    return similarity(candidate.get("text", ""), pool) > 0.0
+    if similarity(candidate.get("text", ""), pool) <= 0.0:
+        return False
+    # v0.8.0 の追加: 短い事実の答えでは、答えの中心の名詞
+    # （最後の「は」で切った先の名詞）が、質問の主題・属性の
+    # 語を含む出典の一文の中に在る事まで確かめる。似た語彙を
+    # 使った作り話（「日本の最も深い湖は琵琶湖です」のような、
+    # 主題の記事の語彙で組み立てた偽の主張。琵琶湖は出典に
+    # 在るが「深い」と結び付いた文には無い）が、重なりが少し
+    # あるだけで照合を通ってしまう事への対策。長い答え
+    # （説明調の物）は従来どおり重なりで見る。
+    text = candidate.get("text", "")
+    if question and len(_normalize(text)) <= 24:
+        entity = _answer_entity(text)
+        if entity:
+            from .fields import question_focus
+            fam = _families_in(question)
+            if fam:
+                # 最上級の質問では、結び付ける語は属性の側だけに
+                # する（主題の名詞「湖」は、どの文にも現れるため
+                # 結び付けの証拠にならない）
+                focus_words = set()
+                for family in fam:
+                    focus_words.update(_SUPERLATIVE_FAMILIES[family])
+                    focus_words.update(
+                        m for m, f in _MARKER_FAMILY.items()
+                        if f == family)
+            else:
+                focus_words = set(question_focus(question))
+            sentences = [s for s in re.split(r"[。\n]", pool) if s]
+            hit = any(entity in s
+                      and (not focus_words
+                           or any(w in s for w in focus_words))
+                      for s in sentences)
+            if not hit:
+                return False
+    return True
 
 
 def _disagreement(kind, cands):

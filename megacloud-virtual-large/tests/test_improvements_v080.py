@@ -266,6 +266,36 @@ def test_superlative_scope_mismatch():
               "日本で一番大きい湖は何ですか？"))
 
 
+def test_grounding_entity_focus_link():
+    from virtual_large.integrate import passes_grounding
+    lake = [{"title": "湖", "text":
+             "湖は湖沼のうち比較的大きなもの。日本最大の湖は"
+             "琵琶湖である。世界最大の湖はカスピ海で、最も深い"
+             "湖はバイカル湖である。"}]
+    fr = [{"title": "フランス",
+           "text": "フランス共和国。首都はパリである。"}]
+    check("照合: 属性と結び付かない作り話は通らない",
+          not passes_grounding(
+              cand("local", "日本の最も深い湖は琵琶湖です。",
+                   sources=lake),
+              question="日本で一番深い湖は何ですか？"))
+    check("照合: 出典に無い名詞の作り話は通らない",
+          not passes_grounding(
+              cand("local", "日本最大の湖は「富山の湖」です。",
+                   sources=lake),
+              question="日本一大きい湖は何ですか？"))
+    check("照合: 属性と結び付いた正しい答えは通る",
+          passes_grounding(
+              cand("local", "日本で一番大きい湖は琵琶湖です。",
+                   sources=lake),
+              question="日本で一番大きい湖は何ですか？"))
+    check("照合: 首都の正しい答えは通る",
+          passes_grounding(
+              cand("local", "フランスの首都は、パリです。",
+                   sources=fr),
+              question="フランスの首都はどこですか？"))
+
+
 def test_number_sets_subset():
     check("数値集合: 付随数値のある側へ包含されれば一致",
           number_sets_match({"3776"}, {"3775.56", "670.1"}))
@@ -292,6 +322,7 @@ def main():
     test_superlative_mismatch()
     test_superlative_mismatch_not_adopted()
     test_superlative_scope_mismatch()
+    test_grounding_entity_focus_link()
     test_number_sets_subset()
     print("ALL OK (improvements v0.8.0)" if not FAILURES
           else "FAILURES: %s" % FAILURES)

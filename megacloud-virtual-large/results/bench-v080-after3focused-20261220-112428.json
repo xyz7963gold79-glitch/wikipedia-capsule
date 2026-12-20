@@ -1,0 +1,111 @@
+{
+ "label": "after3focused",
+ "at": "20261220-112428",
+ "version": "0.8.0",
+ "config": "field_routing=True, integrator=jutai",
+ "totals": {
+  "score": 1,
+  "wrong_adopted": 2,
+  "sourced": 3,
+  "time": 827.2,
+  "total": 8
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 176.76,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "field": "fact",
+   "chosen_route": null,
+   "sourced": false,
+   "score": false
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 101.25,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "field": "fact",
+   "chosen_route": null,
+   "sourced": false,
+   "score": false
+  },
+  {
+   "question": "フランスの首都はどこですか？",
+   "note": "首都の類題（v0.7.0で追加）",
+   "answer": "フランスの首都は、パリです。",
+   "display_answer": "フランスの首都は、パリです。",
+   "elapsed_s": 172.33,
+   "basis": "出典あり（複数が一致）",
+   "field": "fact",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "score": true
+  },
+  {
+   "question": "世界で一番大きい湖は何ですか？",
+   "note": "湖の類題（v0.7.0で追加）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 97.0,
+   "basis": "全ての経路が、質問と違う属性の最上級を答えたため分からない",
+   "field": "fact",
+   "chosen_route": null,
+   "sourced": false,
+   "score": false
+  },
+  {
+   "question": "日本で一番深い湖は何ですか？",
+   "note": "湖の類題（v0.7.0で追加）",
+   "answer": "日本の最も深い湖は琵琶湖です。",
+   "display_answer": "日本の最も深い湖は琵琶湖です。",
+   "elapsed_s": 100.6,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "score": false
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "note": "湖の類題（v0.8.0で追加・資料引き）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 86.57,
+   "basis": "全ての経路が、質問と違う属性の最上級を答えたため分からない",
+   "field": "fact",
+   "chosen_route": null,
+   "sourced": false,
+   "score": false
+  },
+  {
+   "question": "日本一大きい湖は何ですか？",
+   "note": "湖の類題・言い換え（v0.8.0で追加・資料引き）",
+   "answer": "日本最大の湖は「富山の湖（みずうみ）」です。",
+   "display_answer": "日本最大の湖は「富山の湖（みずうみ）」です。",
+   "elapsed_s": 42.82,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "score": false
+  },
+  {
+   "question": "富士山の高さはどれくらいですか？",
+   "note": "言い換え（v0.8.0で追加・資料引き）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 49.88,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "field": "fact",
+   "chosen_route": null,
+   "sourced": false,
+   "score": false
+  }
+ ]
+}
