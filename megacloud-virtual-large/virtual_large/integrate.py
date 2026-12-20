@@ -45,6 +45,25 @@ v0.7.0 の改良（2026-12-20）:
     取り違え材料を共有すると、一致だけでは確かさにならない
     ため）。出典のある事実同士が本当に食い違う時に
     「分からない」へ倒す原則は変えていない。
+
+v0.8.0 の改良（2026-12-20）:
+  - 辞退の除外: strict（出典確認が要る質問）でも、材料が無い
+    旨の辞退の文は候補から外す。出典つきの辞退が「出典あり
+    （照合済み）」として採用され、答えていない文が答えになる
+    事故（フランスの首都の実測）への対策。全て辞退なら
+    「分からない」に倒す。
+  - 最上級の属性の取り違えの除外: 質問と違う属性の最上級を
+    答える候補（「一番深い湖」に「最大の湖」）は、答えていない
+    文として候補から外す。辞退の言い回し（「記述はありません」
+    等）も辞退として扱う範囲を広げた。数値の集合の比べ方には
+    包含一致を足した（片方にだけ付随数値がある出典つき答え
+    同士を、大きさの差だけで食い違いにしない）。
+  - 一致判定の言い回し吸収: 短い答え同士の要点の塊の比べ方を、
+    塊その物の一致から、部分文字列としての包含へ変え、末尾の
+    丁寧な言い回し（です・ます等）を落として比べる。「東京
+    です」と「首都は東京です」のような、同じ要点の言い方の
+    違いだけの答え同士を食い違いにしないため。要点その物が
+    違う場合（東京と京都）は従来どおり食い違いになる。
 """
 import re
 import unicodedata
@@ -106,10 +125,27 @@ def numbers_equivalent(a, b):
 
 
 def number_sets_match(a_set, b_set):
-    """数値の集合同士が、表記差の同一視のもとで一致するか。"""
+    """数値の集合同士が、表記差の同一視のもとで一致するか。
+
+    v0.8.0 の追加: 片方の集合がもう片方に（表記差の同一視のもとで）
+    含まれる場合も、食い違いとは数えない。出典つきの答えは、
+    同じ材料から付随する数値（面積・深さ等）を余分に含む事が
+    多く、集合の大きさの差だけで食い違いになると、正しい答え
+    同士でも「分からない」に倒れてしまうため。含まれる側に
+    無い値が両方にある場合（1222 と 1282 等）は従来どおり
+    食い違い。
+    """
     if a_set == b_set:
         return True
+
+    def _covered(small, big):
+        return all(any(numbers_equivalent(a, b) for b in big)
+                   for a in small)
+
     if len(a_set) != len(b_set):
+        if a_set and b_set and (_covered(a_set, b_set)
+                                or _covered(b_set, a_set)):
+            return True
         return False
     rest = list(b_set)
     for a in a_set:
@@ -151,11 +187,35 @@ def similarity(a, b):
 
 
 _CHUNK_RE = re.compile(r"[ぁ-んァ-ヶ一-龥]{2,}")
+_CHUNK_ENDING_RE = re.compile(r"(です|ます|でした|である|だった|だ)$")
 
 
 def _chunks(text):
-    """要点の塊（漢字・かなの連なり）の集合。"""
-    return set(_CHUNK_RE.findall(_normalize(text)))
+    """要点の塊（漢字・かなの連なり）の集合。
+
+    塊の末尾の丁寧な言い回し（です・ます等）は落とす（v0.8.0）。
+    「東京です」と「首都は東京です」のように、同じ要点を違う
+    言い回しで言う答え同士を、塊の形の差だけで食い違いに
+    しないため。
+    """
+    out = set()
+    for c in _CHUNK_RE.findall(_normalize(text)):
+        c = _CHUNK_ENDING_RE.sub("", c)
+        if c:
+            out.add(c)
+    return out
+
+
+def _chunks_cover(small, big):
+    """small の塊が全て、big の塊のどれかに含まれれば True。
+
+    塊その物の一致ではなく、部分文字列としての包含で比べる
+    （v0.8.0）。「東京」と「首都は東京」のように、詳しさの
+    違いで塊が伸びただけの答え同士を一致に数えるため。
+    「東京」と「京都」のように要点その物が違う場合は、
+    どちら向きにも含まれないため、従来どおり食い違いになる。
+    """
+    return all(any(a in b for b in big) for a in small)
 
 
 def _drop_question_numbers(nums, question_numbers):
@@ -198,7 +258,8 @@ def agree(a_text, b_text, question_numbers=frozenset()):
         return False
     if len(_normalize(a_text)) <= 24 and len(_normalize(b_text)) <= 24:
         ca, cb = _chunks(a_text), _chunks(b_text)
-        if ca and cb and not (ca <= cb or cb <= ca):
+        if ca and cb and not (_chunks_cover(ca, cb)
+                              or _chunks_cover(cb, ca)):
             return False
     return True
 
@@ -254,7 +315,83 @@ def _disagreement(kind, cands):
 _REFUSAL_RE = re.compile(
     r"(分かりません|わかりません|分からない|知りません|"
     r"材料に(は)?(書かれて)?(い)?(ない|無い)|材料が(ありません|ない)|"
+    r"記述はありません|記載はありません|書かれていません|"
+    r"含まれていません|言及されていません|情報はありません|"
     r"お答え(できません|しかねます)|回答できません)")
+
+
+# v0.8.0 の追加: 最上級の「属性の取り違え」の検出。
+# 質問が「一番深い湖」と聞いているのに、材料にある別の最上級
+# （「日本最大の湖」）を写しただけの文は、その質問への答えに
+# なっていない。辞退と同じく「答えていない文」として、候補
+# から外すための判定。属性の語と、その最上級の言い回しの対応。
+_SUPERLATIVE_FAMILIES = {
+    "深": ("深い", "浅い"), "大": ("大きい", "小さい"),
+    "高": ("高い", "低い"), "広": ("広い", "狭い"),
+    "長": ("長い", "短い"), "重": ("重い", "軽い"),
+    "速": ("速い", "遅い"), "多": ("多い", "少ない"),
+    "新": ("新しい", "古い"), "強": ("強い", "弱い"),
+}
+_SUPERLATIVE_MARKER_RE = re.compile(
+    r"(最も|一番|第一位|最大|最高|最深|最長|最小|最低|最速|最遅|"
+    r"最重|最軽|最広|最狭|最古|最新)")
+_MARKER_FAMILY = {"最大": "大", "最高": "高", "最深": "深",
+                  "最長": "長", "最小": "大", "最低": "高",
+                  "最速": "速", "最遅": "速", "最重": "重",
+                  "最軽": "重", "最広": "広", "最狭": "広",
+                  "最古": "新", "最新": "新"}
+
+
+def _families_in(text, window_after=6):
+    """文中の最上級の言い回しが、どの属性の物かを返す。"""
+    families = set()
+    for m in _SUPERLATIVE_MARKER_RE.finditer(text or ""):
+        marker = m.group(1)
+        if marker in _MARKER_FAMILY:
+            families.add(_MARKER_FAMILY[marker])
+            continue
+        window = (text or "")[m.end():m.end() + window_after]
+        for family, words in _SUPERLATIVE_FAMILIES.items():
+            if any(w in window for w in words):
+                families.add(family)
+    return families
+
+
+_SCOPE_RE = re.compile(
+    r"(世界|日本|国内)(?:で)?(?:最も|一番|最大|最高|最深|最長|第一位)"
+    r"|(世界|日本)一(?=[ぁ-んァ-ヶ一-龥])")
+
+
+def _scopes_in(text):
+    """文中の最上級に付く範囲（世界／日本／国内）の集合。"""
+    out = set()
+    for m in _SCOPE_RE.finditer(text or ""):
+        out.add(m.group(1) or m.group(2))
+    return out
+
+
+def answer_superlative_mismatch(text, question):
+    """答えが、質問と違う属性・範囲の最上級を述べているか。
+
+    質問が最上級で聞いていない場合、答えに最上級の言い回しが
+    無い場合、属性・範囲が重なる場合は、取り違えとはしない。
+    範囲の取り違え（「世界で一番大きい湖」に「日本最大の湖」）
+    も、属性の取り違えと同じく、質問への答えになっていない
+    文として扱う（v0.8.0 の追加実測から）。
+    """
+    if not question:
+        return False
+    asked = _families_in(question)
+    if not asked:
+        return False
+    answered = _families_in(text)
+    if answered and not (answered & asked):
+        return True
+    asked_scope = _scopes_in(question)
+    answered_scope = _scopes_in(text)
+    if asked_scope and answered_scope and not (answered_scope & asked_scope):
+        return True
+    return False
 
 
 def is_refusal(text):
@@ -397,6 +534,38 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
     if guard == "relaxed":
         return _integrate_relaxed(ok, result, kind,
                                   question_numbers, choose)
+
+    # 辞退の候補は答えとして扱わない（v0.8.0）。材料が無い旨の
+    # 辞退（「材料に記載はありません」等）が出典つきで返ると、
+    # 従来は出典照合を通った扱いでその文がそのまま採用され、
+    # 実質的に答えていない文が答えになっていた（フランスの
+    # 首都の実測）。辞退は候補から外し、残りの候補で従来どおり
+    # 統合する。全て辞退なら「分からない」に倒す。
+    refused = [c for c in ok if is_refusal(c.get("text"))]
+    if refused:
+        result["checks"].append(
+            "辞退の候補 %d 件を対象から外した" % len(refused))
+        ok = [c for c in ok if not is_refusal(c.get("text"))]
+        if not ok:
+            result["basis"] = ("全ての経路が答えられなかった"
+                               "（辞退のみ）")
+            return result
+
+    # 最上級の属性を取り違えた答えも、答えていない文として
+    # 候補から外す（v0.8.0 の追加。「一番深い湖」に「最大の湖」
+    # を返す実測への対策。属性が重なる答えは従来どおり扱う）
+    mismatched = [c for c in ok
+                  if answer_superlative_mismatch(c.get("text"),
+                                                  question)]
+    if mismatched:
+        result["checks"].append(
+            "最上級の属性が質問と違う候補 %d 件を対象から外した"
+            % len(mismatched))
+        ok = [c for c in ok if c not in mismatched]
+        if not ok:
+            result["basis"] = ("全ての経路が、質問と違う属性の"
+                               "最上級を答えたため分からない")
+            return result
 
     sourced = [c for c in ok if c.get("sources")]
     plain = [c for c in ok if not c.get("sources")]

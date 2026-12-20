@@ -33,7 +33,7 @@ from .router import Router
 from .routes import default_backend, route_info
 
 MODEL_NAME = "megacloud-virtual-large"
-MODEL_VERSION = "0.7.0"
+MODEL_VERSION = "0.8.0"
 UNKNOWN_ANSWER = "分からない"
 
 

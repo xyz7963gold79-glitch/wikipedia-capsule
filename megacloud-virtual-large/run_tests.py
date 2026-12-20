@@ -6,11 +6,14 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "tests"))
+import test_basedb  # noqa: E402
 import test_capsule_grounding  # noqa: E402
 import test_capsule_routes  # noqa: E402
 import test_improvements  # noqa: E402
 import test_improvements_v070  # noqa: E402
+import test_improvements_v080  # noqa: E402
 import test_jutai_integrator  # noqa: E402
+import test_topic_expand  # noqa: E402
 import test_virtual_large  # noqa: E402
 
 if __name__ == "__main__":
@@ -25,4 +28,10 @@ if __name__ == "__main__":
     rc |= test_improvements.main()
     print("--- improvements v0.7.0（主題・点検の仕分け・全体の上限） ---")
     rc |= test_improvements_v070.main()
+    print("--- improvements v0.8.0（候補生成・順位付け・辞退の除外） ---")
+    rc |= test_improvements_v080.main()
+    print("--- basedb（基盤DB 第1段） ---")
+    rc |= test_basedb.main()
+    print("--- topic expand（主題の言い換え吸収） ---")
+    rc |= test_topic_expand.main()
     sys.exit(rc)

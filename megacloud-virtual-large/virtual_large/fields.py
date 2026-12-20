@@ -201,7 +201,7 @@ def _kind_result(kind, reasons):
 # 無ければ、その材料は主題を取り違えた物として扱う。
 # 主題が定まらない質問では、歯止めは掛けない（従来どおり）。
 
-_INTERROGATIVE_RE = re.compile(r"(何|どこ|いつ|誰|いくつ|どちら|なぜ)")
+_INTERROGATIVE_RE = re.compile(r"(何|どこ|いつ|誰|いくつ|どちら|なぜ|どれ)")
 _TOPIC_SPLIT_RE = re.compile(r"[はがをにでへとのもや、。・]")
 _TOPIC_TRAILING_RE = re.compile(r"(とは|って|は|が|を|に|で|へ|と|の|も)+$")
 _HEAD_NOUN_RE = re.compile(r"[一-龥]+$")

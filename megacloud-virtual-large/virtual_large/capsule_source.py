@@ -33,6 +33,14 @@ Cloudflare）は材料なしで答えていた。第1段では:
 する（並列連装で全経路が同じ材料を使うため）。上限を超えたら
 古い物から捨てる。
 
+基盤DB集約（2026-12-20、基盤DB 第1段）: 材料引きの実体は
+基盤DBモジュール（basedb）の capsule_search 経由に集約した。
+基盤DBは、世界カプセルを正本に、要点層・教科書群を補いに、
+世界辞書（構築中）を題名引きに持つ、サーバー側の集約部品で
+ある。設計は基盤DB-設計.md。この標準化の材料は従来どおり
+世界カプセルの層だけであり、要点層・教科書群は出典引き経路
+（routes）側で従来どおり補う。
+
 正直な線引き: 材料引きはタイトル候補の決め打ち（heuristic）と
 窓口の一致引きであり、質問の主題を取り違える事がある。
 v0.7.0 で、引けた材料が質問の主題の語を含むかを確かめる
@@ -168,7 +176,12 @@ def fetch_sources(question):
             return list(_cache[q])
     sources = []
     try:
-        hit = get_capsule_searcher().search(q)
+        # 材料引きは基盤DB（basedb）経由に集約した（基盤DB 第1段、
+        # 2026-12-20）。検索器その物は従来どおり capsule_source と
+        # 共用の世界カプセルの検索器で、引ける材料・出典の形と、
+        # この後の主題の歯止めは変えていない。
+        from . import basedb
+        hit = basedb.capsule_search(q)
         if isinstance(hit, dict) and hit.get("status") == "found":
             text = hit.get("excerpt") or hit.get("text") or ""
             if text:
