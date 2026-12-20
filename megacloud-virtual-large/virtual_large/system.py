@@ -25,6 +25,14 @@
   - 各AIの単独動作は壊さない（連装はこの層の追加であり、
     各正本には触らない）。
   - エリカは下書きまで。送信はしない。
+
+v0.9.1（Z方程式の適用、2026-12-20、代表の指示）:
+  モジュールから中央への受け渡しを、クウタル技術の経路カプセル
+  （要求・材料・応答）に統一した（system_capsules.py）。中央は
+  応答カプセルを複製照合つきで取り直し、一致を確かめてから
+  候補を受け取る。カプセルが使えない環境では素の受け渡しに
+  倒れる（候補の中身は変えない）。台帳の行にはハッシュ
+  チェーンとカプセルの参照が残る（center.py）。
 """
 import json
 import os
@@ -53,7 +61,8 @@ class VirtualLargeSystem:
     """
 
     def __init__(self, adapters=None, vlm=None, integrator=None,
-                 ledger_enabled=True):
+                 ledger_enabled=True, capsule_bus=None,
+                 capsules_enabled=True):
         self.adapters = adapters or modreg.default_adapters()
         self._vlm = vlm
         # 中央管理システム（十諦論アーキテクチャエンジン多連装
@@ -63,6 +72,11 @@ class VirtualLargeSystem:
                                     adapters=self.adapters,
                                     ledger_enabled=ledger_enabled)
         self.ledger_enabled = ledger_enabled
+        # 連装カプセル（v0.9.1、Z方程式の適用）。差し替えが無い
+        # 場合は遅延で用意し、作れなければ素の受け渡しに倒れる。
+        self._capsule_bus = capsule_bus
+        self._capsules_enabled = capsules_enabled
+        self._bus_tried = capsule_bus is not None
 
     # -- 部品の遅延用意 -------------------------------------------------
     def _get_vlm(self):
@@ -71,6 +85,40 @@ class VirtualLargeSystem:
             self._vlm = VirtualLargeModel(field_routing=True,
                                           integrator="jutai")
         return self._vlm
+
+    def _get_bus(self):
+        """連装カプセルのバス（使えなければ None）。"""
+        if not self._capsules_enabled:
+            return None
+        if not self._bus_tried:
+            self._bus_tried = True
+            try:
+                from .system_capsules import make_bus
+                self._capsule_bus = make_bus()
+            except Exception:  # noqa: BLE001 - 無ければ素通し
+                self._capsule_bus = None
+        return self._capsule_bus
+
+    def _handoff(self, key, question, call, capsules, field=None):
+        """モジュールの呼び出しを、経路カプセル経由の受け渡しにする。
+
+        呼び出し前に要求カプセルを格納し、候補が返ったら材料・
+        応答カプセルへ格納して複製照合つきで取り直す（中身の
+        一致を確かめる）。参照と照合結果は capsules に残す。
+        バスが使えない場合は、そのまま呼び出す。
+        """
+        bus = self._get_bus()
+        if bus is None:
+            return call()
+        req = bus.begin(key, question, field=field,
+                        mode="system-handoff")
+        cand = call()
+        cand, refs, verified = bus.complete(key, cand,
+                                            request_name=req)
+        refs = dict(refs)
+        refs["verified"] = verified
+        capsules[key] = refs
+        return cand
 
 
     # -- 状態 -----------------------------------------------------------
@@ -90,7 +138,7 @@ class VirtualLargeSystem:
                                      extra_sources=extra_sources,
                                      kind=kind)
 
-    def _basedb_sources(self, question):
+    def _basedb_sources(self, question, capsules=None):
         ad = self.adapters.get("basedb")
         if ad is None:
             return []
@@ -98,7 +146,15 @@ class VirtualLargeSystem:
             res = ad.search(question)
         except Exception:  # noqa: BLE001
             return []
-        return (res or {}).get("sources") or []
+        sources = (res or {}).get("sources") or []
+        if capsules is not None:
+            # 基盤DBの材料も材料カプセルとして残す（v0.9.1）。
+            bus = self._get_bus()
+            if bus is not None:
+                capsules["basedb"] = {
+                    "materials": bus.store_materials("basedb",
+                                                     sources)}
+        return sources
 
     # -- 本体 -----------------------------------------------------------
     def ask(self, question, context=None):
@@ -111,10 +167,29 @@ class VirtualLargeSystem:
                   "basis": None, "sources": [], "disagreements": [],
                   "field": plan["field"], "question_kind": plan["kind"],
                   "dispatch": plan, "modules_used": used,
-                  "core": None}
+                  "core": None, "capsules": {}}
+        capsules = result["capsules"]
 
         if primary == "erika":
+            bus = self._get_bus()
+            req = bus.begin("erika", question, field=plan["field"],
+                            mode="system-handoff") if bus else None
             out = self.adapters["erika"].handle(question)
+            if bus is not None:
+                flat_sources = []
+                for d in out.get("delegated", []):
+                    flat_sources.extend(d.get("sources") or [])
+                payload = {"text": out.get("draft") or "",
+                           "status": "draft", "model": "erika",
+                           "draft": out.get("draft"),
+                           "delegated": out.get("delegated", []),
+                           "will_send": False}
+                _p, refs, verified = bus.complete_payload(
+                    "erika", payload, sources=flat_sources,
+                    request_name=req)
+                refs = dict(refs)
+                refs["verified"] = verified
+                capsules["erika"] = refs
             used.append("erika")
             if any(d.get("to") == "shiori" for d in out.get("delegated", [])):
                 used.append("shiori")
@@ -126,7 +201,10 @@ class VirtualLargeSystem:
             return self._finish(result, t0)
 
         if primary == "akari":
-            cand = self.adapters["akari"].answer(question)
+            cand = self._handoff(
+                "akari", question,
+                lambda: self.adapters["akari"].answer(question),
+                capsules, field=plan["field"])
             used.append("akari")
             if cand.get("status") == "ok" and cand.get("answer"):
                 # あかりの答えは最終形。書き換えず、そのまま返す
@@ -144,7 +222,10 @@ class VirtualLargeSystem:
             return self._finish(result, t0)
 
         if primary == "haruka":
-            cand = self.adapters["haruka"].answer(question)
+            cand = self._handoff(
+                "haruka", question,
+                lambda: self.adapters["haruka"].answer(question),
+                capsules, field=plan["field"])
             used.append("haruka")
             if cand.get("status") != "ok" or not cand.get("answer"):
                 # ハルカが使えない・根拠が定まらない時は、出典の
@@ -158,7 +239,8 @@ class VirtualLargeSystem:
             if cand.get("status") == "ok" and cand.get("answer"):
                 core = self._core_check(
                     question, cand,
-                    extra_sources=self._basedb_sources(question),
+                    extra_sources=self._basedb_sources(question,
+                                                       capsules),
                     kind=plan["kind"])
                 used.append("core")
                 result["core"] = {"basis": core.get("basis"),
@@ -197,12 +279,16 @@ class VirtualLargeSystem:
         「分からない」のまま（経路群へは回さない：出典のある
         答えが点検で落ちた物を、出典なしの生成で埋めないため）。
         """
-        cand = self.adapters["shiori"].answer(question)
+        cand = self._handoff(
+            "shiori", question,
+            lambda: self.adapters["shiori"].answer(question),
+            result["capsules"], field=plan["field"])
         used.append("shiori")
         if cand.get("status") == "ok" and cand.get("answer"):
             core = self._core_check(
                 question, cand,
-                extra_sources=self._basedb_sources(question),
+                extra_sources=self._basedb_sources(
+                    question, result["capsules"]),
                 kind=plan["kind"])
             used.append("core")
             result["core"] = {"basis": core.get("basis"),

@@ -89,9 +89,13 @@ class FakeVLM:
 
 
 def make_system(adapters, integrator=None, vlm=None):
+    # v0.9.1: 連装カプセルは既定で本物の置き場（data/system-vault）
+    # へ書くため、このスイートでは無効にする（カプセル自体の確認は
+    # test_capsules_v091 が一時ディレクトリで行う）。
     return VirtualLargeSystem(adapters=adapters, vlm=vlm or FakeVLM(),
                               integrator=integrator or FakeIntegrator(),
-                              ledger_enabled=False)
+                              ledger_enabled=False,
+                              capsules_enabled=False)
 
 
 def base_adapters(**over):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-複数システムモジュール型 ― 総合システムの入口（v0.9.0）。
+複数システムモジュール型 ― 総合システムの入口（v0.9.1）。
 
 使い方:
   python3 system_cli.py "質問文"              # 総合システムへ質問
@@ -10,6 +10,11 @@
   python3 system_cli.py --status              # モジュール台帳の表示
   python3 system_cli.py --write-ledger        # モジュール台帳.md を
                                               # 現在の稼働状態で更新
+  python3 system_cli.py --verify-ledger       # 呼び出し台帳の
+                                              # ハッシュチェーン照合
+  python3 system_cli.py --prove-ledger        # 台帳をクウタル Vault
+                                              # へ格納し証明書を出す
+                                              # （v0.9.1、Z方程式）
 
 役割の正本は モジュール役割定義.md、台帳は モジュール台帳.md。
 各AIの単独の入口（vlm_cli.py 等）は従来どおり残っている。
@@ -51,6 +56,39 @@ def write_ledger_doc(system):
     return 0
 
 
+def cmd_verify_ledger(system):
+    v = system.center.verify_ledger()
+    print("台帳の照合: 全%d行／chain %d行／導入前 %d行／壊れ %s"
+          % (v["total"], v["chained"], v["legacy"],
+             v["broken"] if v["broken"] else "なし"))
+    print("結果: %s" % ("正常" if v["ok"] else "異常あり"))
+    return 0 if v["ok"] else 2
+
+
+def cmd_prove_ledger(system):
+    from datetime import datetime, timedelta, timezone
+    jst = timezone(timedelta(hours=9))
+    out = system.center.prove_ledger()
+    cert = out["certificate"]
+    stamp = datetime.now(jst).strftime("%Y%m%dT%H%M%S")
+    path = os.path.join(ROOT, "data", "ledger-proof-%s.json" % stamp)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print("台帳を Vault へ格納しました: %s" % cert["name"])
+    print("証明: grand_total=%s" % cert["grand_total"])
+    print("照合: 全複製ok=%s／grand_total ok=%s"
+          % (cert["verification"]["all_replicas_ok"],
+             cert["verification"]["grand_total_ok"]))
+    print("チェーン照合: %s（壊れ %s）"
+          % ("正常" if out["chain"]["ok"] else "異常あり",
+             out["chain"]["broken"] or "なし"))
+    print("大きさ: 元 %d バイト → 格納ブロック合計 %d バイト（比 %s）"
+          % (out["size"], out["stored_payload_bytes"],
+             out["stored_ratio"]))
+    print("証明書の記録: %s" % path)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="複数システムモジュール型")
     ap.add_argument("question", nargs="?", default="")
@@ -59,6 +97,8 @@ def main(argv=None):
                     help="外部対応（エリカ受け口）として扱う")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--write-ledger", action="store_true")
+    ap.add_argument("--verify-ledger", action="store_true")
+    ap.add_argument("--prove-ledger", action="store_true")
     args = ap.parse_args(argv)
 
     system = VirtualLargeSystem()
@@ -66,6 +106,10 @@ def main(argv=None):
         return cmd_status(system)
     if args.write_ledger:
         return write_ledger_doc(system)
+    if args.verify_ledger:
+        return cmd_verify_ledger(system)
+    if args.prove_ledger:
+        return cmd_prove_ledger(system)
     if not args.question:
         ap.print_help()
         return 2

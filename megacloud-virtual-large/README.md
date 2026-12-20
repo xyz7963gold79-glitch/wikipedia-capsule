@@ -17,8 +17,10 @@
 使い方:
   python3 vlm_cli.py "質問文"
   python3 vlm_cli.py --serve  （常駐モード）
-  python3 system_cli.py "質問文"  （複数システムモジュール型の入口、v0.9.0）
+  python3 system_cli.py "質問文"  （複数システムモジュール型の入口、v0.9.1）
   python3 system_cli.py --status  （モジュール台帳の表示）
+  python3 system_cli.py --verify-ledger  （呼び出し台帳のチェーン照合）
+  python3 system_cli.py --prove-ledger   （台帳の Vault 格納と証明書）
   python3 run_tests.py        （自動テスト）
   python3 bench/bench_compare.py  （単体／従来／分野毎の実測比べ）
 
@@ -31,6 +33,17 @@
 実物は virtual_large/modules.py と virtual_large/system.py、
 設計は設計書の第4.9節です。各AIの単独動作は従来どおりで、
 連装は切り替え可能な追加です。
+
+Z方程式の適用（2026-12-20、v0.9.1）: モジュールから中央への
+受け渡しを、クウタル技術の経路カプセル（要求・材料・応答）へ
+統一しました（virtual_large/system_capsules.py）。中央は応答
+カプセルを複製照合つきで取り直し、一致を確かめてから候補を
+受け取ります。呼び出し台帳にはハッシュチェーンを付け、書き
+換えや欠けを照合できる形にし、台帳全体は Vault へ格納して
+証明書（Merkle ルート）を得られます。設計は設計書の
+第4.10節、記録は results/実施記録-2026-12-20-v0.9.1-Z方程式
+適用.md です。カプセル化の価値は圧縮ではなく証明・照合・
+複製配置にあります。
 
 分野毎の振り分け（2026-12-19）: 質問の分野（教育／事実／会話／
 要約／個人的な事／その他）で使う経路と材料を変えます。個人的な

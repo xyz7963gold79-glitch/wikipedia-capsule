@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "tests"))
 import test_basedb  # noqa: E402
+import test_capsules_v091  # noqa: E402
 import test_center_v090  # noqa: E402
 import test_system_v090  # noqa: E402
 import test_capsule_grounding  # noqa: E402
@@ -40,4 +41,6 @@ if __name__ == "__main__":
     rc |= test_system_v090.main()
     print("--- center v0.9.0（中央管理システム） ---")
     rc |= test_center_v090.main()
+    print("--- capsules v0.9.1（Z方程式の適用） ---")
+    rc |= test_capsules_v091.main()
     sys.exit(rc)

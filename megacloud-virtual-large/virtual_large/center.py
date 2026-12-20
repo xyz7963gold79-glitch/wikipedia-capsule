@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 中央管理システム（十諦論アーキテクチャエンジン多連装モジュール型、
-v0.9.0、2026-12-20、代表の補足指示）。
+v0.9.0、2026-12-20、代表の補足指示。v0.9.1 で記録へ Z方程式を
+適用：台帳のハッシュチェーン照合と Vault 証明を追加）。
 
 代表の補足（2026-12-20 23:25）：中央部は「十諦論アーキテクチャ
 エンジン多連装モジュール型」として、管理システムとして機能
@@ -31,6 +32,7 @@ v0.9.0、2026-12-20、代表の補足指示）。
 推論エンジンの点検で担う。振り分けの判定は規則ベース
 （fields／question_kind／意見判定）で、根拠を残す。
 """
+import hashlib
 import json
 import os
 import re
@@ -45,6 +47,8 @@ JST = timezone(timedelta(hours=9))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEDGER_PATH = os.path.join(ROOT, "data", "system-ledger.jsonl")
+LEDGER_VAULT_DIR = os.path.join(ROOT, "data", "ledger-vault")
+_CHAIN_DOMAIN = "vl-system-ledger/1"
 
 # 意見を聞く形（振り分け用。判定の本体はあかり内部）
 _OPINION_PATTERNS = [
@@ -183,7 +187,7 @@ class CenterManager:
             row["probe"] = probes.get(row["key"], "―")
             rows.append(row)
         return {"system": "virtual-large-system",
-                "version": "0.9.0",
+                "version": "0.9.1",
                 "center": "十諦論アーキテクチャエンジン多連装"
                           "モジュール型（中央管理システム）",
                 "modules": rows,
@@ -211,7 +215,13 @@ class CenterManager:
 
     # -- 5. 記録 -------------------------------------------------------
     def record(self, result, elapsed_s=None):
-        """呼び出しの記録を台帳へ残す。失敗しても本体を止めない。"""
+        """呼び出しの記録を台帳へ残す。失敗しても本体を止めない。
+
+        v0.9.1（Z方程式の適用）: 各行にハッシュチェーン（chain）を
+        付ける。前の行の chain と、この行の中身（chain を除く）の
+        連結の SHA-256 で、後からの書き換えや欠けが照合で分かる
+        形にする。連装カプセルの参照（応答カプセル名）も行に残す。
+        """
         if not self.ledger_enabled:
             return
         rec = {"ts": datetime.now(JST).isoformat(timespec="seconds"),
@@ -224,6 +234,10 @@ class CenterManager:
                "elapsed_s": elapsed_s if elapsed_s is not None
                else result.get("elapsed_s"),
                "answer_head": (result.get("answer") or "")[:80]}
+        caps = result.get("capsules")
+        if caps:
+            rec["capsules"] = _capsule_ref_summary(caps)
+        rec["chain"] = self._chain_for(rec, self._last_chain())
         try:
             os.makedirs(os.path.dirname(self.ledger_path),
                         exist_ok=True)
@@ -231,6 +245,137 @@ class CenterManager:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         except Exception:  # noqa: BLE001
             pass
+
+    # -- 5b. 台帳の照合と証明（v0.9.1、Z方程式の適用） ------------------
+    @staticmethod
+    def _chain_for(rec, prev_chain):
+        """行の chain を計算する（chain 自身は計算に含めない）。"""
+        body = {k: v for k, v in rec.items() if k != "chain"}
+        canon = json.dumps(body, ensure_ascii=False, sort_keys=True)
+        h = hashlib.sha256()
+        h.update((_CHAIN_DOMAIN + "\n" + (prev_chain or "") + "\n"
+                  + canon).encode("utf-8"))
+        return h.hexdigest()
+
+    def _last_chain(self):
+        """台帳の最後の行の chain（無ければ None）。末尾だけ読む。"""
+        try:
+            with open(self.ledger_path, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                size = f.tell()
+                f.seek(max(0, size - 65536))
+                tail = f.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            return None
+        for line in reversed(tail.splitlines()):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:  # noqa: BLE001
+                return None
+            return rec.get("chain")
+        return None
+
+    def verify_ledger(self):
+        """台帳のハッシュチェーンを照合する。
+
+        戻り値: {"total": 行数, "chained": chain のある行数,
+                 "legacy": chain 導入前の行数, "broken": [壊れた
+                 行の番号（1始まり）], "ok": 壊れが無いか}
+        chain 導入前の行（legacy）は数えるだけで壊れとはしない。
+        chain が始まった後に chain の無い行・合わない行があれば
+        壊れとして数える。
+        """
+        out = {"total": 0, "chained": 0, "legacy": 0, "broken": [],
+               "ok": True}
+        try:
+            with open(self.ledger_path, encoding="utf-8") as f:
+                lines = f.readlines()
+        except Exception:  # noqa: BLE001
+            out["ok"] = False
+            out["error"] = "台帳が読めません"
+            return out
+        prev = None
+        started = False
+        for i, line in enumerate(lines, 1):
+            line = line.strip()
+            if not line:
+                continue
+            out["total"] += 1
+            try:
+                rec = json.loads(line)
+            except Exception:  # noqa: BLE001
+                out["broken"].append(i)
+                continue
+            chain = rec.get("chain")
+            if chain is None:
+                if started:
+                    out["broken"].append(i)
+                else:
+                    out["legacy"] += 1
+                continue
+            started = True
+            out["chained"] += 1
+            if self._chain_for(rec, prev) != chain:
+                out["broken"].append(i)
+            # 次の行の照合は、記録された chain を前の値として進める
+            # （壊れた行が1行だけなら、壊れはその行に局所化する）。
+            prev = chain
+        out["ok"] = not out["broken"]
+        return out
+
+    def prove_ledger(self, vault_dir=LEDGER_VAULT_DIR, name=None):
+        """台帳ファイル全体をクウタル Vault へ格納し、証明書を返す。
+
+        大きな記録の運搬・保管へのカプセル化の適用。証明書には
+        ブロックハッシュと Merkle ルート（grand_total）、その
+        時点の照合結果が入る（Vault.prove）。あわせて、台帳の
+        ハッシュチェーンの照合結果と、圧縮の実測（元の大きさと
+        格納後のブロック合計の比）を返す。圧縮は副次的な物で、
+        効き方は対象で変わる（量子化済みの重みのように、ほぼ
+        圧縮できない物もある）。
+
+        戻り値: {"certificate": 証明書, "chain": verify_ledger の
+                 結果, "size": 元のバイト数,
+                 "stored_payload_bytes": 格納後のブロック合計,
+                 "stored_ratio": 格納後／元（1未満なら小さくなった）}
+        """
+        from .capsule_routes import load_kuutaru
+        kuutaru = load_kuutaru()
+        vault = kuutaru.Vault(vault_dir)
+        if name is None:
+            name = "system-ledger-%s" % datetime.now(
+                JST).strftime("%Y%m%dT%H%M%S")
+        receipt = vault.put_file(name, self.ledger_path,
+                                 source="総合システムの呼び出し台帳"
+                                        "（system-ledger.jsonl）")
+        cert = vault.prove(name)
+        size = receipt.get("size") or 0
+        stored = receipt.get("stored_payload_bytes") or 0
+        return {"certificate": cert, "chain": self.verify_ledger(),
+                "size": size, "stored_payload_bytes": stored,
+                "stored_ratio": (round(stored / size, 4) if size
+                                 else None)}
+
+
+def _capsule_ref_summary(caps):
+    """結果の capsules（モジュールごとの参照）を台帳用に要約する。
+
+    応答カプセル名と材料カプセルの数だけを残す（名前その物が
+    Vault 側の証明への手がかりになる）。
+    """
+    out = {}
+    for key, refs in (caps or {}).items():
+        if isinstance(refs, dict):
+            out[key] = {"response": refs.get("response"),
+                        "materials": len([n for n in
+                                          refs.get("materials") or []
+                                          if n])}
+        elif isinstance(refs, list):
+            out[key] = {"materials": len([n for n in refs if n])}
+    return out
 
 
 __all__ = ["CenterManager", "looks_opinion", "LEDGER_PATH"]
