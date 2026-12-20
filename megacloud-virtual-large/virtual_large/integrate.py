@@ -22,9 +22,35 @@
 「一致」の判定は、数値の集合の一致と、本文の2グラム重なりの
 近似判定であり、意味の完全な同一を保証する物ではない
 （正直な限界として設計書にも明記する）。
+
+v0.6.0 の改良（2026-12-20、12コア試行と開発第1段の実測から）:
+  - 数値の表記差: 3775.56 と 3776 のような、丸め・表記の差だけ
+    が違う数値は「同じ値」として扱う（numbers_equivalent）。
+    本当に値が違う場合は従来どおり食い違いとして扱う。
+  - 守りの振り分け: 出典が要らない種類の質問（あいさつ・簡単な
+    計算・基礎常識。fields.question_kind の判定）では、guard=
+    "relaxed" を渡し、出典優先の厳しい判定ではなく「経路の
+    一致」で答える。出典のある事実同士が本当に食い違う場合に
+    「分からない」へ倒す原則（上の規則）は、guard="strict"
+    （出典確認が要る質問）では変えていない。
+  - 採用の整え: 採用した候補の本文は、shape.shape_answer で
+    問いに答える形へ整えてから出す（抜粋の断片の丸写しを避ける。
+    整えは抽出と書式の範囲だけで、新しい内容は作らない）。
+
+v0.7.0 の改良（2026-12-20）:
+  - 主題の確認: 出典照合（passes_grounding）に質問を渡せるよう
+    にし、候補の出典が質問の主題（fields.source_on_topic）に
+    合っていなければ照合を通ったものとしない。出典あり同士が
+    一致した場合も、質問が分かる時は照合を通す（全経路が同じ
+    取り違え材料を共有すると、一致だけでは確かさにならない
+    ため）。出典のある事実同士が本当に食い違う時に
+    「分からない」へ倒す原則は変えていない。
 """
 import re
 import unicodedata
+from decimal import Decimal, ROUND_HALF_UP
+
+from .shape import has_complete_sentence, shape_answer
 
 AGREE_THRESHOLD = 0.30  # 2グラム Jaccard の一致しきい値
 
@@ -35,8 +61,67 @@ def extract_numbers(text):
     """テキスト中の数値を正規化して集合で返す。"""
     out = set()
     for m in _NUM_RE.findall(text or ""):
-        out.add(m.replace(",", ""))
+        out.add(unicodedata.normalize("NFKC", m).replace(",", ""))
     return out
+
+
+def _number_value(s):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return None
+
+
+def _number_decimals(s):
+    if "." in s:
+        return len(s.split(".", 1)[1])
+    return 0
+
+
+def _round_half_up(x, decimals):
+    q = Decimal(1).scaleb(-decimals)
+    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def numbers_equivalent(a, b):
+    """2つの数値文字列が、表記・丸めの差の範囲で同じ値か。
+
+    3775.56 と 3776（細かい方を粗い方の桁へ四捨五入すると一致）
+    は同じ値とする。1867 と 1868 のように本当に違う値や、
+    3 と 3.5 のように丸めても一致しない値は、同じ値としない。
+    """
+    if a == b:
+        return True
+    va, vb = _number_value(a), _number_value(b)
+    if va is None or vb is None:
+        return False
+    if va == vb:
+        return True
+    da, db = _number_decimals(a), _number_decimals(b)
+    if da == db:
+        return False  # 同じ細かさで値が違うなら、本当に違う
+    if da > db:
+        return _round_half_up(va, db) == vb
+    return _round_half_up(vb, da) == va
+
+
+def number_sets_match(a_set, b_set):
+    """数値の集合同士が、表記差の同一視のもとで一致するか。"""
+    if a_set == b_set:
+        return True
+    if len(a_set) != len(b_set):
+        return False
+    rest = list(b_set)
+    for a in a_set:
+        hit = None
+        for b in rest:
+            if numbers_equivalent(a, b):
+                hit = b
+                break
+        if hit is None:
+            return False
+        rest.remove(hit)
+    return True
 
 
 def _normalize(text):
@@ -73,6 +158,15 @@ def _chunks(text):
     return set(_CHUNK_RE.findall(_normalize(text)))
 
 
+def _drop_question_numbers(nums, question_numbers):
+    """質問文の数字（表記差の同一視つき）を、照合対象から除く。"""
+    if not question_numbers:
+        return set(nums)
+    return {n for n in nums
+            if not any(numbers_equivalent(n, q)
+                       for q in question_numbers)}
+
+
 def agree(a_text, b_text, question_numbers=frozenset()):
     """2つの答えが「一致」するか。
 
@@ -86,11 +180,13 @@ def agree(a_text, b_text, question_numbers=frozenset()):
     数字が一致している時は、数字を除いた残りでも比べる
     （「92」と「23かける4は92です」を一致として扱うため）。
     """
-    na = extract_numbers(a_text) - set(question_numbers)
-    nb = extract_numbers(b_text) - set(question_numbers)
-    if na and nb and na != nb:
+    na = _drop_question_numbers(extract_numbers(a_text),
+                                question_numbers)
+    nb = _drop_question_numbers(extract_numbers(b_text),
+                                question_numbers)
+    if na and nb and not number_sets_match(na, nb):
         return False
-    if na and nb and na == nb:
+    if na and nb and number_sets_match(na, nb):
         ra = re.sub(r"[0-9]", "", _normalize(a_text))
         rb = re.sub(r"[0-9]", "", _normalize(b_text))
         if not ra or not rb:
@@ -107,7 +203,8 @@ def agree(a_text, b_text, question_numbers=frozenset()):
     return True
 
 
-def passes_grounding(candidate, question_numbers=frozenset()):
+def passes_grounding(candidate, question_numbers=frozenset(),
+                     question=""):
     """出典との照合: 答えの数値が全て出典本文に在るか。
 
     出典本文が無い（題だけ）候補は照合できないため、照合対象外
@@ -115,15 +212,29 @@ def passes_grounding(candidate, question_numbers=frozenset()):
     質問文の数字の反復は照合の対象から除く。
     数値を含まない答えは、出典本文との内容の重なりが少しでも
     あれば照合を通ったものとする。
+
+    question が渡された時は、主題の確認もする（v0.7.0）:
+    候補の出典のどれも質問の主題に合っていなければ、主題を
+    取り違えた材料による答えとして、照合を通ったものとしない。
+    材料を使う側（capsule_source／routes）の歯止めと合わせた
+    二重の備え。主題が定まらない質問では従来どおり。
     """
-    texts = [s.get("text", "") for s in candidate.get("sources", [])]
+    sources = candidate.get("sources", [])
+    if question and sources:
+        from .fields import source_on_topic
+        if not any(source_on_topic(question, s) for s in sources):
+            return False
+    texts = [s.get("text", "") for s in sources]
     pool = "\n".join(t for t in texts if t)
     if not pool:
         return False
-    nums = extract_numbers(candidate.get("text", "")) - set(question_numbers)
+    nums = _drop_question_numbers(
+        extract_numbers(candidate.get("text", "")), question_numbers)
     if nums:
         pool_nums = extract_numbers(pool)
-        return nums <= pool_nums
+        # 数値の表記差（3776 対 3775.56 等）は、出典に在るものとする
+        return all(any(numbers_equivalent(n, p) for p in pool_nums)
+                   for n in nums)
     return similarity(candidate.get("text", ""), pool) > 0.0
 
 
@@ -136,7 +247,102 @@ def _disagreement(kind, cands):
     }
 
 
-def integrate(candidates, route_order=None, question_numbers=frozenset()):
+# 「答えになっていない」候補の文面（材料が無い旨の辞退など）。
+# 出典不要の種類（guard="relaxed"）では、辞退の文を候補から
+# 外す（出典つきで辞退が返ると、従来の規則ではそれが採用されて
+# しまっていた。12コア試行・開発第1段の実測）。
+_REFUSAL_RE = re.compile(
+    r"(分かりません|わかりません|分からない|知りません|"
+    r"材料に(は)?(書かれて)?(い)?(ない|無い)|材料が(ありません|ない)|"
+    r"お答え(できません|しかねます)|回答できません)")
+
+
+def is_refusal(text):
+    """候補の本文が「答えられなかった」旨の辞退かどうか。"""
+    t = (text or "").strip()
+    if not t:
+        return True
+    return bool(_REFUSAL_RE.search(t))
+
+
+def _clusters(cands, question_numbers):
+    """候補を「一致」の塊（クラスタ）に分ける。
+
+    先頭の候補と一致する物を同じ塊にする貪欲な分け方。塊の中の
+    代表（最初の候補）との一致で判定するため、意味の完全な
+    同一は保証しない（agree と同じ限界）。
+    """
+    clusters = []
+    for cand in cands:
+        placed = False
+        for cluster in clusters:
+            if agree(cluster[0]["text"], cand["text"],
+                     question_numbers):
+                cluster.append(cand)
+                placed = True
+                break
+        if not placed:
+            clusters.append([cand])
+    return clusters
+
+
+def _integrate_relaxed(ok, result, kind, question_numbers, choose):
+    """出典が要らない種類の質問への統合（経路の一致で答える）。
+
+    進め方:
+      1. 辞退の文（材料が無い等）は候補から外す。
+      2. 出典のある候補同士が一致すれば、従来どおり出典側を採る。
+      3. 定まらなければ、出典の有無を問わず「一致の塊」を作り、
+         一番大きい塊（2件以上）の代表を採る。同数なら出典の
+         ある候補を含む塊、次に経路の順序で決める。
+      4. 塊が作れない時は、あいさつ等（greeting）だけ最初の
+         候補を採る（会話の入口は、どの応答でも成り立つため）。
+         計算・基礎常識で塊が無いのは本当の食い違いなので、
+         「分からない」に倒す。
+    """
+    effective = [c for c in ok if not is_refusal(c.get("text"))]
+    refused = [c for c in ok if is_refusal(c.get("text"))]
+    if refused:
+        result["checks"].append(
+            "守り（出典不要の種類）: 辞退の候補 %d 件を対象から外した"
+            % len(refused))
+    if not effective:
+        result["basis"] = ("全ての経路が答えられなかった"
+                           "（出典不要の種類でも、辞退のみ）")
+        return result
+    sourced = [c for c in effective if c.get("sources")]
+    if len(sourced) >= 2 and all(
+            agree(sourced[0]["text"], c["text"], question_numbers)
+            for c in sourced[1:]):
+        result["checks"].append(
+            "守り（出典不要の種類）: 出典のある候補が一致")
+        return choose(sourced[0], "出典あり（複数が一致）")
+    if len(effective) == 1:
+        return choose(effective[0],
+                      "出典不要の種類（単独の経路の答え）")
+    clusters = _clusters(effective, question_numbers)
+    clusters.sort(key=lambda cl: (
+        -len(cl), 0 if any(c.get("sources") for c in cl) else 1))
+    best = clusters[0]
+    if len(best) >= 2:
+        result["checks"].append(
+            "守り（出典不要の種類）: 経路の一致 %d 件で採用" % len(best))
+        return choose(best[0],
+                      "出典不要の種類（経路の一致 %d 件）" % len(best))
+    result["disagreements"].append(_disagreement(
+        "出典不要の種類での経路の食い違い", effective))
+    if kind == "greeting":
+        result["checks"].append(
+            "守り（出典不要の種類）: あいさつのため最初の応答を採用")
+        return choose(effective[0],
+                      "出典不要の種類（あいさつ。最初の応答）")
+    result["basis"] = ("出典不要の種類でも、経路の答えが一致しない"
+                       "ため分からない")
+    return result
+
+
+def integrate(candidates, route_order=None, question_numbers=frozenset(),
+              guard="strict", kind=None, question=""):
     """候補の列を1つの答えへ統合する。
 
     返す辞書:
@@ -146,6 +352,11 @@ def integrate(candidates, route_order=None, question_numbers=frozenset()):
        "disagreements": [食い違いの記録],
        "checks": 点検の記録}
     answer が None の時は「分からない」に倒れた事を表す。
+
+    guard: "strict"（既定。出典確認が要る質問への従来の規則）か
+           "relaxed"（出典が要らない種類の質問。経路の一致で
+           答える）。kind は fields.question_kind の種類キー。
+    question: 採用の整え（shape）に使う質問文。
     """
     order = list(route_order or [c["route"] for c in candidates])
     ok = [c for c in candidates
@@ -158,15 +369,37 @@ def integrate(candidates, route_order=None, question_numbers=frozenset()):
         result["basis"] = "全ての経路が答えられませんでした"
         return result
 
-    sourced = [c for c in ok if c.get("sources")]
-    plain = [c for c in ok if not c.get("sources")]
-
     def choose(cand, basis):
-        result["answer"] = cand["text"]
+        shaped, note = shape_answer(cand["text"], question)
+        notes = [note] if note else []
+        if not has_complete_sentence(shaped):
+            # 採用文が断片のまま（完結した文が無い）なら、その
+            # 候補自身の出典本文から、質問に関係する完結した文を
+            # 取り出して整える。出典の範囲の抽出であり、新しい
+            # 内容は作らない。取り出せなければ元の断片のまま。
+            pool = "\n".join(s.get("text", "")
+                             for s in cand.get("sources", [])
+                             if s.get("text"))
+            if pool:
+                alt, _ = shape_answer(pool, question, extract=True)
+                if alt != pool and has_complete_sentence(alt):
+                    shaped = alt
+                    notes.append("採用文が断片のため、出典本文から"
+                                 "完結した文を抽出")
+        if notes:
+            result["checks"].append("採用の整え: %s" % "／".join(notes))
+        result["answer"] = shaped
         result["basis"] = basis
         result["chosen_route"] = cand["route"]
         result["sources"] = cand.get("sources", [])
         return result
+
+    if guard == "relaxed":
+        return _integrate_relaxed(ok, result, kind,
+                                  question_numbers, choose)
+
+    sourced = [c for c in ok if c.get("sources")]
+    plain = [c for c in ok if not c.get("sources")]
 
     if sourced:
         # 出典なし側と食い違う場合は記録（採用は出典側）
@@ -176,7 +409,7 @@ def integrate(candidates, route_order=None, question_numbers=frozenset()):
                     "出典のある答えと出典の無い答えの食い違い", sourced + [p]))
         if len(sourced) == 1:
             cand = sourced[0]
-            if passes_grounding(cand, question_numbers):
+            if passes_grounding(cand, question_numbers, question):
                 result["checks"].append("出典照合: 数値・内容が出典と一致")
                 return choose(cand, "出典あり（照合済み）")
             result["checks"].append("出典照合: 出典本文で照合できず")
@@ -184,10 +417,26 @@ def integrate(candidates, route_order=None, question_numbers=frozenset()):
         # 出典あり同士
         if all(agree(sourced[0]["text"], c["text"], question_numbers)
                for c in sourced[1:]):
-            return choose(sourced[0], "出典あり（複数が一致）")
+            if not question:
+                return choose(sourced[0], "出典あり（複数が一致）")
+            # 質問が分かる時は、一致した候補にも出典照合を通す
+            # （v0.7.0）。全経路が同じ材料を共有する形では、
+            # 主題を取り違えた材料でも「一致」してしまうため。
+            grounded_agree = [c for c in sourced
+                              if passes_grounding(c, question_numbers,
+                                                  question)]
+            if grounded_agree:
+                return choose(grounded_agree[0],
+                              "出典あり（複数が一致）")
+            result["checks"].append(
+                "出典照合: 一致した出典つき候補が照合を通らなかった")
+            result["basis"] = ("出典のある答え同士は一致したが、"
+                               "出典照合を通らないため分からない")
+            return result
         result["disagreements"].append(_disagreement(
             "出典のある答え同士の食い違い", sourced))
-        grounded = [c for c in sourced if passes_grounding(c, question_numbers)]
+        grounded = [c for c in sourced
+                    if passes_grounding(c, question_numbers, question)]
         result["checks"].append(
             "出典照合: 通った候補 %d 件" % len(grounded))
         if len(grounded) == 1:
@@ -210,4 +459,5 @@ def integrate(candidates, route_order=None, question_numbers=frozenset()):
 
 
 __all__ = ["integrate", "agree", "similarity", "extract_numbers",
-           "passes_grounding", "AGREE_THRESHOLD"]
+           "passes_grounding", "AGREE_THRESHOLD",
+           "numbers_equivalent", "number_sets_match", "is_refusal"]

@@ -25,6 +25,18 @@
   従来の連装（最初の成功をそのまま使う）とは、この点だけ
   振る舞いが違う。逐次方式（mode="sequential"）では従来どおり
   最初の成功を使う。
+
+中心化の第1段（2026-12-20、v0.4.0、代表の決定）:
+  このアダプタ（標準の入口）から使う場合の既定の統合モジュールを
+  "jutai"（十諦論の思考推論エンジン多連装モジュール型）へ
+  切り替えた。これで、統合と点検の中心は思考推論エンジンに
+  なる。採用候補の決定その物は従来どおり出典優先の規則が担い、
+  推論エンジン側の文章生成で上書きする事はしない（点検で指摘が
+  残れば採用を取り消して「分からない」に倒す）。処理時間は
+  規則だけの統合より増える。従来の動きに戻す時は
+  integrator="rules" を明示する。VirtualLargeModel を直接作る
+  場合と vlm_cli.py の既定は従来どおり "rules" で、明示指定が
+  要る。
 """
 import os
 import sys
@@ -60,16 +72,41 @@ def _route_model_name(route_key):
 class VirtualLargeEngine:
     """ConversationEngine 互換の受け口で仮想大規模モデルを使う。
 
-    offline / routes / mode / field_routing / record_enabled は
-    VirtualLargeModel へ渡す。model はテスト用の差し替え口
-    （VirtualLargeModel 互換の chat を持つ物）。
+    offline / routes / mode / field_routing / record_enabled /
+    integrator / backend / jutai_engine は VirtualLargeModel へ
+    渡す。integrator の既定は "jutai"（中心化の第1段、v0.4.0）。
+    従来の規則だけの統合に戻す時は integrator="rules" と明示
+    する。backend と jutai_engine はテスト用の差し替え口。
+    model はテスト用の差し替え口（VirtualLargeModel 互換の
+    chat を持つ物）で、外から渡された時は integrator 等の
+    指定よりそちらが優先される。
     """
 
     def __init__(self, offline=False, routes=None, mode="parallel",
-                 field_routing=True, record_enabled=True, model=None):
+                 field_routing=True, record_enabled=True, model=None,
+                 capsule_dir=None, integrator="jutai", backend=None,
+                 jutai_engine=None, capsule_grounding=True):
+        # 経路の再解釈（2026-12-19）: capsule_dir（または環境変数
+        # VLM_CAPSULE_DIR）があれば、経路の受け渡しをクウタルの
+        # 経路カプセルで包む。model が外から渡された時はそちらを
+        # 優先し、カプセル包みはしない。カプセル包みを使う時は
+        # backend の差し替えよりカプセル側が優先される。
+        if capsule_dir is None:
+            capsule_dir = os.environ.get("VLM_CAPSULE_DIR") or None
+        self.capsule_store = None
+        inner_backend = backend
+        if model is None and capsule_dir:
+            from .capsule_routes import make_capsule_backend
+            inner_backend, self.capsule_store = make_capsule_backend(
+                capsule_dir)
         self._model = model if model is not None else VirtualLargeModel(
             routes=routes, offline=offline, mode=mode,
-            record_enabled=record_enabled, field_routing=field_routing)
+            backend=inner_backend, record_enabled=record_enabled,
+            field_routing=field_routing, integrator=integrator,
+            jutai_engine=jutai_engine,
+            capsule_grounding=capsule_grounding)
+        self.integrator = getattr(self._model, "integrator_name",
+                                  integrator)
         self.offline = offline
         self.mode = mode
 

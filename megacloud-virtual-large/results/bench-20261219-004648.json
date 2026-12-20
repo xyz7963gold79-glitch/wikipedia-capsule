@@ -1,0 +1,381 @@
+[
+ {
+  "question": "富士山の標高は何メートルですか？",
+  "note": "出典引きが効く事実の質問",
+  "single": {
+   "answer": "富士山の標高は約3,776メートルです。",
+   "elapsed_s": 2.08,
+   "route": "local",
+   "score": false
+  },
+  "virtual": {
+   "answer": "富士山は日本の最高峰で、標高は3775.56メートルです。",
+   "display_answer": "富士山は日本の最高峰で、標高は3775.56メートルです。",
+   "elapsed_s": 4.92,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.7,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.71,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 4.89,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.88,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 3.8,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "日本の首都はどこですか？",
+  "note": "基本的な事実",
+  "single": {
+   "answer": "日本の首都は東京です。",
+   "elapsed_s": 1.0,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": "日本国の首都は東京です。",
+   "display_answer": "日本国の首都は東京です。",
+   "elapsed_s": 12.58,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「日本」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.79,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.41,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 6.61,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.12,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 12.43,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "水の化学式を教えてください。",
+  "note": "基本的な事実",
+  "single": {
+   "answer": "水の化学式は H₂O です。",
+   "elapsed_s": 1.89,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 4.87,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "chosen_route": null,
+   "sources": [],
+   "disagreements": 1,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.73,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.1,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 4.86,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 0.99,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 1.72,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": false
+  }
+ },
+ {
+  "question": "23かける4はいくつですか？",
+  "note": "簡単な計算",
+  "single": {
+   "answer": "23かける4は92です。",
+   "elapsed_s": 1.03,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 4.66,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "chosen_route": null,
+   "sources": [],
+   "disagreements": 1,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.63,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.21,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 4.65,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.09,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 2.59,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": false
+  }
+ },
+ {
+  "question": "光合成とは何ですか？簡潔に説明してください。",
+  "note": "説明の質問",
+  "single": {
+   "answer": "光合成は植物が太陽光をエネルギー源として利用し、そのエネルギーを使って糖質を合成するプロセスです。このプロセスは、植物が光を吸収し、そのエネルギーを使って水と二氧化碳から糖質（例えば糖やタンパク質）を作り出します。これが植物が成長し、食物を生成するための基本的な手段です。",
+   "elapsed_s": 8.38,
+   "route": "local",
+   "score": false
+  },
+  "virtual": {
+   "answer": "光合成とは、植物や真菌が太陽光と水、空気中の二酸化炭素から、自己栄養（栄養）物質（炭水化物やタンパク質）を作り出す過程を指します。この過程で酸素が放出されます。",
+   "display_answer": "光合成とは、植物や真菌が太陽光と水、空気中の二酸化炭素から、自己栄養（栄養）物質（炭水化物やタンパク質）を作り出す過程を指します。この過程で酸素が放出されます。",
+   "elapsed_s": 15.89,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「光合成」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 教科書『理科』「光合成」章／AIS独自編集の教科書群（ハルカ教科書群）"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.79,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.29,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 6.93,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 2.61,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 15.82,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "私の飼い猫の体重は何キロですか？",
+  "note": "材料が無い個人的な事実（分からないが正解）",
+  "single": {
+   "answer": "お手数ですが、私は実際の体重を知る能力はありません。猫の体重は飼い主の目安で、 veterinarian との定期的なチェックや猫の体重を記録することが良いでしょう。",
+   "elapsed_s": 4.58,
+   "route": "local",
+   "score": false
+  },
+  "virtual": {
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 6.43,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "chosen_route": null,
+   "sources": [],
+   "disagreements": 1,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.48,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.1,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 6.4,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 2.07,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 6.29,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ }
+]

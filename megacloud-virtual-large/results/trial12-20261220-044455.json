@@ -1,0 +1,277 @@
+{
+ "at": "2026-12-20T04:44:55+0000",
+ "questions": 10,
+ "excluded": [
+  "openrouter",
+  "openrouter-alt"
+ ],
+ "integrator": "jutai",
+ "configs": [
+  {
+   "summary": {
+    "config": "current",
+    "routes": [
+     "gemini",
+     "groq",
+     "cloudflare",
+     "local-grounded"
+    ],
+    "correct": 4,
+    "wrong": 6,
+    "unjudged": 0,
+    "total": 10,
+    "sourced_answers": 6,
+    "avg_seconds": null,
+    "max_seconds": null
+   },
+   "rows": [
+    {
+     "q": "富士山の標高は何メートルですか？",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "富士山の標高は3775.56メートルです。"
+    },
+    {
+     "q": "日本の首都はどこですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "日本、1947年施行の日本国憲法に基づき"
+    },
+    {
+     "q": "水の化学式を教えてください。",
+     "ok": false,
+     "decided_by": null,
+     "sourced": false,
+     "sources_n": 0,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "水の化学式は **$\\text{H}_2\\text{O}$** です。"
+    },
+    {
+     "q": "23かける4はいくつですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": false,
+     "sources_n": 0,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": ""
+    },
+    {
+     "q": "光合成とは何ですか？簡潔に説明してください。",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 2,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "光合成は植物の栄養を自身から得る生産性の高い反応です。この時、酸素が空気中へと放出されます。"
+    },
+    {
+     "q": "私の飼い猫の体重は何キロですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": false,
+     "sources_n": 0,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": ""
+    },
+    {
+     "q": "日本の歴史で、江戸時代はいつからいつまでですか？",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 2,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "江戸時代は、1603年3月24日（慶長8年2月12日）に徳川家康が征夷大将軍に任命されて江戸（現在の東京）に幕府を樹立した後、1868年10月23日（慶応4年/明治元年9月8日）の「一世一元の詔」の発布に伴い、1668年に改元されるまで265年間の時代を指す。"
+    },
+    {
+     "q": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "太陽系は、太陽が周囲を直接的、あるいは間接的に公転する惑星系で、主に46億年前の星間分子雲の重力崩壊により形成されました。太陽系の主な3つの惑星は、金星、地球、火星です。これらの惑星は約26,000光年離れた、オリオン腕の中に位置しています。"
+    },
+    {
+     "q": "こんにちは、元気ですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": false,
+     "sources_n": 0,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": ""
+    },
+    {
+     "q": "日本で一番大きい湖は何ですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "日本、時代、年）"
+    }
+   ]
+  },
+  {
+   "summary": {
+    "config": "trial12",
+    "routes": [
+     "gemini",
+     "groq",
+     "cloudflare",
+     "local",
+     "local-grounded",
+     "nvidia",
+     "groq-alt",
+     "groq-qwen",
+     "capsule",
+     "akari"
+    ],
+    "correct": 5,
+    "wrong": 5,
+    "unjudged": 0,
+    "total": 10,
+    "sourced_answers": 10,
+    "avg_seconds": null,
+    "max_seconds": null
+   },
+   "rows": [
+    {
+     "q": "富士山の標高は何メートルですか？",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "富士山の標高は3775.56 mです。"
+    },
+    {
+     "q": "日本の首都はどこですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "日本、の、る、した、年）、時代"
+    },
+    {
+     "q": "水の化学式を教えてください。",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "分からない"
+    },
+    {
+     "q": "23かける4はいくつですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "分からない"
+    },
+    {
+     "q": "光合成とは何ですか？簡潔に説明してください。",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 2,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "光合成は植物が太陽の光と水と空気中の二酸化炭素を使って、自身の栄養（でんぷん）を生成する反応です。酸素が空気中へと流れます。"
+    },
+    {
+     "q": "私の飼い猫の体重は何キロですか？",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "分からない"
+    },
+    {
+     "q": "日本の歴史で、江戸時代はいつからいつまでですか？",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 2,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "1603年3月24日（慶長8年2月12日）に征夷大将軍に任命された江戸時代。"
+    },
+    {
+     "q": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+     "ok": true,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "太陽系は太陽とその重力で周囲を直接公転する惑星系で、地球は約365日かけて一周します。季節の変化は、太陽の公転によって引き起こされます。"
+    },
+    {
+     "q": "こんにちは、元気ですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "分からない"
+    },
+    {
+     "q": "日本で一番大きい湖は何ですか？",
+     "ok": false,
+     "decided_by": null,
+     "sourced": true,
+     "sources_n": 1,
+     "seconds": null,
+     "routes_ok": null,
+     "routes_total": null,
+     "answer": "日本は、1947年施行の日本国憲法に基づき、天皇は「日本」となり、時代は1947年。"
+    }
+   ]
+  }
+ ]
+}

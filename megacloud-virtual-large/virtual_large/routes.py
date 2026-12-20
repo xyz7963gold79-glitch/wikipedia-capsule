@@ -12,9 +12,18 @@
   - local : 端末・手元だけで動く経路（回線なしで動く）。
 
 「local-grounded」は出典つき経路。あかり（ais-agent）の知識引き
-（要点層 PointsSearch／教科書群 TextbookSearch）で材料を引き、
-出典（記事名・引用文・本文抜粋）つきで手元モデルに答えさせる。
-材料が引けない時は、出典なしの通常の手元モデルの答えになる。
+（世界カプセル LocalCapsuleSearch／要点層 PointsSearch／教科書群
+TextbookSearch）で材料を引き、出典（記事名・引用文・本文抜粋）
+つきで手元モデルに答えさせる。材料が引けない時は、出典なしの
+通常の手元モデルの答えになる。
+
+カプセル材料の標準化（2026-12-20、開発計画 第1段）:
+  従来は材料を引くのが local-grounded 経路だけだった。第1段では
+  capsule_source（世界カプセルを正本とする全経路共通の材料引き）
+  を標準にし、どの経路でも、答える前にカプセルから材料を引き、
+  引けたら材料を添えて出典つきで答えさせる形に揃えた。歯止め
+  （会話・要約・個人的な事、長い文、無効化の指定）は
+  capsule_source 側にある。
 
 バックエンドの署名:
   backend(route_key, messages) -> (本文, モデル名, 出典の列)
@@ -25,6 +34,8 @@
 import importlib.util
 import os
 import sys
+
+from . import capsule_source
 
 HOME = os.path.expanduser("~")
 WS = os.path.join(HOME, "workspace")
@@ -121,12 +132,17 @@ def _get_searchers():
     JSON）を実体ごとに遅延読み込みする作りのため、呼び出しの
     たびに作り直すと索引の読み直しが毎回かかる。プロセス内で
     1組だけ作って使い回し、索引は初回だけ読む。
+
+    第1段（2026-12-20）で、先頭に世界カプセルの検索器
+    （capsule_source と共用）を足し、カプセルを材料の正本、
+    要点層・教科書群を補いの順にした。
     """
     global _searchers
     if _searchers is not None:
         return _searchers
     agent = _load_ais_agent()
-    _searchers = (agent.PointsSearch(), agent.TextbookSearch())
+    _searchers = (capsule_source.get_capsule_searcher(),
+                  agent.PointsSearch(), agent.TextbookSearch())
     return _searchers
 
 
@@ -136,6 +152,7 @@ def warmup():
     失敗しても例外は外へ出さない（出典引きなしで動けるため）。
     戻り値: 読み込めたら True。
     """
+    ok = capsule_source.warmup()
     try:
         for searcher in _get_searchers():
             loader = getattr(searcher, "_load", None) or getattr(
@@ -144,7 +161,7 @@ def warmup():
                 loader()
         return True
     except Exception:
-        return False
+        return ok
 
 
 # ---------------------------------------------------------------------------
@@ -164,8 +181,9 @@ def _mc_call(route_key, messages):
 def _grounded_local(messages):
     """出典引きつきで手元モデルに答えさせる。
 
-    材料（要点層・教科書群）が引けたら、材料を添えて質問し、出典を
-    返す。引けなければ通常の手元モデルの答え（出典なし）。
+    材料（世界カプセル・要点層・教科書群の順に引く）が引けたら、
+    材料を添えて質問し、出典を返す。引けなければ通常の手元
+    モデルの答え（出典なし）。
     """
     question = ""
     for m in reversed(messages):
@@ -174,6 +192,7 @@ def _grounded_local(messages):
             break
     sources = []
     try:
+        from .fields import source_on_topic
         for searcher in _get_searchers():
             try:
                 hit = searcher.search(question)
@@ -181,11 +200,17 @@ def _grounded_local(messages):
                 continue
             if isinstance(hit, dict) and hit.get("status") == "found":
                 text = hit.get("excerpt") or hit.get("text") or ""
-                sources.append({
+                src = {
                     "title": hit.get("title", ""),
                     "citation": hit.get("citation", ""),
                     "text": text,
-                })
+                }
+                # 主題の歯止め（v0.7.0）: 主題を取り違えた材料は
+                # 添えず、次の検索器を試す（capsule_source と同じ
+                # 決め。「日本で一番大きい湖は？」に記事「日本」が
+                # 当たった実測への対策）。
+                if source_on_topic(question, src):
+                    sources.append(src)
     except Exception:
         sources = []
     if sources:
@@ -205,11 +230,19 @@ def _grounded_local(messages):
 
 
 def default_backend(route_key, messages):
-    """既定のバックエンド。経路キーと messages から候補を作る。"""
+    """既定のバックエンド。経路キーと messages から候補を作る。
+
+    local-grounded 以外の経路も、答える前に世界カプセルから材料を
+    引く形を標準にした（第1段、2026-12-20）。材料が引けたら、
+    材料を添えた messages で経路を呼び、出典を候補へ付ける。
+    引けなければ従来どおり（材料なし・出典なし）。
+    """
     if route_key == "local-grounded":
         return _grounded_local(messages)
-    text, model = _mc_call(route_key, messages)
-    return text, model, []
+    grounded_messages, sources = capsule_source.fetch_for_messages(
+        messages)
+    text, model = _mc_call(route_key, grounded_messages)
+    return text, model, sources
 
 
 __all__ = ["ROUTES", "DEFAULT_ROUTES", "RateLimited", "ProviderError",

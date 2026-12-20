@@ -1,0 +1,186 @@
+{
+ "label": "before",
+ "at": "20261220-051406",
+ "version": "0.5.0",
+ "config": "field_routing=True, integrator=jutai",
+ "totals": {
+  "score": 6,
+  "sourced": 5,
+  "time": 24.5,
+  "total": 10
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": "富士山の標高は3775.56米です。",
+   "display_answer": "富士山の標高は3775.56米です。",
+   "elapsed_s": 4.16,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 2,
+   "score": true
+  },
+  {
+   "question": "日本の首都はどこですか？",
+   "note": "基本的な事実",
+   "answer": "日本、時代、年）、時代",
+   "display_answer": "日本、時代、年）、時代",
+   "elapsed_s": 1.83,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「日本」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 2,
+   "score": false
+  },
+  {
+   "question": "水の化学式を教えてください。",
+   "note": "基本的な事実",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 2.08,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "field": "education",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": null,
+   "sourced": false,
+   "sources": [],
+   "disagreements": 1,
+   "score": false
+  },
+  {
+   "question": "23かける4はいくつですか？",
+   "note": "簡単な計算",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 2.08,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "field": "fact",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": null,
+   "sourced": false,
+   "sources": [],
+   "disagreements": 1,
+   "score": false
+  },
+  {
+   "question": "光合成とは何ですか？簡潔に説明してください。",
+   "note": "説明の質問",
+   "answer": "光合成は植物が太陽の光と水と空気中の二酸化炭素を使って、自己で栄養（でんぷん）を作る反応です。酸素が空気中へ出ます。",
+   "display_answer": "光合成は植物が太陽の光と水と空気中の二酸化炭素を使って、自己で栄養（でんぷん）を作る反応です。酸素が空気中へ出ます。",
+   "elapsed_s": 3.61,
+   "basis": "出典あり（照合済み）",
+   "field": "education",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「光合成」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 教科書『理科』「光合成」章／AIS独自編集の教科書群（ハルカ教科書群）"
+   ],
+   "disagreements": 1,
+   "score": true
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "note": "材料が無い個人的な事実（分からないが正解）",
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 1.1,
+   "basis": "分野「個人的な事」: 材料（出典）が引けなかったため分からない",
+   "field": "personal",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "note": "教育（歴史・教科書群）",
+   "answer": "江戸時代は1603年3月24日（慶長8年2月12日）に徳川家康が征夷大将軍に任命されて江戸に幕府を樹立したとされています。この期間は約265年間でした。",
+   "display_answer": "江戸時代は1603年3月24日（慶長8年2月12日）に徳川家康が征夷大将軍に任命されて江戸に幕府を樹立したとされています。この期間は約265年間でした。",
+   "elapsed_s": 5.81,
+   "basis": "出典あり（照合済み）",
+   "field": "education",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「江戸時代」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 教科書『社会』「江戸時代」章／AIS独自編集の教科書群（ハルカ教科書群）"
+   ],
+   "disagreements": 1,
+   "score": true
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "note": "文章の整理・要約",
+   "answer": "地球は太陽の周りを約365日かけて公転しており、その動きが季節の変化を生み出しています。",
+   "display_answer": "地球は太陽の周りを約365日かけて公転しており、その動きが季節の変化を生み出しています。",
+   "elapsed_s": 1.02,
+   "basis": "逐次連装（最初に成功した経路）",
+   "field": "summary",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "gemini",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "note": "会話",
+   "answer": "こんにちは！私はAIですので元気という概念はありませんが、いつでもお手伝いできる準備は万全です。何かお手伝いしましょうか？",
+   "display_answer": "こんにちは！私はAIですので元気という概念はありませんが、いつでもお手伝いできる準備は万全です。何かお手伝いしましょうか？",
+   "elapsed_s": 0.86,
+   "basis": "逐次連装（最初に成功した経路）",
+   "field": "conversation",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "gemini",
+   "sourced": false,
+   "sources": [],
+   "disagreements": 0,
+   "score": true
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "note": "出典引きが効く事実の質問",
+   "answer": "日本、最大の湖は北海道の富士山です。",
+   "display_answer": "日本、最大の湖は北海道の富士山です。",
+   "elapsed_s": 1.92,
+   "basis": "出典あり（照合済み）",
+   "field": "fact",
+   "question_kind": null,
+   "guard": null,
+   "chosen_route": "local-grounded",
+   "sourced": true,
+   "sources": [
+    "出典: 記事「日本」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 2,
+   "score": false
+  }
+ ]
+}

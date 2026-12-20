@@ -1,0 +1,36 @@
+{
+ "entry": "virtual_large.engine_adapter.VirtualLargeEngine",
+ "integrator_status": "jutai",
+ "question": "富士山の標高は何メートルですか？",
+ "adapter_ok": false,
+ "answer": null,
+ "basis": "全ての経路が答えられませんでした",
+ "chosen_route": null,
+ "sources": [],
+ "checks": [
+  "思考推論エンジン: 候補が無いため点検なし"
+ ],
+ "jutai": {
+  "used": false,
+  "engine": "十諦論・思考推論エンジン（jutai-large）",
+  "premises": 0,
+  "check_issues": [],
+  "unknown": null,
+  "incomplete": null,
+  "conclusion": null,
+  "error": null
+ },
+ "candidates": [
+  {
+   "route": "local-grounded",
+   "status": "error",
+   "model": "",
+   "elapsed_s": 0.28,
+   "has_sources": false,
+   "capsules": null,
+   "detail": "local: llama-server に届かない（http://127.0.0.1:8793）: <urlopen error [Errno 111] Connection refused>"
+  }
+ ],
+ "disagreements": 0,
+ "elapsed_s": 0.29
+}

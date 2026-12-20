@@ -1,0 +1,96 @@
+{
+ "engine": "jutai-large ReasoningEngine v0.10.0",
+ "base_provider": "fake（jutai-large純正の疑似土台）",
+ "cases": [
+  {
+   "case": "A 出典あり",
+   "ok": true,
+   "answer": "標高は3776メートルです",
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "checks": [
+    "出典照合: 数値・内容が出典と一致",
+    "思考推論エンジンの点検: 指摘なし（前提5件）"
+   ],
+   "jutai": {
+    "used": true,
+    "engine": "十諦論・思考推論エンジン（jutai-large）",
+    "premises": 5,
+    "check_issues": [],
+    "unknown": false,
+    "incomplete": false,
+    "conclusion": "最終の答えです。すべての存在は、事実としてある一点で同じです。\n\n出典: 記事「富士山」",
+    "error": null
+   },
+   "disagreements": 2,
+   "elapsed_s": 0.0
+  },
+  {
+   "case": "B 出典なし・食い違い",
+   "ok": true,
+   "answer": null,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "chosen_route": null,
+   "checks": [
+    "思考推論エンジンの点検: 指摘なし（前提3件）"
+   ],
+   "jutai": {
+    "used": true,
+    "engine": "十諦論・思考推論エンジン（jutai-large）",
+    "premises": 3,
+    "check_issues": [],
+    "unknown": false,
+    "incomplete": false,
+    "conclusion": "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+    "error": null
+   },
+   "disagreements": 1,
+   "elapsed_s": 0.0
+  },
+  {
+   "case": "C 出典同士の食い違い",
+   "ok": true,
+   "answer": null,
+   "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+   "chosen_route": null,
+   "checks": [
+    "出典照合: 通った候補 2 件",
+    "思考推論エンジンの点検: 指摘なし（前提5件）"
+   ],
+   "jutai": {
+    "used": true,
+    "engine": "十諦論・思考推論エンジン（jutai-large）",
+    "premises": 5,
+    "check_issues": [],
+    "unknown": false,
+    "incomplete": false,
+    "conclusion": "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+    "error": null
+   },
+   "disagreements": 1,
+   "elapsed_s": 0.0
+  },
+  {
+   "case": "D 出典なし・全一致",
+   "ok": true,
+   "answer": "日本の首都は東京です",
+   "basis": "出典なし（全ての経路が一致）",
+   "chosen_route": "gemini",
+   "checks": [
+    "思考推論エンジンの点検: 指摘なし（前提3件）"
+   ],
+   "jutai": {
+    "used": true,
+    "engine": "十諦論・思考推論エンジン（jutai-large）",
+    "premises": 3,
+    "check_issues": [],
+    "unknown": false,
+    "incomplete": false,
+    "conclusion": "最終の答えです。すべての存在は、事実としてある一点で同じです。",
+    "error": null
+   },
+   "disagreements": 0,
+   "elapsed_s": 0.0
+  }
+ ]
+}

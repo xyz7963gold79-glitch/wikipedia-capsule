@@ -23,15 +23,17 @@
 """
 import time
 
-from .fields import FIELD_NAMES, classify
+from . import capsule_source
+from .fields import FIELD_NAMES, classify, question_kind
 from .integrate import extract_numbers, integrate
-from .parallel import run_parallel, run_sequential
+from .jutai_integrator import JutaiIntegrator
+from .parallel import DEFAULT_DEADLINE, run_parallel, run_sequential
 from .record import Recorder
 from .router import Router
 from .routes import default_backend, route_info
 
 MODEL_NAME = "megacloud-virtual-large"
-MODEL_VERSION = "0.2.0"
+MODEL_VERSION = "0.7.0"
 UNKNOWN_ANSWER = "分からない"
 
 
@@ -54,25 +56,58 @@ class VirtualLargeModel:
 
     def __init__(self, routes=None, offline=False, mode="parallel",
                  backend=None, recorder=None, record_enabled=True,
-                 field_routing=True):
+                 field_routing=True, integrator="rules", jutai_engine=None,
+                 capsule_grounding=True,
+                 overall_timeout=DEFAULT_DEADLINE):
         self.router = Router(routes=routes, offline=offline)
         self.mode = mode
+        # 並列連装の全体の上限（秒、v0.7.0）。最も遅い経路に
+        # 全体が引きずられる事への歯止め。None で上限なし。
+        self.overall_timeout = overall_timeout
         self.backend = backend or default_backend
+        # カプセル材料の標準化（2026-12-20、開発計画 第1段）。
+        # 既定バックエンドを使う時だけ、世界カプセルからの材料
+        # 引きの有効・無効を capsule_source へ伝える（プロセス内で
+        # 共用の設定。差し替えバックエンドの時は材料引き自体が
+        # 既定バックエンドの仕事のため、触らない）。
+        self.capsule_grounding = bool(capsule_grounding)
+        if backend is None:
+            capsule_source.set_enabled(self.capsule_grounding)
         self.recorder = recorder if recorder is not None else Recorder()
         self.record_enabled = record_enabled
         # 分野毎の振り分け（2026-12-19）。routes の明示指定がある
         # 場合はそちらが優先され、分野は判定の記録だけが残る。
         self.field_routing = bool(field_routing)
+        # 統合と点検の担い手（2026-12-20）。"rules" は従来の規則
+        # だけの統合、"jutai" は十諦論の思考推論エンジンへ接続し、
+        # 出典優先の決定へ点検を重ねる（jutai_integrator）。
+        # jutai_engine は思考推論エンジンの差し替え口（テスト用）。
+        # 本クラスを直接作る場合の既定は "rules" のまま。標準の
+        # 入口（engine_adapter.VirtualLargeEngine）経由の既定は
+        # v0.4.0 で "jutai" へ切り替えた（中心化の第1段、
+        # 2026-12-20、代表の決定）。
+        if integrator not in ("rules", "jutai"):
+            raise ValueError("integrator は rules か jutai です: %s"
+                             % integrator)
+        self.integrator_name = integrator
+        self.jutai = (JutaiIntegrator(engine=jutai_engine)
+                      if integrator == "jutai" else None)
 
     def status(self):
         plan_routes = self.router.plan(mode=self.mode)["routes"]
-        return {
+        out = {
             "model": MODEL_NAME, "version": MODEL_VERSION,
             "mode": self.mode, "offline": self.router.offline,
             "field_routing": self.field_routing,
+            "overall_timeout_s": self.overall_timeout,
+            "integrator": self.integrator_name,
+            "capsule_grounding": capsule_source.status(),
             "fields": FIELD_NAMES,
             "routes": [route_info(r) for r in plan_routes],
         }
+        if self.jutai is not None:
+            out["jutai"] = self.jutai.status()
+        return out
 
     def _classify(self, messages, field_override=None):
         """分野を判定する。field_override があればそれを使う。"""
@@ -87,12 +122,31 @@ class VirtualLargeModel:
                 break
         return classify(question)
 
+    def _guard_for(self, messages, finfo):
+        """質問の種類から、統合の守りの掛け方を決める（v0.6.0）。
+
+        出典が要らない種類（あいさつ・簡単な計算・基礎常識）は
+        "relaxed"（経路の一致で答える）。それ以外と、個人的な事
+        の分野は "strict"（従来どおり出典確認を厳しく見る）。
+        戻り値: (guard, 種類判定の辞書)
+        """
+        question = ""
+        for m in reversed(messages):
+            if m.get("role") == "user":
+                question = str(m.get("content", ""))
+                break
+        kinfo = question_kind(question)
+        if kinfo["source_free"] and finfo.get("field") != "personal":
+            return "relaxed", kinfo
+        return "strict", kinfo
+
     def chat(self, messages, field=None):
         """messages（role/content の列）へ1回答える。"""
         started = time.time()
         finfo = (self._classify(messages, field)
                  if self.field_routing else
                  {"field": None, "field_name": "", "reasons": []})
+        guard, kinfo = self._guard_for(messages, finfo)
         plan = self.router.plan(mode=self.mode, field=finfo["field"])
         mode = plan["mode"]
         if mode == "sequential":
@@ -101,9 +155,27 @@ class VirtualLargeModel:
             result = self._integrate_sequential(candidates, plan["routes"])
         else:
             candidates = run_parallel(plan["routes"], messages,
-                                      backend=self.backend)
-            result = integrate(candidates, route_order=plan["routes"],
-                               question_numbers=_question_numbers(messages))
+                                      backend=self.backend,
+                                      deadline=self.overall_timeout)
+            if self.jutai is not None:
+                question = ""
+                for m in reversed(messages):
+                    if m.get("role") == "user":
+                        question = str(m.get("content", ""))
+                        break
+                result = self.jutai.integrate_with_jutai(
+                    question, candidates, route_order=plan["routes"],
+                    question_numbers=_question_numbers(messages),
+                    guard=guard, kind=kinfo["kind"])
+            else:
+                result = integrate(
+                    candidates, route_order=plan["routes"],
+                    question_numbers=_question_numbers(messages),
+                    guard=guard, kind=kinfo["kind"],
+                    question=next(
+                        (str(m.get("content", "")) for m in
+                         reversed(messages) if m.get("role") == "user"),
+                        ""))
         # 分野の方針で出典が必須の時（個人的な事）は、材料（出典）が
         # 引けていなければ答えを出さず「分からない」に倒す。
         if (plan.get("require_sources") and result["answer"] is not None
@@ -123,6 +195,9 @@ class VirtualLargeModel:
             "mode": mode,
             "field": finfo["field"], "field_name": finfo["field_name"],
             "field_reasons": finfo["reasons"],
+            "question_kind": kinfo["kind"],
+            "question_kind_name": kinfo["kind_name"],
+            "guard": guard,
             "answer": answer,
             "display_answer": answer if answer is not None
                               else UNKNOWN_ANSWER,
@@ -131,11 +206,14 @@ class VirtualLargeModel:
             "sources": result["sources"],
             "disagreements": result["disagreements"],
             "checks": result.get("checks", []),
+            "integrator": self.integrator_name,
+            "jutai": result.get("jutai"),
             "candidates": [
                 {"route": c["route"], "status": c["status"],
                  "model": c.get("model", ""),
                  "elapsed_s": c.get("elapsed_s"),
                  "has_sources": bool(c.get("sources")),
+                 "capsules": c.get("capsules"),
                  "detail": c.get("detail", "")}
                 for c in candidates],
             "elapsed_s": elapsed,
@@ -147,9 +225,12 @@ class VirtualLargeModel:
                 "mode": mode, "elapsed_s": elapsed,
                 "field": finfo["field"],
                 "field_reasons": finfo["reasons"],
+                "question_kind": kinfo["kind"], "guard": guard,
                 "plan_routes": plan["routes"],
                 "messages": messages,
                 "candidates": candidates,
+                "integrator": self.integrator_name,
+                "jutai": result.get("jutai"),
                 "integration": {k: result[k] for k in
                                 ("answer", "basis", "chosen_route",
                                  "sources", "disagreements")},

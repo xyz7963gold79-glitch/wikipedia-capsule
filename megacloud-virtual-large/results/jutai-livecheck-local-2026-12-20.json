@@ -1,0 +1,20 @@
+{
+ "elapsed_total_s": 54.8,
+ "answer": "標高は3776メートルです",
+ "basis": "出典あり（照合済み）",
+ "chosen_route": "local-grounded",
+ "checks": [
+  "出典照合: 数値・内容が出典と一致",
+  "思考推論エンジンの点検: 指摘なし（前提5件）"
+ ],
+ "jutai": {
+  "used": true,
+  "engine": "十諦論・思考推論エンジン（jutai-large）",
+  "premises": 5,
+  "check_issues": [],
+  "unknown": false,
+  "incomplete": false,
+  "conclusion": "申し訳ありませんが、あなたの質問「富士山の標高は何メートルですか？」には直接の答えが含まれていません。しかし、富士山の標高は約3,776メートルです。この情報は、一般的な知識に基づいて提供されています。\n\nあなたの質問に対する最終的な答えは以下の通りです：\n\n富士山の標高は約3,776メートルです。\n\n出典: 記事「富士山」",
+  "error": null
+ }
+}

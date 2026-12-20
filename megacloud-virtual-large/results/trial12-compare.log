@@ -1,0 +1,24 @@
+[current] 富士山の標高は何メートルですか？ ok=True -1.0秒 出典=True ← None
+[current] 日本の首都はどこですか？ ok=False -1.0秒 出典=True ← None
+[current] 水の化学式を教えてください。 ok=False -1.0秒 出典=False ← None
+[current] 23かける4はいくつですか？ ok=False -1.0秒 出典=False ← None
+[current] 光合成とは何ですか？簡潔に説明してください。 ok=True -1.0秒 出典=True ← None
+[current] 私の飼い猫の体重は何キロですか？ ok=False -1.0秒 出典=False ← None
+[current] 日本の歴史で、江戸時代はいつからいつまでです ok=True -1.0秒 出典=True ← None
+[current] 次の文章を要約してください。太陽は太陽系の中 ok=True -1.0秒 出典=True ← None
+[current] こんにちは、元気ですか？ ok=False -1.0秒 出典=False ← None
+[current] 日本で一番大きい湖は何ですか？ ok=False -1.0秒 出典=True ← None
+[trial12] 富士山の標高は何メートルですか？ ok=True -1.0秒 出典=True ← None
+[trial12] 日本の首都はどこですか？ ok=False -1.0秒 出典=True ← None
+[trial12] 水の化学式を教えてください。 ok=False -1.0秒 出典=True ← None
+[trial12] 23かける4はいくつですか？ ok=False -1.0秒 出典=True ← None
+[trial12] 光合成とは何ですか？簡潔に説明してください。 ok=True -1.0秒 出典=True ← None
+[trial12] 私の飼い猫の体重は何キロですか？ ok=True -1.0秒 出典=True ← None
+[trial12] 日本の歴史で、江戸時代はいつからいつまでです ok=True -1.0秒 出典=True ← None
+[trial12] 次の文章を要約してください。太陽は太陽系の中 ok=True -1.0秒 出典=True ← None
+[trial12] こんにちは、元気ですか？ ok=False -1.0秒 出典=True ← None
+[trial12] 日本で一番大きい湖は何ですか？ ok=False -1.0秒 出典=True ← None
+saved: /home/hatch/workspace/megacloud-virtual-large/results/trial12-20261220-044455.json
+saved: /home/hatch/workspace/megacloud-virtual-large/results/trial12-20261220-044455.md
+{'config': 'current', 'routes': ['gemini', 'groq', 'cloudflare', 'local-grounded'], 'correct': 4, 'wrong': 6, 'unjudged': 0, 'total': 10, 'sourced_answers': 6, 'avg_seconds': None, 'max_seconds': None}
+{'config': 'trial12', 'routes': ['gemini', 'groq', 'cloudflare', 'local', 'local-grounded', 'nvidia', 'groq-alt', 'groq-qwen', 'capsule', 'akari'], 'correct': 5, 'wrong': 5, 'unjudged': 0, 'total': 10, 'sourced_answers': 10, 'avg_seconds': None, 'max_seconds': None}

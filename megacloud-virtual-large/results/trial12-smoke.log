@@ -1,0 +1,14 @@
+nvidia          OK    3.2秒 model=nvidia/nemotron-3.5-lightning-30b-a3b sources=0 text=日本の首都は東京です。
+gemini-alt      ERR    0.6秒 rc=1: Traceback (most recent call last):
+  File "/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py", line 57, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  Fil
+groq-alt        OK    0.8秒 model=openai/gpt-oss-120b sources=0 text=日本の首都は東京（とうきょう）です。
+openrouter-alt  RATE   1.1秒 Traceback (most recent call last):
+  File "/home/hatch/workspace/custom-connectors/custom.openrouter/bin/openrouter_api.py", line 64, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^
+capsule         OK    3.9秒 model=しおり（世界カプセルAI） sources=1 text=分からない
+akari           ERR    0.3秒 あかり: 答えが空でした
+smoke done

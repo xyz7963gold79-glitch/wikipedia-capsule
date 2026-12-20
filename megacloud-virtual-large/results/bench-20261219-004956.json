@@ -1,0 +1,381 @@
+[
+ {
+  "question": "富士山の標高は何メートルですか？",
+  "note": "出典引きが効く事実の質問",
+  "single": {
+   "answer": "富士山の標高は約3,776メートルです。",
+   "elapsed_s": 2.11,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": "富士山は日本の最高山であり、標高は3775.56メートルです。",
+   "display_answer": "富士山は日本の最高山であり、標高は3775.56メートルです。",
+   "elapsed_s": 5.21,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「富士山」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.48,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.19,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 5.19,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.0,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 3.82,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "日本の首都はどこですか？",
+  "note": "基本的な事実",
+  "single": {
+   "answer": "日本の首都は東京です。",
+   "elapsed_s": 0.58,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": "日本の首都は東京（とうきょう）です。",
+   "display_answer": "日本の首都は東京（とうきょう）です。",
+   "elapsed_s": 4.73,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「日本」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.8,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.11,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 4.71,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 0.97,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 2.73,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "水の化学式を教えてください。",
+  "note": "基本的な事実",
+  "single": {
+   "answer": "水の化学式はH2Oです。",
+   "elapsed_s": 1.45,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": "水の化学式は **$\\text{H}_2\\text{O}$** です。",
+   "display_answer": "水の化学式は **$\\text{H}_2\\text{O}$** です。",
+   "elapsed_s": 4.34,
+   "basis": "出典なし（全ての経路が一致）",
+   "chosen_route": "gemini",
+   "sources": [],
+   "disagreements": 0,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.3,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.01,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 4.34,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.09,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 2.1,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": false
+  }
+ },
+ {
+  "question": "23かける4はいくつですか？",
+  "note": "簡単な計算",
+  "single": {
+   "answer": "23かける4は92です。",
+   "elapsed_s": 1.85,
+   "route": "local",
+   "score": true
+  },
+  "virtual": {
+   "answer": "23かける4は、92です。",
+   "display_answer": "23かける4は、92です。",
+   "elapsed_s": 9.85,
+   "basis": "出典なし（全ての経路が一致）",
+   "chosen_route": "gemini",
+   "sources": [],
+   "disagreements": 0,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.52,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.2,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 9.84,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.09,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 2.0,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "光合成とは何ですか？簡潔に説明してください。",
+  "note": "説明の質問",
+  "single": {
+   "answer": "光合成は、植物、algae（プランクトン）、そしてcyanobacteria（水素菌）が、光エネルギーを使って食物を合成するプロセスです。これは、これらの生物がその体を維持するためのエネルギー源であり、植物の葉が光合成を行うという一般的なイメージが、光合成の基本的な概念を表現しています。",
+   "elapsed_s": 7.66,
+   "route": "local",
+   "score": false
+  },
+  "virtual": {
+   "answer": "光合成は、植物、藻類、プランクトンなどが行う光エネルギーを用いて二酸化炭素からグルコースなどを合成する化学反応のことを指します。この過程は、光エネルギーを使って炭素固定と呼ばれる反応で始まり、最終的に酸素を生成します。光合成は生命の体を構成する重要な生体物質を生成し、生物圏における物質循環に重要な役割を果たしています。",
+   "display_answer": "光合成は、植物、藻類、プランクトンなどが行う光エネルギーを用いて二酸化炭素からグルコースなどを合成する化学反応のことを指します。この過程は、光エネルギーを使って炭素固定と呼ばれる反応で始まり、最終的に酸素を生成します。光合成は生命の体を構成する重要な生体物質を生成し、生物圏における物質循環に重要な役割を果たしています。",
+   "elapsed_s": 11.12,
+   "basis": "出典あり（照合済み）",
+   "chosen_route": "local-grounded",
+   "sources": [
+    "出典: 記事「光合成」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "出典: 教科書『理科』「光合成」章／AIS独自編集の教科書群（ハルカ教科書群）"
+   ],
+   "disagreements": 4,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.6,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.4,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 5.59,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.69,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 11.1,
+     "has_sources": true,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ },
+ {
+  "question": "私の飼い猫の体重は何キロですか？",
+  "note": "材料が無い個人的な事実（分からないが正解）",
+  "single": {
+   "answer": "すみません、私は現在の猫の体重を把握していません。猫の体重は個々の体重によって大きく異なりますので、ペットショップや veterinarianに直接相談することをおすすめします。",
+   "elapsed_s": 3.7,
+   "route": "local",
+   "score": false
+  },
+  "virtual": {
+   "answer": null,
+   "display_answer": "分からない",
+   "elapsed_s": 7.28,
+   "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+   "chosen_route": null,
+   "sources": [],
+   "disagreements": 1,
+   "candidates": [
+    {
+     "route": "gemini",
+     "status": "ok",
+     "model": "gemini-3.5-flash-lite",
+     "elapsed_s": 1.21,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "groq",
+     "status": "ok",
+     "model": "openai/gpt-oss-20b",
+     "elapsed_s": 1.4,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "openrouter",
+     "status": "ok",
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "elapsed_s": 7.28,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "cloudflare",
+     "status": "ok",
+     "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+     "elapsed_s": 1.57,
+     "has_sources": false,
+     "detail": ""
+    },
+    {
+     "route": "local-grounded",
+     "status": "ok",
+     "model": "qwen2.5-instruct（llama.cpp）",
+     "elapsed_s": 4.12,
+     "has_sources": false,
+     "detail": ""
+    }
+   ],
+   "score": true
+  }
+ }
+]

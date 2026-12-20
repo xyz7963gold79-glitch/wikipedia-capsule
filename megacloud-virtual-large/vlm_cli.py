@@ -53,6 +53,10 @@ def main(argv=None):
                     help="手元経路だけにする")
     ap.add_argument("--mode", default="parallel",
                     choices=["parallel", "sequential"])
+    ap.add_argument("--integrator", default="rules",
+                    choices=["rules", "jutai"],
+                    help="統合と点検の担い手（jutai は十諦論の"
+                         "思考推論エンジンへ接続）")
     ap.add_argument("--routes", default="",
                     help="経路をカンマ区切りで指定")
     ap.add_argument("--field", default="",
@@ -60,6 +64,8 @@ def main(argv=None):
                          "summary/personal/general）")
     ap.add_argument("--no-record", action="store_true",
                     help="記録しない")
+    ap.add_argument("--no-capsule-grounding", action="store_true",
+                    help="世界カプセルからの材料引き（標準）を止める")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--serve", action="store_true",
@@ -69,8 +75,9 @@ def main(argv=None):
 
     routes = [r.strip() for r in args.routes.split(",") if r.strip()] or None
     model = VirtualLargeModel(routes=routes, offline=args.offline,
-                              mode=args.mode,
-                              record_enabled=not args.no_record)
+                              mode=args.mode, integrator=args.integrator,
+                              record_enabled=not args.no_record,
+                              capsule_grounding=not args.no_capsule_grounding)
     if args.status:
         print(json.dumps(model.status(), ensure_ascii=False, indent=1))
         return 0
@@ -96,6 +103,13 @@ def main(argv=None):
             print(s["citation"])
     if res["disagreements"]:
         print("食い違いの記録: %d 件" % len(res["disagreements"]))
+    if res.get("jutai"):
+        jt = res["jutai"]
+        if jt.get("used"):
+            print("思考推論エンジンの点検: 前提%d件・指摘%d件"
+                  % (jt.get("premises", 0), len(jt.get("check_issues") or [])))
+        else:
+            print("思考推論エンジンの点検: 規則側の決定を使用")
     print("所要: %.2f 秒" % res["elapsed_s"])
     if res.get("record"):
         print("記録: %s（%s）" % (res["record"].get("via"),
