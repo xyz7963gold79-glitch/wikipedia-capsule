@@ -19,6 +19,8 @@ import test_jutai_integrator  # noqa: E402
 import test_topic_expand  # noqa: E402
 import test_v092  # noqa: E402
 import test_v093  # noqa: E402
+import test_v094  # noqa: E402
+import test_v095  # noqa: E402
 import test_virtual_large  # noqa: E402
 
 if __name__ == "__main__":
@@ -49,4 +51,8 @@ if __name__ == "__main__":
     rc |= test_v092.main()
     print("--- v0.9.3（言い換え拡充・物差しの統一・常駐モード） ---")
     rc |= test_v093.main()
+    print("--- v0.9.4（冗長性・ファジー性） ---")
+    rc |= test_v094.main()
+    print("--- v0.9.5（湖の最上級の類題・名指しの裏付け） ---")
+    rc |= test_v095.main()
     sys.exit(rc)

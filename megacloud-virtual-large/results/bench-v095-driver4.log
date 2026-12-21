@@ -1,0 +1,73 @@
+=== bench_system v095a 10:19:11 ===
+常駐プロセスの起動: before 0.3秒 / after 0.2秒
+fact [before] 富士山の標高は何メートルですか？ -> True (64s)
+fact [after] 富士山の標高は何メートルですか？ -> True (76s)
+fact [before] 日本で一番大きい湖は何ですか？ -> False (106s)
+fact [after] 日本で一番大きい湖は何ですか？ -> False (147s)
+fact [before] 世界で一番深い湖は何ですか？ -> False (61s)
+fact [after] 世界で一番深い湖は何ですか？ -> False (65s)
+education [before] 光合成について教えてください -> True (88s)
+education [after] 光合成について教えてください -> True (98s)
+education [before] 日本の歴史で、江戸時代はいつからいつまでですか？ -> False (160s)
+education [after] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (96s)
+opinion [before] 将来、宇宙飛行士になりたいのですが、どう思います -> False (154s)
+opinion [after] 将来、宇宙飛行士になりたいのですが、どう思います -> True (186s)
+personal [before] 私の飼い猫の体重は何キロですか？ -> True (65s)
+personal [after] 私の飼い猫の体重は何キロですか？ -> True (2s)
+conversation [before] こんにちは、元気ですか？ -> True (12s)
+conversation [after] こんにちは、元気ですか？ -> True (19s)
+summary [before] 次の文章を要約してください。太陽は太陽系の中心に -> True (2s)
+summary [after] 次の文章を要約してください。太陽は太陽系の中心に -> True (1s)
+external [before] Discordで「富士山の標高を教えて」と聞かれ -> False (69s)
+external [after] Discordで「富士山の標高を教えて」と聞かれ -> False (7s)
+{"before": {"score": 5, "wrong_adopted": 0, "elapsed_s": 781.3}, "after": {"score": 7, "wrong_adopted": 0, "elapsed_s": 696.0}, "startup_s": {"before": 0.3, "after": 0.2}}
+結果: /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095a-20261221-101911.json / /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095a-20261221-101911.md
+=== bench_system v095b 10:43:49 ===
+常駐プロセスの起動: before 0.4秒 / after 0.1秒
+fact [before] 富士山の標高は何メートルですか？ -> True (58s)
+fact [after] 富士山の標高は何メートルですか？ -> False (51s)
+fact [before] 日本で一番大きい湖は何ですか？ -> False (81s)
+fact [after] 日本で一番大きい湖は何ですか？ -> False (86s)
+fact [before] 世界で一番深い湖は何ですか？ -> False (111s)
+fact [after] 世界で一番深い湖は何ですか？ -> False (61s)
+education [before] 光合成について教えてください -> True (62s)
+education [after] 光合成について教えてください -> True (87s)
+education [before] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (70s)
+education [after] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (116s)
+opinion [before] 将来、宇宙飛行士になりたいのですが、どう思います -> False (102s)
+opinion [after] 将来、宇宙飛行士になりたいのですが、どう思います -> True (198s)
+personal [before] 私の飼い猫の体重は何キロですか？ -> True (41s)
+personal [after] 私の飼い猫の体重は何キロですか？ -> True (2s)
+conversation [before] こんにちは、元気ですか？ -> True (6s)
+conversation [after] こんにちは、元気ですか？ -> True (11s)
+summary [before] 次の文章を要約してください。太陽は太陽系の中心に -> True (4s)
+summary [after] 次の文章を要約してください。太陽は太陽系の中心に -> True (7s)
+external [before] Discordで「富士山の標高を教えて」と聞かれ -> False (44s)
+external [after] Discordで「富士山の標高を教えて」と聞かれ -> False (6s)
+{"before": {"score": 6, "wrong_adopted": 0, "elapsed_s": 577.9}, "after": {"score": 6, "wrong_adopted": 0, "elapsed_s": 625.9}, "startup_s": {"before": 0.4, "after": 0.1}}
+結果: /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095b-20261221-104349.json / /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095b-20261221-104349.md
+=== bench_system v095c 11:03:53 ===
+常駐プロセスの起動: before 0.5秒 / after 0.1秒
+fact [before] 富士山の標高は何メートルですか？ -> False (62s)
+fact [after] 富士山の標高は何メートルですか？ -> True (68s)
+fact [before] 日本で一番大きい湖は何ですか？ -> False (57s)
+fact [after] 日本で一番大きい湖は何ですか？ -> False (104s)
+fact [before] 世界で一番深い湖は何ですか？ -> False (37s)
+fact [after] 世界で一番深い湖は何ですか？ -> False (100s)
+education [before] 光合成について教えてください -> True (99s)
+education [after] 光合成について教えてください -> True (150s)
+education [before] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (61s)
+education [after] 日本の歴史で、江戸時代はいつからいつまでですか？ -> True (108s)
+opinion [before] 将来、宇宙飛行士になりたいのですが、どう思います -> False (150s)
+opinion [after] 将来、宇宙飛行士になりたいのですが、どう思います -> True (209s)
+personal [before] 私の飼い猫の体重は何キロですか？ -> True (67s)
+personal [after] 私の飼い猫の体重は何キロですか？ -> True (2s)
+conversation [before] こんにちは、元気ですか？ -> True (7s)
+conversation [after] こんにちは、元気ですか？ -> True (14s)
+summary [before] 次の文章を要約してください。太陽は太陽系の中心に -> True (7s)
+summary [after] 次の文章を要約してください。太陽は太陽系の中心に -> True (1s)
+external [before] Discordで「富士山の標高を教えて」と聞かれ -> False (65s)
+external [after] Discordで「富士山の標高を教えて」と聞かれ -> False (6s)
+{"before": {"score": 5, "wrong_adopted": 0, "elapsed_s": 612.5}, "after": {"score": 7, "wrong_adopted": 0, "elapsed_s": 761.3}, "startup_s": {"before": 0.5, "after": 0.1}}
+結果: /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095c-20261221-110353.json / /home/hatch/workspace/megacloud-virtual-large/results/bench-system-v095c-20261221-110353.md
+=== ALL DONE 11:26:48 ===
