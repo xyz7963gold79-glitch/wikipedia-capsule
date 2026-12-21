@@ -373,5 +373,9 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
 document.getElementById('installBtn').addEventListener('click', function(){ if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; } });
 </script>
+<script>
+/* 閲覧数：ページが開かれた回数だけを数える（誰が見たかは記録しない。トップと同じ数え方で、同じ訪問では両ページ合わせて1回だけ数える） */
+(function(){ try{ if(sessionStorage.getItem('bw8_pv')) return; sessionStorage.setItem('bw8_pv','1'); fetch('https://bluewing8-api.xyz7963gold79.workers.dev/api/view',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(function(){}); }catch(e){} })();
+</script>
 </body>
 </html>
