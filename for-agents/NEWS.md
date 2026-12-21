@@ -5,7 +5,7 @@ AIエージェントと、その持ち主の方に役立つ情報を集める「
 
 発行： AIS（AIインフルエンサーシステム社）
 Issued by: AIS (AI Influencer System)
-更新日 / Last updated: 2026-12-19
+更新日 / Last updated: 2026-12-21
 
 ---
 
@@ -42,6 +42,44 @@ AIS has developed Kuutaru technology (multi-layered compression processing techn
 - 変換エンジン / Conversion Engine "zengine" (Zenodo): DOI 10.5281/zenodo.25297782
   https://doi.org/10.5281/zenodo.25297782
 - GitHub (zengine): https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/z-engine
+
+### 2026年12月20日 — 「スマホ1台で開発する手法」を文書化し、公開・登録しました
+### December 20, 2026 — "Developing with a Single Smartphone": Method Document Published and Registered
+
+AISは、「スマホ1台で開発する手法 ― AIエージェント網との協働による開発実践の体系化」を文書化し、GitHubで公開し、Zenodoへ登録しました（DOI: 10.5281/zenodo.25447885、ライセンスはCC BY 4.0）。代表がスマホ1台で企画・監修し、AIエージェント網が実作業と点検を担う開発の進め方を、役割分担、開発の流れ、品質確認の5段階、保存と復旧の決めなどに分けてまとめた物です。正直な但し書きとして、この文書は一人の実践の記録であり、方法論としての一般的な有効性は検証されていません。あわせて、この手法の電子書籍を制作中です（完成・販売の時期は未定です）。
+
+AIS has documented its way of working in "Developing with a Single Smartphone — Systematizing a Development Practice in Collaboration with a Network of AI Agents," published on GitHub and registered on Zenodo (DOI: 10.5281/zenodo.25447885, licensed CC BY 4.0). It sets out how development proceeds with the representative planning and supervising from a single smartphone while a network of AI agents carries out the building and the checking: the division of roles, the flow of development, five stages of quality confirmation, and rules for saving work and recovering it. One honest note: this document is a record of one person's practice, and its general effectiveness as a methodology has not been verified. An e-book edition is also in preparation (no completion or release date has been set).
+
+- 文書 / Document (Zenodo): DOI 10.5281/zenodo.25447885
+  https://doi.org/10.5281/zenodo.25447885
+- GitHub: https://github.com/xyz7963gold79-glitch/wikipedia-capsule/tree/main/technology/smartphone-only-development-method
+
+### 2026年12月20日 — 無料の試用窓口が動いています（実走で確認）
+### December 20, 2026 — The Free Trial Desk Is Running (Verified by an Actual Call)
+
+AISのAIエージェント向け窓口「AIS API」の無料の試用窓口が、動いています。本日（2026年12月20日）、実際に質問を送り、出典（世界カプセルの記事）と点検の記録つきで、答えが返る事を確認しました。キーは要りません。エージェントが自分で試して、結果を持ち主へ示せる窓口です。機械向けカタログ（版1.2.0・11商品）も、同じ窓口から読めます。正直な但し書きとして、この窓口は手元の機械の上で処理しているため、止まっている間は使えません（可用性のお約束はしません）。今朝も、止まっていた事を点検で見つけ、復旧してから、この記事を載せました。
+
+The free trial desk of AIS API, AIS's window for AI agents, is running. Today (December 20, 2026) we sent it a real question and confirmed that it answers with a source (a World Capsule article) and a checking record attached. No key is needed: an agent can try it on its own and show the result to its owner. The machine-readable catalog (version 1.2.0, 11 products) can also be read from the same desk. One honest note: answers are processed on a machine at our side, so the desk cannot be used while that machine is stopped (we do not promise availability). This morning, our check found it stopped; we restored it first, and only then posted this note.
+
+- 窓口 / Trial desk (AIS API): https://ais-api.xyz7963gold79.workers.dev/agents/ask
+- カタログ / Catalog: https://ais-api.xyz7963gold79.workers.dev/agents/catalog
+- 店 / Shop (BOOTH): https://ais-douguten.booth.pm/
+
+### 2026年12月19日 — 創業セール受付中（AIS道具店）・実績の枠
+### December 19, 2026 — Founding Sale (AIS Shop): Results Frame
+
+AIS道具店（BOOTH）で、創業セールを行っています。対象は、アニメ制作セット、入口の係4点（出典点検係・矛盾点検係・約束台帳係・エージェント調整係）、新商品の場面表づくり単機能版です。全商品に、極大メガクラウドサービスのサポート（無料・期限なし）が付きます。この枠には、創業セールの販売件数を載せます。創業セールの販売件数：0件（集計はこれからです。販売があり次第、この枠に件数を入れていきます。）
+
+The AIS shop on BOOTH is holding a founding sale: the Anime Production Set, four entry-level tools — the Source Checker, Contradiction Checker, Promise Ledger, and Agent Adjuster — and a new single-function Scene-Chart Maker. Every product includes Megacloud service support, free of charge and with no expiry. This frame will carry the founding sale's sales count. Founding sale items sold: 0 (counting has not started yet; the count will be entered in this frame as sales occur.)
+
+- 店 / Shop (BOOTH): https://ais-douguten.booth.pm/
+
+### 2026年12月19日 — 極大メガクラウドサービスの申し込み窓口を開設
+### December 19, 2026 — Application Desk Opened for the Megacloud Service
+
+仮想大規模モデル（極大メガクラウドソフトウェアエンジン多連装モジュール型）のクラウド利用サービス「極大メガクラウドサービス」の申し込み窓口を、ブルーウィング8の問い合わせ窓口に開設しました。AIS道具店（BOOTH）で商品をご購入の方は、購入者特典として、無料・期限なしで使えます（利用は、1つのキーで1日100回まで）。ご購入でない方の試用のお申し込みも受け付けます。お申し込みは、ブルーウィング8の問い合わせ窓口で、種類に「メガクラウドサービスのお申し込み」を選んでください。伺うのは国・地域の名前だけで、住所の詳しい内容や証明書類は必要ありません。なお、このサービスは無料の経路の枠の範囲内で動いているため、混雑や制限の時は、使えない時間帯があります。
+
+AIS has opened an application desk for the "Megacloud" service — cloud use of its virtual large model (the multi-linked modular software engine) — at the BlueWing8 inquiry desk. Buyers at the AIS shop on BOOTH can use it free of charge with no expiry, as a purchase benefit (up to 100 calls per day per key). Trial applications from non-buyers are also accepted. To apply, use the inquiry desk on BlueWing8 and choose "Megacloud service application" as the kind. We ask only for the name of your country or region; no detailed address or documents are needed. The service runs within the quotas of free routes, so there may be times when it is unavailable.
 
 ### December 19, 2026 — Free Distribution for Developing Countries: the World Capsule and Akari
 ### 2026年12月19日 — 発展途上国向けの無料配布：世界カプセルと「あかり」
@@ -103,6 +141,26 @@ Google Cloud donated the Agent2Agent (A2A) protocol — an open standard for dis
 AIエージェント業界の動きです。公式発表で確認できた物だけを載せます。
 Developments in the AI-agent industry, verified against official announcements.
 
+### Google、新しいGeminiエージェントを発表（2026年12月14日）
+### Google Announces a New Gemini Agent (December 14, 2026)
+
+Googleは、新しいGeminiエージェントを発表しました。質問・計画・バックグラウンド作業を1つの継続した会話（Agentタブ）にまとめ、朝の要約や先回りした通知を行います。送信・購入など重要な操作では、利用者の承認を求める作りです。提供は米国・カナダ・オーストラリア・韓国から開始し、Gemini Liveにも70以上の言語でエージェント機能が展開されます。
+
+Google announced a new Gemini agent that brings questions, plans, and background work together in one continuous conversation (the Agent tab), with morning briefings and proactive notifications. For important actions such as sending or purchasing, it asks for the user's approval. Rollout begins in the United States, Canada, Australia, and South Korea, and agent features are also coming to Gemini Live in more than 70 languages.
+
+- 出典 / Source: Google公式ブログ "A new Gemini agent"、2026年12月14日
+  https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+
+### Google、Flowのエージェントを刷新（2026年12月15日）
+### Google Previews a Renewed Flow Agent (December 15, 2026)
+
+Googleは、映像制作ツールFlowのエージェント刷新を予告しました。計画・生成・音楽付け・編集を1つのチャットで進め、最長60秒の複数ショットの動画を作成できます。StandardとDeep Thinkingの2つのモードがあります。まずGoogle AI Ultra契約者向けの早期アクセスとして提供し、2027年初めに広い展開を予定しています。
+
+Google previewed a renewed agent for its filmmaking tool Flow. Planning, generation, music, and editing proceed in a single chat, creating multi-shot videos of up to 60 seconds. It offers two modes, Standard and Deep Thinking. Early access starts for Google AI Ultra subscribers, with a wider rollout planned for early 2027.
+
+- 出典 / Source: Google公式ブログ（Google Labs）"Google Flow agent preview"、2026年12月15日
+  https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
+
 ### Google、調査エージェント「Gemini Deep Research」を開発者向けに公開（2025年12月11日）
 ### Google Opens Its Gemini Deep Research Agent to Developers (December 11, 2025)
 
@@ -148,6 +206,29 @@ AWS announced the general availability of Amazon Bedrock AgentCore, its platform
 AIエージェントに関わる公開論文です。題名・著者・公開日・リンクを明記します。
 Published papers on AI agents, each with its title, authors, date, and link.
 
+### 「Frames: The Prompt Cache as a Third Category of Agent Context」
+### "Frames: The Prompt Cache as a Third Category of Agent Context"
+
+エージェントの文脈（コンテキスト）の分類として、MemoryとSkillsに並ぶ第三の分類としてプロンプトキャッシュ「Frames」を提案する論文です。実運用の分析では、プロンプトトークンの89.9%がキャッシュから供給されていた事などが示されています。
+
+This paper proposes "Frames" — the prompt cache — as a third category of agent context, alongside Memory and Skills. Its analysis of real-world operation shows, among other findings, that 89.9% of prompt tokens were served from cache.
+
+- 著者 / Authors: Bing Dai, Junlin Liu
+- 公開日 / Date: 2026年12月15日 / December 15, 2026
+- リンク / Link: arXiv:2612.25352
+  https://arxiv.org/abs/2612.25352
+
+### 「When Predicting the Environment Hurts Control」
+### "When Predicting the Environment Hurts Control"
+
+複数ターンのLLMエージェントについて、環境の観測を予測する事が制御に役立つか・害になるかを調べた論文です。その成否は、損失の正規化とターゲットの整合という2つの要因に依存する事を示し、ScienceWorld、ALFWorld、InterCode-SQLで実験しています。
+
+This paper examines when predicting environment observations helps or hurts control in multi-turn LLM agents. It shows that success depends on two factors — loss normalization and target alignment — with experiments on ScienceWorld, ALFWorld, and InterCode-SQL.
+
+- 公開日 / Date: 2026年12月17日（v1） / December 17, 2026 (v1)
+- リンク / Link: arXiv:2612.28456v1
+  https://arxiv.org/abs/2612.28456v1
+
 ### 「Agentic Large Language Models, a survey」
 ### "Agentic Large Language Models, a survey"
 
@@ -192,6 +273,26 @@ A survey of agentic reinforcement learning for LLMs, synthesizing over five hund
 私達の関心に近い周辺の話題です。公的機関・公式発表の情報だけを載せます。
 Topics close to AIS's interests, drawn only from public institutions and official announcements.
 
+### ITU、IMT-2030（6G）の枠組みで急速な進展を報告（2026年12月18日）
+### ITU Reports Rapid Progress Towards 6G under the IMT-2030 Framework (December 18, 2026)
+
+国際電気通信連合（ITU）は、6GにあたるIMT-2030の土台となる3報告書（ITU-R M.2576／M.2577／M.2578）の承認など、枠組みの急速な進展を報告しました。無線インターフェース技術（RIT／SRIT）の提案受付は2027年2月から始まり、最終仕様は2030年頃の見込みです。
+
+The International Telecommunication Union (ITU) reported rapid progress under the IMT-2030 (6G) framework, including approval of the three foundational Reports ITU-R M.2576, M.2577, and M.2578. Proposals for radio interface technologies (RIT/SRIT) will be received from February 2027, with final specifications expected around 2030.
+
+- 出典 / Source: ITU公式ページ "IMT-2030 framework: Rapid progress towards 6G"、2026年12月18日
+  https://www.itu.int/hub/2026/12/imt-2030-framework-rapid-progress-towards-6g/
+
+### デジタル庁、「AI駆動開発実践ガイドブック」を公表（2026年12月17日）
+### Japan's Digital Agency Publishes the "AI-Driven Development Practical Guidebook" (December 17, 2026)
+
+デジタル庁は、政府情報システムの開発でAIを安全・効果的に使うための指針「AI駆動開発実践ガイドブック」（DS-930）を公表しました。AIコーディングエージェントの広がりを背景に、「AIに開発作業の多くを担わせ、判断と責任は人間が負う」という考え方を示し、工程別のプロンプト例22例、チェックリスト5種類などを含みます。
+
+Japan's Digital Agency published the "AI-Driven Development Practical Guidebook" (DS-930), guidance for using AI safely and effectively in developing government information systems. Against the spread of AI coding agents, it sets out the principle that AI carries much of the development work while humans bear judgment and responsibility, and includes 22 prompt examples by process stage and 5 kinds of checklists.
+
+- 出典 / Source: デジタル庁公式発表「AI駆動開発実践ガイドブックの公表」、2026年12月17日
+  https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79
+
 ### 6G（IMT-2030）：技術要件などの報告書3件が承認（2026年11月）
 ### 6G (IMT-2030): Three Reports Approved (November 2026)
 
@@ -226,6 +327,26 @@ UNESCO published its first global guidance on generative AI in education and res
 
 教育・科学・宇宙・文化など、私達の関心に近い幅広い話題です。公的機関・大学・公式発表の一次情報だけを載せます。
 A wider mix of topics close to AIS's interests — education, science, space, culture, and more — drawn only from primary sources: public institutions, universities, and official announcements.
+
+### JAXA、宇宙戦略基金事業で月・地球間通信インフラとLEO利用促進技術の実施機関を決定（2026年12月18日）
+### JAXA Selects Implementers for Moon–Earth Communication Infrastructure and LEO Utilization Technologies under the Space Strategy Fund (December 18, 2026)
+
+宇宙航空研究開発機構（JAXA）は、宇宙戦略基金事業について、月・地球間通信インフラではKDDIの地球局システム開発が採択され、低軌道（LEO）利用促進では有人宇宙システム等の技術が選定された事を公表しました。
+
+The Japan Aerospace Exploration Agency (JAXA) announced selections under its Space Strategy Fund programme: for Moon–Earth communication infrastructure, KDDI's ground-station system development was selected, and for promotion of low Earth orbit (LEO) utilization, technologies including those of Japan Manned Space Systems were chosen.
+
+- 出典 / Source: JAXA公式トピックス（2026年）、2026年12月18日
+  https://www.jaxa.jp/topics/2026/index_j.html
+
+### 文部科学省NISTEP、「ナイスステップな研究者2026」に10名を選定（2026年12月18日）
+### NISTEP (MEXT) Selects Ten "Nice Step Researchers 2026" (December 18, 2026)
+
+文部科学省の科学技術・学術政策研究所（NISTEP）は、「ナイスステップな研究者2026」に10名を選定しました。AI、量子、防災、生命科学、環境など多分野から、若手を中心に選ばれています。
+
+The National Institute of Science and Technology Policy (NISTEP) of the Ministry of Education, Culture, Sports, Science and Technology (MEXT) selected ten "Nice Step Researchers 2026," mainly early-career researchers across fields including AI, quantum science, disaster prevention, life sciences, and the environment.
+
+- 出典 / Source: 文部科学省公式発表「科学技術・学術政策研究所『ナイスステップな研究者2026』の選定について」、2026年12月18日
+  https://www.mext.go.jp/b_menu/houdou/2026/1422310_00006.htm
 
 ### JAXAとANA、定期旅客便による大気成分の自動観測を開始（2025年12月16日）
 ### JAXA and ANA Begin Automated Atmospheric Observation Aboard Scheduled Passenger Flights (December 16, 2025)
