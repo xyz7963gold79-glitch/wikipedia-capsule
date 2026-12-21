@@ -31,6 +31,12 @@
     正しい記事が落ちる）への対策で、2026-12-20 のともしび改造で
     入れた。歯止め自体は外していない。
   - dict_status() / dict_lookup(): 世界辞書の状態と題名引き。
+  - textbook_search(question): 教科書群の深引き（v0.9.6で追加）。
+    全章の本文を2グラムで照合し、最大3章まで、質問の語が集まる
+    箇所の抜粋で返す。統合（integrate）の常識照合が使う。
+    従来の TextbookSearch（題の門・1章・冒頭800字）では届か
+    なかった、教科書群の中に実在する内容へ届くようにする物。
+    search() の層引き（routes 共用の検索器）は従来どおり。
 
 守る線:
   - found の時だけ出典を付け、引けなければ「分からない」側に
@@ -40,6 +46,7 @@
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -50,7 +57,7 @@ DICT_DIR = os.path.join(WS, "your_files", "世界辞書-2026-12-15")
 DICT_TOOL = os.path.join(DICT_DIR, "tools", "world_dict.py")
 DICT_STATE = os.path.join(DICT_DIR, "構築状態.json")
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 LAYERS = ("capsule", "points", "textbook")
 LAYER_NAMES = {
     "capsule": "世界カプセル（Zカプセル日本語版 jawiki）",
@@ -85,6 +92,155 @@ def set_searchers_for_test(searchers):
     """テスト用: 検索器の組を差し替える。"""
     global _searchers_for_test
     _searchers_for_test = searchers
+
+
+# ---------------------------------------------------------------------------
+# 教科書群の深引き（v0.9.6、代表の決定「知識の置き場へ厚く組み込む」）
+#
+# 従来の TextbookSearch（あかり側、routes 共用）は、章の題との
+# 重なりを門にして、最も近い1章の冒頭800字だけを返す。そのため、
+# 教科書群の中に実在する内容（社会「世界の国々」章の「フランス
+# ではパリが首都です」等）でも、題に質問の語が無い章は引けず、
+# 章の途中にある数値や事実も抜粋に入らなかった。
+#
+# ここでは基盤DBの側に、教科書群の全章の本文を対象にした引き方
+# （深引き）を置く:
+#   - 全375章の本文と題を2グラムで照合し、近い章を最大3章まで
+#     返す（題の重なりは加点に留め、門にはしない）。
+#   - 抜粋は章の冒頭ではなく、質問の語が集まる箇所の窓
+#     （前後を含む約900字）を切り出す。章が短ければ全文。
+#   - 主題の歯止め（source_on_topic_wide）は search と同じく
+#     掛ける。教科書群に無い内容は引けない（無い物をあるように
+#     扱わない）。
+# 実データは従来と同じ haruka-textbook.json（ハルカ教科書群
+# 19冊375章）を読み、重ねて複製は作らない。
+# ---------------------------------------------------------------------------
+TEXTBOOK_PATH = os.environ.get(
+    "AIS_TEXTBOOK_PATH",
+    os.path.join(WS, "capsule-ai", "haruka-textbook.json"))
+
+_textbook_chapters = None
+_textbook_lock = threading.Lock()
+
+
+def _load_textbook_chapters():
+    global _textbook_chapters
+    if _textbook_chapters is None:
+        with _textbook_lock:
+            if _textbook_chapters is None:
+                with open(TEXTBOOK_PATH, encoding="utf-8") as f:
+                    _textbook_chapters = json.load(f)
+    return _textbook_chapters
+
+
+def _grams(text):
+    t = re.sub(r"[\s　]", "", text or "")
+    return {t[i:i + 2] for i in range(max(0, len(t) - 1))}
+
+
+def _textbook_excerpt(text, qg, width=900):
+    """章の本文から、質問の語が集まる箇所の窓を切り出す。
+
+    本文が width 以下なら全文。そうでなければ、200字の窓
+    ごとに質問の2グラムの出現数を数え、最も集まる窓の
+    少し前から width 字を返す。
+    """
+    if len(text) <= width:
+        return text
+    best_pos, best_count = 0, -1
+    step = 100
+    for start in range(0, len(text) - 200 + 1, step):
+        window = text[start:start + 200]
+        count = sum(1 for i in range(len(window) - 1)
+                    if window[i:i + 2] in qg)
+        if count > best_count:
+            best_pos, best_count = start, count
+    start = max(0, best_pos - 100)
+    return text[start:start + width]
+
+
+def textbook_search(question, top_k=3):
+    """教科書群を本文まで深く引く（v0.9.6）。
+
+    戻り値は search と同じ形:
+      {"status": "found"/"not_found",
+       "sources": [{"layer", "kind", "title", "citation", "text"}],
+       "tried": [{"layer", "status", ...}]}
+    章の題・本文の2グラム照合で候補を拾い、主題の歯止めを
+    通った章だけを出典にする。教科書群に材料が無ければ
+    not_found（=「分からない」側）。
+    """
+    q = (question or "").strip()
+    tried = []
+    sources = []
+    if not q:
+        return {"status": "not_found", "sources": sources, "tried": tried}
+    try:
+        chapters = _load_textbook_chapters()
+    except Exception as e:  # noqa: BLE001
+        return {"status": "not_found", "sources": sources,
+                "tried": [{"layer": "textbook", "status": "error",
+                           "reason": str(e)[:200]}]}
+    try:
+        from .topic_expand import source_on_topic_wide as source_on_topic
+    except Exception:  # noqa: BLE001
+        try:
+            from .fields import source_on_topic
+        except Exception:  # noqa: BLE001
+            source_on_topic = None
+    qg = _grams(q)
+    scored = []
+    for ch in chapters:
+        head = (ch.get("bookTitle", "") + ch.get("chapterTitle", "")
+                + ch.get("chapterTitle", ""))
+        head_score = len(qg & _grams(head))
+        body_score = len(qg & _grams(ch.get("text", "")))
+        # 題の重なりは加点に留める。本文との重なりが一定以上
+        # ある章だけを候補にする（共通語だけの当たりを避ける）。
+        # 短い質問では質問の2グラム自体が少ないため、絶対数
+        # だけでなく「質問の2グラムの1/4以上が本文に在る」
+        # 割合の条件も併せて見る。
+        if (body_score < 6 and head_score < 2
+                and not (body_score >= 3
+                         and body_score * 4 >= len(qg))):
+            continue
+        scored.append((head_score * 3 + body_score, ch))
+    scored.sort(key=lambda p: -p[0])
+    for score, ch in scored[:top_k]:
+        book = ch.get("bookTitle", "")
+        chapter = ch.get("chapterTitle", "")
+        src = {"layer": "textbook", "kind": "textbook",
+               "title": "%s「%s」" % (book, chapter),
+               "citation": ("出典: 教科書『%s』「%s」章"
+                            "／AIS独自編集の教科書群（ハルカ教科書群）"
+                            % (book, chapter)),
+               "text": _textbook_excerpt(ch.get("text", "") or "", qg)}
+        if src["text"] and (source_on_topic is None
+                            or source_on_topic(q, src)):
+            sources.append(src)
+            tried.append({"layer": "textbook", "status": "found",
+                          "title": src["title"], "score": score})
+        else:
+            tried.append({"layer": "textbook", "status": "off_topic",
+                          "title": src["title"], "score": score})
+    if not sources and not tried:
+        tried.append({"layer": "textbook", "status": "not_found"})
+    return {"status": "found" if sources else "not_found",
+            "sources": sources, "tried": tried}
+
+
+def textbook_status():
+    """教科書群の収録の範囲（冊数・章数・本文の総字数）。"""
+    try:
+        chapters = _load_textbook_chapters()
+        books = sorted({ch.get("bookTitle", "") for ch in chapters})
+        return {"available": True, "books": len(books),
+                "book_titles": books, "chapters": len(chapters),
+                "total_chars": sum(len(ch.get("text", "") or "")
+                                   for ch in chapters),
+                "path": TEXTBOOK_PATH}
+    except Exception as e:  # noqa: BLE001
+        return {"available": False, "reason": str(e)[:200]}
 
 
 def capsule_search(question):
@@ -220,6 +376,7 @@ def status():
     return {"version": VERSION,
             "layers": list(LAYERS),
             "layer_names": dict(LAYER_NAMES),
+            "textbook_deep": textbook_status(),
             "dictionary": dict_status()}
 
 
@@ -236,5 +393,6 @@ def warmup():
 
 
 __all__ = ["VERSION", "LAYERS", "LAYER_NAMES", "search", "capsule_search",
+           "textbook_search", "textbook_status",
            "dict_status", "dict_lookup", "status", "warmup",
            "set_searchers_for_test"]

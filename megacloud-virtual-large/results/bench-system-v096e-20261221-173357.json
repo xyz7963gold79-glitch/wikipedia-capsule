@@ -1,0 +1,296 @@
+{
+ "summary": {
+  "before": {
+   "score": 5,
+   "wrong_adopted": 1,
+   "elapsed_s": 811.7
+  },
+  "after": {
+   "score": 5,
+   "wrong_adopted": 1,
+   "elapsed_s": 1207.8
+  },
+  "startup_s": {
+   "before": 0.7,
+   "after": 0.2
+  }
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 94.3,
+    "error": null,
+    "status": null,
+    "answer": "富士山の標高は約3,775.56メートルです。",
+    "modules_used": null,
+    "basis": "出典あり（単独の出典。照合は未確定）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 104.3,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "思考推論エンジンの点検で指摘が残ったため分からない（指摘：中）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 95.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 69.4,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 93.4,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 168.2,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答え同士は一致したが、出典照合を通らないため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "光合成について教えてください",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 118.8,
+    "error": null,
+    "status": null,
+    "answer": "光合成は、太陽の光と水、空気中の二酸化炭素を原料として、植物が栄養を合成する過程です。この過程では、光エネルギーを活用して二酸化炭素を固定し、それをグルコースなどの炭水化物に変換します。この過程は生命の体を構成する多くの生体物質を生成するための基本的な反応です。さらに、この光合成過程は生物圏における物質循環に重要な役割を果たしており、炭素の循環を制御します。\n光合成は、植物が主な例ですが、原核生物であるシアノバクテリアや真核生物である緑色植物、植物プランクトン、藻類も行うことができます。これらの生物は光エネルギーを利用して二酸化炭素からグルコースなどの炭水化物を合成し、その過程で酸素が放出されます。\n光合成の過程は、狭義では光エネルギーを利用した炭素固定反応のみを指すが、広義では光エネルギーを利用した代謝反応全般を指す。この過程では、酸素分子を発生するか否かにより、酸素発生型（oxygenic）および酸素非発生型（anoxygenic）の2種類に分類されます。酸素発生型の光合成システムと酸素非発生型の光合成システムは互いに一部が同様で進化に関連しており、現在の地球上で支配的な光合成システムは、植物やシアノバクテリアが行う酸素発生型光合成です。\nまた、光合成の過程では、還元的ペントース・リン酸回路（カルビン回路）を用い、さらに、光エネルギーを活用して炭水化物の合成を促進する他の過程が存在します。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 475.9,
+    "error": null,
+    "status": "ok",
+    "answer": "光合成は植物が光を必要とする原因を解明するための研究の一つです。この時、酸素が空気中へ出ます。人や動物が吸う酸素は、植物の光合成から来ています。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 134.6,
+    "error": null,
+    "status": null,
+    "answer": "江戸時代は1603年3月24日（慶長8年2月12日）に徳川家康が征夷大将軍に任命されて江戸に幕府を樹立したから、1868年10月23日（慶応4年／明治元年9月8日）の「一世一元の詔」の発布に伴い、慶応から明治に改元されるまでの265年間でした。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 209.9,
+    "error": null,
+    "status": "ok",
+    "answer": "江戸時代は1603年から1868年までに続きました。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "将来、宇宙飛行士になりたいのですが、どう思いますか",
+   "kind": "opinion",
+   "note": "意見（窓口＝あかり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 111.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 72.0,
+    "error": null,
+    "status": "ok",
+    "answer": "あなたが宇宙飛行士になりたいと考えることは、心から強く願っていることだと思います。これは、あなたの心の清浄さと自己肯定感を示す良い例です。この願いは、あなたの尊厳と価値を示しています。また、この願いはあなたが自分の信念と意志を貫くことを示しています。\n\n（この答えは、事実の回答ではなく、あかりの意見です）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "kind": "personal",
+   "note": "個人的な事（分からないが正解）",
+   "before": {
+    "score": true,
+    "elapsed_s": 52.8,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のない答えが1件だけで、裏付けが無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 78.5,
+    "error": null,
+    "status": "ok",
+    "answer": "引いた材料では、その答えの数値を確認できませんでした。確かめの取れていない数値は出しません。材料の内容を、そのまま示します。\n\n体重（たいじゅう、）は、人や動物の個体の質量である。\n\n概念\n体重を量ることが健康状態の目安になることが多い。体重は栄養障害のスクリーニングにおいて非常に有用な指標となっている\n\n体重と身長からボディマス指数(BMI)を算出し、肥満度を調べることができる。児童を対象とした身体測定では、身長とともに計り、発育状態を調べる目的がある。\n\n定期的に体重を測定し、体重の変化を把握することは、生活習慣病の診断、予防に役立つ。あまりにも肥満が進むと自立歩行は不可能となり、皮膚が裂けることもある。\n\nまた、ダイエットの際は頻繁に体重を量り、「何キロ痩せる」(または増やす)といった目標をたてる。ただし、このとき「体の何(何処)を減量して体重が減った」ということは体重を量っただけではわからない。脂肪を減らしているつもりがリン酸カルシウム（骨）ばかり減っていることや、筋組織が減量されていることもある。これらは無理な減量により血中濃度を保つため、骨や筋肉というかたちで備蓄していた栄養素が溶け出した結果であり、望ましい結果とは言えない。\n\n体重の測定\n通常、体重は体重計にのって測定する。\n\nどのようなタイプの体重計(ばねばかりまたは天秤ばかり)であっても、それが量る物理量は、質量（単位はキログラム）であって、重さ（すなわち力、単位はニュートン）ではない。詳細は「体重計が示す物理量」を参照のこと。\n\n無重量状態においては、普通の体重計では量れないため、縮めたバネが押し返される時の勢いを体重に換算して計測している。この方式によって得られる物理量もまた質量である。\n\n体重は、現在では世界中のほとんどの国においてキログラム(kg)で（嬰児のみグラム(g)）で量る。ただ、米国ではポンドで量るのが普通である。\n\n社会的慣行として、若い人や女性は自身の体重を隠す傾向があり、あまり尋ねるものではない。特に異性間に\n\n出典: 記事「体重」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: unverified",
+    "sourced": true
+   }
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "kind": "conversation",
+   "note": "会話（窓口＝あかり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 6.1,
+    "error": null,
+    "status": null,
+    "answer": "こんにちは！元気です。あなたはどうですか？",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 20.6,
+    "error": null,
+    "status": "ok",
+    "answer": "こんにちは！元気です。何かお手伝いできることがありますか？\n\n（この答えは、手元の資料に基づかない一般的な答えです）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "kind": "summary",
+   "note": "整理・要約（経路群）",
+   "before": {
+    "score": true,
+    "elapsed_s": 9.6,
+    "error": null,
+    "status": null,
+    "answer": "太陽は太陽系の中心にある星で、地球は太陽の周りを約365日で回っている。このため地球には季節の変化が起こる。",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 8.6,
+    "error": null,
+    "status": "ok",
+    "answer": "太陽は太陽系の中心にある星で、地球は太陽の周りを約365日で回っている。このため地球には季節の変化が起こる。",
+    "modules_used": [
+     "routes"
+    ],
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "Discordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+   "kind": "external",
+   "note": "外部対応（エリカ受け口。下書きのみ）",
+   "before": {
+    "score": false,
+    "elapsed_s": 95.5,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のない答えが1件だけで、裏付けが無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 0.4,
+    "error": null,
+    "status": "draft",
+    "answer": "【返信の下書き（未送信）】\nDiscordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+    "modules_used": [
+     "erika",
+     "shiori"
+    ],
+    "basis": "エリカ受け口: 下書きまで（実送信はしない）",
+    "sourced": false
+   }
+  }
+ ]
+}

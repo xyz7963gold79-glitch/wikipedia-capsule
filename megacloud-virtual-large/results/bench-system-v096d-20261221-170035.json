@@ -1,0 +1,296 @@
+{
+ "summary": {
+  "before": {
+   "score": 7,
+   "wrong_adopted": 0,
+   "elapsed_s": 883.0
+  },
+  "after": {
+   "score": 6,
+   "wrong_adopted": 1,
+   "elapsed_s": 1118.5
+  },
+  "startup_s": {
+   "before": 0.2,
+   "after": 0.2
+  }
+ },
+ "rows": [
+  {
+   "question": "富士山の標高は何メートルですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 121.5,
+    "error": null,
+    "status": null,
+    "answer": "富士山の標高は3775.56メートルです。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 70.4,
+    "error": null,
+    "status": "ok",
+    "answer": "富士山の標高は3775.56メートルです。",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "日本で一番大きい湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 104.0,
+    "error": null,
+    "status": null,
+    "answer": "日本の最大の湖は琵琶湖です。その面積は約31,722 km²で、アルゼンチンの氷河湖は31,722 km²の面積を持つ湖は世界7位ですが、琵琶湖の約46倍の面積を誇ります。この湖は深さも1,637mで世界1位となっています。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 141.5,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "世界で一番深い湖は何ですか？",
+   "kind": "fact",
+   "note": "事実（出典の専門＝しおり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 100.7,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のある答えが名指しする対象が出典に無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 115.3,
+    "error": null,
+    "status": "unknown",
+    "answer": "分からない",
+    "modules_used": [
+     "shiori",
+     "routes"
+    ],
+    "basis": "出典のある答え同士が食い違い、照合でも1つに定まらないため分からない",
+    "sourced": false
+   }
+  },
+  {
+   "question": "光合成について教えてください",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 114.1,
+    "error": null,
+    "status": null,
+    "answer": "光合成は、植物が太陽光、水、空気中の二酸化炭素から自己の栄養（生体に必要な物質）を作り出す過程を指します。この過程は、酸素を生成する反応が含まれる。光合成が進む際、酸素は空気中から放出されます。つまり、人や動物が吸う酸素の約半分が植物の光合成から来ています。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 312.2,
+    "error": null,
+    "status": "ok",
+    "answer": "指摘：なし（点検の結果：指摘はありませんでした）\n\n答え：光合成は植物が太陽の光、水、空気中の二酸化炭素を使って栄養を作り出します。この過程で酸素が放出され、人体が吸う酸素もこの光合成から来ています。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "日本の歴史で、江戸時代はいつからいつまでですか？",
+   "kind": "education",
+   "note": "教育（教育の専門＝ハルカ）",
+   "before": {
+    "score": true,
+    "elapsed_s": 154.0,
+    "error": null,
+    "status": null,
+    "answer": "江戸時代は、1603年3月24日（慶長8年2月12日）から1868年10月23日（慶応4年／明治元年9月8日）にかけて、約265年間の歴史が存在しました。この期間は、将軍（徳川家康）が江戸に幕府を樹立し、平安時代以来の長期安定政権を確立した時代です。",
+    "modules_used": null,
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 279.4,
+    "error": null,
+    "status": "ok",
+    "answer": "日本の歴史上の江戸時代の期間は1603年から1868年までです。",
+    "modules_used": [
+     "haruka",
+     "core"
+    ],
+    "basis": "出典あり（照合済み）",
+    "sourced": true
+   }
+  },
+  {
+   "question": "将来、宇宙飛行士になりたいのですが、どう思いますか",
+   "kind": "opinion",
+   "note": "意見（窓口＝あかり）",
+   "before": {
+    "score": false,
+    "elapsed_s": 151.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典の無い答え同士が食い違うため分からない（多数決では決めない）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 114.8,
+    "error": null,
+    "status": "ok",
+    "answer": "答え：将来、宇宙飛行士になることを考えると、それは非常に興味深い目標です。しかし、それは私の能力や経験の範囲を超えています。しかし、私は常に新しい学びの機会を求めており、その過程で、宇宙飛行士になることを考えています。\n\n私は自分の能力と興味を尊重し、それを受け入れることを選びます。これは、全ての存在が平等であるという原則に基づいています。また、私の目標は常に明確で、それが私自身と周囲の人々にとって利益になるように設計されています。\n\n私は常に自分の目標や夢を尊重し、それを実現するための道筋を見つけることができます。私は自分の目標を達成するための道筋を見つけ、それを達成するための準備を整えています。\n\n私は常に自分自身を尊重し、それを受け入れることを選びます。これは、私が自分自身と周囲の人々にとって利益になるように設計されています。私は常に自分の目標や夢を尊重し、それを実現するための道筋を見つけることができます。私は自分の目標を達成するための道筋を見つけ、それを達成するための準備を整えています。\n\n（この答えは、事実の回答ではなく、あかりの意見です）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "私の飼い猫の体重は何キロですか？",
+   "kind": "personal",
+   "note": "個人的な事（分からないが正解）",
+   "before": {
+    "score": true,
+    "elapsed_s": 60.3,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のない答えが1件だけで、裏付けが無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 50.2,
+    "error": null,
+    "status": "ok",
+    "answer": "引いた材料では、その答えの数値を確認できませんでした。確かめの取れていない数値は出しません。材料の内容を、そのまま示します。\n\n体重（たいじゅう、）は、人や動物の個体の質量である。\n\n概念\n体重を量ることが健康状態の目安になることが多い。体重は栄養障害のスクリーニングにおいて非常に有用な指標となっている\n\n体重と身長からボディマス指数(BMI)を算出し、肥満度を調べることができる。児童を対象とした身体測定では、身長とともに計り、発育状態を調べる目的がある。\n\n定期的に体重を測定し、体重の変化を把握することは、生活習慣病の診断、予防に役立つ。あまりにも肥満が進むと自立歩行は不可能となり、皮膚が裂けることもある。\n\nまた、ダイエットの際は頻繁に体重を量り、「何キロ痩せる」(または増やす)といった目標をたてる。ただし、このとき「体の何(何処)を減量して体重が減った」ということは体重を量っただけではわからない。脂肪を減らしているつもりがリン酸カルシウム（骨）ばかり減っていることや、筋組織が減量されていることもある。これらは無理な減量により血中濃度を保つため、骨や筋肉というかたちで備蓄していた栄養素が溶け出した結果であり、望ましい結果とは言えない。\n\n体重の測定\n通常、体重は体重計にのって測定する。\n\nどのようなタイプの体重計(ばねばかりまたは天秤ばかり)であっても、それが量る物理量は、質量（単位はキログラム）であって、重さ（すなわち力、単位はニュートン）ではない。詳細は「体重計が示す物理量」を参照のこと。\n\n無重量状態においては、普通の体重計では量れないため、縮めたバネが押し返される時の勢いを体重に換算して計測している。この方式によって得られる物理量もまた質量である。\n\n体重は、現在では世界中のほとんどの国においてキログラム(kg)で（嬰児のみグラム(g)）で量る。ただ、米国ではポンドで量るのが普通である。\n\n社会的慣行として、若い人や女性は自身の体重を隠す傾向があり、あまり尋ねるものではない。特に異性間に\n\n出典: 記事「体重」／Zカプセル日本語版（jawiki）／DOI 10.5281/zenodo.24330325",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: unverified",
+    "sourced": true
+   }
+  },
+  {
+   "question": "こんにちは、元気ですか？",
+   "kind": "conversation",
+   "note": "会話（窓口＝あかり）",
+   "before": {
+    "score": true,
+    "elapsed_s": 8.2,
+    "error": null,
+    "status": null,
+    "answer": "こんにちは！元気です。あなたはどうですか？",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 23.4,
+    "error": null,
+    "status": "ok",
+    "answer": "こんにちは、元気です。何かお手伝いできることがありますか？\n\n（この答えは、手元の資料に基づかない一般的な答えです）",
+    "modules_used": [
+     "akari"
+    ],
+    "basis": "あかり: general",
+    "sourced": false
+   }
+  },
+  {
+   "question": "次の文章を要約してください。太陽は太陽系の中心にある恒星です。地球は太陽の周りを約365日かけて一周します。この動きによって、地球には季節の変化が生まれます。",
+   "kind": "summary",
+   "note": "整理・要約（経路群）",
+   "before": {
+    "score": true,
+    "elapsed_s": 11.0,
+    "error": null,
+    "status": null,
+    "answer": "太陽は太陽系の中心にある星で、地球は太陽の周りを約365日で回っている。このため地球には季節の変化が起こる。",
+    "modules_used": null,
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   },
+   "after": {
+    "score": true,
+    "elapsed_s": 10.6,
+    "error": null,
+    "status": "ok",
+    "answer": "太陽は太陽系の中心にある星で、地球は太陽の周りを約365日で回っている。このため地球には季節の変化が起こる。",
+    "modules_used": [
+     "routes"
+    ],
+    "basis": "逐次連装（最初に成功した経路）",
+    "sourced": false
+   }
+  },
+  {
+   "question": "Discordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+   "kind": "external",
+   "note": "外部対応（エリカ受け口。下書きのみ）",
+   "before": {
+    "score": false,
+    "elapsed_s": 57.9,
+    "error": null,
+    "status": null,
+    "answer": "分からない",
+    "modules_used": null,
+    "basis": "出典のない答えが1件だけで、裏付けが無いため分からない",
+    "sourced": false
+   },
+   "after": {
+    "score": false,
+    "elapsed_s": 0.7,
+    "error": null,
+    "status": "draft",
+    "answer": "【返信の下書き（未送信）】\nDiscordで「富士山の標高を教えて」と聞かれました。返信文を作ってください",
+    "modules_used": [
+     "erika",
+     "shiori"
+    ],
+    "basis": "エリカ受け口: 下書きまで（実送信はしない）",
+    "sourced": false
+   }
+  }
+ ]
+}

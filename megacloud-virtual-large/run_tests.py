@@ -21,6 +21,7 @@ import test_v092  # noqa: E402
 import test_v093  # noqa: E402
 import test_v094  # noqa: E402
 import test_v095  # noqa: E402
+import test_v096  # noqa: E402
 import test_virtual_large  # noqa: E402
 
 if __name__ == "__main__":
@@ -55,4 +56,6 @@ if __name__ == "__main__":
     rc |= test_v094.main()
     print("--- v0.9.5（湖の最上級の類題・名指しの裏付け） ---")
     rc |= test_v095.main()
+    print("--- v0.9.6（教科書群を常識の層として使う） ---")
+    rc |= test_v096.main()
     sys.exit(rc)

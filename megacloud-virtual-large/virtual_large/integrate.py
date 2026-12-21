@@ -144,6 +144,28 @@ v0.9.5 の改良（2026-12-21、湖の最上級の類題への手当て）:
     場合だけだった）。
   - 数値の近さの許容その物は変えていない（v0.9.4 の
     実測で、誤答増加の原因とは確認されなかったため）。
+
+v0.9.6 の改良（2026-12-21、教科書群を常識の層として使う）:
+  - 代表との整理「常識論という教科書はない。学校の教科書が、
+    いちばん常識に近い形でまとめられた物」への対応。基盤DBの
+    教科書群（ハルカ教科書群）の層を、統合の「常識の照合先」
+    として引く仕組みを足した（_textbook_arbitrate）。
+  - 引く場面は、従来の規則だけでは定まらなかった所に限る:
+    (1) 出典つき同士が食い違い、出典照合でも1つに定まらない時
+    (2) 出典つき同士は一致したが、全員が自分の出典照合を
+        通らなかった時
+    (3) 出典のない候補だけの時（単独の候補、食い違う候補）
+  - 裏付けの判定は、候補に対して教科書群の出典で
+    passes_grounding を掛ける（数値は教科書本文に在る物だけ、
+    主題・名指しの確認も同じ。数値の守りは変えていない）。
+    裏付けられた候補同士が互いに食い違う場合は、定まらない
+    ものとして従来どおり「分からない」に倒す（多数決にしない
+    原則は変えていない）。
+  - 教科書群に材料が無い・引けない場合は、従来どおりの扱いに
+    戻る。教科書群に無い事を、あるように扱う事はしない。
+  - 出典のない候補を教科書群の裏付けで採用する時は、答えの
+    出典として教科書群の出典その物を付ける（裏付けの出所を
+    偽らない）。
 """
 import re
 import unicodedata
@@ -986,6 +1008,120 @@ def _numeric_consensus(cands, question_numbers):
                for s in sets[1:])
 
 
+# ---------------------------------------------------------------------------
+# 教科書群を常識の照合先として引く仕組み（v0.9.6）
+# ---------------------------------------------------------------------------
+_textbook_lookup_for_test = None
+
+
+def set_textbook_lookup(fn):
+    """テスト用: 教科書群の引き方（質問→出典の列）を差し替える。
+
+    None に戻すと、基盤DB（basedb）の教科書群の層を引く
+    既定の動きになる。
+    """
+    global _textbook_lookup_for_test
+    _textbook_lookup_for_test = fn
+
+
+def _textbook_sources(question):
+    """基盤DBの教科書群の層から、質問への出典の列を引く。
+
+    引けた出典（主題の歯止めを通った物）だけを返す。材料が
+    無い・引きに失敗した時は空の列（=教科書群では確かめ
+    られない、という事実だけが残り、従来の扱いに戻る）。
+    """
+    if not question:
+        return []
+    if _textbook_lookup_for_test is not None:
+        try:
+            return list(_textbook_lookup_for_test(question) or [])
+        except Exception:  # noqa: BLE001
+            return []
+    try:
+        from . import basedb
+        # v0.9.6の厚み付け: 教科書群は基盤DBの深引き
+        # （textbook_search。全章の本文照合・箇所の抜粋）で引く。
+        # 従来の題の門つきの検索では、教科書群の中に実在する
+        # 内容（首都・時代区分等）に届かなかったため。
+        res = basedb.textbook_search(question)
+    except Exception:  # noqa: BLE001
+        return []
+    if not isinstance(res, dict) or res.get("status") != "found":
+        return []
+    return [s for s in res.get("sources", []) if s.get("text")]
+
+
+def _textbook_supported(candidate, textbook_sources,
+                        question_numbers, question):
+    """候補の主張が、教科書群の出典で裏付けられるか（v0.9.6）。
+
+    判定は passes_grounding を教科書群の出典に対して掛ける。
+    数値は教科書本文に在る物だけが通り（数値の守りは不変）、
+    主題の確認と最上級の名指しの確認も同じ物が掛かる。
+    数値を含まない長い答えでは、passes_grounding 側の照合が
+    「重なりが少しでもあれば通る」形のため、本文の重なりが
+    一定以上（similarity 0.2）ある事も併せて求める。短い
+    答えは passes_grounding 側の中心名詞の確認が門になる
+    ため、重なりの下限は足さない。
+    """
+    if not textbook_sources:
+        return False
+    probe = {"route": candidate.get("route", ""),
+             "text": candidate.get("text", ""),
+             "sources": textbook_sources}
+    if not passes_grounding(probe, question_numbers, question):
+        return False
+    nums = _drop_question_numbers(
+        extract_numbers(candidate.get("text", "")), question_numbers)
+    if not nums and len(_normalize(candidate.get("text", ""))) > 24:
+        pool = "\n".join(s.get("text", "") for s in textbook_sources
+                         if s.get("text"))
+        if similarity(candidate.get("text", ""), pool) < 0.2:
+            return False
+    return True
+
+
+def _textbook_arbitrate(cands, question, question_numbers, result):
+    """教科書群を常識の照合先として、候補の裏付けを確かめる。
+
+    戻り値: (採用できる候補 or None, 教科書群の出典の列)。
+    裏付けられた候補が1件だけの時、または複数でも互いに
+    一致する時は、その最初の候補を返す。裏付けが複数に
+    割れて互いに食い違う場合は、教科書群でも定まらない
+    ものとして None（多数決では決めない）。教科書群に
+    材料が無い・裏付けられた候補が無い場合も None で、
+    呼び出し側は従来どおりの扱いに戻る。判定の経過は
+    result["checks"] に残す。
+    """
+    sources = _textbook_sources(question)
+    if not sources:
+        result["checks"].append(
+            "教科書群の照合: 教科書群に材料が無いため、従来の"
+            "規則で判定する（v0.9.6）")
+        return None, []
+    supported = [c for c in cands
+                 if _textbook_supported(c, sources,
+                                        question_numbers, question)]
+    titles = "・".join(s.get("title", "") for s in sources)
+    if not supported:
+        result["checks"].append(
+            "教科書群の照合: 「%s」に裏付けられた候補なし"
+            "（v0.9.6）" % titles)
+        return None, sources
+    if len(supported) > 1 and not all(
+            agree(supported[0]["text"], c["text"], question_numbers)
+            for c in supported[1:]):
+        result["checks"].append(
+            "教科書群の照合: 「%s」の裏付けが割れて定まらない"
+            "（v0.9.6）" % titles)
+        return None, sources
+    result["checks"].append(
+        "教科書群の照合: 「%s」で候補 %d 件を裏付け（v0.9.6）"
+        % (titles, len(supported)))
+    return supported[0], sources
+
+
 def integrate(candidates, route_order=None, question_numbers=frozenset(),
               guard="strict", kind=None, question=""):
     """候補の列を1つの答えへ統合する。
@@ -1132,6 +1268,14 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
                               "出典あり（複数が一致）")
             result["checks"].append(
                 "出典照合: 一致した出典つき候補が照合を通らなかった")
+            # v0.9.6: 自分の出典では照合が通らなくても、教科書群
+            # （常識の層）で裏付けられるなら採用する。教科書群に
+            # 材料が無い・裏付けが無い場合は従来どおり倒す。
+            winner, _tb = _textbook_arbitrate(
+                sourced, question, question_numbers, result)
+            if winner is not None:
+                return choose(winner,
+                              "出典あり（教科書群の常識照合で裏付け）")
             result["basis"] = ("出典のある答え同士は一致したが、"
                                "出典照合を通らないため分からない")
             return result
@@ -1155,6 +1299,14 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
         if len(grounded) == 1:
             return choose(grounded[0],
                           "出典あり（食い違いの中で照合を通った1件）")
+        # v0.9.6: 出典照合でも定まらない食い違いは、教科書群
+        # （常識の層）を照合先として引く。裏付けが1つに定まる
+        # 時だけ採用し、割れる・無い場合は従来どおり倒す。
+        winner, _tb = _textbook_arbitrate(
+            sourced, question, question_numbers, result)
+        if winner is not None:
+            return choose(winner,
+                          "出典あり（食い違いを教科書群の常識照合で裏付け）")
         result["basis"] = ("出典のある答え同士が食い違い、"
                            "照合でも1つに定まらないため分からない")
         return result
@@ -1169,6 +1321,20 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
         # （strict）では倒し、候補は記録に残す。出典不要の種類
         # （relaxed）の単独の扱いは _integrate_relaxed 側で
         # 従来どおり。
+        # v0.9.6: ただし、教科書群（常識の層）で裏付けられる
+        # 場合は、照合の相手が教科書群になるため採用する。
+        # その時は、答えの出典として教科書群の出典その物を
+        # 付ける（裏付けの出所を偽らない）。教科書本文に無い
+        # 数値を言う候補は裏付けられない（「5,300メートル」の
+        # 型は従来どおり倒れる）。
+        winner, tb_sources = _textbook_arbitrate(
+            ok, question, question_numbers, result)
+        if winner is not None:
+            backed = dict(winner)
+            backed["sources"] = tb_sources
+            return choose(backed,
+                          "教科書群の出典で裏付け（単独の経路の"
+                          "答えを常識照合で確認）")
         result["checks"].append(
             "出典のない候補が1件だけで、照合の相手が無いため"
             "採用しない（v0.9.4）")
@@ -1179,6 +1345,17 @@ def integrate(candidates, route_order=None, question_numbers=frozenset(),
         return result
     if all(agree(ok[0]["text"], c["text"], question_numbers) for c in ok[1:]):
         return choose(ok[0], "出典なし（全ての経路が一致）")
+    # v0.9.6: 出典のない答え同士が食い違う時も、教科書群を
+    # 照合先として引く。裏付けが1つに定まれば、教科書群の
+    # 出典を付けて採用する。割れる・無い場合は従来どおり
+    # 多数決にせず倒す。
+    winner, tb_sources = _textbook_arbitrate(
+        ok, question, question_numbers, result)
+    if winner is not None:
+        backed = dict(winner)
+        backed["sources"] = tb_sources
+        return choose(backed,
+                      "教科書群の常識照合で裏付け（出典として採用）")
     result["disagreements"].append(_disagreement(
         "出典の無い答え同士の食い違い", ok))
     result["basis"] = ("出典の無い答え同士が食い違うため分からない"
@@ -1190,4 +1367,5 @@ __all__ = ["integrate", "agree", "similarity", "extract_numbers",
            "passes_grounding", "AGREE_THRESHOLD",
            "numbers_equivalent", "numbers_close", "FUZZY_REL_TOL",
            "number_sets_match", "is_refusal",
-           "refusal_profile", "split_sentences"]
+           "refusal_profile", "split_sentences",
+           "set_textbook_lookup"]
