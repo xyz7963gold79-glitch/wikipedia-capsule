@@ -2899,6 +2899,7 @@ function bwAdminCard(){
   const ja=lang==='ja';
   return `<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'インサイド（数字の確認）':'Insights'}</h3><div id="bw-insights"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`
   +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'運営ポータル':'Admin portal'}</h3><p class="desc">${ja?'管理者だけが見られる画面です。窓口に届いたお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。':'This page is visible to admins only. Review inquiries and listing applications.'}</p><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwAdminLoad()">${ja?'更新する':'Refresh'}</button></div></article>`
+  +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'AI管理係（相談）':'AI management advisor'}</h3><p class="desc">${ja?'管理係が、係の観点（まもり＝守り、たしか＝点検、しるし＝記録、つたえ＝広報）を取り入れて、現在の状態と提案をまとめます。管理係は提案までを行い、実行は主催者の承認がある物だけです。お金が動く事や大事な判断は、管理係では扱いません。代表へ上げてください。':'The management advisor summarises the current state and proposals, drawing on the staff viewpoints (Mamori for safety, Tashika for checks, Shirushi for records, Tsutae for outreach). It only proposes; actions run only with the host approval. Money and major decisions are escalated to the representative.'}</p><div id="bw-adv-summary"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div><div id="bw-adv-proposals"></div><div class="set" style="margin-top:12px"><textarea id="bw-adv-input" rows="3" placeholder="${ja?'管理係への相談を書いてください（例：今日は何から手をつけるのが良いですか？）':'Ask the advisor (e.g. What should I start with today?)'}"></textarea></div><div class="actions" style="margin-top:8px;gap:8px"><button class="btn btn-blue" onclick="bwAdvisorAsk()">${ja?'相談する':'Ask'}</button><button class="btn" onclick="bwAdvisorLoad()">${ja?'状態を更新する':'Refresh state'}</button></div><div id="bw-adv-reply" style="margin-top:10px"></div></article>`
   +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'窓口（お問い合わせ・削除の依頼）':'Inquiries'}</h3><div id="bw-admin-inq"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`
   +`<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">${ja?'掲載のお申し込み':'Listing applications'}</h3><div id="bw-admin-app"><p class="desc">${ja?'読み込んでいます…':'Loading…'}</p></div></article>`;
 }
@@ -2962,6 +2963,7 @@ async function bwAdminLoad(){
   const appBox=document.getElementById('bw-admin-app');
   if(inqBox){ try{ const rows=await bwApi('/api/admin/inquiries'); inqBox.innerHTML=rows&&rows.length?rows.map(bwAdminInqCard).join(''):`<p class="desc">${ja?'窓口への届け出は、まだありません。':'No inquiries yet.'}</p>`; }catch(e){ inqBox.innerHTML=`<p class="desc">${ja?'読み込めませんでした。':'Could not load.'}</p>`; } }
   if(appBox){ try{ const rows=await bwApi('/api/admin/applications'); appBox.innerHTML=rows&&rows.length?rows.map(bwAdminAppCard).join(''):`<p class="desc">${ja?'お申し込みは、まだありません。':'No applications yet.'}</p>`; }catch(e){ appBox.innerHTML=`<p class="desc">${ja?'読み込めませんでした。':'Could not load.'}</p>`; } }
+  if(document.getElementById('bw-adv-summary')){ bwAdvisorLoad(); }
 }
 async function bwAdminInqDone(id){
   try{ await bwApi('/api/admin/inquiries/'+encodeURIComponent(id)+'/done',{method:'POST'}); }catch(e){ alert(e&&e.message?e.message:(lang==='ja'?'操作できませんでした。':'Failed.')); }
@@ -2970,6 +2972,51 @@ async function bwAdminInqDone(id){
 async function bwAdminAppAct(id,action){
   try{ await bwApi('/api/admin/applications/'+encodeURIComponent(id)+'/'+action,{method:'POST'}); }catch(e){ alert(e&&e.message?e.message:(lang==='ja'?'操作できませんでした。':'Failed.')); }
   bwAdminLoad();
+}
+async function bwAdvisorLoad(){
+  const ja=lang==='ja';
+  const sumBox=document.getElementById('bw-adv-summary');
+  const propBox=document.getElementById('bw-adv-proposals');
+  if(!sumBox) return;
+  try{
+    const d=await bwApi('/api/admin/advisor');
+    sumBox.innerHTML=`<p style="margin:4px 0;line-height:1.7">${esc(d.summary||'')}</p>`+(d.notice?`<p class="desc" style="margin:4px 0">${esc(d.notice)}</p>`:'');
+    if(propBox){
+      const ps=d.proposals||[];
+      propBox.innerHTML=ps.length?('<div style="font-weight:700;margin:10px 0 2px">'+(ja?'提案（承認した物だけ実行されます）':'Proposals (only approved ones run)')+'</div>'+ps.map(bwAdvisorPropCard).join('')):`<p class="desc" style="margin-top:8px">${ja?'今のところ、提案はありません。':'No proposals right now.'}</p>`;
+    }
+  }catch(e){
+    sumBox.innerHTML=`<p class="desc">${ja?'読み込めませんでした。':'Could not load.'}</p>`;
+    if(propBox) propBox.innerHTML='';
+  }
+}
+function bwAdvisorPropCard(p){
+  const ja=lang==='ja';
+  return `<div class="post" style="border-top:1px solid #eef2ff;padding-top:12px"><div class="ptitle" style="font-size:1rem">${esc(p.label||'')}</div><p class="desc" style="margin:4px 0">${esc(p.view_label||'')}</p><p style="margin:4px 0 8px;line-height:1.7">${esc(p.detail||'')}</p><div class="actions"><button class="btn btn-blue" onclick="bwAdvisorExec('${esc(p.id)}')">${ja?'承認して実行する':'Approve and run'}</button></div></div>`;
+}
+async function bwAdvisorExec(pid){
+  const ja=lang==='ja';
+  if(!confirm(ja?'この提案を実行しますか？':'Run this proposal?')) return;
+  try{
+    const r=await bwApi('/api/admin/advisor/execute',{method:'POST',body:{proposal_id:pid}});
+    alert(r&&r.message?r.message:(ja?'実行しました。':'Done.'));
+  }catch(e){ alert(e&&e.message?e.message:(ja?'実行できませんでした。':'Failed.')); }
+  bwAdminLoad();
+}
+async function bwAdvisorAsk(){
+  const ja=lang==='ja';
+  const inp=document.getElementById('bw-adv-input');
+  const box=document.getElementById('bw-adv-reply');
+  const msg=(inp&&inp.value||'').trim();
+  if(!msg){ if(box) box.innerHTML=`<p class="desc">${ja?'相談の内容を書いてください。':'Please write your question.'}</p>`; return; }
+  if(box) box.innerHTML=`<p class="desc">${ja?'管理係が考えています…':'The advisor is thinking…'}</p>`;
+  try{
+    const r=await bwApi('/api/admin/advisor/ask',{method:'POST',body:{message:msg}});
+    if(box) box.innerHTML=`<div class="post" style="border-top:1px solid #eef2ff;padding-top:12px"><div class="ptitle" style="font-size:1rem">${ja?'管理係の答え':'Advisor reply'}</div><p style="margin:4px 0;line-height:1.7;white-space:pre-wrap">${esc(r.reply||'')}</p></div>`;
+    if(inp) inp.value='';
+  }catch(e){
+    if(box) box.innerHTML=`<p class="desc">${esc(e&&e.message?e.message:(ja?'答えられませんでした。':'Could not answer.'))}</p>`;
+  }
 }
 function renderInstitutions(){
   return officialSections.map((sec,i)=>`<article class="card" style="${i?'margin-top:14px;':''}"><h3 class="title" style="font-size:1.1rem">${esc(lang==='ja'?sec.titleJa:sec.titleEn)}</h3><p class="desc">${esc(lang==='ja'?sec.noteJa:sec.noteEn)}</p>`+sec.videos.map(bwOfficialCard).join('')+((sec.links&&sec.links.length)?`<div class="actions" style="margin-top:10px;flex-wrap:wrap;gap:8px">`+sec.links.map(l=>`<a class="btn" href="${l.url}" target="_blank" rel="noopener">${esc(lang==='ja'?l.labelJa:l.labelEn)}</a>`).join('')+'</div>':'')+'</article>').join('');
