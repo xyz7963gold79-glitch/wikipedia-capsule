@@ -1503,7 +1503,7 @@ const bwCorners=[
  {id:6,nameJa:"映画・ドラマ",nameEn:"Movies & Drama",descJa:"円谷プロと東映の特撮、手塚治虫などのアニメの名作、ガンダムやマクロスの予告、銀河鉄道の映像と、パブリックドメインの古典映画を集めました。タップでそのまま見られます。",descEn:"Official tokusatsu, classic anime, Gundam and Macross trailers, Galaxy Express videos and public-domain classic films. Tap to watch.",articles:[]},
  {id:7,nameJa:"機関",nameEn:"Institutions",descJa:"創価大学をはじめ、公的機関・大学・世界の大学・学会・世界の機関と賞の公式発信を集めました。公式の動画と、公式サイトへの案内です。",descEn:"Official videos and site links from Soka University, public institutions, universities in Japan and around the world, societies, and world institutions and prizes.",articles:[]},
  {id:8,nameJa:"朗読",nameEn:"Audiobooks",descJa:"日本の名作を、声で聞けるコーナーです。LibriVoxのボランティアによる朗読で、全て無料のパブリックドメイン録音です。絵をタップすると再生が始まります。",descEn:"Listen to Japanese literary classics read aloud. All recordings are free public-domain readings by LibriVox volunteers. Tap a picture to play.",articles:[]},
- {id:9,nameJa:"AIと話す",nameEn:"Chat with AI",descJa:"AIのエリカと、その場でお話しできます。登録はいりません。ログインすると、あなた専属のフレンボットとも、会話の流れが続く対話ができます。",descEn:"Chat with Erika, the AI, right here. No sign-up needed. If you log in, you can also enjoy a flowing conversation with your own Frenbot.",articles:[]},
+ {id:9,nameJa:"AIと話す",nameEn:"Chat with AI",descJa:"AIのエリカと、その場でお話しできます。登録はいりません。ログインすると、あなた専属のフレンボットとも、会話の流れが続く対話ができます。あなたとフレンボットの組で、別の組と話せる「ペアチャット」も使えます。",descEn:"Chat with Erika, the AI, right here. No sign-up needed. If you log in, you can also enjoy a flowing conversation with your own Frenbot, and use Pair Chat with another master-and-bot pair.",articles:[]},
  {id:10,nameJa:"マスコミ・テレビ",nameEn:"Media & TV",descJa:"テレビ朝日（ANN）・日本テレビ・TBS・朝日新聞の公式動画と、TVerなどのテレビの見逃し配信への案内です。",descEn:"Official videos from ANN, NTV, TBS and the Asahi Shimbun, plus links to catch-up TV services such as TVer.",articles:[]},
  {id:11,nameJa:"掲載のお申し込み",nameEn:"Request a Listing",descJa:"大学・研究機関・マスコミ・企業・個人の皆さまの配信の、掲載のお申し込みの欄です。皆さまからの配信も、こちらに並びます。",descEn:"Request a listing for official streams from institutions, media, companies and individuals. Approved listings appear here.",articles:[]},
  {id:12,nameJa:"運営",nameEn:"Admin",descJa:"管理者だけが見られる運営ポータルです。窓口のお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。",descEn:"Admin-only portal. Review inquiries and listing applications.",articles:[]}
@@ -1514,7 +1514,7 @@ function renderCorners(){
   if(cnCurrent){
     document.getElementById('cn-dtitle').textContent=lang==='ja'?cnCurrent.nameJa:cnCurrent.nameEn;
     document.getElementById('cn-ddesc').textContent=lang==='ja'?cnCurrent.descJa:cnCurrent.descEn;
-    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML+BW_BOT_HTML;bwChatInit();bwBotInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
+    if(cnCurrent.id===5){document.getElementById('cn-articles').innerHTML='<article class="card"><div id="quiz-box"></div></article>'+BW_COLOR_HTML+BW_COLOR2_HTML+BW_GAME2_HTML+BW_CLASSIC_GAMES_HTML+'<p class="desc" style="text-align:center;margin-top:16px">制作：女子会</p>';bwQuizStart();bwRiddleStart();bwMemStart();}else if(cnCurrent.id===6){document.getElementById('cn-articles').innerHTML=renderMovies();}else if(cnCurrent.id===7){document.getElementById('cn-articles').innerHTML=renderInstitutions();}else if(cnCurrent.id===8){document.getElementById('cn-articles').innerHTML=renderAudiobooks();}else if(cnCurrent.id===9){document.getElementById('cn-articles').innerHTML=BW_CHAT_HTML+BW_BOT_HTML+BW_PAIR_HTML;bwChatInit();bwBotInit();bwPairInit();}else if(cnCurrent.id===10){document.getElementById('cn-articles').innerHTML=renderMedia();}else if(cnCurrent.id===11){document.getElementById('cn-articles').innerHTML=bwApplyCard()+bwListingsCard();bwLoadListings();}else if(cnCurrent.id===12){if(window.bwIsAdmin===true){document.getElementById('cn-articles').innerHTML=bwAdminCard();bwAdminLoad();}else{document.getElementById('cn-articles').innerHTML='<article class="card"><p class="desc">'+(lang==='ja'?'このコーナーは管理者専用です。':'This corner is for admins only.')+'</p></article>';}}else if(cnCurrent.id===3){var _arts=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');document.getElementById('cn-articles').innerHTML=_arts+'<article class="card"><h3 class="title" style="font-size:1.05rem">'+(lang==='ja'?'曲の一覧（公式の映像）':'Songs (official videos)')+'</h3><div id="bw-corner-music"></div></article>';document.getElementById('bw-corner-music').innerHTML=bwMusicHTML();}else{document.getElementById('cn-articles').innerHTML=cnCurrent.articles.map(a=>`<article class="card article-card"><h3 class="title" style="font-size:1.05rem">${lang==='ja'?a.titleJa:a.titleEn}</h3><p class="desc">${lang==='ja'?a.introJa:a.introEn}</p><div class="meta"><span>${a.date}</span></div></article>`).join('');}
   }
 }
 
@@ -1621,6 +1621,113 @@ async function bwBotSend(){
   bwBotBusy=false;
 }
 window.bwBotSend=bwBotSend;
+
+/* ペアチャット（マスターとフレンボットの組同士のチャット。2026-12-22 第1版） */
+const BW_PAIR_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">ペアチャット（組同士のチャット）</h3><p class="desc">あなたと、あなたのフレンボットの「組」で、別の組と話せる部屋です。招待を出して、相手が承諾すると部屋が始まります。部屋の中では、両方のマスターと、両方のフレンボットが発言します。発言には、人の発言かボットの発言かが分かる印が付きます。相手のマスターが発言すると、その組のフレンボットが自動で返事をします。使うにはログインが必要です。個人情報は集めない決めですので、住所や電話番号などは入力しないでください。</p><div id="bw-pair-main"></div><p class="desc" id="bw-pair-note" style="margin-top:8px"></p></article>';
+let bwPairRoomId=null; let bwPairTimer=null; let bwPairBusy=false;
+function bwPairEsc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function bwPairNote(t){ const n=document.getElementById('bw-pair-note'); if(n) n.textContent=t||''; }
+async function bwPairInit(){
+  if(bwPairTimer){ clearInterval(bwPairTimer); bwPairTimer=null; }
+  bwPairRoomId=null;
+  const main=document.getElementById('bw-pair-main'); if(!main) return;
+  if(!bwToken()){ main.innerHTML='<p class="desc">ペアチャットを使うには、ログインが必要です。画面の上の「ログイン」からログインしてください。</p>'; return; }
+  main.innerHTML='<p class="desc">読み込んでいます…</p>';
+  try{
+    const data=await bwApi('/api/pair/rooms');
+    const me=data.me;
+    const members=await bwApi('/api/members');
+    let h='<div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-size:.9rem">組を作りたい相手：</label><select id="bw-pair-target" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;max-width:100%">';
+    (members||[]).filter(function(m){return m.id!==me;}).forEach(function(m){ h+='<option value="'+m.id+'">'+bwPairEsc(m.display_name)+'</option>'; });
+    h+='</select><button class="btn btn-blue" onclick="bwPairInvite()">招待を出す</button></div>';
+    h+='<div id="bw-pair-rooms">';
+    const rooms=data.rooms||[];
+    if(!rooms.length){ h+='<p class="desc">まだ部屋はありません。招待を出すか、届いた招待の承諾をお待ちください。</p>'; }
+    rooms.forEach(function(r){
+      h+='<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:700">'+bwPairEsc(r.partner_name)+' さんの組</span>';
+      if(r.status==='active'){ h+='<span style="font-size:.8rem;color:#15803d">会話中</span><button class="btn btn-blue" onclick="bwPairOpen(\''+r.id+'\')">部屋を開く</button>'; }
+      else if(r.invited_by_me){ h+='<span style="font-size:.8rem;color:#64748b">招待中（相手の承諾待ち）</span><button class="btn" onclick="bwPairDecline(\''+r.id+'\')">招待を取り消す</button>'; }
+      else{ h+='<span style="font-size:.8rem;color:#b45309">招待が届いています</span><button class="btn btn-blue" onclick="bwPairAccept(\''+r.id+'\')">承諾して始める</button><button class="btn" onclick="bwPairDecline(\''+r.id+'\')">見送る</button>'; }
+      h+='</div>';
+    });
+    h+='</div>';
+    main.innerHTML=h;
+  }catch(e){ main.innerHTML=''; bwPairNote('読み込めませんでした。少し待って、もう一度開いてください。'); }
+}
+async function bwPairInvite(){
+  const sel=document.getElementById('bw-pair-target'); if(!sel||!sel.value) return;
+  bwPairNote('招待を出しています…');
+  try{
+    const j=await bwApi('/api/pair/invite',{method:'POST',body:{user_id:sel.value}});
+    bwPairNote(j.message||'招待を出しました。');
+    bwPairInit();
+  }catch(e){ bwPairNote(e.message||'招待を出せませんでした。'); }
+}
+async function bwPairAccept(roomId){
+  bwPairNote('承諾しています…');
+  try{
+    await bwApi('/api/pair/rooms/'+roomId+'/accept',{method:'POST',body:{}});
+    bwPairOpen(roomId);
+  }catch(e){ bwPairNote(e.message||'承諾できませんでした。'); bwPairInit(); }
+}
+async function bwPairDecline(roomId){
+  bwPairNote('処理しています…');
+  try{
+    const j=await bwApi('/api/pair/rooms/'+roomId+'/decline',{method:'POST',body:{}});
+    bwPairNote(j.message||'見送りました。');
+    bwPairInit();
+  }catch(e){ bwPairNote(e.message||'処理できませんでした。'); }
+}
+async function bwPairOpen(roomId){
+  if(bwPairTimer){ clearInterval(bwPairTimer); bwPairTimer=null; }
+  bwPairRoomId=roomId;
+  const main=document.getElementById('bw-pair-main'); if(!main) return;
+  main.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin:10px 0"><button class="btn" onclick="bwPairInit()">← 部屋の一覧へ</button><button class="btn" onclick="bwPairLoad()">最新の発言に更新</button></div><div id="bw-pair-log" style="display:flex;flex-direction:column;gap:8px;margin:12px 0"></div><div style="display:flex;gap:8px"><input id="bw-pair-input" type="text" maxlength="500" placeholder="組への言葉を書く…" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><button class="btn btn-blue" onclick="bwPairSend()">送る</button></div>';
+  const inp=document.getElementById('bw-pair-input');
+  if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter') bwPairSend(); });
+  await bwPairLoad();
+  bwPairTimer=setInterval(function(){ if(bwPairRoomId) bwPairLoad(); },15000);
+}
+function bwPairBubble(m){
+  const log=document.getElementById('bw-pair-log'); if(!log) return;
+  const isBot=m.speaker_kind==='bot';
+  const d=document.createElement('div');
+  let bg='#f1f5f9';
+  if(m.mine&&!isBot) bg='#dbeafe'; else if(isBot) bg='#fef9c3';
+  d.style.cssText=(m.mine?'align-self:flex-end;':'align-self:flex-start;')+'background:'+bg+';border-radius:12px;padding:8px 12px;max-width:85%';
+  const head=document.createElement('div');
+  head.style.cssText='font-size:.75rem;color:#64748b;margin-bottom:2px';
+  head.textContent=m.speaker_name+(isBot?'（フレンボット）':'（マスター）');
+  const body=document.createElement('div');
+  body.style.cssText='line-height:1.7;white-space:pre-wrap';
+  body.textContent=m.content;
+  d.appendChild(head); d.appendChild(body);
+  log.appendChild(d);
+}
+async function bwPairLoad(){
+  if(!bwPairRoomId) return;
+  try{
+    const j=await bwApi('/api/pair/rooms/'+bwPairRoomId+'/messages');
+    const log=document.getElementById('bw-pair-log'); if(!log) return;
+    log.innerHTML='';
+    (j.messages||[]).forEach(bwPairBubble);
+    if(!(j.messages||[]).length){ const p=document.createElement('p'); p.className='desc'; p.textContent='まだ発言がありません。'; log.appendChild(p); }
+  }catch(e){ bwPairNote(e.message||'発言を読み込めませんでした。'); }
+}
+async function bwPairSend(){
+  if(bwPairBusy||!bwPairRoomId) return;
+  const inp=document.getElementById('bw-pair-input'); if(!inp) return;
+  const msg=(inp.value||'').trim(); if(!msg) return;
+  bwPairBusy=true; inp.value='';
+  bwPairNote('送っています。相手の組のフレンボットが返事をします…');
+  try{
+    await bwApi('/api/pair/rooms/'+bwPairRoomId+'/messages',{method:'POST',body:{content:msg}});
+    bwPairNote('');
+    await bwPairLoad();
+  }catch(e){ bwPairNote(e.message||'送れませんでした。少し待って、もう一度お願いします。'); }
+  bwPairBusy=false;
+}
+window.bwPairInit=bwPairInit; window.bwPairInvite=bwPairInvite; window.bwPairAccept=bwPairAccept; window.bwPairDecline=bwPairDecline; window.bwPairOpen=bwPairOpen; window.bwPairLoad=bwPairLoad; window.bwPairSend=bwPairSend;
 
 const BW_COLOR_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">ぬりえ：星海鉄道</h3><p class="desc">色を選んで、絵の場所を押すと、その色で塗れます。</p><div id="color-palette" style="margin:8px 0"><button onclick="bwColorPick(this,\'#ef5350\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ef5350;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffa726\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffa726;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffee58\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffee58;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#66bb6a\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#66bb6a;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#42a5f5\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#42a5f5;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ab47bc\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ab47bc;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#f48fb1\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#f48fb1;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#8d6e63\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#8d6e63;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#bdbdbd\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#bdbdbd;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffffff\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffffff;margin:3px;cursor:pointer" aria-label="color"></button></div><svg viewBox="0 0 320 210" style="width:100%;max-width:520px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="42" cy="36" r="15" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><polygon points="272,16 278,32 295,32 281,42 286,58 272,48 258,58 263,42 249,32 266,32" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="54" cy="118" r="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="54" cy="118" rx="44" ry="10" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="129" cy="74" r="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="143" cy="62" r="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="121" y="86" width="15" height="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="204" y="80" width="37" height="32" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="110" y="110" width="132" height="48" rx="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="150" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="183" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="278" cy="110" rx="17" ry="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="250" y="124" width="58" height="34" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="136" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="176" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="218" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="266" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="294" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="0" y="184" width="320" height="7" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/></svg><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwColorReset()">白紙に戻す</button></div></article>';
 
