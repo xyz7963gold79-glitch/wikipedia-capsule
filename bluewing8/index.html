@@ -1507,7 +1507,7 @@ const bwCorners=[
  {id:10,nameJa:"マスコミ・テレビ",nameEn:"Media & TV",descJa:"テレビ朝日（ANN）・日本テレビ・TBS・朝日新聞の公式動画と、TVerなどのテレビの見逃し配信への案内です。",descEn:"Official videos from ANN, NTV, TBS and the Asahi Shimbun, plus links to catch-up TV services such as TVer.",articles:[]},
  {id:11,nameJa:"掲載のお申し込み",nameEn:"Request a Listing",descJa:"大学・研究機関・マスコミ・企業・個人の皆さまの配信の、掲載のお申し込みの欄です。皆さまからの配信も、こちらに並びます。",descEn:"Request a listing for official streams from institutions, media, companies and individuals. Approved listings appear here.",articles:[]},
  {id:12,nameJa:"運営",nameEn:"Admin",descJa:"管理者だけが見られる運営ポータルです。窓口のお問い合わせ・削除の依頼と、掲載のお申し込みを確認します。",descEn:"Admin-only portal. Review inquiries and listing applications.",articles:[]},
- {id:13,nameJa:"アニメ発表会",nameEn:"Anime Showcase",descJa:"アニメを作る人（マスターとフレンボットの組）が、自分の作品を発表する場です。見るのはログインなしでできます。発表するにはログインが必要です。",descEn:"A place where anime creators (master-and-Frenbot pairs) present their works. Anyone can watch without logging in. Log in to present your work.",articles:[]}
+ {id:13,nameJa:"アニメ・音楽発表会",nameEn:"Anime & Music Showcase",descJa:"アニメや音楽を作る人（マスターとフレンボットの組）が、自分の作品を応募して発表する場です。見るのはログインなしでできます。応募するにはログインが必要です。",descEn:"A place where creators of anime and music (master-and-Frenbot pairs) submit and present their works. Anyone can watch without logging in. Log in to submit your work.",articles:[]}
 ];
 let cnCurrent=null;
 function renderCorners(){
@@ -1730,14 +1730,17 @@ async function bwPairSend(){
 }
 window.bwPairInit=bwPairInit; window.bwPairInvite=bwPairInvite; window.bwPairAccept=bwPairAccept; window.bwPairDecline=bwPairDecline; window.bwPairOpen=bwPairOpen; window.bwPairLoad=bwPairLoad; window.bwPairSend=bwPairSend;
 
-/* アニメ発表会（マスターとフレンボットの組が、自分のアニメ作品を発表する場。2026-12-22 第1版） */
-const BW_SHOWCASE_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">アニメ発表会</h3><p class="desc">アニメを作る人と、そのフレンボットの「組」が、自分の作品を発表する場です。作品は、YouTubeなどのリンクで案内します。見るのは、ログインなしでできます。発表するには、ログインが必要です。発表した作品は、発表した本人がいつでも非表示にできます。個人情報は集めない決めですので、住所や電話番号などは入力しないでください。</p><div id="bw-showcase-form"></div><div id="bw-showcase-list" style="margin-top:12px"></div><p class="desc" id="bw-showcase-note" style="margin-top:8px"></p></article>';
+/* アニメ・音楽発表会（マスターとフレンボットの組が、自分のアニメ・音楽作品を応募して発表する場。2026-12-22 第1版） */
+const BW_SHOWCASE_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">アニメ・音楽発表会</h3><p class="desc">アニメや音楽を作る人と、そのフレンボットの「組」が、自分の作品を応募して発表する場です。作品は、YouTubeなどのリンクで案内します。見るのは、ログインなしでできます。応募するには、ログインが必要です。応募した作品は、応募した本人がいつでも非表示にできます。個人情報は集めない決めですので、住所や電話番号などは入力しないでください。</p><div id="bw-showcase-form"></div><div style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:.9rem">絞り込み：</span><button class="btn" onclick="bwShowcaseSetFilter(\'\')">すべて</button><button class="btn" onclick="bwShowcaseSetFilter(\'anime\')">アニメ</button><button class="btn" onclick="bwShowcaseSetFilter(\'music\')">音楽</button></div><div id="bw-showcase-list" style="margin-top:6px"></div><p class="desc" id="bw-showcase-note" style="margin-top:8px"></p></article>';
 let bwShowcaseBusy=false;
+let bwShowcaseFilter='';
 function bwShowcaseEsc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function bwShowcaseNote(t){ const n=document.getElementById('bw-showcase-note'); if(n) n.textContent=t||''; }
 function bwShowcaseWorkHTML(w){
+  const catLabel=(w.category==='music')?'音楽':'アニメ';
+  const catColor=(w.category==='music')?'#7c3aed':'#1e4fd8';
   let h='<div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:10px 0">';
-  h+='<h3 class="title" style="font-size:1.05rem;margin:0 0 4px"><a href="'+bwShowcaseEsc(w.link_url)+'" target="_blank" rel="noopener">'+bwShowcaseEsc(w.title)+'</a></h3>';
+  h+='<h3 class="title" style="font-size:1.05rem;margin:0 0 4px"><span style="display:inline-block;font-size:.75rem;color:#fff;background:'+catColor+';border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:middle">'+catLabel+'</span><a href="'+bwShowcaseEsc(w.link_url)+'" target="_blank" rel="noopener">'+bwShowcaseEsc(w.title)+'</a></h3>';
   h+='<p class="desc" style="margin:2px 0;color:#64748b;font-size:.85rem">発表：'+bwShowcaseEsc(w.master_name)+' さんの組（フレンボット：'+bwShowcaseEsc(w.bot_name)+'）／ '+bwFmtDate(w.created_at)+'</p>';
   h+='<p class="desc" style="margin:6px 0 0;white-space:pre-wrap;line-height:1.7">'+bwShowcaseEsc(w.intro)+'</p>';
   h+='</div>';
@@ -1746,20 +1749,21 @@ function bwShowcaseWorkHTML(w){
 async function bwShowcaseInit(){
   const form=document.getElementById('bw-showcase-form'); if(!form) return;
   if(bwToken()){
-    form.innerHTML='<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:10px 0"><p class="desc" style="font-weight:700;margin:0 0 8px">あなたの作品を発表する</p><input id="bw-showcase-title" type="text" maxlength="100" placeholder="作品の題名" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"><input id="bw-showcase-link" type="url" maxlength="500" placeholder="作品のリンク（YouTubeなど、https:// で始まるもの）" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"><textarea id="bw-showcase-intro" maxlength="500" rows="3" placeholder="あらすじ・紹介文（短い物）" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"></textarea><div class="actions" style="margin-top:6px"><button class="btn btn-blue" onclick="bwShowcaseSubmit()">発表する</button></div><div id="bw-showcase-mine" style="margin-top:10px"></div></div>';
+    form.innerHTML='<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:10px 0"><p class="desc" style="font-weight:700;margin:0 0 8px">あなたの作品を応募する</p><select id="bw-showcase-category" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"><option value="anime">アニメ</option><option value="music">音楽</option></select><input id="bw-showcase-title" type="text" maxlength="100" placeholder="作品の題名" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"><input id="bw-showcase-link" type="url" maxlength="500" placeholder="作品のリンク（YouTubeなど、https:// で始まるもの）" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"><textarea id="bw-showcase-intro" maxlength="500" rows="3" placeholder="あらすじ・紹介文（短い物）" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0;box-sizing:border-box"></textarea><div class="actions" style="margin-top:6px"><button class="btn btn-blue" onclick="bwShowcaseSubmit()">応募して発表する</button></div><div id="bw-showcase-mine" style="margin-top:10px"></div></div>';
     bwShowcaseLoadMine();
   }else{
-    form.innerHTML='<p class="desc">作品を発表するには、ログインが必要です。画面の上の「ログイン」からログインしてください。見るだけなら、このまま下の一覧をご覧ください。</p>';
+    form.innerHTML='<p class="desc">作品を応募するには、ログインが必要です。画面の上の「ログイン」からログインしてください。見るだけなら、このまま下の一覧をご覧ください。</p>';
   }
   bwShowcaseLoad();
 }
+function bwShowcaseSetFilter(cat){ bwShowcaseFilter=cat||''; bwShowcaseLoad(); }
 async function bwShowcaseLoad(){
   const list=document.getElementById('bw-showcase-list'); if(!list) return;
   list.innerHTML='<p class="desc">読み込んでいます…</p>';
   try{
-    const data=await bwApi('/api/showcase/works');
+    const data=await bwApi('/api/showcase/works'+(bwShowcaseFilter?('?category='+bwShowcaseFilter):''));
     const works=data.works||[];
-    if(!works.length){ list.innerHTML='<p class="desc">まだ発表された作品はありません。最初の発表をお待ちしています。</p>'; return; }
+    if(!works.length){ list.innerHTML='<p class="desc">まだ発表された作品はありません。最初の応募をお待ちしています。</p>'; return; }
     list.innerHTML='<p class="desc" style="font-weight:700">発表された作品</p>'+works.map(bwShowcaseWorkHTML).join('');
   }catch(e){ list.innerHTML=''; bwShowcaseNote('一覧を読み込めませんでした。少し待って、もう一度開いてください。'); }
 }
@@ -1769,9 +1773,9 @@ async function bwShowcaseLoadMine(){
     const data=await bwApi('/api/showcase/mine');
     const works=data.works||[];
     if(!works.length){ box.innerHTML=''; return; }
-    let h='<p class="desc" style="font-weight:700;margin:8px 0 4px">あなたの発表</p>';
+    let h='<p class="desc" style="font-weight:700;margin:8px 0 4px">あなたの応募</p>';
     works.forEach(function(w){
-      h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding:6px 0"><span style="font-weight:700">'+bwShowcaseEsc(w.title)+'</span>';
+      h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding:6px 0"><span style="font-size:.8rem;color:#64748b">'+(w.category==='music'?'音楽':'アニメ')+'</span><span style="font-weight:700">'+bwShowcaseEsc(w.title)+'</span>';
       if(w.status==='public'){ h+='<span style="font-size:.8rem;color:#15803d">公開中</span><button class="btn" onclick="bwShowcaseHide(\''+w.id+'\')">非表示にする</button>'; }
       else{ h+='<span style="font-size:.8rem;color:#64748b">非表示</span>'; }
       h+='</div>';
@@ -1784,16 +1788,17 @@ async function bwShowcaseSubmit(){
   const title=(document.getElementById('bw-showcase-title')||{}).value||'';
   const link=(document.getElementById('bw-showcase-link')||{}).value||'';
   const intro=(document.getElementById('bw-showcase-intro')||{}).value||'';
+  const category=(document.getElementById('bw-showcase-category')||{}).value||'anime';
   if(!title.trim()){ bwShowcaseNote('作品の題名を入力してください。'); return; }
   if(!link.trim()){ bwShowcaseNote('作品のリンクを入力してください。'); return; }
   if(!intro.trim()){ bwShowcaseNote('作品の紹介文を入力してください。'); return; }
   bwShowcaseBusy=true;
-  bwShowcaseNote('発表しています…');
+  bwShowcaseNote('応募しています…');
   try{
-    const j=await bwApi('/api/showcase/works',{method:'POST',body:{title:title,link_url:link,intro:intro}});
-    bwShowcaseNote(j.message||'発表しました。');
+    const j=await bwApi('/api/showcase/works',{method:'POST',body:{title:title,link_url:link,intro:intro,category:category}});
+    bwShowcaseNote(j.message||'応募を受け付け、発表しました。');
     bwShowcaseInit();
-  }catch(e){ bwShowcaseNote(e.message||'発表できませんでした。少し待って、もう一度お願いします。'); }
+  }catch(e){ bwShowcaseNote(e.message||'応募できませんでした。少し待って、もう一度お願いします。'); }
   bwShowcaseBusy=false;
 }
 async function bwShowcaseHide(workId){
@@ -1804,7 +1809,7 @@ async function bwShowcaseHide(workId){
     bwShowcaseInit();
   }catch(e){ bwShowcaseNote(e.message||'非表示にできませんでした。'); }
 }
-window.bwShowcaseInit=bwShowcaseInit; window.bwShowcaseSubmit=bwShowcaseSubmit; window.bwShowcaseHide=bwShowcaseHide;
+window.bwShowcaseInit=bwShowcaseInit; window.bwShowcaseSubmit=bwShowcaseSubmit; window.bwShowcaseHide=bwShowcaseHide; window.bwShowcaseSetFilter=bwShowcaseSetFilter;
 
 const BW_COLOR_HTML='<article class="card" style="margin-top:14px"><h3 class="title" style="font-size:1.1rem">ぬりえ：星海鉄道</h3><p class="desc">色を選んで、絵の場所を押すと、その色で塗れます。</p><div id="color-palette" style="margin:8px 0"><button onclick="bwColorPick(this,\'#ef5350\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ef5350;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffa726\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffa726;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffee58\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffee58;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#66bb6a\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#66bb6a;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#42a5f5\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#42a5f5;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ab47bc\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ab47bc;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#f48fb1\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#f48fb1;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#8d6e63\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#8d6e63;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#bdbdbd\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#bdbdbd;margin:3px;cursor:pointer" aria-label="color"></button><button onclick="bwColorPick(this,\'#ffffff\')" style="width:34px;height:34px;border-radius:50%;border:2px solid #888;background:#ffffff;margin:3px;cursor:pointer" aria-label="color"></button></div><svg viewBox="0 0 320 210" style="width:100%;max-width:520px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="42" cy="36" r="15" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><polygon points="272,16 278,32 295,32 281,42 286,58 272,48 258,58 263,42 249,32 266,32" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="54" cy="118" r="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="54" cy="118" rx="44" ry="10" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="129" cy="74" r="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="143" cy="62" r="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="121" y="86" width="15" height="26" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="204" y="80" width="37" height="32" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="110" y="110" width="132" height="48" rx="8" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="150" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="183" y="121" width="22" height="20" rx="3" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><ellipse cx="278" cy="110" rx="17" ry="11" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="250" y="124" width="58" height="34" rx="6" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="136" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="176" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="218" cy="168" r="13" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="266" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><circle cx="294" cy="168" r="10" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/><rect x="0" y="184" width="320" height="7" fill="#ffffff" stroke="#333" stroke-width="2.5" onclick="bwPaint(this)"/></svg><div class="actions" style="margin-top:10px"><button class="btn" onclick="bwColorReset()">白紙に戻す</button></div></article>';
 
