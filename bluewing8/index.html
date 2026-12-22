@@ -184,6 +184,20 @@
   @media(max-width:640px){
     .head-actions #minervaBtn,.head-actions #schoolBtn,.head-actions #aisNewsBtn,.head-actions #csBtn,.head-actions #bwHelpBtn{display:none !important}
   }
+  /* ブルーウィング8スタジオ（2026-12-22追加）：スマホ幅だけに合わせない形。
+     サイト全体の枠（main：最大900px・中央寄せ）の中で、広い画面（720px以上）では
+     「発表会への応募」と「ペアチャットの部屋」を2列に並べ、狭い画面では1列に積む。
+     長い題名やリンク文字列でも横にはみ出さないよう、折り返しの守りを付ける。 */
+  #bw-studio-main{overflow-wrap:anywhere}
+  #bw-studio-main p,#bw-studio-main a,#bw-studio-main span{overflow-wrap:anywhere}
+  .bw-studio-cols{display:grid;grid-template-columns:1fr}
+  .bw-studio-cols .bw-studio-box{margin:12px 0}
+  @media(min-width:720px){
+    .bw-studio-cols{grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .bw-studio-cols .bw-studio-box{margin:0}
+  }
+  .bw-studio-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bw-studio-row>*{min-width:0}
 </style>
 </head>
 <body>
@@ -1824,11 +1838,12 @@ async function bwStudioInit(){
   const main=document.getElementById('bw-studio-main'); if(!main) return;
   if(!bwToken()){ main.innerHTML='<p class="desc">スタジオを使うには、ログインが必要です。画面の上の「ログイン」からログインしてください。ここには、ログインした本人の物だけが並びます。</p>'; return; }
   main.innerHTML='<p class="desc">読み込んでいます…</p>';
-  let h='';
+  let h='<div class="bw-studio-cols">';
   /* ① 自分の発表会への応募 */
-  h+='<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:12px 0"><p class="desc" style="font-weight:700;margin:0 0 6px">発表会への、あなたの応募</p><div id="bw-studio-works"><p class="desc">読み込んでいます…</p></div><p class="desc" style="margin:8px 0 0">応募の完全な削除は、まだ出来ません。取り下げたい時は「非表示」にしてください。非表示にすると、発表会の一覧から消えます（データ自体は残ります）。新しい応募は「アニメ・音楽発表会」のコーナーから出来ます。</p></div>';
+  h+='<div class="bw-studio-box" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px"><p class="desc" style="font-weight:700;margin:0 0 6px">発表会への、あなたの応募</p><div id="bw-studio-works"><p class="desc">読み込んでいます…</p></div><p class="desc" style="margin:8px 0 0">応募の完全な削除は、まだ出来ません。取り下げたい時は「非表示」にしてください。非表示にすると、発表会の一覧から消えます（データ自体は残ります）。新しい応募は「アニメ・音楽発表会」のコーナーから出来ます。</p></div>';
   /* ② 自分のペアチャットの部屋 */
-  h+='<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:12px 0"><p class="desc" style="font-weight:700;margin:0 0 6px">ペアチャットの、あなたの部屋</p><div id="bw-studio-rooms"><p class="desc">読み込んでいます…</p></div></div>';
+  h+='<div class="bw-studio-box" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px"><p class="desc" style="font-weight:700;margin:0 0 6px">ペアチャットの、あなたの部屋</p><div id="bw-studio-rooms"><p class="desc">読み込んでいます…</p></div></div>';
+  h+='</div>';
   /* ③ 自分の投稿（プロフィールへの案内） */
   h+='<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin:12px 0"><p class="desc" style="font-weight:700;margin:0 0 6px">あなたの投稿</p><p class="desc">あなたの投稿の一覧は、プロフィールの画面に並んでいます。</p><div class="actions" style="margin-top:6px"><button class="btn btn-blue" onclick="bwStudioGoProfile()">プロフィールを開く</button></div></div>';
   main.innerHTML=h;
@@ -1844,7 +1859,7 @@ async function bwStudioLoadWorks(){
     let h='';
     works.forEach(function(w){
       h+='<div style="border-top:1px solid #e2e8f0;padding:8px 0">';
-      h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:.8rem;color:#64748b">'+(w.category==='music'?'音楽':'アニメ')+'</span><a href="'+bwStudioEsc(w.link_url)+'" target="_blank" rel="noopener" style="font-weight:700">'+bwStudioEsc(w.title)+'</a>';
+      h+='<div class="bw-studio-row"><span style="font-size:.8rem;color:#64748b">'+(w.category==='music'?'音楽':'アニメ')+'</span><a href="'+bwStudioEsc(w.link_url)+'" target="_blank" rel="noopener" style="font-weight:700">'+bwStudioEsc(w.title)+'</a>';
       if(w.status==='public'){ h+='<span style="font-size:.8rem;color:#15803d">公開中</span><button class="btn" onclick="bwStudioHide(\''+w.id+'\')">非表示にする</button>'; }
       else{ h+='<span style="font-size:.8rem;color:#64748b">非表示</span>'; }
       h+='</div>';
@@ -1863,7 +1878,7 @@ async function bwStudioLoadRooms(){
     if(!rooms.length){ box.innerHTML='<p class="desc">まだ部屋はありません。招待は「AIと話す」のコーナーのペアチャットから出来ます。</p>'; return; }
     let h='';
     rooms.forEach(function(r){
-      h+='<div style="border-top:1px solid #e2e8f0;padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:700">'+bwStudioEsc(r.partner_name)+' さんの組</span>';
+      h+='<div class="bw-studio-row" style="border-top:1px solid #e2e8f0;padding:8px 0"><span style="font-weight:700">'+bwStudioEsc(r.partner_name)+' さんの組</span>';
       if(r.status==='active'){ h+='<span style="font-size:.8rem;color:#15803d">会話中</span><button class="btn btn-blue" onclick="bwStudioOpenRoom(\''+r.id+'\')">部屋を開く</button>'; }
       else if(r.invited_by_me){ h+='<span style="font-size:.8rem;color:#64748b">招待中（相手の承諾待ち）</span><button class="btn" onclick="bwStudioGoPair()">ペアチャットへ</button>'; }
       else{ h+='<span style="font-size:.8rem;color:#b45309">招待が届いています</span><button class="btn btn-blue" onclick="bwStudioGoPair()">ペアチャットで確かめる</button>'; }
