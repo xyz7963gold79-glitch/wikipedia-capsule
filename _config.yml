@@ -11,10 +11,6 @@ exclude:
   - customer-service
   - ais-news
   - ai-conference
-  - app-creator
-  - app-creator-en
-  - app-navi
-  - edit-desk
   - for-agents
   - haruka
   - index-build-kit
@@ -29,7 +25,6 @@ exclude:
   - seiritsu-auth
   - shiori
   - shop-app
-  - software
   - technology
   - tools
   - world
