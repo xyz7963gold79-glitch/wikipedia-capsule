@@ -1,0 +1,21 @@
+{
+ "scenes": {
+  "ch00/scene1": "generated",
+  "ch00/scene2": "generated",
+  "ch00/scene3": "generated"
+ },
+ "chapters": {
+  "ch00": {
+   "status": "built",
+   "duration": 36.021354,
+   "built_at": "2027-01-01T21:20:38+0000"
+  }
+ },
+ "updated": "2027-01-01T21:21:35+0000",
+ "final": {
+  "output": "final.mp4",
+  "duration": 36.036,
+  "lufs": -14.3,
+  "assembled_at": "2027-01-01T21:21:35+0000"
+ }
+}

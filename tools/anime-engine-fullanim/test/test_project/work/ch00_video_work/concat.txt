@@ -1,0 +1,3 @@
+file '/home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/work/ch00_video.cache/seg01_a7837071719d950e.mp4'
+file '/home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/work/ch00_video.cache/seg02_e6be28afd271a812.mp4'
+file '/home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/work/ch00_video.cache/seg03_af5c3f1aa61b1a0f.mp4'

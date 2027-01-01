@@ -1,0 +1,54 @@
+{
+ "video": "/home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/final.mp4",
+ "duration": 36.0,
+ "whole": {
+  "diff_median": 23.94,
+  "diff_mean": 25.53,
+  "changed_ratio_median": 0.614,
+  "active_cells_mean": 24.0,
+  "samples": 69
+ },
+ "scenes": [
+  {
+   "name": "ch00/雪の山里",
+   "start": 0.0,
+   "duration": 12.0,
+   "motion": {
+    "diff_median": 23.15,
+    "diff_mean": 21.67,
+    "changed_ratio_median": 0.573,
+    "active_cells_mean": 24.0,
+    "samples": 21
+   },
+   "ok": true
+  },
+  {
+   "name": "ch00/ルクス降臨",
+   "start": 12.0,
+   "duration": 12.0,
+   "motion": {
+    "diff_median": 20.17,
+    "diff_mean": 21.78,
+    "changed_ratio_median": 0.573,
+    "active_cells_mean": 24.0,
+    "samples": 21
+   },
+   "ok": true
+  },
+  {
+   "name": "ch00/星の光の温もり",
+   "start": 24.0,
+   "duration": 12.0,
+   "motion": {
+    "diff_median": 32.61,
+    "diff_mean": 32.2,
+    "changed_ratio_median": 0.7,
+    "active_cells_mean": 24.0,
+    "samples": 21
+   },
+   "ok": true
+  }
+ ],
+ "still_scenes": [],
+ "judge": "合格"
+}

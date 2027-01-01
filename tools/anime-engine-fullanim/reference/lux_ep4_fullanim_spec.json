@@ -1,0 +1,18 @@
+{
+ "fade_in": 0.7,
+ "fade_out": 1.4,
+ "output": "lux_ep4_fullanim.mp4",
+ "title": "CG特撮『光の巨人ルクス』第4話「凍てついた鼓動　星の光の中で、温もりを抱いて」",
+ "scenes": [
+  {"name": "吹雪の山里、近づく巨獣", "duration": 19, "video": "fullanim/videos/scene1.mp4", "audio": "audio/scene1.wav"},
+  {"name": "凍えるフロストドン", "duration": 19, "video": "fullanim/videos/scene2.mp4", "audio": "audio/scene2.wav"},
+  {"name": "子どもの気づき", "duration": 12, "video": "fullanim/videos/scene3.mp4", "audio": "audio/scene3.wav"},
+  {"name": "武器を構える人々、光にすがる怪獣", "duration": 20, "video": "fullanim/videos/scene4.mp4", "audio": "audio/scene4.wav"},
+  {"name": "ルクス降臨", "duration": 18, "video": "fullanim/videos/scene5.mp4", "audio": "audio/scene5.wav"},
+  {"name": "包み込む腕", "duration": 20, "video": "fullanim/videos/scene6.mp4", "audio": "audio/scene6.wav"},
+  {"name": "星の光の温もり", "duration": 19, "video": "fullanim/videos/scene7.mp4", "audio": "audio/scene7.wav"},
+  {"name": "空への帰還", "duration": 11, "video": "fullanim/videos/scene8.mp4", "audio": "audio/scene8.wav"},
+  {"name": "星の物語へ", "duration": 23, "video": "fullanim/videos/scene9.mp4", "audio": "audio/scene9.wav",
+   "telops": [{"text": "制作：女子会", "start": 19, "end": 23, "fontsize": 44, "position": "bottom-right"}]}
+ ]
+}

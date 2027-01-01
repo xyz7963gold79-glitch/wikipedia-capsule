@@ -1,0 +1,26 @@
+{
+ "title": "統合エンジン試験作品『星の光の温もり』 試験章",
+ "output": "work/ch00_video.mp4",
+ "fade_in": 0.7,
+ "fade_out": 1.4,
+ "scenes": [
+  {
+   "name": "雪の山里",
+   "duration": 12.0,
+   "video": "videos/ch00/scene1.mp4",
+   "audio": "audio/scene1.wav"
+  },
+  {
+   "name": "ルクス降臨",
+   "duration": 12.0,
+   "video": "videos/ch00/scene2.mp4",
+   "audio": "audio/scene2.wav"
+  },
+  {
+   "name": "星の光の温もり",
+   "duration": 12.0,
+   "video": "videos/ch00/scene3.mp4",
+   "audio": "audio/scene3.wav"
+  }
+ ]
+}

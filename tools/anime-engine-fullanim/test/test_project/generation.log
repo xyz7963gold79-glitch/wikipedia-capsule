@@ -1,0 +1,6 @@
+2027-01-01 21:00:33 ch00_scene1 RATE LIMITED:     failure summary already written to stdout
+2027-01-01 21:00:33 STOP: hourly generation limit reached; run aborted, resume later
+2027-01-01 21:16:03 ch00_scene1 OK (10.0s)
+2027-01-01 21:16:47 ch00_scene2 OK (10.0s)
+2027-01-01 21:17:34 ch00_scene3 OK (10.0s)
+2027-01-01 21:17:34 DONE (generated 3 this run)

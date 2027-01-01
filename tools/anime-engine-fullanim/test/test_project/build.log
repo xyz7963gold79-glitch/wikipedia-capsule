@@ -1,0 +1,5 @@
+2027-01-01 21:00:33 gen: 0/3 場面の生成動画がそろっています
+2027-01-01 21:17:34 gen: 3/3 場面の生成動画がそろっています
+2027-01-01 21:20:38 ch00 built -> /home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/chapters/ch00.mp4
+2027-01-01 21:20:48 assemble done -> /home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/final.mp4 (36.0s, LUFS=None)
+2027-01-01 21:21:35 assemble done -> /home/hatch/workspace/your_files/アニメ制作エンジン-フルアニメ方式-2027-01-02/test/test_project/final.mp4 (36.0s, LUFS=-14.3)
